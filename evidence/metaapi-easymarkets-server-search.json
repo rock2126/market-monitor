@@ -1,0 +1,38 @@
+{
+  "queriedAt": "2026-10-29T04:02:45.336Z",
+  "version": 5,
+  "http": 200,
+  "result": {
+    "Blue Capital Markets Limited": [
+      "easyMarkets-Live"
+    ],
+    "Treno Markets Limited": [
+      "TrenoMarketsLimited-Main"
+    ],
+    "Coral Markets Limited": [
+      "CoralMarkets-Server"
+    ],
+    "BestMarkets Ltd.": [
+      "BestMarkets-Trade"
+    ],
+    "Quantara Markets Ltd.": [
+      "QuantaraMarkets-Trade",
+      "QuantaraMarkets-Server"
+    ],
+    "Aurra Markets International Limited": [
+      "AurraMarketsIntl-Live"
+    ],
+    "SR Global Markets Ltd": [
+      "SRGlobalMarkets-Live"
+    ],
+    "Ocean Markets Ltd.": [
+      "OceanMarkets-Server"
+    ],
+    "Enso Markets Ltd.": [
+      "EnsoMarkets-Server"
+    ],
+    "Base Markets Ltd.": [
+      "BaseMarkets-Server"
+    ]
+  }
+}

@@ -1,44 +1,48 @@
 {
-  "verifiedAt": "2026-10-29T03:57:00.840Z",
-  "operation": "Add requested MetaApi MT5 accounts",
+  "verifiedAt": "2026-10-29T04:02:31.321Z",
+  "operation": "Resume MetaApi account provisioning after balance top-up",
   "accounts": [
     {
       "source": "vantage",
       "server": "VantageMarkets-Live 15",
-      "matchingAccounts": 1,
       "created": true,
-      "state": "UNDEPLOYED",
-      "connectionStatus": "DISCONNECTED",
+      "identityVerified": true,
+      "state": "DEPLOYED",
+      "connectionStatus": "CONNECTED",
       "version": 5,
-      "accountIdentityMatched": true,
       "resourceSlots": 1,
-      "quoteStreamingIntervalInSeconds": 2.5
+      "quoteStreamingIntervalInSeconds": 2.5,
+      "symbolCount": 1415
     },
     {
       "source": "xm",
       "server": "XMGlobal-MT5 2",
-      "matchingAccounts": 1,
       "created": true,
-      "state": "UNDEPLOYED",
+      "identityVerified": true,
+      "state": "DEPLOYED",
+      "connectionStatus": "CONNECTED",
+      "version": 5,
+      "resourceSlots": 1,
+      "quoteStreamingIntervalInSeconds": 2.5,
+      "symbolCount": 207
+    },
+    {
+      "source": "lex",
+      "server": "LexMarkets-Trade",
+      "created": true,
+      "identityVerified": false,
+      "state": "DEPLOYED",
       "connectionStatus": "DISCONNECTED",
       "version": 5,
-      "accountIdentityMatched": true,
       "resourceSlots": 1,
       "quoteStreamingIntervalInSeconds": 2.5
     },
     {
       "source": "top1",
       "server": "Top1Group-Live",
-      "matchingAccounts": 0,
       "created": false,
-      "blocker": "E_AUTH"
-    },
-    {
-      "source": "lex",
-      "server": "LexMarkets-Trade",
-      "matchingAccounts": 0,
-      "created": false,
-      "blocker": "METAAPI_BALANCE_REQUIRED"
+      "blocker": "E_AUTH",
+      "message": "Awaiting corrected broker login information"
     }
   ]
 }
