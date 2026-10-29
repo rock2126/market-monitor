@@ -166,3 +166,7 @@ LEX 最初 DEPLOYED / DISCONNECTED，真实账户信息读取超时。随后在�
 - 26 个 Node 测试、TypeScript 和实际 workerd / SQLite 集成通过。覆盖四新账户真实协议隔离、超过 2MiB 的 4000 合约目录、未完成快照不可见、大导出不漏行、导入替换进行中同步、身份拒绝和旧历史保留。修复相同比价 ID 增加来源时页面主源可选项不刷新的问题。前端脚本语法检查通过。
 - Chrome 看到六源已连接、12439 合约与 315 组、黄金六源 Bid/Ask/偏离与图例；合约页看到总数、四个新增筛选选项，并筛选 LEX、搜索 XAUUSD、打开详情检查真实每手 100 / digits 3 / swap -87.54 与 21.57 / 周三 3 倍 / 时段及保证金未提供说明。截图 expanded-sources-comparison.png、expanded-sources-lex-contract.png 已视觉检查。
 - 证据 evidence/expanded-sources-live.json、各来源 *-catalog-import.json、deployment-latest.json。凭据、全量采集规格与私密连接文件只在 .private，权限 0600；没有交易调用。
+
+## 移除尚未接通来源（2026-10-29）
+
+版本 cbfabf0f-c22c-4517-9b18-e5a6a4063570 已部署。按用户要求，从 SOURCES 移除 Binance / Bybit / ChuangFu / Equiti / Pyth / WeTrade，只保留已接通六家 MT5。两页来源选项、报价行、图例和同步任务入口均由该配置生成。移除 Binance / Pyth 遗留的 BTCUSDT / ETHUSDT 空行情选项。TypeScript 检查通过；线上 config、合约目录与黄金 snapshot 的来源白名单验证通过，移除来源的属性查询均返回 0，现有 12439 合约与 315 比价组保留。证据 evidence/source-menu-cleanup.json。

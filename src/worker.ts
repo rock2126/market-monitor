@@ -2,9 +2,12 @@ import {METAAPI_SOURCES,providerObjectName,providerUrl} from './providers/metaap
 import {MetaApiRoom,MetaApiControlRoom,MetaApiCatalogRoom} from './providers/metaapi-room';
 import {MetaApiSymbolRoom} from './providers/metaapi-symbol-room';
 import {MetaApiStreamRoom,MetaApiLiveRoom} from './providers/metaapi-stream-room';
+import {LexAppStreamRoom} from './providers/lexapp-stream-room';
+import {LexAppCatalogRoom} from './providers/lexapp-catalog-room';
 import {instrumentUniverse,watchInstrument,watchComparison} from './instruments';
 import type {Env} from './env';
 export {MetaApiRoom,MetaApiControlRoom,MetaApiCatalogRoom,MetaApiSymbolRoom,MetaApiStreamRoom,MetaApiLiveRoom};
+export {LexAppStreamRoom,LexAppCatalogRoom};
 import { ContractRoom, ContractStoreRoom, validateContracts } from './contracts';
 export { ContractRoom, ContractStoreRoom };
 import { DurableObject } from 'cloudflare:workers';
@@ -81,6 +84,18 @@ export default {
         return Response.json(comparison?await watchComparison(env,comparison,renew):instrument?await watchInstrument(env,instrument,renew):{symbol,phase:'unavailable',message:'该品种未映射到已接入的 MT5 合约'}, {headers});
       }catch{return Response.json({error:'无法读取所选品种状态'},{status:400,headers});}
     }
+    if(url.pathname.startsWith('/api/providers/lexapp/')){
+      if(!sources.some(s=>s.id==='lexapp'))return Response.json({error:'Unknown provider'},{status:404,headers});
+      const action=url.pathname.split('/').at(-1),catalog=env.LEXAPP_CATALOG.get(env.LEXAPP_CATALOG.idFromName('lexapp')),stream=env.LEXAPP_STREAM.get(env.LEXAPP_STREAM.idFromName('lexapp'));
+      if(action==='status'&&request.method==='GET'){
+        const [c,s]=await Promise.all([catalog.fetch('https://catalog/status').then(r=>r.json()),stream.fetch('https://app/status').then(r=>r.json())]) as [Record<string,unknown>,Record<string,unknown>];
+        return Response.json({...s,configured:c.configured,enabled:c.enabled,catalogCount:c.catalogCount,lastContractAt:c.lastContractAt,contractSync:{phase:c.phase,message:c.message},syncError:c.phase==='error'?c.message:undefined},{headers});
+      }
+      if(!env.INGEST_TOKEN||request.headers.get('Authorization')!==`Bearer ${env.INGEST_TOKEN}`)return Response.json({error:'Unauthorized'},{status:401,headers});
+      if(!['start','stop'].includes(action??'')||request.method!=='POST')return new Response('Not found',{status:404});
+      await catalog.fetch('https://catalog/'+action,{method:'POST'});if(action==='stop')await stream.fetch('https://app/stop',{method:'POST'});
+      return Response.json({enabled:action==='start'});
+    }
     if(url.pathname.startsWith('/api/providers/metaapi/')){
       const action=url.pathname.split('/').at(-1),source=url.searchParams.get('source')??'exness';
       if(!METAAPI_SOURCES.includes(source as typeof METAAPI_SOURCES[number])||!sources.some(s=>s.id===source))return Response.json({error:'Unknown provider'},{status:404,headers});
@@ -140,6 +155,7 @@ export default {
           if(!data.sources.every((id:string)=>sources.some(s=>s.id===id&&s.contractSync)))throw new Error('source does not support contract sync');
           if(!Array.isArray(data.symbols)||data.symbols.length>20000||!data.symbols.every((s:unknown)=>typeof s==='string'&&s.length<=128))throw new Error('invalid symbols');
           path='/sync';
+          if(data.sources.includes('lexapp'))ctx.waitUntil(env.LEXAPP_CATALOG.get(env.LEXAPP_CATALOG.idFromName('lexapp')).fetch('https://catalog/ensure',{method:'POST'}).then(()=>undefined));
           for(const source of METAAPI_SOURCES.filter(id=>data.sources.includes(id)))ctx.waitUntil(env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/ensure',source),{method:'POST'}).then(()=>undefined));
         } else if(['/api/contracts/ack','/api/contracts/claim','/api/contracts/progress'].includes(url.pathname)) {
           if(typeof data.source!=='string'||typeof data.id!=='string')throw new Error('invalid job identity');
@@ -150,6 +166,7 @@ export default {
     }
     if (url.pathname === '/api/config' && request.method === 'GET') {
       const universe=await instrumentUniverse(env);
+      if(sources.some(s=>s.id==='lexapp'))ctx.waitUntil(env.LEXAPP_CATALOG.get(env.LEXAPP_CATALOG.idFromName('lexapp')).fetch('https://catalog/ensure',{method:'POST'}).then(()=>undefined));
       if(env.METAAPI_TOKEN)for(const source of METAAPI_SOURCES.filter(id=>sources.some(s=>s.id===id)))ctx.waitUntil(env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/ensure',source),{method:'POST'}).then(()=>undefined));
       return Response.json({sources,...universe,defaults:{symbol:env.METAAPI_TOKEN&&symbols.includes('XAUUSD')?'XAUUSD':symbols[0],primary:env.METAAPI_TOKEN&&sources.some(s=>s.id==='exness')?'exness':sources[0]?.id},rules:{staleAfterMs:10000,futureToleranceMs:2000,deviationDirection:'reference-minus-primary',latency:'worker-received-minus-source-time',stagnation:'last-bid-or-ask-change',conversion:'explicit-mapping-only'}}, {headers});
     }

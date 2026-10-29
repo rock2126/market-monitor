@@ -1,0 +1,3458 @@
+{
+  "checkedAt": "2026-10-29T06:10:00.939Z",
+  "api": "https://trade-app.trade777.online",
+  "websocket": "wss://trader-market-wss.trade777.online",
+  "details": [
+    {
+      "symbol": "EURUSD",
+      "status": 200,
+      "code": 0,
+      "data": {
+        "instrumentId": "MT5EURUSD00000000000000001",
+        "symbol": "EURUSD",
+        "displayName": "EURUSD",
+        "assetClass": "FOREX",
+        "iconUrls": [
+          "https://s3-symbol-logo.tradingview.com/country/EU.svg",
+          "https://s3-symbol-logo.tradingview.com/country/US.svg"
+        ],
+        "description": "Euro vs US Dollar",
+        "baseCurrency": "EUR",
+        "quoteCurrency": "USD",
+        "settlementToUsdRate": {
+          "buy": "1.1133",
+          "sell": "1.11317"
+        },
+        "digits": 5,
+        "point": "0.00001",
+        "contractSize": "100000",
+        "contractSizeUnit": "EUR",
+        "minLot": "0.01",
+        "maxLot": "100",
+        "volumeStep": "0.01",
+        "leverage": null,
+        "fee": {
+          "perLot": null,
+          "timing": null,
+          "currency": null,
+          "queriedAtMsc": 1793254184395,
+          "rules": []
+        },
+        "swap": {
+          "longRate": "-13.8",
+          "shortRate": "1.85",
+          "mode": "POINTS",
+          "tripleDayOfWeek": 3,
+          "dailyMultipliers": {
+            "WEDNESDAY": "3",
+            "FRIDAY": "1",
+            "SATURDAY": "0",
+            "TUESDAY": "1",
+            "SUNDAY": "0",
+            "MONDAY": "1",
+            "THURSDAY": "1"
+          },
+          "yearDays": "360",
+          "considersHolidays": true
+        },
+        "tradingTime": {
+          "timezone": "Etc/UTC",
+          "gmtOffset": "GMT+00:00",
+          "days": [
+            {
+              "dayOfWeek": 1,
+              "day": "MONDAY",
+              "ranges": [
+                {
+                  "open": "00:00",
+                  "close": "22:00"
+                },
+                {
+                  "open": "22:00",
+                  "close": "24:00"
+                }
+              ],
+              "closed": false
+            },
+            {
+              "dayOfWeek": 2,
+              "day": "TUESDAY",
+              "ranges": [
+                {
+                  "open": "00:00",
+                  "close": "22:00"
+                },
+                {
+                  "open": "22:00",
+                  "close": "24:00"
+                }
+              ],
+              "closed": false
+            },
+            {
+              "dayOfWeek": 3,
+              "day": "WEDNESDAY",
+              "ranges": [
+                {
+                  "open": "00:00",
+                  "close": "22:00"
+                },
+                {
+                  "open": "22:00",
+                  "close": "24:00"
+                }
+              ],
+              "closed": false
+            },
+            {
+              "dayOfWeek": 4,
+              "day": "THURSDAY",
+              "ranges": [
+                {
+                  "open": "00:00",
+                  "close": "22:00"
+                },
+                {
+                  "open": "22:00",
+                  "close": "24:00"
+                }
+              ],
+              "closed": false
+            },
+            {
+              "dayOfWeek": 5,
+              "day": "FRIDAY",
+              "ranges": [
+                {
+                  "open": "00:00",
+                  "close": "22:00"
+                }
+              ],
+              "closed": false
+            },
+            {
+              "dayOfWeek": 6,
+              "day": "SATURDAY",
+              "ranges": [],
+              "closed": true
+            },
+            {
+              "dayOfWeek": 7,
+              "day": "SUNDAY",
+              "ranges": [
+                {
+                  "open": "22:00",
+                  "close": "24:00"
+                }
+              ],
+              "closed": false
+            }
+          ]
+        },
+        "spread": {
+          "floating": true,
+          "basePoints": "0",
+          "adjustmentPoints": "0",
+          "balancePoints": "0",
+          "configuredPoints": null
+        },
+        "margin": {
+          "calculationMode": "FOREX",
+          "currency": "EUR",
+          "initial": "0",
+          "maintenance": "0",
+          "initialBuyRate": "1",
+          "initialSellRate": "1",
+          "maintenanceBuyRate": "1",
+          "maintenanceSellRate": "1",
+          "floatingLeverage": false
+        },
+        "configurationSource": "MT5_SQL_EXPORT",
+        "configurationQueriedAtMsc": 1793254184395
+      }
+    },
+    {
+      "symbol": "USDJPY",
+      "status": 200,
+      "code": 0,
+      "data": {
+        "instrumentId": "MT5USDJPY00000000000000004",
+        "symbol": "USDJPY",
+        "displayName": "USDJPY",
+        "assetClass": "FOREX",
+        "iconUrls": [
+          "https://s3-symbol-logo.tradingview.com/country/US.svg",
+          "https://s3-symbol-logo.tradingview.com/country/JP.svg"
+        ],
+        "description": "US Dollar vs Japanese Yen",
+        "baseCurrency": "USD",
+        "quoteCurrency": "JPY",
+        "settlementToUsdRate": {
+          "buy": "1",
+          "sell": "1"
+        },
+        "digits": 3,
+        "point": "0.001",
+        "contractSize": "100000",
+        "contractSizeUnit": "USD",
+        "minLot": "0.01",
+        "maxLot": "100",
+        "volumeStep": "0.01",
+        "leverage": null,
+        "fee": {
+          "perLot": null,
+          "timing": null,
+          "currency": null,
+          "queriedAtMsc": 1793254184267,
+          "rules": []
+        },
+        "swap": {
+          "longRate": "1.26",
+          "shortRate": "-7.18",
+          "mode": "POINTS",
+          "tripleDayOfWeek": 3,
+          "dailyMultipliers": {
+            "WEDNESDAY": "3",
+            "FRIDAY": "1",
+            "SATURDAY": "0",
+            "TUESDAY": "1",
+            "SUNDAY": "0",
+            "MONDAY": "1",
+            "THURSDAY": "1"
+          },
+          "yearDays": "360",
+          "considersHolidays": true
+        },
+        "tradingTime": {
+          "timezone": "Etc/UTC",
+          "gmtOffset": "GMT+00:00",
+          "days": [
+            {
+              "dayOfWeek": 1,
+              "day": "MONDAY",
+              "ranges": [
+                {
+                  "open": "00:00",
+                  "close": "22:00"
+                },
+                {
+                  "open": "22:00",
+                  "close": "24:00"
+                }
+              ],
+              "closed": false
+            },
+            {
+              "dayOfWeek": 2,
+              "day": "TUESDAY",
+              "ranges": [
+                {
+                  "open": "00:00",
+                  "close": "22:00"
+                },
+                {
+                  "open": "22:00",
+                  "close": "24:00"
+                }
+              ],
+              "closed": false
+            },
+            {
+              "dayOfWeek": 3,
+              "day": "WEDNESDAY",
+              "ranges": [
+                {
+                  "open": "00:00",
+                  "close": "22:00"
+                },
+                {
+                  "open": "22:00",
+                  "close": "24:00"
+                }
+              ],
+              "closed": false
+            },
+            {
+              "dayOfWeek": 4,
+              "day": "THURSDAY",
+              "ranges": [
+                {
+                  "open": "00:00",
+                  "close": "22:00"
+                },
+                {
+                  "open": "22:00",
+                  "close": "24:00"
+                }
+              ],
+              "closed": false
+            },
+            {
+              "dayOfWeek": 5,
+              "day": "FRIDAY",
+              "ranges": [
+                {
+                  "open": "00:00",
+                  "close": "22:00"
+                }
+              ],
+              "closed": false
+            },
+            {
+              "dayOfWeek": 6,
+              "day": "SATURDAY",
+              "ranges": [],
+              "closed": true
+            },
+            {
+              "dayOfWeek": 7,
+              "day": "SUNDAY",
+              "ranges": [
+                {
+                  "open": "22:00",
+                  "close": "24:00"
+                }
+              ],
+              "closed": false
+            }
+          ]
+        },
+        "spread": {
+          "floating": false,
+          "basePoints": "30",
+          "adjustmentPoints": "0",
+          "balancePoints": "0",
+          "configuredPoints": "30"
+        },
+        "margin": {
+          "calculationMode": "FOREX",
+          "currency": "USD",
+          "initial": "0",
+          "maintenance": "0",
+          "initialBuyRate": "1",
+          "initialSellRate": "1",
+          "maintenanceBuyRate": "1",
+          "maintenanceSellRate": "1",
+          "floatingLeverage": false
+        },
+        "configurationSource": "MT5_SQL_EXPORT",
+        "configurationQueriedAtMsc": 1793254184267
+      }
+    },
+    {
+      "symbol": "XAUUSD",
+      "status": 200,
+      "code": 0,
+      "data": {
+        "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+        "symbol": "XAUUSD",
+        "displayName": "XAUUSD",
+        "assetClass": "COMMODITY",
+        "iconUrls": [
+          "https://s3-symbol-logo.tradingview.com/metal/gold.svg"
+        ],
+        "description": "Gold Ounce vs USD",
+        "baseCurrency": "XAU",
+        "quoteCurrency": "USD",
+        "settlementToUsdRate": {
+          "buy": "4026.59",
+          "sell": "4026.45"
+        },
+        "digits": 3,
+        "point": "0.001",
+        "contractSize": "100",
+        "contractSizeUnit": "XAU",
+        "minLot": "0.01",
+        "maxLot": "10",
+        "volumeStep": "0.01",
+        "leverage": null,
+        "fee": {
+          "perLot": null,
+          "timing": null,
+          "currency": null,
+          "queriedAtMsc": 1793254184422,
+          "rules": []
+        },
+        "swap": {
+          "longRate": "-87.54",
+          "shortRate": "21.57",
+          "mode": "POINTS",
+          "tripleDayOfWeek": 3,
+          "dailyMultipliers": {
+            "WEDNESDAY": "3",
+            "FRIDAY": "1",
+            "SATURDAY": "0",
+            "TUESDAY": "1",
+            "SUNDAY": "0",
+            "MONDAY": "1",
+            "THURSDAY": "1"
+          },
+          "yearDays": "360",
+          "considersHolidays": true
+        },
+        "tradingTime": {
+          "timezone": "Etc/UTC",
+          "gmtOffset": "GMT+00:00",
+          "days": [
+            {
+              "dayOfWeek": 1,
+              "day": "MONDAY",
+              "ranges": [
+                {
+                  "open": "00:00",
+                  "close": "22:00"
+                },
+                {
+                  "open": "22:00",
+                  "close": "24:00"
+                }
+              ],
+              "closed": false
+            },
+            {
+              "dayOfWeek": 2,
+              "day": "TUESDAY",
+              "ranges": [
+                {
+                  "open": "00:00",
+                  "close": "22:00"
+                },
+                {
+                  "open": "22:00",
+                  "close": "24:00"
+                }
+              ],
+              "closed": false
+            },
+            {
+              "dayOfWeek": 3,
+              "day": "WEDNESDAY",
+              "ranges": [
+                {
+                  "open": "00:00",
+                  "close": "22:00"
+                },
+                {
+                  "open": "22:00",
+                  "close": "24:00"
+                }
+              ],
+              "closed": false
+            },
+            {
+              "dayOfWeek": 4,
+              "day": "THURSDAY",
+              "ranges": [
+                {
+                  "open": "00:00",
+                  "close": "22:00"
+                },
+                {
+                  "open": "22:00",
+                  "close": "24:00"
+                }
+              ],
+              "closed": false
+            },
+            {
+              "dayOfWeek": 5,
+              "day": "FRIDAY",
+              "ranges": [
+                {
+                  "open": "00:00",
+                  "close": "22:00"
+                },
+                {
+                  "open": "22:00",
+                  "close": "24:00"
+                }
+              ],
+              "closed": false
+            },
+            {
+              "dayOfWeek": 6,
+              "day": "SATURDAY",
+              "ranges": [
+                {
+                  "open": "00:00",
+                  "close": "03:00"
+                }
+              ],
+              "closed": false
+            },
+            {
+              "dayOfWeek": 7,
+              "day": "SUNDAY",
+              "ranges": [
+                {
+                  "open": "21:00",
+                  "close": "22:00"
+                },
+                {
+                  "open": "22:00",
+                  "close": "24:00"
+                }
+              ],
+              "closed": false
+            }
+          ]
+        },
+        "spread": {
+          "floating": true,
+          "basePoints": "0",
+          "adjustmentPoints": "0",
+          "balancePoints": "0",
+          "configuredPoints": null
+        },
+        "margin": {
+          "calculationMode": "CFD_LEVERAGED",
+          "currency": "USD",
+          "initial": "0",
+          "maintenance": "0",
+          "initialBuyRate": "2",
+          "initialSellRate": "2",
+          "maintenanceBuyRate": "2",
+          "maintenanceSellRate": "2",
+          "floatingLeverage": false
+        },
+        "configurationSource": "MT5_SQL_EXPORT",
+        "configurationQueriedAtMsc": 1793254184422
+      }
+    }
+  ],
+  "messages": [
+    {
+      "type": "ACK",
+      "action": "SUBSCRIBE",
+      "channel": "TICKER",
+      "instrumentIds": [
+        "MT5EURUSD00000000000000001",
+        "MT5USDJPY00000000000000004",
+        "01M5BGMKWSRW1EHAGCV96XD8XW"
+      ],
+      "serverTimeMsc": 1793254187207
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11328",
+      "priceBasis": "BID",
+      "bid": "1.11328",
+      "ask": "1.11338",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254186798,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254186798,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254187208
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.872",
+      "priceBasis": "BID",
+      "bid": "157.872",
+      "ask": "157.902",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254187187,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254187187,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254187211
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.780",
+      "priceBasis": "BID",
+      "bid": "4026.780",
+      "ask": "4026.940",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254186845,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254187198,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254187215
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.841",
+      "priceBasis": "BID",
+      "bid": "4026.841",
+      "ask": "4027.001",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254187198,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254187343,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254187493
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.872",
+      "priceBasis": "BID",
+      "bid": "157.872",
+      "ask": "157.902",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254187187,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254187404,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254187493
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.841",
+      "priceBasis": "BID",
+      "bid": "4026.841",
+      "ask": "4027.000",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254187343,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254187680,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254187744
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.870",
+      "priceBasis": "BID",
+      "bid": "157.870",
+      "ask": "157.900",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254187404,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254187659,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254187744
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11327",
+      "priceBasis": "BID",
+      "bid": "1.11327",
+      "ask": "1.11340",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254186798,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254187636,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254187744
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.912",
+      "priceBasis": "BID",
+      "bid": "4026.912",
+      "ask": "4027.069",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254187680,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254187960,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254187994
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11328",
+      "priceBasis": "BID",
+      "bid": "1.11328",
+      "ask": "1.11338",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254187636,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254187835,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254187994
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.891",
+      "priceBasis": "BID",
+      "bid": "4026.891",
+      "ask": "4027.050",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254187960,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254188230,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254188245
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11325",
+      "priceBasis": "BID",
+      "bid": "1.11325",
+      "ask": "1.11337",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254187835,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254188152,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254188245
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.871",
+      "priceBasis": "BID",
+      "bid": "157.871",
+      "ask": "157.901",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254187659,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254188201,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254188245
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.911",
+      "priceBasis": "BID",
+      "bid": "4026.911",
+      "ask": "4027.070",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254188230,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254188320,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254188495
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11324",
+      "priceBasis": "BID",
+      "bid": "1.11324",
+      "ask": "1.11337",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254188262,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254188262,
+      "flags": [
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254188496
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.871",
+      "priceBasis": "BID",
+      "bid": "157.871",
+      "ask": "157.901",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254188201,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254188605,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254188747
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.892",
+      "priceBasis": "BID",
+      "bid": "4026.892",
+      "ask": "4027.049",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254188320,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254188618,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254188747
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11326",
+      "priceBasis": "BID",
+      "bid": "1.11326",
+      "ask": "1.11336",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254188517,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254188517,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254188747
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.892",
+      "priceBasis": "BID",
+      "bid": "4026.892",
+      "ask": "4027.049",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254188762,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254188969,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254188998
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.872",
+      "priceBasis": "BID",
+      "bid": "157.872",
+      "ask": "157.902",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254188605,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254188736,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254188998
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11326",
+      "priceBasis": "BID",
+      "bid": "1.11326",
+      "ask": "1.11336",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254188517,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254188912,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254188998
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.890",
+      "priceBasis": "BID",
+      "bid": "4026.890",
+      "ask": "4027.050",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254189011,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254189011,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254189248
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.871",
+      "priceBasis": "BID",
+      "bid": "157.871",
+      "ask": "157.901",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254188736,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254189156,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254189248
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4027.261",
+      "priceBasis": "BID",
+      "bid": "4027.261",
+      "ask": "4027.419",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254189011,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254189326,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254189499
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.871",
+      "priceBasis": "BID",
+      "bid": "157.871",
+      "ask": "157.901",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254189156,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254189391,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254189499
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11324",
+      "priceBasis": "BID",
+      "bid": "1.11324",
+      "ask": "1.11337",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254189265,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254189265,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254189499
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4027.261",
+      "priceBasis": "BID",
+      "bid": "4027.261",
+      "ask": "4027.420",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254189326,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254189699,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254189749
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11328",
+      "priceBasis": "BID",
+      "bid": "1.11328",
+      "ask": "1.11339",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254189265,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254189650,
+      "flags": [
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254189749
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.872",
+      "priceBasis": "BID",
+      "bid": "157.872",
+      "ask": "157.902",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254189391,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254189673,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254189749
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.872",
+      "priceBasis": "BID",
+      "bid": "157.872",
+      "ask": "157.902",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254189673,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254189936,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254190000
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4027.212",
+      "priceBasis": "BID",
+      "bid": "4027.212",
+      "ask": "4027.369",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254189699,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254189949,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254190000
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.872",
+      "priceBasis": "BID",
+      "bid": "157.872",
+      "ask": "157.902",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254189936,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254190171,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254190250
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4027.192",
+      "priceBasis": "BID",
+      "bid": "4027.192",
+      "ask": "4027.349",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254189949,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254190204,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254190250
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11327",
+      "priceBasis": "BID",
+      "bid": "1.11327",
+      "ask": "1.11339",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254190037,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254190037,
+      "flags": [
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254190250
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4027.220",
+      "priceBasis": "BID",
+      "bid": "4027.220",
+      "ask": "4027.380",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254190204,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254190315,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254190501
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11328",
+      "priceBasis": "BID",
+      "bid": "1.11328",
+      "ask": "1.11338",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254190037,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254190357,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254190501
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.871",
+      "priceBasis": "BID",
+      "bid": "157.871",
+      "ask": "157.901",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254190171,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254190379,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254190501
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.872",
+      "priceBasis": "BID",
+      "bid": "157.872",
+      "ask": "157.902",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254190488,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254190708,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254190751
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4027.160",
+      "priceBasis": "BID",
+      "bid": "4027.160",
+      "ask": "4027.320",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254190315,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254190718,
+      "flags": [
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254190751
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11324",
+      "priceBasis": "BID",
+      "bid": "1.11324",
+      "ask": "1.11337",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254190357,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254190686,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254190751
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4027.160",
+      "priceBasis": "BID",
+      "bid": "4027.160",
+      "ask": "4027.320",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254190718,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254190950,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254191002
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.871",
+      "priceBasis": "BID",
+      "bid": "157.871",
+      "ask": "157.901",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254190708,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254190785,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254191002
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11324",
+      "priceBasis": "BID",
+      "bid": "1.11324",
+      "ask": "1.11336",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254191018,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254191104,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254191252
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.990",
+      "priceBasis": "BID",
+      "bid": "4026.990",
+      "ask": "4027.150",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254190950,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254191153,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254191252
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.871",
+      "priceBasis": "BID",
+      "bid": "157.871",
+      "ask": "157.901",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254190785,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254191142,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254191252
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11323",
+      "priceBasis": "BID",
+      "bid": "1.11323",
+      "ask": "1.11336",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254191104,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254191380,
+      "flags": [
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254191503
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.873",
+      "priceBasis": "BID",
+      "bid": "157.873",
+      "ask": "157.903",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254191142,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254191389,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254191503
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.951",
+      "priceBasis": "BID",
+      "bid": "4026.951",
+      "ask": "4027.110",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254191242,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254191419,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254191503
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.742",
+      "priceBasis": "BID",
+      "bid": "4026.742",
+      "ask": "4026.899",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254191419,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254191689,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254191753
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11322",
+      "priceBasis": "BID",
+      "bid": "1.11322",
+      "ask": "1.11332",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254191380,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254191620,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254191753
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.711",
+      "priceBasis": "BID",
+      "bid": "4026.711",
+      "ask": "4026.870",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254191689,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254191797,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254192004
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.876",
+      "priceBasis": "BID",
+      "bid": "157.876",
+      "ask": "157.906",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254191764,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254191764,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254192004
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11320",
+      "priceBasis": "BID",
+      "bid": "1.11320",
+      "ask": "1.11333",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254191620,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254191951,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254192004
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.700",
+      "priceBasis": "BID",
+      "bid": "4026.700",
+      "ask": "4026.860",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254192000,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254192220,
+      "flags": [
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254192255
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11322",
+      "priceBasis": "BID",
+      "bid": "1.11322",
+      "ask": "1.11332",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254191951,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254192174,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254192255
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.700",
+      "priceBasis": "BID",
+      "bid": "4026.700",
+      "ask": "4026.860",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254192322,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254192418,
+      "flags": [
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254192505
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11320",
+      "priceBasis": "BID",
+      "bid": "1.11320",
+      "ask": "1.11333",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254192270,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254192370,
+      "flags": [
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254192505
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.876",
+      "priceBasis": "BID",
+      "bid": "157.876",
+      "ask": "157.906",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254191764,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254192407,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254192505
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.631",
+      "priceBasis": "BID",
+      "bid": "4026.631",
+      "ask": "4026.790",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254192418,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254192667,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254192756
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11322",
+      "priceBasis": "BID",
+      "bid": "1.11322",
+      "ask": "1.11332",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254192370,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254192613,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254192756
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.876",
+      "priceBasis": "BID",
+      "bid": "157.876",
+      "ask": "157.906",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254192505,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254192647,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254192756
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.551",
+      "priceBasis": "BID",
+      "bid": "4026.551",
+      "ask": "4026.710",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254192667,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254192871,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254193007
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.602",
+      "priceBasis": "BID",
+      "bid": "4026.602",
+      "ask": "4026.759",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254192871,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254193166,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254193257
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.877",
+      "priceBasis": "BID",
+      "bid": "157.877",
+      "ask": "157.907",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254193047,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254193047,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254193257
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11320",
+      "priceBasis": "BID",
+      "bid": "1.11320",
+      "ask": "1.11333",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254193019,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254193216,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254193257
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.876",
+      "priceBasis": "BID",
+      "bid": "157.876",
+      "ask": "157.906",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254193251,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254193251,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254193508
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.612",
+      "priceBasis": "BID",
+      "bid": "4026.612",
+      "ask": "4026.769",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254193276,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254193384,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254193508
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11321",
+      "priceBasis": "BID",
+      "bid": "1.11321",
+      "ask": "1.11331",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254193216,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254193493,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254193508
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.877",
+      "priceBasis": "BID",
+      "bid": "157.877",
+      "ask": "157.907",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254193504,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254193504,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254193758
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.611",
+      "priceBasis": "BID",
+      "bid": "4026.611",
+      "ask": "4026.770",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254193516,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254193516,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254193758
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11321",
+      "priceBasis": "BID",
+      "bid": "1.11321",
+      "ask": "1.11331",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254193559,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254193647,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254193758
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11320",
+      "priceBasis": "BID",
+      "bid": "1.11320",
+      "ask": "1.11333",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254193647,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254193922,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254194009
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.612",
+      "priceBasis": "BID",
+      "bid": "4026.612",
+      "ask": "4026.769",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254194067,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254194242,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254194259
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.876",
+      "priceBasis": "BID",
+      "bid": "157.876",
+      "ask": "157.906",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254194043,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254194143,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254194259
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.602",
+      "priceBasis": "BID",
+      "bid": "4026.602",
+      "ask": "4026.759",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254194242,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254194465,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254194510
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11320",
+      "priceBasis": "BID",
+      "bid": "1.11320",
+      "ask": "1.11333",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254194341,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254194439,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254194510
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.877",
+      "priceBasis": "BID",
+      "bid": "157.877",
+      "ask": "157.907",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254194143,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254194381,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254194510
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.602",
+      "priceBasis": "BID",
+      "bid": "4026.602",
+      "ask": "4026.759",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254194561,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254194656,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254194760
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11321",
+      "priceBasis": "BID",
+      "bid": "1.11321",
+      "ask": "1.11331",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254194527,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254194715,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254194760
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.876",
+      "priceBasis": "BID",
+      "bid": "157.876",
+      "ask": "157.906",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254194381,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254194627,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254194760
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.611",
+      "priceBasis": "BID",
+      "bid": "4026.611",
+      "ask": "4026.771",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254194771,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254194771,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254195011
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.876",
+      "priceBasis": "BID",
+      "bid": "157.876",
+      "ask": "157.906",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254194750,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254194859,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254195011
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.877",
+      "priceBasis": "BID",
+      "bid": "157.877",
+      "ask": "157.907",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254195048,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254195048,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254195261
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.621",
+      "priceBasis": "BID",
+      "bid": "4026.621",
+      "ask": "4026.780",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254195066,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254195066,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254195261
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11322",
+      "priceBasis": "BID",
+      "bid": "1.11322",
+      "ask": "1.11332",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254194715,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254195015,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254195261
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.875",
+      "priceBasis": "BID",
+      "bid": "157.875",
+      "ask": "157.905",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254195292,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254195292,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254195512
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.811",
+      "priceBasis": "BID",
+      "bid": "4026.811",
+      "ask": "4026.970",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254195066,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254195467,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254195512
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.851",
+      "priceBasis": "BID",
+      "bid": "4026.851",
+      "ask": "4027.010",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254195590,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254195590,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254195762
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11324",
+      "priceBasis": "BID",
+      "bid": "1.11324",
+      "ask": "1.11334",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254195564,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254195564,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254195762
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11323",
+      "priceBasis": "BID",
+      "bid": "1.11323",
+      "ask": "1.11336",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254195784,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254195784,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254196013
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.731",
+      "priceBasis": "BID",
+      "bid": "4026.731",
+      "ask": "4026.890",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254195590,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254195895,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254196263
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11323",
+      "priceBasis": "BID",
+      "bid": "1.11323",
+      "ask": "1.11335",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254195784,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254196235,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254196264
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.802",
+      "priceBasis": "BID",
+      "bid": "4026.802",
+      "ask": "4026.960",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254195895,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254196382,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254196514
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.801",
+      "priceBasis": "BID",
+      "bid": "4026.801",
+      "ask": "4026.960",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254196569,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254196569,
+      "flags": [
+        "LAST"
+      ],
+      "publishedTimeMsc": 1793254196764
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11324",
+      "priceBasis": "BID",
+      "bid": "1.11324",
+      "ask": "1.11334",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254196521,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254196521,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254196765
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11324",
+      "priceBasis": "BID",
+      "bid": "1.11324",
+      "ask": "1.11334",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254196784,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254196994,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254197015
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.801",
+      "priceBasis": "BID",
+      "bid": "4026.801",
+      "ask": "4026.961",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254197093,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254197093,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254197266
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.731",
+      "priceBasis": "BID",
+      "bid": "4026.731",
+      "ask": "4026.890",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254197325,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254197325,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254197516
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11323",
+      "priceBasis": "BID",
+      "bid": "1.11323",
+      "ask": "1.11336",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254196994,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254197741,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254197767
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11323",
+      "priceBasis": "BID",
+      "bid": "1.11323",
+      "ask": "1.11335",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254197809,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254197917,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254198017
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.722",
+      "priceBasis": "BID",
+      "bid": "4026.722",
+      "ask": "4026.879",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254197325,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254198178,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254198267
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11324",
+      "priceBasis": "BID",
+      "bid": "1.11324",
+      "ask": "1.11334",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254198019,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254198019,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254198267
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.721",
+      "priceBasis": "BID",
+      "bid": "4026.721",
+      "ask": "4026.880",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254198340,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254198340,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254198518
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11323",
+      "priceBasis": "BID",
+      "bid": "1.11323",
+      "ask": "1.11336",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254198292,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254198292,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254198518
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11323",
+      "priceBasis": "BID",
+      "bid": "1.11323",
+      "ask": "1.11335",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254198644,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254198644,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254198769
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.700",
+      "priceBasis": "BID",
+      "bid": "4026.700",
+      "ask": "4026.860",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254198768,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254198974,
+      "flags": [
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254199019
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11324",
+      "priceBasis": "BID",
+      "bid": "1.11324",
+      "ask": "1.11334",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254198876,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254198876,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254199019
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.722",
+      "priceBasis": "BID",
+      "bid": "4026.722",
+      "ask": "4026.879",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254198974,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254199238,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254199269
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11323",
+      "priceBasis": "BID",
+      "bid": "1.11323",
+      "ask": "1.11335",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254198876,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254199172,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254199270
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.712",
+      "priceBasis": "BID",
+      "bid": "4026.712",
+      "ask": "4026.869",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254199315,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254199405,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254199520
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11324",
+      "priceBasis": "BID",
+      "bid": "1.11324",
+      "ask": "1.11334",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254199271,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254199271,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254199520
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.712",
+      "priceBasis": "BID",
+      "bid": "4026.712",
+      "ask": "4026.869",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254199583,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254199667,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254199770
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11320",
+      "priceBasis": "BID",
+      "bid": "1.11320",
+      "ask": "1.11333",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254199539,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254199539,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254199770
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.792",
+      "priceBasis": "BID",
+      "bid": "4026.792",
+      "ask": "4026.949",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254199861,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254199861,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254200021
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11322",
+      "priceBasis": "BID",
+      "bid": "1.11322",
+      "ask": "1.11332",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254199823,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254199823,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254200021
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.875",
+      "priceBasis": "BID",
+      "bid": "157.875",
+      "ask": "157.905",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254200107,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254200107,
+      "flags": [
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254200271
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.771",
+      "priceBasis": "BID",
+      "bid": "4026.771",
+      "ask": "4026.930",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254200118,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254200234,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254200271
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11321",
+      "priceBasis": "BID",
+      "bid": "1.11321",
+      "ask": "1.11333",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254200074,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "OPEN",
+      "stale": false,
+      "sourceTimeMsc": 1793254200074,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254200271
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+      "displayPrice": "4026.881",
+      "priceBasis": "BID",
+      "bid": "4026.881",
+      "ask": "4027.040",
+      "open": "4068.330000000000",
+      "high": "4069.000000000000",
+      "low": "4022.111",
+      "previousClose": "4067.387000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254200234,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254200489,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254200522
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11323",
+      "priceBasis": "BID",
+      "bid": "1.11323",
+      "ask": "1.11336",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254200351,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254200351,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254200522
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5USDJPY00000000000000004",
+      "displayPrice": "157.874",
+      "priceBasis": "BID",
+      "bid": "157.874",
+      "ask": "157.904",
+      "open": "157.748000000000",
+      "high": "158.060",
+      "low": "157.595",
+      "previousClose": "157.748000000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254200573,
+      "digits": 3,
+      "point": "0.001000000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254200573,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254200772
+    },
+    {
+      "type": "TICKER",
+      "instrumentId": "MT5EURUSD00000000000000001",
+      "displayPrice": "1.11320",
+      "priceBasis": "BID",
+      "bid": "1.11320",
+      "ask": "1.11333",
+      "open": "1.115410000000",
+      "high": "1.11607",
+      "low": "1.11310",
+      "previousClose": "1.115400000000",
+      "dayOpenTimeMsc": 1793224800000,
+      "daySourceTimeMsc": 1793254200638,
+      "digits": 5,
+      "point": "0.000010000000",
+      "marketStatus": "STALE",
+      "stale": true,
+      "sourceTimeMsc": 1793254200638,
+      "flags": [
+        "LAST",
+        "ASK"
+      ],
+      "publishedTimeMsc": 1793254200772
+    }
+  ],
+  "counts": {
+    "EURUSD": 44,
+    "USDJPY": 30,
+    "XAUUSD": 48
+  }
+}

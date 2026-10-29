@@ -16,7 +16,7 @@ export function asOfTick(ticks, time) {
 export function quoteState(tick, now, rules=DEFAULT_RULES) {
   if (!tick) return 'missing';
   if (tick.time > now + rules.futureToleranceMs) return 'clock-skew';
-  if (now-tick.time > rules.staleAfterMs || now-tick.received > rules.staleAfterMs) return 'stale';
+  if (tick.original?.stale===true || tick.original?.marketStatus==='STALE' || now-tick.time > rules.staleAfterMs || now-tick.received > rules.staleAfterMs) return 'stale';
   return 'live';
 }
 export function compareQuotes(reference, primary, now, rules=DEFAULT_RULES) {

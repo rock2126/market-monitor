@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-10-29T06:03:12.663Z",
+  "versionId": "cbfabf0f-c22c-4517-9b18-e5a6a4063570",
+  "url": "https://market-monitor.chenwei1996.com",
+  "kept": [
+    {
+      "id": "exness",
+      "name": "Exness MT5",
+      "contractSync": true,
+      "metaApi": true
+    },
+    {
+      "id": "honorpro",
+      "name": "HonorPro MT5",
+      "contractSync": true,
+      "metaApi": true
+    },
+    {
+      "id": "lex",
+      "name": "LEX",
+      "contractSync": true,
+      "metaApi": true
+    },
+    {
+      "id": "vantage",
+      "name": "Vantage MT5",
+      "contractSync": true,
+      "metaApi": true
+    },
+    {
+      "id": "xm",
+      "name": "XM MT5",
+      "contractSync": true,
+      "metaApi": true
+    },
+    {
+      "id": "easymarkets",
+      "name": "easyMarkets MT5",
+      "contractSync": true,
+      "metaApi": true
+    }
+  ],
+  "removed": [
+    "binance",
+    "bybit",
+    "chuangfu",
+    "equiti",
+    "pyth",
+    "wetrade"
+  ],
+  "totalContracts": 12439,
+  "comparisonGroups": 315,
+  "removedLegacySymbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "verified": true
+}

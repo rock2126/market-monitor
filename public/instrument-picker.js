@@ -25,7 +25,7 @@ export function initInstrumentPicker(config,onSelect){
   const option=id=>{const i=items.get(id);return `<option value="${esc(id)}">${esc(i?(comparisonSymbols.has(id)?`跨源比价 · ${i.code} · ${i.members.map(m=>sourceName(m.source)).join(' / ')}`:`${sourceName(i.source)} · ${i.nativeSymbol} · ${i.name} · ${i.tradeModeLabel}`):id)}</option>`;};
   $('symbol').innerHTML=(!matches.includes(selected)?`<optgroup label="当前品种">${option(selected)}</optgroup>`:'')+[...groups].map(([group,ids])=>`<optgroup label="${esc(group)}">${ids.map(option).join('')}</optgroup>`).join('');
   $('symbol').value=selected;
-  $('symbol-summary').textContent=`MT5 ${instruments.length} 个合约 · 跨源比价 ${comparisons.length} 组 · 当前筛选 ${matches.length} 个`;
+  $('symbol-summary').textContent=`行情合约 ${instruments.length} 个 · 跨源比价 ${comparisons.length} 组 · 当前筛选 ${matches.length} 个`;
  }
  function renderCategories(){
   const current=$('symbol-category').value;

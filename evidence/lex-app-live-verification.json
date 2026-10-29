@@ -1,0 +1,188 @@
+{
+  "checkedAt": "2026-10-29T06:22:15.003Z",
+  "url": "https://market-monitor.chenwei1996.com",
+  "source": "lexapp",
+  "verified": true,
+  "catalog": {
+    "native": 159,
+    "published": 159,
+    "selectable": 159,
+    "comparisonGroups": 158,
+    "singleSource": 1,
+    "fieldsVerified": true
+  },
+  "status": {
+    "source": "lexapp",
+    "configured": true,
+    "enabled": true,
+    "connected": true,
+    "transport": "Lex App WebSocket",
+    "upstreamMerged": true,
+    "catalogCount": 159,
+    "reconnects": 1,
+    "quoteCount": 285,
+    "rejected": 0,
+    "phase": "connected"
+  },
+  "samples": [
+    {
+      "code": "XAUUSD",
+      "count": 135,
+      "sourceStale": 26,
+      "directMatch": true,
+      "lastAgeMs": 814,
+      "last": {
+        "eventId": "01M5BGMKWSRW1EHAGCV96XD8XW:1793255001319:4026.890:4027.050:false:OPEN",
+        "original": {
+          "transport": "Lex App WebSocket",
+          "nativeSymbol": "XAUUSD",
+          "instrumentId": "01M5BGMKWSRW1EHAGCV96XD8XW",
+          "nativeQuote": "USD",
+          "canonicalQuote": "USD",
+          "bid": "4026.890",
+          "ask": "4027.050",
+          "time": 1793255001319,
+          "publishedTimeMsc": 1793255001439,
+          "stale": false,
+          "marketStatus": "OPEN",
+          "flags": [
+            "ASK"
+          ],
+          "sourceEpoch": null,
+          "sourceSequence": null,
+          "upstreamMerged": true
+        },
+        "source": "lexapp",
+        "symbol": "XAUUSD",
+        "bid": 4026.89,
+        "ask": 4027.05,
+        "time": 1793255001319,
+        "point": 0.001,
+        "received": 1793255001577,
+        "latencyMs": null,
+        "changedAt": 1793255001319,
+        "observed": 1793255001996
+      }
+    },
+    {
+      "code": "EURUSD",
+      "count": 53,
+      "sourceStale": 8,
+      "directMatch": true,
+      "lastAgeMs": 1608,
+      "last": {
+        "eventId": "MT5EURUSD00000000000000001:1793255000525:1.11357:1.11370:false:OPEN",
+        "original": {
+          "transport": "Lex App WebSocket",
+          "nativeSymbol": "EURUSD",
+          "instrumentId": "MT5EURUSD00000000000000001",
+          "nativeQuote": "USD",
+          "canonicalQuote": "USD",
+          "bid": "1.11357",
+          "ask": "1.11370",
+          "time": 1793255000525,
+          "publishedTimeMsc": 1793255000688,
+          "stale": false,
+          "marketStatus": "OPEN",
+          "flags": [
+            "ASK"
+          ],
+          "sourceEpoch": null,
+          "sourceSequence": null,
+          "upstreamMerged": true
+        },
+        "source": "lexapp",
+        "symbol": "EURUSD",
+        "bid": 1.11357,
+        "ask": 1.1137,
+        "time": 1793255000525,
+        "point": 0.00001,
+        "received": 1793255000825,
+        "latencyMs": null,
+        "changedAt": 1793255000525,
+        "observed": 1793255001254
+      }
+    },
+    {
+      "code": "USDJPY",
+      "count": 36,
+      "sourceStale": 7,
+      "directMatch": true,
+      "lastAgeMs": 1508,
+      "last": {
+        "eventId": "MT5USDJPY00000000000000004:1793255000625:157.836:157.866:false:OPEN",
+        "original": {
+          "transport": "Lex App WebSocket",
+          "nativeSymbol": "USDJPY",
+          "instrumentId": "MT5USDJPY00000000000000004",
+          "nativeQuote": "JPY",
+          "canonicalQuote": "JPY",
+          "bid": "157.836",
+          "ask": "157.866",
+          "time": 1793255000625,
+          "publishedTimeMsc": 1793255000688,
+          "stale": false,
+          "marketStatus": "OPEN",
+          "flags": [
+            "LAST",
+            "ASK"
+          ],
+          "sourceEpoch": null,
+          "sourceSequence": null,
+          "upstreamMerged": true
+        },
+        "source": "lexapp",
+        "symbol": "compare:%5B%22forex%22%2C%22USDJPY%22%2C%22JPY%22%2Cnull%2Cnull%5D",
+        "bid": 157.836,
+        "ask": 157.866,
+        "time": 1793255000625,
+        "point": 0.001,
+        "received": 1793255000836,
+        "latencyMs": null,
+        "changedAt": 1793255000625,
+        "observed": 1793255001053
+      }
+    },
+    {
+      "code": "USDCAD",
+      "count": 53,
+      "sourceStale": 10,
+      "directMatch": true,
+      "lastAgeMs": 1876,
+      "last": {
+        "eventId": "MT5USDCAD00000000000000005:1793255000257:1.39915:1.39955:false:OPEN",
+        "original": {
+          "transport": "Lex App WebSocket",
+          "nativeSymbol": "USDCAD",
+          "instrumentId": "MT5USDCAD00000000000000005",
+          "nativeQuote": "CAD",
+          "canonicalQuote": "CAD",
+          "bid": "1.39915",
+          "ask": "1.39955",
+          "time": 1793255000257,
+          "publishedTimeMsc": 1793255000437,
+          "stale": false,
+          "marketStatus": "OPEN",
+          "flags": [
+            "LAST",
+            "ASK"
+          ],
+          "sourceEpoch": null,
+          "sourceSequence": null,
+          "upstreamMerged": true
+        },
+        "source": "lexapp",
+        "symbol": "compare:%5B%22forex%22%2C%22USDCAD%22%2C%22CAD%22%2Cnull%2Cnull%5D",
+        "bid": 1.39915,
+        "ask": 1.39955,
+        "time": 1793255000257,
+        "point": 0.00001,
+        "received": 1793255000812,
+        "latencyMs": null,
+        "changedAt": 1793255000257,
+        "observed": 1793255001048
+      }
+    }
+  ],
+  "errors": []
+}

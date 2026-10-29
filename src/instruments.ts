@@ -7,7 +7,7 @@ export async function instrumentUniverse(env:Env){
  const key='comparisons-v2:'+(env.METAAPI_ACCOUNTS_JSON??env.METAAPI_ACCOUNT_ID??'')+env.SOURCES;
  if(!cached||cached.key!==key||Date.now()>cached.until){
   let instruments:ExnessInstrument[]=[];const catalogs:Record<string,MetaApiSpecification[]>={};
-  for(const source of METAAPI_SOURCES.filter(id=>(JSON.parse(env.SOURCES) as {id:string}[]).some(s=>s.id===id))){
+  for(const source of [...METAAPI_SOURCES,'lexapp'].filter(id=>(JSON.parse(env.SOURCES) as {id:string}[]).some(s=>s.id===id))){
    const response=await env.CONTRACTS.get(env.CONTRACTS.idFromName('all')).fetch('https://contracts/catalog?'+new URLSearchParams({source}));
    if(!response.ok)throw new Error('无法读取品种目录');
    const data=await response.json() as {specifications:MetaApiSpecification[]};
@@ -21,6 +21,7 @@ export async function instrumentUniverse(env:Env){
 }
 export async function watchComparison(env:Env,instrument:ComparisonInstrument,renew=true){
  const results=await Promise.allSettled(instrument.members.map(async member=>{
+  if(member.source==='lexapp')return {source:'lexapp',...await watchApp(env,instrument.id,member.nativeSymbol,renew,true)};
   const provider=env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,member.source)));
   if(renew)await provider.fetch(providerUrl('/ensure',member.source),{method:'POST'});
   if(env.METAAPI_STREAMING==='true')return {source:member.source,...await watchStream(env,member.source,instrument.id,member.nativeSymbol,renew,true)};
@@ -39,6 +40,7 @@ export async function watchComparison(env:Env,instrument:ComparisonInstrument,re
   message:members.map(m=>`${m.source} / ${m.nativeSymbol}：${m.message??'等待读取'}`).join('；')};
 }
 export async function watchInstrument(env:Env,instrument:ExnessInstrument,renew=true):Promise<Record<string,unknown>>{
+ if(instrument.source==='lexapp')return watchApp(env,instrument.id,instrument.nativeSymbol,renew);
  const provider=env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,instrument.source)));
  if(renew)await provider.fetch(providerUrl('/ensure',instrument.source),{method:'POST'});
  if(env.METAAPI_STREAMING==='true')return watchStream(env,instrument.source,instrument.id,instrument.nativeSymbol,renew);
@@ -49,6 +51,12 @@ export async function watchInstrument(env:Env,instrument:ExnessInstrument,renew=
  const room=env.METAAPI_SYMBOLS.get(env.METAAPI_SYMBOLS.idFromName(instrument.id));
  const response=await room.fetch('https://symbol'+(renew?'/watch':'/status'),renew?{method:'POST',body:JSON.stringify({symbol:instrument.id,nativeSymbol:instrument.nativeSymbol,source:instrument.source})}:undefined);
  return response.json();
+}
+async function watchApp(env:Env,symbol:string,nativeSymbol:string,renew:boolean,comparison=false){
+ if(renew)await env.LEXAPP_CATALOG.get(env.LEXAPP_CATALOG.idFromName('lexapp')).fetch('https://catalog/ensure',{method:'POST'});
+ const room=env.LEXAPP_STREAM.get(env.LEXAPP_STREAM.idFromName('lexapp'));
+ const response=await room.fetch('https://app'+(renew?'/watch':'/status')+'?'+new URLSearchParams({symbol}),renew?{method:'POST',body:JSON.stringify({symbol,nativeSymbol,comparison})}:undefined);
+ if(!response.ok)throw Error('App 行情订阅失败');return response.json() as Promise<Record<string,unknown>>;
 }
 async function watchStream(env:Env,source:string,symbol:string,nativeSymbol:string,renew:boolean,comparison=false){
  const room=env.METAAPI_STREAM.get(env.METAAPI_STREAM.idFromName(providerObjectName(env,source)));
