@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-10-29T08:11:17.958Z",
+  "base": "https://market-monitor.chenwei1996.com",
+  "results": [
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "mode": "latest; no startTime",
+      "status": 200,
+      "ms": 3149,
+      "count": 0
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "mode": "latest; no startTime",
+      "status": 200,
+      "ms": 877,
+      "count": 0
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "mode": "latest; no startTime",
+      "status": 200,
+      "ms": 1352,
+      "count": 0
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "mode": "latest; no startTime",
+      "status": 200,
+      "ms": 1234,
+      "count": 0
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "mode": "latest; no startTime",
+      "status": 200,
+      "ms": 574,
+      "count": 0
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "mode": "latest; no startTime",
+      "status": 200,
+      "ms": 1566,
+      "count": 0
+    }
+  ]
+}

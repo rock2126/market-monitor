@@ -1,0 +1,413 @@
+1/132 honorpro 1m 200 100rows 675ms data
+2/132 exness 1m 200 100rows 985ms data
+3/132 honorpro 2m 200 100rows 593ms data
+4/132 lex 1m 200 100rows 1437ms data
+5/132 exness 2m 200 100rows 953ms data
+6/132 lex 2m 200 100rows 834ms data
+7/132 exness 3m 200 100rows 619ms data
+8/132 lex 3m 200 100rows 803ms data
+9/132 honorpro 3m 200 100rows 1850ms data
+10/132 exness 4m 200 100rows 902ms data
+11/132 lex 4m 200 100rows 814ms data
+12/132 honorpro 4m 200 100rows 789ms data
+13/132 exness 5m 200 100rows 599ms data
+14/132 honorpro 5m 200 100rows 825ms data
+15/132 honorpro 6m 200 100rows 601ms data
+16/132 exness 6m 200 100rows 1588ms data
+17/132 lex 5m 200 100rows 2175ms data
+18/132 exness 10m 200 100rows 603ms data
+19/132 honorpro 10m 200 100rows 1394ms data
+20/132 lex 6m 200 100rows 1310ms data
+21/132 exness 12m 200 100rows 1329ms data
+22/132 honorpro 12m 200 100rows 1037ms data
+23/132 honorpro 15m 200 100rows 1365ms data
+24/132 lex 10m 200 100rows 1777ms data
+25/132 lex 12m 200 100rows 824ms data
+26/132 exness 15m 200 100rows 2788ms data
+27/132 lex 15m 200 100rows 1100ms data
+28/132 exness 20m 200 100rows 1288ms data
+29/132 exness 30m 200 100rows 712ms data
+30/132 honorpro 20m 200 100rows 3302ms data
+31/132 lex 20m 200 100rows 2317ms data
+32/132 honorpro 30m 200 100rows 980ms data
+33/132 exness 1h 200 100rows 1332ms data
+34/132 lex 30m 200 100rows 1892ms data
+35/132 honorpro 1h 200 100rows 2474ms data
+36/132 exness 2h 200 100rows 2225ms data
+37/132 lex 1h 200 100rows 1949ms data
+38/132 honorpro 2h 200 100rows 1616ms data
+39/132 exness 3h 200 100rows 2007ms data
+40/132 honorpro 3h 200 100rows 1478ms data
+41/132 exness 4h 200 100rows 2625ms data
+42/132 honorpro 4h 200 100rows 1791ms data
+43/132 honorpro 6h 200 100rows 1203ms data
+44/132 exness 6h 200 100rows 1736ms data
+45/132 honorpro 8h 200 100rows 1858ms data
+46/132 exness 8h 200 100rows 1965ms data
+47/132 honorpro 12h 200 100rows 1951ms data
+48/132 exness 12h 200 100rows 2726ms data
+49/132 honorpro 1d 200 100rows 2546ms data
+50/132 exness 1d 200 100rows 4453ms data
+51/132 exness 1w 200 100rows 14286ms data
+52/132 honorpro 1w 200 30rows 23153ms data
+53/132 honorpro 1mn 200 7rows 15434ms data
+54/132 honorpro Tick 200 0rows 757ms empty
+55/132 vantage 1m 200 100rows 2827ms data
+56/132 vantage 2m 200 100rows 1197ms data
+57/132 vantage 3m 200 100rows 937ms data
+58/132 vantage 4m 200 100rows 1424ms data
+59/132 vantage 5m 200 100rows 1147ms data
+60/132 vantage 6m 200 100rows 1316ms data
+61/132 vantage 10m 200 100rows 1225ms data
+62/132 lex 2h 502 0rows 60805ms error
+63/132 vantage 12m 200 100rows 978ms data
+64/132 vantage 15m 200 100rows 919ms data
+65/132 vantage 20m 200 100rows 972ms data
+66/132 vantage 30m 200 100rows 970ms data
+67/132 vantage 1h 200 100rows 2205ms data
+68/132 vantage 2h 200 100rows 1875ms data
+69/132 vantage 3h 200 100rows 2319ms data
+70/132 vantage 4h 200 100rows 3200ms data
+71/132 exness 1mn 200 100rows 46166ms data
+72/132 exness Tick 200 0rows 921ms empty
+73/132 xm 1m 200 100rows 1043ms data
+74/132 vantage 6h 200 100rows 2923ms data
+75/132 xm 2m 200 100rows 2488ms data
+76/132 vantage 8h 200 100rows 2554ms data
+77/132 xm 3m 200 100rows 991ms data
+78/132 xm 4m 200 100rows 1054ms data
+79/132 xm 5m 200 100rows 979ms data
+80/132 vantage 12h 200 100rows 3502ms data
+81/132 xm 6m 200 100rows 878ms data
+82/132 xm 10m 200 100rows 812ms data
+83/132 xm 12m 200 100rows 947ms data
+84/132 xm 15m 200 100rows 745ms data
+85/132 xm 20m 200 100rows 1276ms data
+86/132 xm 30m 200 100rows 924ms data
+87/132 vantage 1d 200 100rows 5279ms data
+88/132 xm 1h 200 100rows 1084ms data
+89/132 xm 2h 200 100rows 1176ms data
+90/132 xm 3h 200 100rows 1616ms data
+91/132 xm 4h 200 100rows 1131ms data
+92/132 xm 6h 200 100rows 1126ms data
+93/132 xm 8h 200 100rows 1393ms data
+94/132 xm 12h 200 100rows 1834ms data
+95/132 xm 1d 200 100rows 2902ms data
+96/132 vantage 1w 200 100rows 18619ms data
+97/132 xm 1w 200 100rows 9397ms data
+98/132 lex 3h 502 0rows 60834ms error
+99/132 xm 1mn 200 100rows 33571ms data
+100/132 xm Tick 200 0rows 501ms empty
+101/132 easymarkets 1m 200 100rows 685ms data
+102/132 easymarkets 2m 200 100rows 788ms data
+103/132 easymarkets 3m 200 100rows 806ms data
+104/132 easymarkets 4m 200 100rows 2145ms data
+105/132 easymarkets 5m 200 100rows 989ms data
+106/132 easymarkets 6m 200 100rows 1711ms data
+107/132 easymarkets 10m 200 100rows 651ms data
+108/132 easymarkets 12m 200 100rows 719ms data
+109/132 easymarkets 15m 200 100rows 1401ms data
+110/132 easymarkets 20m 200 100rows 862ms data
+111/132 easymarkets 30m 200 100rows 1538ms data
+112/132 easymarkets 1h 200 100rows 1042ms data
+113/132 easymarkets 2h 200 100rows 1411ms data
+114/132 easymarkets 3h 200 100rows 1774ms data
+115/132 easymarkets 4h 200 100rows 1915ms data
+116/132 easymarkets 6h 200 100rows 2124ms data
+117/132 easymarkets 8h 200 100rows 2106ms data
+118/132 vantage 1mn 502 0rows 60471ms error
+119/132 vantage Tick 200 0rows 727ms empty
+120/132 easymarkets 12h 200 100rows 2380ms data
+121/132 easymarkets 1d 200 100rows 2754ms data
+122/132 easymarkets 1w 200 100rows 8496ms data
+123/132 lex 4h 502 0rows 60812ms error
+124/132 easymarkets 1mn 200 100rows 28235ms data
+125/132 easymarkets Tick 200 0rows 474ms empty
+126/132 lex 6h 502 0rows 60951ms error
+127/132 lex 8h 502 0rows 60993ms error
+128/132 lex 12h 502 0rows 60456ms error
+129/132 lex 1d 502 0rows 61694ms error
+130/132 lex 1w 502 0rows 60494ms error
+131/132 lex 1mn 502 0rows 61032ms error
+132/132 lex Tick 200 0rows 867ms empty
+retry exness 1w 200 100rows 13736ms data
+retry honorpro 1w 200 30rows 14641ms data
+retry honorpro 1mn 200 7rows 15706ms data
+retry lex 2h 502 0rows 60724ms error
+retry exness 1mn 200 100rows 52886ms data
+retry vantage 1w 200 100rows 21410ms data
+retry xm 1mn 200 100rows 32703ms data
+retry vantage 1mn 502 0rows 60495ms error
+retry easymarkets 1mn 200 100rows 27385ms data
+[
+  {
+    "source": "exness",
+    "symbol": "XAUUSDm",
+    "candleQueries": 21,
+    "candlesWithData": 21,
+    "emptyCandles": [],
+    "errors": [],
+    "minMs": 599,
+    "medianMs": 1588,
+    "p95Ms": 14286,
+    "maxMs": 46166,
+    "tick": {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "ticks",
+      "timeframe": null,
+      "startTime": "2026-10-29T08:03:29.605Z",
+      "status": 200,
+      "ms": 921,
+      "count": 0,
+      "outcome": "empty"
+    }
+  },
+  {
+    "source": "honorpro",
+    "symbol": "XAUUSD.s",
+    "candleQueries": 21,
+    "candlesWithData": 21,
+    "emptyCandles": [],
+    "errors": [],
+    "minMs": 593,
+    "medianMs": 1478,
+    "p95Ms": 15434,
+    "maxMs": 23153,
+    "tick": {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "ticks",
+      "timeframe": null,
+      "startTime": "2026-10-29T08:03:04.640Z",
+      "status": 200,
+      "ms": 757,
+      "count": 0,
+      "outcome": "empty"
+    }
+  },
+  {
+    "source": "lex",
+    "symbol": "XAUUSD",
+    "candleQueries": 21,
+    "candlesWithData": 12,
+    "emptyCandles": [],
+    "errors": [
+      {
+        "source": "lex",
+        "symbol": "XAUUSD",
+        "kind": "candles",
+        "timeframe": "2h",
+        "status": 502,
+        "ms": 60805,
+        "count": 0,
+        "outcome": "error",
+        "code": "UPSTREAM_TIMEOUT",
+        "message": "上游读取超时，请稍后手动重试",
+        "upstreamStatus": 504
+      },
+      {
+        "source": "lex",
+        "symbol": "XAUUSD",
+        "kind": "candles",
+        "timeframe": "3h",
+        "status": 502,
+        "ms": 60834,
+        "count": 0,
+        "outcome": "error",
+        "code": "UPSTREAM_TIMEOUT",
+        "message": "上游读取超时，请稍后手动重试",
+        "upstreamStatus": 504
+      },
+      {
+        "source": "lex",
+        "symbol": "XAUUSD",
+        "kind": "candles",
+        "timeframe": "4h",
+        "status": 502,
+        "ms": 60812,
+        "count": 0,
+        "outcome": "error",
+        "code": "UPSTREAM_TIMEOUT",
+        "message": "上游读取超时，请稍后手动重试",
+        "upstreamStatus": 504
+      },
+      {
+        "source": "lex",
+        "symbol": "XAUUSD",
+        "kind": "candles",
+        "timeframe": "6h",
+        "status": 502,
+        "ms": 60951,
+        "count": 0,
+        "outcome": "error",
+        "code": "UPSTREAM_TIMEOUT",
+        "message": "上游读取超时，请稍后手动重试",
+        "upstreamStatus": 504
+      },
+      {
+        "source": "lex",
+        "symbol": "XAUUSD",
+        "kind": "candles",
+        "timeframe": "8h",
+        "status": 502,
+        "ms": 60993,
+        "count": 0,
+        "outcome": "error",
+        "code": "UPSTREAM_TIMEOUT",
+        "message": "上游读取超时，请稍后手动重试",
+        "upstreamStatus": 504
+      },
+      {
+        "source": "lex",
+        "symbol": "XAUUSD",
+        "kind": "candles",
+        "timeframe": "12h",
+        "status": 502,
+        "ms": 60456,
+        "count": 0,
+        "outcome": "error",
+        "code": "UPSTREAM_TIMEOUT",
+        "message": "上游读取超时，请稍后手动重试",
+        "upstreamStatus": 504
+      },
+      {
+        "source": "lex",
+        "symbol": "XAUUSD",
+        "kind": "candles",
+        "timeframe": "1d",
+        "status": 502,
+        "ms": 61694,
+        "count": 0,
+        "outcome": "error",
+        "code": "UPSTREAM_TIMEOUT",
+        "message": "上游读取超时，请稍后手动重试",
+        "upstreamStatus": 504
+      },
+      {
+        "source": "lex",
+        "symbol": "XAUUSD",
+        "kind": "candles",
+        "timeframe": "1w",
+        "status": 502,
+        "ms": 60494,
+        "count": 0,
+        "outcome": "error",
+        "code": "UPSTREAM_TIMEOUT",
+        "message": "上游读取超时，请稍后手动重试",
+        "upstreamStatus": 504
+      },
+      {
+        "source": "lex",
+        "symbol": "XAUUSD",
+        "kind": "candles",
+        "timeframe": "1mn",
+        "status": 502,
+        "ms": 61032,
+        "count": 0,
+        "outcome": "error",
+        "code": "UPSTREAM_TIMEOUT",
+        "message": "上游读取超时，请稍后手动重试",
+        "upstreamStatus": 504
+      }
+    ],
+    "minMs": 803,
+    "medianMs": 2175,
+    "p95Ms": 61032,
+    "maxMs": 61694,
+    "tick": {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "ticks",
+      "timeframe": null,
+      "startTime": "2026-10-29T08:11:23.056Z",
+      "status": 200,
+      "ms": 867,
+      "count": 0,
+      "outcome": "empty"
+    }
+  },
+  {
+    "source": "vantage",
+    "symbol": "XAUUSD",
+    "candleQueries": 21,
+    "candlesWithData": 20,
+    "emptyCandles": [],
+    "errors": [
+      {
+        "source": "vantage",
+        "symbol": "XAUUSD",
+        "kind": "candles",
+        "timeframe": "1mn",
+        "status": 502,
+        "ms": 60471,
+        "count": 0,
+        "outcome": "error",
+        "code": "UPSTREAM_TIMEOUT",
+        "message": "上游读取超时，请稍后手动重试",
+        "upstreamStatus": 504
+      }
+    ],
+    "minMs": 919,
+    "medianMs": 1875,
+    "p95Ms": 18619,
+    "maxMs": 60471,
+    "tick": {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "ticks",
+      "timeframe": null,
+      "startTime": "2026-10-29T08:05:02.295Z",
+      "status": 200,
+      "ms": 727,
+      "count": 0,
+      "outcome": "empty"
+    }
+  },
+  {
+    "source": "xm",
+    "symbol": "GOLD_",
+    "candleQueries": 21,
+    "candlesWithData": 21,
+    "emptyCandles": [],
+    "errors": [],
+    "minMs": 745,
+    "medianMs": 1126,
+    "p95Ms": 9397,
+    "maxMs": 33571,
+    "tick": {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "ticks",
+      "timeframe": null,
+      "startTime": "2026-10-29T08:04:37.931Z",
+      "status": 200,
+      "ms": 501,
+      "count": 0,
+      "outcome": "empty"
+    }
+  },
+  {
+    "source": "easymarkets",
+    "symbol": "XAUUSD",
+    "candleQueries": 21,
+    "candlesWithData": 21,
+    "emptyCandles": [],
+    "errors": [],
+    "minMs": 651,
+    "medianMs": 1538,
+    "p95Ms": 8496,
+    "maxMs": 28235,
+    "tick": {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "ticks",
+      "timeframe": null,
+      "startTime": "2026-10-29T08:05:43.008Z",
+      "status": 200,
+      "ms": 474,
+      "count": 0,
+      "outcome": "empty"
+    }
+  }
+]

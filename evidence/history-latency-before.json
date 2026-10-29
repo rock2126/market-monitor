@@ -1,0 +1,47 @@
+{
+  "checkedAt": "2026-10-29T07:58:15.853Z",
+  "results": [
+    {
+      "source": "exness",
+      "identityMs": 939,
+      "portalMs": 2392,
+      "status": 200,
+      "count": 100
+    },
+    {
+      "source": "honorpro",
+      "identityMs": 912,
+      "portalMs": 1012,
+      "status": 200,
+      "count": 100
+    },
+    {
+      "source": "lex",
+      "identityMs": 2218,
+      "portalMs": 2152,
+      "status": 200,
+      "count": 100
+    },
+    {
+      "source": "vantage",
+      "identityMs": 696,
+      "portalMs": 1423,
+      "status": 200,
+      "count": 100
+    },
+    {
+      "source": "xm",
+      "identityMs": 923,
+      "portalMs": 2358,
+      "status": 200,
+      "count": 100
+    },
+    {
+      "source": "easymarkets",
+      "identityMs": 1916,
+      "portalMs": 1831,
+      "status": 200,
+      "count": 100
+    }
+  ]
+}

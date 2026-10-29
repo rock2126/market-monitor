@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-10-29T08:12:51.764Z",
+  "finishedAt": "2026-10-29T08:14:44.514Z",
+  "note": "Direct read-only upstream diagnostic with a 240s timeout. Concurrent with matrix checks; not comparable as isolated latency.",
+  "results": [
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "timeframe": "2h",
+      "identityVerified": true,
+      "identityMs": 1428,
+      "historyMs": 111319,
+      "timeoutMs": 240000,
+      "status": 504,
+      "count": null,
+      "code": "TimeoutError"
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "timeframe": "1mn",
+      "identityVerified": true,
+      "identityMs": 2453,
+      "historyMs": 66013,
+      "timeoutMs": 240000,
+      "status": 200,
+      "count": 100
+    }
+  ]
+}

@@ -1,0 +1,2406 @@
+{
+  "startedAt": "2026-10-29T08:06:51.349Z",
+  "base": "https://market-monitor.chenwei1996.com",
+  "limit": 100,
+  "scope": "One native gold symbol per MT5 source; all UI candle timeframes and five-minute historical Tick window",
+  "timeframes": [
+    "1m",
+    "2m",
+    "3m",
+    "4m",
+    "5m",
+    "6m",
+    "10m",
+    "12m",
+    "15m",
+    "20m",
+    "30m",
+    "1h",
+    "2h",
+    "3h",
+    "4h",
+    "6h",
+    "8h",
+    "12h",
+    "1d",
+    "1w",
+    "1mn"
+  ],
+  "results": [
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "1m",
+      "status": 200,
+      "ms": 675,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T06:27:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T06:26:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "1m",
+      "status": 200,
+      "ms": 985,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T06:27:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T06:26:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "2m",
+      "status": 200,
+      "ms": 593,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T04:48:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T04:47:59.999Z"
+      }
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1m",
+      "status": 200,
+      "ms": 1437,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T06:27:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T06:26:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "2m",
+      "status": 200,
+      "ms": 953,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T04:48:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T04:47:59.999Z"
+      }
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "2m",
+      "status": 200,
+      "ms": 834,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T04:48:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T04:47:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "3m",
+      "status": 200,
+      "ms": 619,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T03:09:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T03:08:59.999Z"
+      }
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "3m",
+      "status": 200,
+      "ms": 803,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T03:09:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T03:08:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "3m",
+      "status": 200,
+      "ms": 1850,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T03:09:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T03:08:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "4m",
+      "status": 200,
+      "ms": 902,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T01:28:00.000Z",
+      "lastTime": "2026-10-29T08:04:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T01:27:59.999Z"
+      }
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "4m",
+      "status": 200,
+      "ms": 814,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T01:28:00.000Z",
+      "lastTime": "2026-10-29T08:04:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T01:27:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "4m",
+      "status": 200,
+      "ms": 789,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T01:28:00.000Z",
+      "lastTime": "2026-10-29T08:04:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T01:27:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "5m",
+      "status": 200,
+      "ms": 599,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T23:50:00.000Z",
+      "lastTime": "2026-10-29T08:05:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T23:49:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "5m",
+      "status": 200,
+      "ms": 825,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T23:50:00.000Z",
+      "lastTime": "2026-10-29T08:05:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T23:49:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "6m",
+      "status": 200,
+      "ms": 601,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T22:12:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T22:11:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "6m",
+      "status": 200,
+      "ms": 1588,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T22:12:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T22:11:59.999Z"
+      }
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "5m",
+      "status": 200,
+      "ms": 2175,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T23:50:00.000Z",
+      "lastTime": "2026-10-29T08:05:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T23:49:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "10m",
+      "status": 200,
+      "ms": 603,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T14:30:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T14:29:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "10m",
+      "status": 200,
+      "ms": 1394,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T14:30:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T14:29:59.999Z"
+      }
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "6m",
+      "status": 200,
+      "ms": 1310,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T22:12:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T22:11:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "12m",
+      "status": 200,
+      "ms": 1329,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T11:12:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T11:11:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "12m",
+      "status": 200,
+      "ms": 1037,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T11:12:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T11:11:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "15m",
+      "status": 200,
+      "ms": 1365,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T06:15:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T06:14:59.999Z"
+      }
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "10m",
+      "status": 200,
+      "ms": 1777,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T14:40:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T14:39:59.999Z"
+      }
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "12m",
+      "status": 200,
+      "ms": 824,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T11:24:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T11:23:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "15m",
+      "status": 200,
+      "ms": 2788,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T06:15:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T06:14:59.999Z"
+      }
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "15m",
+      "status": 200,
+      "ms": 1100,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T06:30:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T06:29:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "20m",
+      "status": 200,
+      "ms": 1288,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-27T22:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-27T21:59:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "30m",
+      "status": 200,
+      "ms": 712,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-27T04:30:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-27T04:29:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "20m",
+      "status": 200,
+      "ms": 3302,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-27T22:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-27T21:59:59.999Z"
+      }
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "20m",
+      "status": 200,
+      "ms": 2317,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-27T22:20:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-27T22:19:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "30m",
+      "status": 200,
+      "ms": 980,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-27T04:30:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-27T04:29:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "1h",
+      "status": 200,
+      "ms": 1332,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-23T01:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-23T00:59:59.999Z"
+      }
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "30m",
+      "status": 200,
+      "ms": 1892,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-27T05:30:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-27T05:29:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "1h",
+      "status": 200,
+      "ms": 2474,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-23T01:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-23T00:59:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "2h",
+      "status": 200,
+      "ms": 2225,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-19T02:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-19T01:59:59.999Z"
+      }
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1h",
+      "status": 200,
+      "ms": 1949,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-23T06:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-23T05:59:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "2h",
+      "status": 200,
+      "ms": 1616,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-19T01:00:00.000Z",
+      "lastTime": "2026-10-29T07:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-19T00:59:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "3h",
+      "status": 200,
+      "ms": 2007,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-12T21:00:00.000Z",
+      "lastTime": "2026-10-29T06:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-12T20:59:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "3h",
+      "status": 200,
+      "ms": 1478,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-12T21:00:00.000Z",
+      "lastTime": "2026-10-29T06:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-12T20:59:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "4h",
+      "status": 200,
+      "ms": 2625,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-07T08:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-07T07:59:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "4h",
+      "status": 200,
+      "ms": 1791,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-06T17:00:00.000Z",
+      "lastTime": "2026-10-29T05:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-06T16:59:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "6h",
+      "status": 200,
+      "ms": 1203,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-09-24T09:00:00.000Z",
+      "lastTime": "2026-10-29T03:00:00.000Z",
+      "next": {
+        "startTime": "2026-09-24T08:59:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "6h",
+      "status": 200,
+      "ms": 1736,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-09-25T18:00:00.000Z",
+      "lastTime": "2026-10-29T06:00:00.000Z",
+      "next": {
+        "startTime": "2026-09-25T17:59:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "8h",
+      "status": 200,
+      "ms": 1858,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-09-14T05:00:00.000Z",
+      "lastTime": "2026-10-29T05:00:00.000Z",
+      "next": {
+        "startTime": "2026-09-14T04:59:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "8h",
+      "status": 200,
+      "ms": 1965,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-09-16T08:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-09-16T07:59:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "12h",
+      "status": 200,
+      "ms": 1951,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-08-20T09:00:00.000Z",
+      "lastTime": "2026-10-28T21:00:00.000Z",
+      "next": {
+        "startTime": "2026-08-20T08:59:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "12h",
+      "status": 200,
+      "ms": 2726,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-08-27T00:00:00.000Z",
+      "lastTime": "2026-10-29T00:00:00.000Z",
+      "next": {
+        "startTime": "2026-08-26T23:59:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "1d",
+      "status": 200,
+      "ms": 2546,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-06-11T21:00:00.000Z",
+      "lastTime": "2026-10-28T21:00:00.000Z",
+      "next": {
+        "startTime": "2026-06-11T20:59:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "1d",
+      "status": 200,
+      "ms": 4453,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-07-06T00:00:00.000Z",
+      "lastTime": "2026-10-29T00:00:00.000Z",
+      "next": {
+        "startTime": "2026-07-05T23:59:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "1w",
+      "status": 200,
+      "ms": 14286,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2024-12-01T00:00:00.000Z",
+      "lastTime": "2026-10-25T00:00:00.000Z",
+      "next": {
+        "startTime": "2024-11-30T23:59:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "1w",
+      "status": 200,
+      "ms": 23153,
+      "count": 30,
+      "outcome": "data",
+      "firstTime": "2026-04-04T21:00:00.000Z",
+      "lastTime": "2026-10-24T21:00:00.000Z"
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "1mn",
+      "status": 200,
+      "ms": 15434,
+      "count": 7,
+      "outcome": "data",
+      "firstTime": "2026-03-31T21:00:00.000Z",
+      "lastTime": "2026-09-30T21:00:00.000Z"
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "ticks",
+      "timeframe": null,
+      "startTime": "2026-10-29T08:03:04.640Z",
+      "status": 200,
+      "ms": 757,
+      "count": 0,
+      "outcome": "empty"
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1m",
+      "status": 200,
+      "ms": 2827,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T06:29:00.000Z",
+      "lastTime": "2026-10-29T08:08:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T06:28:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "2m",
+      "status": 200,
+      "ms": 1197,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T04:50:00.000Z",
+      "lastTime": "2026-10-29T08:08:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T04:49:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "3m",
+      "status": 200,
+      "ms": 937,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T03:09:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T03:08:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "4m",
+      "status": 200,
+      "ms": 1424,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T01:32:00.000Z",
+      "lastTime": "2026-10-29T08:08:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T01:31:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "5m",
+      "status": 200,
+      "ms": 1147,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T23:50:00.000Z",
+      "lastTime": "2026-10-29T08:05:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T23:49:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "6m",
+      "status": 200,
+      "ms": 1316,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T22:12:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T22:11:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "10m",
+      "status": 200,
+      "ms": 1225,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T14:30:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T14:29:59.999Z"
+      }
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "2h",
+      "status": 502,
+      "ms": 60805,
+      "count": 0,
+      "outcome": "error",
+      "code": "UPSTREAM_TIMEOUT",
+      "message": "上游读取超时，请稍后手动重试",
+      "upstreamStatus": 504
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "12m",
+      "status": 200,
+      "ms": 978,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T11:12:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T11:11:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "15m",
+      "status": 200,
+      "ms": 919,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T06:15:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T06:14:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "20m",
+      "status": 200,
+      "ms": 972,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-27T22:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-27T21:59:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "30m",
+      "status": 200,
+      "ms": 970,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-27T04:30:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-27T04:29:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1h",
+      "status": 200,
+      "ms": 2205,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-23T01:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-23T00:59:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "2h",
+      "status": 200,
+      "ms": 1875,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-19T01:00:00.000Z",
+      "lastTime": "2026-10-29T07:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-19T00:59:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "3h",
+      "status": 200,
+      "ms": 2319,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-12T21:00:00.000Z",
+      "lastTime": "2026-10-29T06:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-12T20:59:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "4h",
+      "status": 200,
+      "ms": 3200,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-06T17:00:00.000Z",
+      "lastTime": "2026-10-29T05:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-06T16:59:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "1mn",
+      "status": 200,
+      "ms": 46166,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2018-07-01T00:00:00.000Z",
+      "lastTime": "2026-10-01T00:00:00.000Z",
+      "next": {
+        "startTime": "2018-06-30T23:59:59.999Z"
+      }
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "ticks",
+      "timeframe": null,
+      "startTime": "2026-10-29T08:03:29.605Z",
+      "status": 200,
+      "ms": 921,
+      "count": 0,
+      "outcome": "empty"
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "1m",
+      "status": 200,
+      "ms": 1043,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T06:29:00.000Z",
+      "lastTime": "2026-10-29T08:08:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T06:28:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "6h",
+      "status": 200,
+      "ms": 2923,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-09-24T09:00:00.000Z",
+      "lastTime": "2026-10-29T03:00:00.000Z",
+      "next": {
+        "startTime": "2026-09-24T08:59:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "2m",
+      "status": 200,
+      "ms": 2488,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T04:50:00.000Z",
+      "lastTime": "2026-10-29T08:08:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T04:49:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "8h",
+      "status": 200,
+      "ms": 2554,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-09-14T05:00:00.000Z",
+      "lastTime": "2026-10-29T05:00:00.000Z",
+      "next": {
+        "startTime": "2026-09-14T04:59:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "3m",
+      "status": 200,
+      "ms": 991,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T03:09:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T03:08:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "4m",
+      "status": 200,
+      "ms": 1054,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T01:32:00.000Z",
+      "lastTime": "2026-10-29T08:08:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T01:31:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "5m",
+      "status": 200,
+      "ms": 979,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T23:50:00.000Z",
+      "lastTime": "2026-10-29T08:05:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T23:49:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "12h",
+      "status": 200,
+      "ms": 3502,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-08-20T09:00:00.000Z",
+      "lastTime": "2026-10-28T21:00:00.000Z",
+      "next": {
+        "startTime": "2026-08-20T08:59:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "6m",
+      "status": 200,
+      "ms": 878,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T22:12:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T22:11:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "10m",
+      "status": 200,
+      "ms": 812,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T14:30:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T14:29:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "12m",
+      "status": 200,
+      "ms": 947,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T11:12:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T11:11:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "15m",
+      "status": 200,
+      "ms": 745,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T06:15:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T06:14:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "20m",
+      "status": 200,
+      "ms": 1276,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-27T22:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-27T21:59:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "30m",
+      "status": 200,
+      "ms": 924,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-27T04:30:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-27T04:29:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1d",
+      "status": 200,
+      "ms": 5279,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-06-11T21:00:00.000Z",
+      "lastTime": "2026-10-28T21:00:00.000Z",
+      "next": {
+        "startTime": "2026-06-11T20:59:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "1h",
+      "status": 200,
+      "ms": 1084,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-23T01:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-23T00:59:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "2h",
+      "status": 200,
+      "ms": 1176,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-19T01:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-19T00:59:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "3h",
+      "status": 200,
+      "ms": 1616,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-12T21:00:00.000Z",
+      "lastTime": "2026-10-29T07:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-12T20:59:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "4h",
+      "status": 200,
+      "ms": 1131,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-06T17:00:00.000Z",
+      "lastTime": "2026-10-29T06:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-06T16:59:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "6h",
+      "status": 200,
+      "ms": 1126,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-09-24T09:00:00.000Z",
+      "lastTime": "2026-10-29T04:00:00.000Z",
+      "next": {
+        "startTime": "2026-09-24T08:59:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "8h",
+      "status": 200,
+      "ms": 1393,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-09-14T05:00:00.000Z",
+      "lastTime": "2026-10-29T06:00:00.000Z",
+      "next": {
+        "startTime": "2026-09-14T04:59:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "12h",
+      "status": 200,
+      "ms": 1834,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-08-20T09:00:00.000Z",
+      "lastTime": "2026-10-28T22:00:00.000Z",
+      "next": {
+        "startTime": "2026-08-20T08:59:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "1d",
+      "status": 200,
+      "ms": 2902,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-06-11T21:00:00.000Z",
+      "lastTime": "2026-10-28T22:00:00.000Z",
+      "next": {
+        "startTime": "2026-06-11T20:59:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1w",
+      "status": 200,
+      "ms": 18619,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2024-11-30T22:00:00.000Z",
+      "lastTime": "2026-10-24T21:00:00.000Z",
+      "next": {
+        "startTime": "2024-11-30T21:59:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "1w",
+      "status": 200,
+      "ms": 9397,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2024-11-30T22:00:00.000Z",
+      "lastTime": "2026-10-24T21:00:00.000Z",
+      "next": {
+        "startTime": "2024-11-30T21:59:59.999Z"
+      }
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "3h",
+      "status": 502,
+      "ms": 60834,
+      "count": 0,
+      "outcome": "error",
+      "code": "UPSTREAM_TIMEOUT",
+      "message": "上游读取超时，请稍后手动重试",
+      "upstreamStatus": 504
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "1mn",
+      "status": 200,
+      "ms": 33571,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2018-06-30T21:00:00.000Z",
+      "lastTime": "2026-09-30T21:00:00.000Z",
+      "next": {
+        "startTime": "2018-06-30T20:59:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "ticks",
+      "timeframe": null,
+      "startTime": "2026-10-29T08:04:37.931Z",
+      "status": 200,
+      "ms": 501,
+      "count": 0,
+      "outcome": "empty"
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1m",
+      "status": 200,
+      "ms": 685,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T06:30:00.000Z",
+      "lastTime": "2026-10-29T08:09:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T06:29:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "2m",
+      "status": 200,
+      "ms": 788,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T04:50:00.000Z",
+      "lastTime": "2026-10-29T08:08:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T04:49:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "3m",
+      "status": 200,
+      "ms": 806,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T03:12:00.000Z",
+      "lastTime": "2026-10-29T08:09:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T03:11:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "4m",
+      "status": 200,
+      "ms": 2145,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-29T01:32:00.000Z",
+      "lastTime": "2026-10-29T08:08:00.000Z",
+      "next": {
+        "startTime": "2026-10-29T01:31:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "5m",
+      "status": 200,
+      "ms": 989,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T23:50:00.000Z",
+      "lastTime": "2026-10-29T08:05:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T23:49:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "6m",
+      "status": 200,
+      "ms": 1711,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T22:12:00.000Z",
+      "lastTime": "2026-10-29T08:06:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T22:11:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "10m",
+      "status": 200,
+      "ms": 651,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T14:30:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T14:29:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "12m",
+      "status": 200,
+      "ms": 719,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T11:12:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T11:11:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "15m",
+      "status": 200,
+      "ms": 1401,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-28T06:15:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-28T06:14:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "20m",
+      "status": 200,
+      "ms": 862,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-27T22:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-27T21:59:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "30m",
+      "status": 200,
+      "ms": 1538,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-27T04:30:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-27T04:29:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1h",
+      "status": 200,
+      "ms": 1042,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-23T01:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-23T00:59:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "2h",
+      "status": 200,
+      "ms": 1411,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-19T02:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-19T01:59:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "3h",
+      "status": 200,
+      "ms": 1774,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-12T21:00:00.000Z",
+      "lastTime": "2026-10-29T06:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-12T20:59:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "4h",
+      "status": 200,
+      "ms": 1915,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-10-07T08:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-10-07T07:59:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "6h",
+      "status": 200,
+      "ms": 2124,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-09-25T18:00:00.000Z",
+      "lastTime": "2026-10-29T06:00:00.000Z",
+      "next": {
+        "startTime": "2026-09-25T17:59:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "8h",
+      "status": 200,
+      "ms": 2106,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-09-16T08:00:00.000Z",
+      "lastTime": "2026-10-29T08:00:00.000Z",
+      "next": {
+        "startTime": "2026-09-16T07:59:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1mn",
+      "status": 502,
+      "ms": 60471,
+      "count": 0,
+      "outcome": "error",
+      "code": "UPSTREAM_TIMEOUT",
+      "message": "上游读取超时，请稍后手动重试",
+      "upstreamStatus": 504
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "ticks",
+      "timeframe": null,
+      "startTime": "2026-10-29T08:05:02.295Z",
+      "status": 200,
+      "ms": 727,
+      "count": 0,
+      "outcome": "empty"
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "12h",
+      "status": 200,
+      "ms": 2380,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-08-27T00:00:00.000Z",
+      "lastTime": "2026-10-29T00:00:00.000Z",
+      "next": {
+        "startTime": "2026-08-26T23:59:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1d",
+      "status": 200,
+      "ms": 2754,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2026-07-06T00:00:00.000Z",
+      "lastTime": "2026-10-29T00:00:00.000Z",
+      "next": {
+        "startTime": "2026-07-05T23:59:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1w",
+      "status": 200,
+      "ms": 8496,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2024-12-01T00:00:00.000Z",
+      "lastTime": "2026-10-25T00:00:00.000Z",
+      "next": {
+        "startTime": "2024-11-30T23:59:59.999Z"
+      }
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "4h",
+      "status": 502,
+      "ms": 60812,
+      "count": 0,
+      "outcome": "error",
+      "code": "UPSTREAM_TIMEOUT",
+      "message": "上游读取超时，请稍后手动重试",
+      "upstreamStatus": 504
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1mn",
+      "status": 200,
+      "ms": 28235,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2018-07-01T00:00:00.000Z",
+      "lastTime": "2026-10-01T00:00:00.000Z",
+      "next": {
+        "startTime": "2018-06-30T23:59:59.999Z"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "ticks",
+      "timeframe": null,
+      "startTime": "2026-10-29T08:05:43.008Z",
+      "status": 200,
+      "ms": 474,
+      "count": 0,
+      "outcome": "empty"
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "6h",
+      "status": 502,
+      "ms": 60951,
+      "count": 0,
+      "outcome": "error",
+      "code": "UPSTREAM_TIMEOUT",
+      "message": "上游读取超时，请稍后手动重试",
+      "upstreamStatus": 504
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "8h",
+      "status": 502,
+      "ms": 60993,
+      "count": 0,
+      "outcome": "error",
+      "code": "UPSTREAM_TIMEOUT",
+      "message": "上游读取超时，请稍后手动重试",
+      "upstreamStatus": 504
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "12h",
+      "status": 502,
+      "ms": 60456,
+      "count": 0,
+      "outcome": "error",
+      "code": "UPSTREAM_TIMEOUT",
+      "message": "上游读取超时，请稍后手动重试",
+      "upstreamStatus": 504
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1d",
+      "status": 502,
+      "ms": 61694,
+      "count": 0,
+      "outcome": "error",
+      "code": "UPSTREAM_TIMEOUT",
+      "message": "上游读取超时，请稍后手动重试",
+      "upstreamStatus": 504
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1w",
+      "status": 502,
+      "ms": 60494,
+      "count": 0,
+      "outcome": "error",
+      "code": "UPSTREAM_TIMEOUT",
+      "message": "上游读取超时，请稍后手动重试",
+      "upstreamStatus": 504
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1mn",
+      "status": 502,
+      "ms": 61032,
+      "count": 0,
+      "outcome": "error",
+      "code": "UPSTREAM_TIMEOUT",
+      "message": "上游读取超时，请稍后手动重试",
+      "upstreamStatus": 504
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "ticks",
+      "timeframe": null,
+      "startTime": "2026-10-29T08:11:23.056Z",
+      "status": 200,
+      "ms": 867,
+      "count": 0,
+      "outcome": "empty"
+    }
+  ],
+  "retries": [
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "1w",
+      "status": 200,
+      "ms": 13736,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2024-12-01T00:00:00.000Z",
+      "lastTime": "2026-10-25T00:00:00.000Z",
+      "next": {
+        "startTime": "2024-11-30T23:59:59.999Z"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "1w",
+      "status": 200,
+      "ms": 14641,
+      "count": 30,
+      "outcome": "data",
+      "firstTime": "2026-04-04T21:00:00.000Z",
+      "lastTime": "2026-10-24T21:00:00.000Z"
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "kind": "candles",
+      "timeframe": "1mn",
+      "status": 200,
+      "ms": 15706,
+      "count": 7,
+      "outcome": "data",
+      "firstTime": "2026-03-31T21:00:00.000Z",
+      "lastTime": "2026-09-30T21:00:00.000Z"
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "2h",
+      "status": 502,
+      "ms": 60724,
+      "count": 0,
+      "outcome": "error",
+      "code": "UPSTREAM_TIMEOUT",
+      "message": "上游读取超时，请稍后手动重试",
+      "upstreamStatus": 504
+    },
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "kind": "candles",
+      "timeframe": "1mn",
+      "status": 200,
+      "ms": 52886,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2018-07-01T00:00:00.000Z",
+      "lastTime": "2026-10-01T00:00:00.000Z",
+      "next": {
+        "startTime": "2018-06-30T23:59:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1w",
+      "status": 200,
+      "ms": 21410,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2024-11-30T22:00:00.000Z",
+      "lastTime": "2026-10-24T21:00:00.000Z",
+      "next": {
+        "startTime": "2024-11-30T21:59:59.999Z"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "kind": "candles",
+      "timeframe": "1mn",
+      "status": 200,
+      "ms": 32703,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2018-06-30T21:00:00.000Z",
+      "lastTime": "2026-09-30T21:00:00.000Z",
+      "next": {
+        "startTime": "2018-06-30T20:59:59.999Z"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1mn",
+      "status": 502,
+      "ms": 60495,
+      "count": 0,
+      "outcome": "error",
+      "code": "UPSTREAM_TIMEOUT",
+      "message": "上游读取超时，请稍后手动重试",
+      "upstreamStatus": 504
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "kind": "candles",
+      "timeframe": "1mn",
+      "status": 200,
+      "ms": 27385,
+      "count": 100,
+      "outcome": "data",
+      "firstTime": "2018-07-01T00:00:00.000Z",
+      "lastTime": "2026-10-01T00:00:00.000Z",
+      "next": {
+        "startTime": "2018-06-30T23:59:59.999Z"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "exness",
+      "name": "Exness MT5",
+      "contractSync": true,
+      "metaApi": true,
+      "symbol": "XAUUSDm"
+    },
+    {
+      "id": "honorpro",
+      "name": "HonorPro MT5",
+      "contractSync": true,
+      "metaApi": true,
+      "symbol": "XAUUSD.s"
+    },
+    {
+      "id": "lex",
+      "name": "LEX",
+      "contractSync": true,
+      "metaApi": true,
+      "symbol": "XAUUSD"
+    },
+    {
+      "id": "vantage",
+      "name": "Vantage MT5",
+      "contractSync": true,
+      "metaApi": true,
+      "symbol": "XAUUSD"
+    },
+    {
+      "id": "xm",
+      "name": "XM MT5",
+      "contractSync": true,
+      "metaApi": true,
+      "symbol": "GOLD_"
+    },
+    {
+      "id": "easymarkets",
+      "name": "easyMarkets MT5",
+      "contractSync": true,
+      "metaApi": true,
+      "symbol": "XAUUSD"
+    }
+  ],
+  "retryPolicy": "Repeat slow calls and one representative per source/error code; all 132 baseline cases are always executed.",
+  "finishedAt": "2026-10-29T08:22:04.186Z",
+  "summary": [
+    {
+      "source": "exness",
+      "symbol": "XAUUSDm",
+      "candleQueries": 21,
+      "candlesWithData": 21,
+      "emptyCandles": [],
+      "errors": [],
+      "minMs": 599,
+      "medianMs": 1588,
+      "p95Ms": 14286,
+      "maxMs": 46166,
+      "tick": {
+        "source": "exness",
+        "symbol": "XAUUSDm",
+        "kind": "ticks",
+        "timeframe": null,
+        "startTime": "2026-10-29T08:03:29.605Z",
+        "status": 200,
+        "ms": 921,
+        "count": 0,
+        "outcome": "empty"
+      }
+    },
+    {
+      "source": "honorpro",
+      "symbol": "XAUUSD.s",
+      "candleQueries": 21,
+      "candlesWithData": 21,
+      "emptyCandles": [],
+      "errors": [],
+      "minMs": 593,
+      "medianMs": 1478,
+      "p95Ms": 15434,
+      "maxMs": 23153,
+      "tick": {
+        "source": "honorpro",
+        "symbol": "XAUUSD.s",
+        "kind": "ticks",
+        "timeframe": null,
+        "startTime": "2026-10-29T08:03:04.640Z",
+        "status": 200,
+        "ms": 757,
+        "count": 0,
+        "outcome": "empty"
+      }
+    },
+    {
+      "source": "lex",
+      "symbol": "XAUUSD",
+      "candleQueries": 21,
+      "candlesWithData": 12,
+      "emptyCandles": [],
+      "errors": [
+        {
+          "source": "lex",
+          "symbol": "XAUUSD",
+          "kind": "candles",
+          "timeframe": "2h",
+          "status": 502,
+          "ms": 60805,
+          "count": 0,
+          "outcome": "error",
+          "code": "UPSTREAM_TIMEOUT",
+          "message": "上游读取超时，请稍后手动重试",
+          "upstreamStatus": 504
+        },
+        {
+          "source": "lex",
+          "symbol": "XAUUSD",
+          "kind": "candles",
+          "timeframe": "3h",
+          "status": 502,
+          "ms": 60834,
+          "count": 0,
+          "outcome": "error",
+          "code": "UPSTREAM_TIMEOUT",
+          "message": "上游读取超时，请稍后手动重试",
+          "upstreamStatus": 504
+        },
+        {
+          "source": "lex",
+          "symbol": "XAUUSD",
+          "kind": "candles",
+          "timeframe": "4h",
+          "status": 502,
+          "ms": 60812,
+          "count": 0,
+          "outcome": "error",
+          "code": "UPSTREAM_TIMEOUT",
+          "message": "上游读取超时，请稍后手动重试",
+          "upstreamStatus": 504
+        },
+        {
+          "source": "lex",
+          "symbol": "XAUUSD",
+          "kind": "candles",
+          "timeframe": "6h",
+          "status": 502,
+          "ms": 60951,
+          "count": 0,
+          "outcome": "error",
+          "code": "UPSTREAM_TIMEOUT",
+          "message": "上游读取超时，请稍后手动重试",
+          "upstreamStatus": 504
+        },
+        {
+          "source": "lex",
+          "symbol": "XAUUSD",
+          "kind": "candles",
+          "timeframe": "8h",
+          "status": 502,
+          "ms": 60993,
+          "count": 0,
+          "outcome": "error",
+          "code": "UPSTREAM_TIMEOUT",
+          "message": "上游读取超时，请稍后手动重试",
+          "upstreamStatus": 504
+        },
+        {
+          "source": "lex",
+          "symbol": "XAUUSD",
+          "kind": "candles",
+          "timeframe": "12h",
+          "status": 502,
+          "ms": 60456,
+          "count": 0,
+          "outcome": "error",
+          "code": "UPSTREAM_TIMEOUT",
+          "message": "上游读取超时，请稍后手动重试",
+          "upstreamStatus": 504
+        },
+        {
+          "source": "lex",
+          "symbol": "XAUUSD",
+          "kind": "candles",
+          "timeframe": "1d",
+          "status": 502,
+          "ms": 61694,
+          "count": 0,
+          "outcome": "error",
+          "code": "UPSTREAM_TIMEOUT",
+          "message": "上游读取超时，请稍后手动重试",
+          "upstreamStatus": 504
+        },
+        {
+          "source": "lex",
+          "symbol": "XAUUSD",
+          "kind": "candles",
+          "timeframe": "1w",
+          "status": 502,
+          "ms": 60494,
+          "count": 0,
+          "outcome": "error",
+          "code": "UPSTREAM_TIMEOUT",
+          "message": "上游读取超时，请稍后手动重试",
+          "upstreamStatus": 504
+        },
+        {
+          "source": "lex",
+          "symbol": "XAUUSD",
+          "kind": "candles",
+          "timeframe": "1mn",
+          "status": 502,
+          "ms": 61032,
+          "count": 0,
+          "outcome": "error",
+          "code": "UPSTREAM_TIMEOUT",
+          "message": "上游读取超时，请稍后手动重试",
+          "upstreamStatus": 504
+        }
+      ],
+      "minMs": 803,
+      "medianMs": 2175,
+      "p95Ms": 61032,
+      "maxMs": 61694,
+      "tick": {
+        "source": "lex",
+        "symbol": "XAUUSD",
+        "kind": "ticks",
+        "timeframe": null,
+        "startTime": "2026-10-29T08:11:23.056Z",
+        "status": 200,
+        "ms": 867,
+        "count": 0,
+        "outcome": "empty"
+      }
+    },
+    {
+      "source": "vantage",
+      "symbol": "XAUUSD",
+      "candleQueries": 21,
+      "candlesWithData": 20,
+      "emptyCandles": [],
+      "errors": [
+        {
+          "source": "vantage",
+          "symbol": "XAUUSD",
+          "kind": "candles",
+          "timeframe": "1mn",
+          "status": 502,
+          "ms": 60471,
+          "count": 0,
+          "outcome": "error",
+          "code": "UPSTREAM_TIMEOUT",
+          "message": "上游读取超时，请稍后手动重试",
+          "upstreamStatus": 504
+        }
+      ],
+      "minMs": 919,
+      "medianMs": 1875,
+      "p95Ms": 18619,
+      "maxMs": 60471,
+      "tick": {
+        "source": "vantage",
+        "symbol": "XAUUSD",
+        "kind": "ticks",
+        "timeframe": null,
+        "startTime": "2026-10-29T08:05:02.295Z",
+        "status": 200,
+        "ms": 727,
+        "count": 0,
+        "outcome": "empty"
+      }
+    },
+    {
+      "source": "xm",
+      "symbol": "GOLD_",
+      "candleQueries": 21,
+      "candlesWithData": 21,
+      "emptyCandles": [],
+      "errors": [],
+      "minMs": 745,
+      "medianMs": 1126,
+      "p95Ms": 9397,
+      "maxMs": 33571,
+      "tick": {
+        "source": "xm",
+        "symbol": "GOLD_",
+        "kind": "ticks",
+        "timeframe": null,
+        "startTime": "2026-10-29T08:04:37.931Z",
+        "status": 200,
+        "ms": 501,
+        "count": 0,
+        "outcome": "empty"
+      }
+    },
+    {
+      "source": "easymarkets",
+      "symbol": "XAUUSD",
+      "candleQueries": 21,
+      "candlesWithData": 21,
+      "emptyCandles": [],
+      "errors": [],
+      "minMs": 651,
+      "medianMs": 1538,
+      "p95Ms": 8496,
+      "maxMs": 28235,
+      "tick": {
+        "source": "easymarkets",
+        "symbol": "XAUUSD",
+        "kind": "ticks",
+        "timeframe": null,
+        "startTime": "2026-10-29T08:05:43.008Z",
+        "status": 200,
+        "ms": 474,
+        "count": 0,
+        "outcome": "empty"
+      }
+    }
+  ]
+}
