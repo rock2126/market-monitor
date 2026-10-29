@@ -26,7 +26,7 @@ export const HONORPRO_INSTRUMENTS:Record<string,InstrumentMapping>={
  XAUUSD:{candidates:['XAUUSD.s'],baseCurrency:'USD',quoteCurrency:'USD'},
  EURUSD:{candidates:['EURUSD.s'],baseCurrency:'EUR',quoteCurrency:'USD'}
 };
-export function metaApiMappings(source='exness'){return source==='honorpro'?HONORPRO_INSTRUMENTS:EXNESS_INSTRUMENTS;}
+export function metaApiMappings(source='exness'){return source==='honorpro'?HONORPRO_INSTRUMENTS:source==='exness'?EXNESS_INSTRUMENTS:{};}
 export function resolveMetaApiSymbols(specifications:MetaApiSpecification[],mappings=EXNESS_INSTRUMENTS):Record<string,MetaApiSpecification>{
  const result:Record<string,MetaApiSpecification>={};
  for(const [canonical,mapping] of Object.entries(mappings)){

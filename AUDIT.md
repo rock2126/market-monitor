@@ -148,3 +148,7 @@ Chrome 实际筛选 HonorPro USDCAD.s 并打开详情：外汇 / 点模式、周
 充值后 LEX 已按 LexMarkets-Trade 成功添加并部署；当前仍在等待券商连接。Vantage、XM 复用原账户恢复部署，DEPLOYED / CONNECTED，真实终端登录及服务器身份核验通过，分别返回 1415、207 个品种。TOP1 仍因 E_AUTH 等待更正登录信息，未重复尝试已知失败的密码。
 
 easyMarkets 已按已知服务器目录中的 easyMarkets-Live 添加并部署，真实账户身份核验通过，终端 investorMode=true、tradeAllowed=false，145 个品种。只使用用户提供的只读密码，没有下单或交易权限试验。证据 evidence/metaapi-easymarkets-account.json、metaapi-easymarkets-server-search.json；汇总 evidence/metaapi-new-broker-accounts.json。新账户仍采用 1 槽 / 2.5 秒基础配置，本次仅配置 MetaApi 交易账户，不改变监控 Worker 账户注册表。
+
+## LEX 连接复核（2026-10-29）
+
+LEX 最初 DEPLOYED / DISCONNECTED，真实账户信息读取超时。随后在重启请求发出前，MetaApi 已自行变为 CONNECTED；不能将连接恢复归因于重启。对现有实例执行一次 redeploy（HTTP 204），未修改凭据、资源槽或报价间隔。重启后 DEPLOYED / CONNECTED，真实终端登录与 LexMarkets-Trade 服务器身份一致，券商 Lex Markets Ltd.；目录返回 10254 个代码。EURUSD、XAUUSD、USDJPY 两次读取均返回新时间戳与有效 Bid/Ask，后次样本均在 30 秒内。目录总数不代表全部品种均可交易或都有新鲜报价。证据 evidence/metaapi-lex-connection.json。仅核验 MetaApi 接通，未将 LEX 加入监控 Worker 来源。

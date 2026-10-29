@@ -10,6 +10,7 @@
     }
   ],
   "main": "src/worker.ts",
+  "limits": {"cpu_ms": 30000},
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./public",
@@ -88,7 +89,7 @@
     }
   ],
   "vars": {
-    "SOURCES": "[{\"id\":\"binance\",\"name\":\"币安现货\",\"contractSync\":false},{\"id\":\"exness\",\"name\":\"Exness MT5\",\"contractSync\":true},{\"id\":\"honorpro\",\"name\":\"HonorPro MT5\",\"contractSync\":true},{\"id\":\"bybit\",\"name\":\"Bybit MT5\",\"contractSync\":true},{\"id\":\"chuangfu\",\"name\":\"ChuangFu MT5\",\"contractSync\":true},{\"id\":\"equiti\",\"name\":\"Equiti MT5\",\"contractSync\":true},{\"id\":\"lex\",\"name\":\"LEX\",\"contractSync\":true},{\"id\":\"pyth\",\"name\":\"Pyth Lazer\",\"contractSync\":false},{\"id\":\"wetrade\",\"name\":\"WeTrade MT5\",\"contractSync\":true}]",
+    "SOURCES": "[{\"id\":\"binance\",\"name\":\"币安现货\",\"contractSync\":false},{\"id\":\"exness\",\"name\":\"Exness MT5\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"honorpro\",\"name\":\"HonorPro MT5\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"bybit\",\"name\":\"Bybit MT5\",\"contractSync\":true},{\"id\":\"chuangfu\",\"name\":\"ChuangFu MT5\",\"contractSync\":true},{\"id\":\"equiti\",\"name\":\"Equiti MT5\",\"contractSync\":true},{\"id\":\"lex\",\"name\":\"LEX\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"vantage\",\"name\":\"Vantage MT5\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"xm\",\"name\":\"XM MT5\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"easymarkets\",\"name\":\"easyMarkets MT5\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"pyth\",\"name\":\"Pyth Lazer\",\"contractSync\":false},{\"id\":\"wetrade\",\"name\":\"WeTrade MT5\",\"contractSync\":true}]",
     "SYMBOLS": "BTCUSDT,ETHUSDT,XAUUSD,EURUSD,BTCUSD,ETHUSD",
     "METAAPI_POLL_MS": "2500",
     "METAAPI_STREAMING": "true"

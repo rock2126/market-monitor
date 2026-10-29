@@ -10,12 +10,12 @@ execFileSync(process.execPath,['node_modules/wrangler/bin/wrangler.js','deploy',
 const fixtures=Array.from({length:10},(_,i)=>({symbol:i===0?'EURUSDm':`TEST${i}`,digits:5,contractSize:100000,baseCurrency:'EUR',profitCurrency:'USD',marginCurrency:'EUR',minVolume:.01,maxVolume:100,volumeStep:.01,swapLong:-1,swapShort:2,tradeMode:i===2?'SYMBOL_TRADE_MODE_DISABLED':'SYMBOL_TRADE_MODE_FULL',priceCalculationMode:'SYMBOL_CALC_MODE_FOREX',swapMode:'SYMBOL_SWAP_MODE_POINTS',swapRates:[0,1,1,3,1,1,0],swapRollover3Days:'WEDNESDAY',initialMargin:0,maintenanceMargin:0,quoteSessions:{MONDAY:[{from:'01:05:00.000',to:'23:54:59.999'}]},tradeSessions:{MONDAY:[]}}));
 const instances=[];
 let priceTime=Date.now(),failSpec=false,holdSpec=false,blockedSpecStarted=false,releaseSpec,transientSpec=false;
-async function runtime({configured=true,wrongIdentity=false,undeployed=false,multiAccount=false,missingHonor=false,streaming=false,streamHelloDelay=20}={}){
+async function runtime({configured=true,wrongIdentity=false,undeployed=false,multiAccount=false,missingHonor=false,streaming=false,streamHelloDelay=20,newBrokers=false}={}){
  const requests=[],streamPeers=[],streamRequests=[];
  const mf=new Miniflare({...convertV4MiniflareOptions({name:'monitor-test',modules:true,modulesRoot:directory,scriptPath:path.join(directory,'worker.js'),compatibilityDate:'2026-10-01',
   durableObjects:Object.fromEntries(['QuoteRoom','ContractRoom','MetaApiControlRoom','MetaApiCatalogRoom','MetaApiSymbolRoom','MetaApiLiveRoom'].map((className,i)=>[['QUOTES','CONTRACTS','METAAPI','METAAPI_CATALOG','METAAPI_SYMBOLS','METAAPI_STREAM'][i],{className,useSQLite:true}])),
-  bindings:{METAAPI_STREAMING:String(streaming),INGEST_TOKEN:'runtime-test-admin',SOURCES:JSON.stringify([{id:'exness',name:'Exness MT5',contractSync:true},...((multiAccount||missingHonor)?[{id:'honorpro',name:'HonorPro MT5',contractSync:true}]:[])]),SYMBOLS:'EURUSD,BTCUSD',METAAPI_POLL_MS:'1000',
-   ...(configured?{...(multiAccount?{METAAPI_ACCOUNTS_JSON:JSON.stringify({honorpro:{accountId:'fixture-honor',region:'london',apiDomain:'agiliumtrade.ai',login:'67890',server:'HonorPro-Fixture'}})}:{}),METAAPI_TOKEN:'fixture-token',METAAPI_ACCOUNT_ID:'fixture-account',METAAPI_REGION:'london',METAAPI_DOMAIN:'agiliumtrade.ai',METAAPI_EXPECTED_LOGIN:'12345',METAAPI_EXPECTED_SERVER:'Fixture-MT5'}:{})},
+  bindings:{METAAPI_STREAMING:String(streaming),INGEST_TOKEN:'runtime-test-admin',SOURCES:JSON.stringify([{id:'exness',name:'Exness MT5',contractSync:true},...((multiAccount||missingHonor)?[{id:'honorpro',name:'HonorPro MT5',contractSync:true}]:[]),...(newBrokers?['vantage','xm','lex','easymarkets'].map(id=>({id,name:id,contractSync:true})):[])]),SYMBOLS:'EURUSD,BTCUSD',METAAPI_POLL_MS:'1000',
+   ...(configured?{...((multiAccount||newBrokers)?{METAAPI_ACCOUNTS_JSON:JSON.stringify({...multiAccount?{honorpro:{accountId:'fixture-honor',region:'london',apiDomain:'agiliumtrade.ai',login:'67890',server:'HonorPro-Fixture'}}:{},...newBrokers?Object.fromEntries(['vantage','xm','lex','easymarkets'].map(source=>[source,{accountId:'fixture-'+source,region:'london',apiDomain:'agiliumtrade.ai',login:'source-'+source,server:source+'-Fixture'}])):{}})}:{}),METAAPI_TOKEN:'fixture-token',METAAPI_ACCOUNT_ID:'fixture-account',METAAPI_REGION:'london',METAAPI_DOMAIN:'agiliumtrade.ai',METAAPI_EXPECTED_LOGIN:'12345',METAAPI_EXPECTED_SERVER:'Fixture-MT5'}:{})},
   serviceBindings:{ASSETS:()=>new Response('test asset')},
   outboundService:async request=>{
    const url=new URL(request.url);requests.push(url.pathname);
@@ -41,10 +41,12 @@ async function runtime({configured=true,wrongIdentity=false,undeployed=false,mul
    }
    assert.equal(request.headers.get('auth-token'),'fixture-token');
    assert.ok(['mt-provisioning-api-v1.agiliumtrade.agiliumtrade.ai','mt-client-api-v1.london.agiliumtrade.ai'].includes(url.hostname));
-   const honor=url.pathname.includes('/accounts/fixture-honor');
+   const honor=url.pathname.includes('/accounts/fixture-honor'),newBroker=url.pathname.match(/\/accounts\/fixture-(vantage|xm|lex|easymarkets)(?:\/|$)/)?.[1];
+   if(newBroker&&url.pathname.endsWith('/accounts/fixture-'+newBroker))return Response.json({login:'source-'+newBroker,server:newBroker+'-Fixture',quoteStreamingIntervalInSeconds:2.5,state:'DEPLOYED',connectionStatus:'CONNECTED'});
    const accountFixtures=fixtures.map(s=>s.symbol==='TEST4'?{...s,symbol:honor?'USDJPY.s':'USDJPYm',baseCurrency:'USD',profitCurrency:'JPY',digits:3,path:'Standard\\Forex\\Major'}:honor&&s.symbol==='EURUSDm'?{...s,symbol:'EURUSD.s'}:s);
    if(url.pathname.endsWith('/accounts/fixture-honor'))return Response.json({login:'67890',server:'HonorPro-Fixture',state:'DEPLOYED',connectionStatus:'CONNECTED'});
    if(url.pathname.endsWith('/accounts/fixture-account'))return Response.json({login:'12345',server:'Fixture-MT5',quoteStreamingIntervalInSeconds:0,state:undeployed?'UNDEPLOYED':'DEPLOYED',connectionStatus:undeployed?'DISCONNECTED':'CONNECTED'});
+   if(newBroker&&url.pathname.endsWith('/account-information'))return Response.json({login:'source-'+newBroker,server:newBroker+'-Fixture'});
    if(url.pathname.endsWith('/account-information'))return Response.json({login:wrongIdentity?99999:honor?67890:12345,server:honor?'HonorPro-Fixture':'Fixture-MT5'});
    if(url.pathname.endsWith('/symbols'))return Response.json(accountFixtures.map(s=>s.symbol));
    if(url.pathname.endsWith('/specification')){
@@ -180,7 +182,7 @@ try{
  await catalogStorage.exec('UPDATE catalogs SET payload=? WHERE source=?',JSON.stringify({specifications:[]}), 'exness');
  const catalogNs=await good.mf.getDurableObjectNamespace('CONTRACTS');
  const migratedCatalog=await(await catalogNs.get(catalogNs.idFromName('all')).fetch('https://contracts/catalog?source=exness')).json();
- assert.equal(migratedCatalog.version,2);assert.equal(migratedCatalog.specifications.length,10);
+ assert.equal(migratedCatalog.version,3);assert.equal(migratedCatalog.specifications.length,10);
  assert.equal(migratedCatalog.specifications.find(s=>s.symbol==='EURUSDm').contractSize,100000);
  const snapshot=await good.call('/api/snapshot?symbol=EURUSD');assert.equal(snapshot.data.ticks.length,1);assert.equal(snapshot.data.ticks[0].time,priceTime);assert.equal(snapshot.data.ticks[0].original.nativeSymbol,'EURUSDm');
  assert.equal((await good.call('/api/snapshot?symbol=BTCUSD')).data.ticks.length,0);
@@ -224,6 +226,39 @@ try{
  await good.call('/api/providers/metaapi/stop',{});const count=good.requests.length;
  await good.call('/api/config');await new Promise(resolve=>setTimeout(resolve,1500));
  assert.equal((await good.call('/api/providers/metaapi/status')).data.phase,'stopped');assert.equal(good.requests.length,count);
+ // Import a multi-megabyte broker catalog in bounded batches. Partial snapshots
+ // never become visible, and every new broker streams through its own account.
+ failSpec=false;
+ const added=await runtime({newBrokers:true,streaming:true});
+ assert.equal((await added.call('/api/providers/metaapi/import?source=lex',{operation:'begin',total:1},false)).status,401);
+ const common={...fixtures[0],symbol:'EURUSD',path:'Forex\\EURUSD'};
+ await added.call('/api/contracts/ingest',{source:'exness',contracts:[{...common,symbol:'EURUSDm',raw:{...common,symbol:'EURUSDm'},currencyBase:'EUR',currencyProfit:'USD'}]});
+ for(const source of ['vantage','xm','easymarkets','lex']){
+  const specs=source==='lex'?[common,...Array.from({length:3999},(_,i)=>({...common,symbol:'LEX'+i,description:'Large catalog fixture '+'.'.repeat(700)}))]:[common];
+  const route='/api/providers/metaapi/import?source='+source;
+  const begun=await added.call(route,{operation:'begin',total:specs.length});assert.equal(begun.status,200);
+  const id=begun.data.id;
+  assert.equal((await added.call(route,{operation:'complete',id})).status,409);
+  for(let offset=0;offset<specs.length;offset+=500){
+   const batch=await added.call(route,{operation:'batch',id,offset,specifications:specs.slice(offset,offset+500)});assert.equal(batch.status,200);
+   assert.equal((await added.call('/api/contracts?source='+source)).data.total,0,'Uncommitted snapshot must not be published');
+  }
+  assert.equal((await added.call(route,{operation:'complete',id})).data.accepted,specs.length);
+  assert.equal((await added.call('/api/contracts?source='+source)).data.total,specs.length);
+  await added.call('/api/providers/metaapi/start?source='+source,{});
+ }
+ const expanded=(await added.call('/api/config')).data;
+ assert.equal(expanded.instruments.filter(i=>i.source==='lex').length,4000);
+ const exported=(await added.call('/api/contracts?source=lex&limit=20000')).data;assert.equal(exported.rows.length,4000);assert.equal(exported.total,4000);assert.equal(new Set(exported.rows.map(r=>r.symbol)).size,4000);
+ assert.equal(expanded.comparisons.find(g=>g.code==='EURUSD').members.length,5);
+ const newStore=await added.mf.unsafeGetDurableObjectStorage('monitor-test','ContractRoom',{name:'all'});
+ assert.ok((await newStore.exec('SELECT count(*) as n FROM catalog_pages WHERE source=?','lex'))[0].n>1);
+ await added.call('/api/watch',{symbol:'EURUSD'});
+ await until(()=>added.call('/api/snapshot?symbol=EURUSD'),r=>['vantage','xm','lex','easymarkets'].every(source=>r.data.ticks.some(t=>t.source===source&&t.original.transport==='MetaApi WebSocket')));
+ for(const source of ['vantage','xm','lex','easymarkets']){
+  assert.equal((await added.call('/api/providers/metaapi/status?source='+source)).data.configured,true);
+  await added.call('/api/providers/metaapi/stop?source='+source,{});
+ }
  console.log('PASS: isolated MetaApi alarms, identity rejection, quote/catalog normalization, atomic lease commit, failed-sync isolation, stop/ensure and secret redaction (fixtures only)');
 }finally{
  releaseSpec?.();

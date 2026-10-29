@@ -10,6 +10,7 @@ interface State {
  checkedIdentityAt?:number; lastSpecAt?:number; catalogEnsureAt?:number; lastSyncAttemptAt?:number; failures:number; accountKey?:string; symbolErrors?:Record<string,string>; syncError?:string;catalogCount?:number;
 }
 interface Sync {id:string;lease:string;full:boolean;total:number;completed:number;initialized?:boolean}
+interface CatalogImport {id:string;lease:string;total:number;completed:number;updatedAt:number}
 interface Job {id:string;source:string;symbols:string[];status:string;offline?:boolean}
 export class MetaApiRoom extends DurableObject<Env>{
  protected catalogOnly=false;
@@ -20,6 +21,7 @@ export class MetaApiRoom extends DurableObject<Env>{
   ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS specifications (symbol TEXT PRIMARY KEY, payload TEXT NOT NULL)');
   ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS staging (symbol TEXT PRIMARY KEY, payload TEXT NOT NULL)');
   ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS sync_queue (position INTEGER PRIMARY KEY, symbol TEXT NOT NULL)');
+  ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS import_specifications (symbol TEXT PRIMARY KEY, payload TEXT NOT NULL)');
   ctx.blockConcurrencyWhile(async()=>{this.state=await ctx.storage.get<State>('state')??this.state;});
  }
  private get source(){return this.state.source??'exness';}
@@ -40,6 +42,43 @@ export class MetaApiRoom extends DurableObject<Env>{
   if(!METAAPI_SOURCES.includes(source as typeof METAAPI_SOURCES[number]))return new Response('Invalid provider',{status:400});
   if(this.state.source&&this.state.source!==source)return new Response('Provider identity changed',{status:409});
   if(!this.state.source){this.state.source=source;await this.store();}
+  if(path==='/import'&&request.method==='POST'&&this.catalogOnly){
+   if(!this.ready())return Response.json({error:'Provider is not configured'},{status:503});
+   const data=await request.json() as {operation:string;total?:number;id?:string;offset?:number;specifications?:MetaApiSpecification[]};
+   if(data.operation==='begin'){
+    if(!Number.isInteger(data.total)||data.total!<1||data.total!>20000)return Response.json({error:'Invalid catalog size'},{status:400});
+    const client=new MetaApiClient(this.settings.METAAPI_TOKEN!,this.settings.METAAPI_ACCOUNT_ID!,this.settings.METAAPI_REGION!,this.settings.METAAPI_DOMAIN!);
+    const identity=await client.accountInformation();
+    if(String(identity.login)!==this.settings.METAAPI_EXPECTED_LOGIN||identity.server!==this.settings.METAAPI_EXPECTED_SERVER)return Response.json({error:'Terminal identity mismatch'},{status:409});
+    const {id}=await this.jobCall('/sync',{sources:[this.source],symbols:[]}) as unknown as {id:string};
+    const {job}=await this.jobCall('/claim',{source:this.source,id}) as unknown as {job:{lease:string}};
+    this.ctx.storage.sql.exec('DELETE FROM import_specifications');
+    const pending:CatalogImport={id,lease:job.lease,total:data.total!,completed:0,updatedAt:Date.now()};
+    await this.ctx.storage.put('import',pending);return Response.json({id,total:pending.total,completed:0});
+   }
+   const pending=await this.ctx.storage.get<CatalogImport>('import');
+   if(!pending||pending.id!==data.id)return Response.json({error:'Import ownership changed'},{status:409});
+   if(data.operation==='status')return Response.json({id:pending.id,completed:pending.completed,total:pending.total});
+   if(data.operation==='batch'){
+    if(data.offset!==pending.completed||!Array.isArray(data.specifications)||!data.specifications.length||data.specifications.length>500||pending.completed+data.specifications.length>pending.total)return Response.json({error:'Invalid import batch'},{status:409});
+    const contracts=validateContracts(data.specifications.map(s=>normalizeMetaApiContract(s,this.source)),this.source);
+    // Stage remotely first; retrying the same batch remains safe if the caller disconnects.
+    const staged=await this.contracts().fetch('https://contracts/stage',{method:'POST',body:JSON.stringify({source:this.source,id:pending.id,lease:pending.lease,contracts})});
+    if(!staged.ok)return staged;
+    this.ctx.storage.transactionSync(()=>{for(const spec of data.specifications!)this.ctx.storage.sql.exec('INSERT OR REPLACE INTO import_specifications VALUES(?,?)',spec.symbol,JSON.stringify(spec));});
+    pending.completed+=contracts.length;pending.updatedAt=Date.now();await this.ctx.storage.put('import',pending);
+    await this.jobCall('/progress',{source:this.source,id:pending.id,lease:pending.lease,completed:pending.completed,total:pending.total});
+    return Response.json({id:pending.id,completed:pending.completed,total:pending.total});
+   }
+   if(data.operation!=='complete'||pending.completed!==pending.total)return Response.json({error:'Incomplete import'},{status:409});
+   const count=[...this.ctx.storage.sql.exec<{n:number}>('SELECT count(*) as n FROM import_specifications')][0].n;
+   if(count!==pending.total)return Response.json({error:'Duplicate or missing native symbols'},{status:409});
+   const committed=await this.contracts().fetch('https://contracts/commit-staged',{method:'POST',body:JSON.stringify({source:this.source,id:pending.id,lease:pending.lease,total:pending.total})});
+   if(!committed.ok)return committed;
+   this.ctx.storage.transactionSync(()=>{this.ctx.storage.sql.exec('DELETE FROM specifications');this.ctx.storage.sql.exec('INSERT INTO specifications SELECT symbol,payload FROM import_specifications');this.ctx.storage.sql.exec('DELETE FROM import_specifications');this.ctx.storage.sql.exec('DELETE FROM staging');this.ctx.storage.sql.exec('DELETE FROM sync_queue');});
+   this.state.accountKey=this.settings.METAAPI_ACCOUNT_ID!;this.state.lastContractAt=Date.now();this.state.catalogCount=count;this.state.syncError=undefined;this.quoteCache=undefined;
+   await this.ctx.storage.delete('sync');await this.ctx.storage.delete('import');await this.store();return Response.json({accepted:count});
+  }
   if(path==='/status'){const {accountKey,...publicState}=this.state;
    if(this.catalogOnly&&this.state.catalogCount===undefined){this.state.catalogCount=[...this.ctx.storage.sql.exec<{n:number}>('SELECT count(*) as n FROM specifications')][0].n;await this.store();}
    const catalog=this.catalogOnly?null:await(await this.catalog().fetch(providerUrl('/status',this.source))).json() as State|null;
@@ -93,6 +132,9 @@ export class MetaApiRoom extends DurableObject<Env>{
     this.state.checkedIdentityAt=Date.now();
    }
    if(this.catalogOnly){
+    const pending=await this.ctx.storage.get<CatalogImport>('import');
+    if(pending&&Date.now()-pending.updatedAt<600000)return;
+    if(pending){await this.ctx.storage.delete('import');await this.jobCall('/progress',{source:this.source,id:pending.id,lease:pending.lease,error:'目录导入中断，请重新同步'});}
     await this.syncChunk(client);this.state.phase=this.state.syncError?'partial':'connected';this.state.message=this.state.syncError??'合约同步后台运行中';return;
    }
    // Independent object/alarm: slow catalog requests cannot delay the next quote poll.
@@ -102,7 +144,7 @@ export class MetaApiRoom extends DurableObject<Env>{
    if(!this.state.enabled)return;
    let specs=this.specifications();
    // Quote collection can start before a complete contract catalog is synchronized.
-   if(!specs.length||!this.state.lastSpecAt||Date.now()-this.state.lastSpecAt>3600000){
+   if(Object.keys(metaApiMappings(this.source)).length&&(!specs.length||!this.state.lastSpecAt||Date.now()-this.state.lastSpecAt>3600000)){
     const natives=await client.symbols();
     for(const mapping of Object.values(metaApiMappings(this.source))){
      for(const native of mapping.candidates){
@@ -197,15 +239,16 @@ export class MetaApiRoom extends DurableObject<Env>{
    }
    await this.jobCall('/progress',{source:this.source,id:sync.id,lease:sync.lease,completed:sync.completed,total:sync.total});
    if(sync.completed<sync.total)return;
-   const staged=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM staging')].map(r=>JSON.parse(r.payload) as MetaApiSpecification);
-   const rows=sync.full?staged:[...this.specifications().filter(s=>!job?.symbols.includes(s.symbol)),...staged];
-   const contracts=validateContracts(rows.map(spec=>normalizeMetaApiContract(spec,this.source)),this.source);
-   const response=await this.contracts().fetch('https://contracts/commit',{method:'POST',body:JSON.stringify({source:this.source,id:sync.id,lease:sync.lease,total:sync.total,contracts})});
+   for(let offset=0;offset<sync.total;offset+=500){
+    const specs=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM staging ORDER BY symbol LIMIT 500 OFFSET ?',offset)].map(r=>JSON.parse(r.payload) as MetaApiSpecification);
+    const contracts=validateContracts(specs.map(spec=>normalizeMetaApiContract(spec,this.source)),this.source);
+    const staged=await this.contracts().fetch('https://contracts/stage',{method:'POST',body:JSON.stringify({source:this.source,id:sync.id,lease:sync.lease,contracts})});
+    if(!staged.ok)throw new Error(`合约暂存 HTTP ${staged.status}`);
+   }
+   const response=await this.contracts().fetch('https://contracts/commit-staged',{method:'POST',body:JSON.stringify({source:this.source,id:sync.id,lease:sync.lease,total:sync.total})});
    if(!response.ok)throw new Error(`合约存储 HTTP ${response.status}`);
-   this.ctx.storage.transactionSync(()=>{
-    this.ctx.storage.sql.exec('DELETE FROM specifications');for(const spec of rows)this.ctx.storage.sql.exec('INSERT INTO specifications VALUES(?,?)',spec.symbol,JSON.stringify(spec));
-   });
-   this.state.lastContractAt=Date.now();this.state.catalogCount=rows.length;this.quoteCache=undefined;this.state.syncError=undefined;await this.ctx.storage.delete('sync');
+   this.adoptStaging(sync.full);
+   this.state.lastContractAt=Date.now();this.state.catalogCount=[...this.ctx.storage.sql.exec<{n:number}>('SELECT count(*) as n FROM specifications')][0].n;this.quoteCache=undefined;this.state.syncError=undefined;await this.ctx.storage.delete('sync');
   }catch(error){
    if(error instanceof MetaApiError&&([408,429].includes(error.status)||error.status>=500)||error instanceof Error&&['TimeoutError','AbortError','TypeError'].includes(error.name)){
     this.state.syncError='上游暂时不可用，保留同步进度并重试';
@@ -214,6 +257,13 @@ export class MetaApiRoom extends DurableObject<Env>{
    }
    await this.failSync(sync,error);
   }
+ }
+ private adoptStaging(full=true){
+  this.ctx.storage.transactionSync(()=>{
+   if(full)this.ctx.storage.sql.exec('DELETE FROM specifications');
+   this.ctx.storage.sql.exec('INSERT OR REPLACE INTO specifications SELECT symbol,payload FROM staging');
+   this.ctx.storage.sql.exec('DELETE FROM staging');
+  });
  }
  private async failSync(sync:Sync,error:unknown){
   this.state.syncError=error instanceof Error?error.message:'合约同步失败';

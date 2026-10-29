@@ -17,28 +17,37 @@ export function validateContracts(value: unknown, source: string): Contract[] {
  });
 }
 export class ContractRoom extends DurableObject<unknown> {
- constructor(ctx:DurableObjectState,env:unknown){super(ctx,env);ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS contracts (source TEXT NOT NULL, symbol TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(source,symbol))');ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS jobs (source TEXT PRIMARY KEY, payload TEXT NOT NULL)');ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS catalogs (source TEXT PRIMARY KEY, payload TEXT NOT NULL)');}
+ constructor(ctx:DurableObjectState,env:unknown){super(ctx,env);ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS contracts (source TEXT NOT NULL, symbol TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(source,symbol))');ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS jobs (source TEXT PRIMARY KEY, payload TEXT NOT NULL)');ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS catalogs (source TEXT PRIMARY KEY, payload TEXT NOT NULL)');ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS catalog_pages (source TEXT NOT NULL, page INTEGER NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(source,page))');ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS contract_staging (source TEXT NOT NULL, id TEXT NOT NULL, symbol TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(source,symbol))');}
  private saveCatalog(source:string,rows:Contract[]){
   const specifications=rows.map(r=>{
    const raw=r.raw as Record<string,unknown>|undefined;
    return {symbol:r.symbol,digits:r.digits,description:r.name,path:r.category,baseCurrency:r.currencyBase,profitCurrency:r.currencyProfit,
     contractSize:r.contractSize??null,tradeMode:raw?.tradeMode,expirationTime:raw?.expirationTime??null,optionStrike:raw?.optionStrike??null};
   });
-  this.ctx.storage.sql.exec('INSERT OR REPLACE INTO catalogs VALUES(?,?)',source,JSON.stringify({version:2,specifications}));
+  this.ctx.storage.sql.exec('DELETE FROM catalog_pages WHERE source=?',source);
+  for(let i=0;i<specifications.length;i+=500)this.ctx.storage.sql.exec('INSERT INTO catalog_pages VALUES(?,?,?)',source,i/500,JSON.stringify(specifications.slice(i,i+500)));
+  this.ctx.storage.sql.exec('INSERT OR REPLACE INTO catalogs VALUES(?,?)',source,JSON.stringify({version:3}));
+ }
+ private rebuildCatalog(source:string){
+  const sql=this.ctx.storage.sql;
+  sql.exec('DELETE FROM catalog_pages WHERE source=?',source);
+  // Keep each SQLite value and each parsed batch bounded for large broker catalogs.
+  for(let offset=0;;offset+=500){
+   const rows=[...sql.exec<{payload:string}>('SELECT payload FROM contracts WHERE source=? ORDER BY symbol LIMIT 500 OFFSET ?',source,offset)].map(r=>JSON.parse(r.payload) as Contract);
+   if(!rows.length)break;
+   const specifications=rows.map(r=>{const raw=r.raw as Record<string,unknown>|undefined;return {symbol:r.symbol,digits:r.digits,description:r.name,path:r.category,baseCurrency:r.currencyBase,profitCurrency:r.currencyProfit,contractSize:r.contractSize??null,tradeMode:raw?.tradeMode,expirationTime:raw?.expirationTime??null,optionStrike:raw?.optionStrike??null};});
+   sql.exec('INSERT INTO catalog_pages VALUES(?,?,?)',source,offset/500,JSON.stringify(specifications));
+  }
+  sql.exec('INSERT OR REPLACE INTO catalogs VALUES(?,?)',source,JSON.stringify({version:3}));
  }
  async fetch(request:Request):Promise<Response>{
   const url=new URL(request.url),sql=this.ctx.storage.sql;
   if(url.pathname==='/catalog'){
    const source=url.searchParams.get('source')??'';
    let cached=[...sql.exec<{payload:string}>('SELECT payload FROM catalogs WHERE source=?',source)][0];
-   if(cached){
-    const data=JSON.parse(cached.payload);
-    if(data.version===2&&data.specifications.every((s:Record<string,unknown>)=>Object.hasOwn(s,'contractSize')&&Object.hasOwn(s,'expirationTime')))return new Response(cached.payload,{headers:{'Content-Type':'application/json'}});
-   }
-   const rows=[...sql.exec<{payload:string}>('SELECT payload FROM contracts WHERE source=? ORDER BY symbol',source)].map(r=>JSON.parse(r.payload));
-   this.saveCatalog(source,rows);
-   cached=[...sql.exec<{payload:string}>('SELECT payload FROM catalogs WHERE source=?',source)][0];
-   return new Response(cached.payload,{headers:{'Content-Type':'application/json'}});
+   if(!cached||JSON.parse(cached.payload).version!==3)this.ctx.storage.transactionSync(()=>this.rebuildCatalog(source));
+   const specifications=[...sql.exec<{payload:string}>('SELECT payload FROM catalog_pages WHERE source=? ORDER BY page',source)].flatMap(r=>JSON.parse(r.payload));
+   return Response.json({version:3,specifications});
   }
   if(url.pathname==='/lookup'){
    const row=[...sql.exec<{payload:string}>('SELECT payload FROM contracts WHERE source=? AND symbol=?',url.searchParams.get('source')??'',url.searchParams.get('symbol')??'')][0];
@@ -48,6 +57,29 @@ export class ContractRoom extends DurableObject<unknown> {
    const {source,contracts}=await request.json() as {source:string;contracts:Contract[]};
    this.ctx.storage.transactionSync(()=>{sql.exec('DELETE FROM contracts WHERE source=?',source);for(const row of contracts)sql.exec('INSERT INTO contracts VALUES(?,?,?)',source,row.symbol,JSON.stringify({...row,updatedAt:Date.now()}));this.saveCatalog(source,contracts);});
    return Response.json({accepted:contracts.length});
+  }
+  if(['/stage','/commit-staged'].includes(url.pathname)){
+   const {source,id,lease,contracts,total}=await request.json() as {source:string;id:string;lease:string;contracts:Contract[];total:number};
+   const stored=[...sql.exec<{payload:string}>('SELECT payload FROM jobs WHERE source=?',source)][0];
+   const job=stored?JSON.parse(stored.payload):null;
+   if(!job||job.id!==id||job.status!=='running'||!lease||job.lease!==lease)return Response.json({error:'Job ownership changed'},{status:409});
+   if(url.pathname==='/stage'){
+    if(!Array.isArray(contracts)||contracts.length>500)return Response.json({error:'Invalid stage batch'},{status:400});
+    const rows=validateContracts(contracts,source),now=Date.now();
+    this.ctx.storage.transactionSync(()=>{for(const row of rows)sql.exec('INSERT OR REPLACE INTO contract_staging VALUES(?,?,?,?)',source,id,row.symbol,JSON.stringify({...row,updatedAt:now}));});
+    return Response.json({accepted:rows.length});
+   }
+   const count=[...sql.exec<{n:number}>('SELECT count(*) as n FROM contract_staging WHERE source=? AND id=?',source,id)][0].n;
+   if(!Number.isInteger(total)||total<0||count!==total)return Response.json({error:'Incomplete staged catalog'},{status:409});
+   const now=Date.now();Object.assign(job,{status:'completed',completed:total,total,updatedAt:now,finishedAt:now});
+   this.ctx.storage.transactionSync(()=>{
+    if(!job.symbols.length)sql.exec('DELETE FROM contracts WHERE source=?',source);
+    sql.exec('INSERT OR REPLACE INTO contracts SELECT source,symbol,payload FROM contract_staging WHERE source=? AND id=?',source,id);
+    this.rebuildCatalog(source);
+    sql.exec('DELETE FROM contract_staging WHERE source=?',source);
+    sql.exec('UPDATE jobs SET payload=? WHERE source=?',JSON.stringify(job),source);
+   });
+   return Response.json({accepted:count,job});
   }
   // Validate ownership and publish the snapshot in one event without yielding.
   if(url.pathname==='/commit'){
@@ -68,7 +100,7 @@ export class ContractRoom extends DurableObject<unknown> {
   }
   if(url.pathname==='/sync'){
    const {sources,symbols}=await request.json() as {sources:string[];symbols:string[]};const id=crypto.randomUUID();
-   for(const source of sources)sql.exec('INSERT OR REPLACE INTO jobs VALUES(?,?)',source,JSON.stringify({id,source,symbols,status:'queued',completed:0,total:null,attempts:0,requestedAt:Date.now(),updatedAt:Date.now()}));
+   for(const source of sources){sql.exec('DELETE FROM contract_staging WHERE source=?',source);sql.exec('INSERT OR REPLACE INTO jobs VALUES(?,?)',source,JSON.stringify({id,source,symbols,status:'queued',completed:0,total:null,attempts:0,requestedAt:Date.now(),updatedAt:Date.now()}));}
    return Response.json({id,queued:sources.length});
   }
   if(url.pathname==='/jobs'||url.pathname==='/status'){

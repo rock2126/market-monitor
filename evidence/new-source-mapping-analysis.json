@@ -1,0 +1,463 @@
+{
+  "vantage": {
+    "count": 1415,
+    "paths": [
+      "Stocks / US",
+      "Stocks / UK / 10",
+      "Stocks / EU / 10",
+      "Stocks / US.24H",
+      "247 Product / Stocks / US",
+      "Stocks / UK / 100",
+      "Crypto Currency / Crypto Major / Crypto Minor",
+      "Crypto Currency / Crypto Major",
+      "Stocks / EU / 1",
+      "ETF / ETF-C",
+      "Stocks / EU / 100",
+      "ETF / ETF-Crypto",
+      "Forex / Forex Major",
+      "Forex / Forex Minor / Forex Minor -Forex",
+      "Forex Major / Forex Major",
+      "Stocks / EU / 1000",
+      "247 Product / ETF",
+      "ETF / ETF-R",
+      "CFDs / Indices Minor",
+      "Oil",
+      "Commodities",
+      "247 Product / Stocks / CN",
+      "CFDs / Indices Major",
+      "bond CFDs",
+      "Forex / Forex Minor / Forex Minor -CFD",
+      "Forex / Forex Exotic",
+      "Synthetic Indices",
+      "247 Product / Stocks / KR",
+      "Nikkei",
+      "247 Product / Stocks / HK",
+      "Forex Major / Forex Minor",
+      "Forex Major / Forex Exotic2",
+      "Forex Major / Forex Exotic",
+      "Silver",
+      "Gold",
+      "247 Product / Gold"
+    ],
+    "common": [
+      {
+        "symbol": "BTCUSD",
+        "base": "BTC",
+        "quote": "USD",
+        "path": "Crypto Currency\\Crypto Major\\BTCUSD",
+        "mode": "SYMBOL_CALC_MODE_FOREX_NO_LEVERAGE",
+        "identity": "BTCUSD"
+      },
+      {
+        "symbol": "ETHUSD",
+        "base": "ETH",
+        "quote": "USD",
+        "path": "Crypto Currency\\Crypto Major\\ETHUSD",
+        "mode": "SYMBOL_CALC_MODE_FOREX_NO_LEVERAGE",
+        "identity": "ETHUSD"
+      },
+      {
+        "symbol": "EURUSD",
+        "base": "EUR",
+        "quote": "USD",
+        "path": "Forex Major\\Forex Major\\EURUSD",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "EURUSD"
+      },
+      {
+        "symbol": "USDJPY",
+        "base": "USD",
+        "quote": "JPY",
+        "path": "Forex Major\\Forex Major\\USDJPY",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "USDJPY"
+      },
+      {
+        "symbol": "XAUUSD",
+        "base": "XAU",
+        "quote": "USD",
+        "path": "Gold\\XAUUSD",
+        "mode": "SYMBOL_CALC_MODE_CFDLEVERAGE",
+        "identity": "XAUUSD"
+      },
+      {
+        "symbol": "XAUUSD.crp",
+        "base": "XAU",
+        "quote": "USD",
+        "path": "Forex Major\\Forex Major\\XAUUSD.crp",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "XAUUSD.CRP"
+      },
+      {
+        "symbol": "XAUUSD247",
+        "base": "USD",
+        "quote": "USD",
+        "path": "247 Product\\Gold\\XAUUSD247",
+        "mode": "SYMBOL_CALC_MODE_CFD",
+        "identity": "XAUUSD247"
+      }
+    ]
+  },
+  "xm": {
+    "count": 207,
+    "paths": [
+      "Cryptocurrencies / Standard",
+      "Thematic Indices / Standard",
+      "Turbo Stocks / US",
+      "Forex / Standard / Minors",
+      "Derivatives / Cash / Cash Indices",
+      "Turbo Stocks / EU / Germany",
+      "Turbo Stocks / EU / UK",
+      "Derivatives / Futures / Energies",
+      "Derivatives / Cash / Cash Energies",
+      "Forex / Standard / Majors",
+      "Forex / Standard / Exotics",
+      "Derivatives / Futures / Commodities",
+      "Derivatives / Futures / Indices",
+      "Derivatives / SpotMetals_",
+      "Derivatives / Futures / Precious Metals"
+    ],
+    "common": [
+      {
+        "symbol": "BTCUSD",
+        "base": "USD",
+        "quote": "USD",
+        "path": "Cryptocurrencies\\Standard\\BTCUSD",
+        "mode": "SYMBOL_CALC_MODE_CFDLEVERAGE",
+        "identity": "BTCUSD"
+      },
+      {
+        "symbol": "ETHUSD",
+        "base": "USD",
+        "quote": "USD",
+        "path": "Cryptocurrencies\\Standard\\ETHUSD",
+        "mode": "SYMBOL_CALC_MODE_CFDLEVERAGE",
+        "identity": "ETHUSD"
+      },
+      {
+        "symbol": "EURUSD",
+        "base": "EUR",
+        "quote": "USD",
+        "path": "Forex\\Standard\\Majors\\EURUSD",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "EURUSD"
+      },
+      {
+        "symbol": "USDJPY",
+        "base": "USD",
+        "quote": "JPY",
+        "path": "Forex\\Standard\\Majors\\USDJPY",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "USDJPY"
+      }
+    ]
+  },
+  "lex": {
+    "count": 10254,
+    "paths": [
+      "Preliminary / CFDS - Stocks HK",
+      "Preliminary / Crypto - USDT",
+      "Preliminary / Spot - Gold",
+      "Preliminary / CFDS - Stocks PL",
+      "Preliminary / CFDs - Stocks JP",
+      "Preliminary / CFDs - Stocks GR",
+      "Preliminary / Crypto",
+      "Preliminary / Crypto STD LS",
+      "Preliminary / CFDs - Stocks AU",
+      "Preliminary / CFDs - Stocks UK",
+      "Preliminary / CFDs - Stocks FR",
+      "Preliminary / CFDs - Stocks CN / SH",
+      "Preliminary / CFDs - Stocks US",
+      "Preliminary / CFDS - Stocks TR",
+      "Preliminary / CFDs - Stocks AU / ETFs",
+      "Preliminary / CFDs - Stocks SP",
+      "Preliminary / CFDs - Stocks US / ETFs",
+      "Preliminary / CFDs - Stocks SE",
+      "Preliminary / CFDs - Stocks NL",
+      "Preliminary / CFDS - Stocks CA",
+      "Preliminary / CFDs - Stocks TH",
+      "Stock",
+      "Preliminary / CFDS - Stocks BR",
+      "Preliminary / CFDs - Stocks ZA",
+      "Preliminary / CFDs - Stocks AUT",
+      "Preliminary / CFDS - Stocks BE",
+      "Preliminary / CFDs - Stocks IT",
+      "Preliminary / Crypto Pairs STD",
+      "Preliminary / Crypto Pairs STD LS",
+      "Crypto",
+      "Preliminary / CFDs - Stocks CH",
+      "Preliminary / CFDs - Stocks GE",
+      "Preliminary / Fx Majors",
+      "Preliminary / CFDS - Stocks SI",
+      "Preliminary / Spot Indices",
+      "Preliminary / CFDS - Stocks RU",
+      "Preliminary / CFDs - Stocks CL",
+      "Preliminary / CFDs - Stocks IE",
+      "Preliminary / CFDs - Stocks NO",
+      "Preliminary / CFDs - Stocks FI",
+      "Preliminary / CFDs - Stocks DK",
+      "Preliminary / CFDs - Stocks PT",
+      "Preliminary / Crypto STD",
+      "Preliminary / CFDs - Stocks US / ETF - Crypto",
+      "Preliminary / CFDs Currencies",
+      "Forex / Forex Minor",
+      "Preliminary / Spot-Low-Spread / Minor",
+      "Preliminary / Fx Cross Rates LS",
+      "Standard / Forex / Minors",
+      "Preliminary / Fx Cross Rates"
+    ],
+    "common": [
+      {
+        "symbol": "BTCUSD",
+        "base": "BTC",
+        "quote": "USD",
+        "path": "Crypto\\BTCUSD",
+        "mode": "SYMBOL_CALC_MODE_CFD",
+        "identity": "BTCUSD"
+      },
+      {
+        "symbol": "BTCUSD.i",
+        "base": "XBT",
+        "quote": "USD",
+        "path": "Preliminary\\Crypto STD LS\\BTCUSD.i",
+        "mode": "SYMBOL_CALC_MODE_CFD"
+      },
+      {
+        "symbol": "BTCUSD.s",
+        "base": "BTC",
+        "quote": "USD",
+        "path": "Standard\\Cryptos\\BTCUSD.s",
+        "mode": "SYMBOL_CALC_MODE_CFD"
+      },
+      {
+        "symbol": "BTCUSDT",
+        "base": "USDT",
+        "quote": "USDT",
+        "path": "Preliminary\\Crypto - USDT\\BTCUSDT",
+        "mode": "SYMBOL_CALC_MODE_CFD"
+      },
+      {
+        "symbol": "ETHUSD",
+        "base": "ETH",
+        "quote": "USD",
+        "path": "Crypto\\ETHUSD",
+        "mode": "SYMBOL_CALC_MODE_CFD",
+        "identity": "ETHUSD"
+      },
+      {
+        "symbol": "ETHUSD.i",
+        "base": "XEH",
+        "quote": "USD",
+        "path": "Preliminary\\Crypto STD LS\\ETHUSD.i",
+        "mode": "SYMBOL_CALC_MODE_CFD"
+      },
+      {
+        "symbol": "ETHUSD.s",
+        "base": "ETH",
+        "quote": "USD",
+        "path": "Standard\\Cryptos\\ETHUSD.s",
+        "mode": "SYMBOL_CALC_MODE_CFD"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "base": "USDT",
+        "quote": "USDT",
+        "path": "Preliminary\\Crypto - USDT\\ETHUSDT",
+        "mode": "SYMBOL_CALC_MODE_CFD"
+      },
+      {
+        "symbol": "EURUSD",
+        "base": "EUR",
+        "quote": "USD",
+        "path": "Forex\\Forex Major\\EURUSD",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "EURUSD"
+      },
+      {
+        "symbol": "EURUSD.a",
+        "base": "EUR",
+        "quote": "USD",
+        "path": "Preliminary\\Spot-Low-Spread\\Major\\EURUSD.a",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "EURUSD.A"
+      },
+      {
+        "symbol": "EURUSD.i",
+        "base": "EUR",
+        "quote": "USD",
+        "path": "Preliminary\\Fx Majors LS\\EURUSD.i",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "EURUSD.I"
+      },
+      {
+        "symbol": "EURUSD.s",
+        "base": "EUR",
+        "quote": "USD",
+        "path": "Standard\\Forex\\Major\\EURUSD.s",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "EURUSD.S"
+      },
+      {
+        "symbol": "USDJPY",
+        "base": "USD",
+        "quote": "JPY",
+        "path": "Forex\\Forex Major\\USDJPY",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "USDJPY"
+      },
+      {
+        "symbol": "USDJPY.a",
+        "base": "USD",
+        "quote": "JPY",
+        "path": "Preliminary\\Spot-Low-Spread\\Major\\USDJPY.a",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "USDJPY.A"
+      },
+      {
+        "symbol": "USDJPY.i",
+        "base": "USD",
+        "quote": "JPY",
+        "path": "Preliminary\\Fx Majors LS\\USDJPY.i",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "USDJPY.I"
+      },
+      {
+        "symbol": "USDJPY.s",
+        "base": "USD",
+        "quote": "JPY",
+        "path": "Standard\\Forex\\Major\\USDJPY.s",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "USDJPY.S"
+      },
+      {
+        "symbol": "XAUUSD",
+        "base": "XAU",
+        "quote": "USD",
+        "path": "Commodity\\Metals\\XAUUSD",
+        "mode": "SYMBOL_CALC_MODE_CFDLEVERAGE",
+        "identity": "XAUUSD"
+      },
+      {
+        "symbol": "XAUUSD.a",
+        "base": "XAU",
+        "quote": "USD",
+        "path": "Preliminary\\Spot-Low-Spread\\Gold\\XAUUSD.a",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "XAUUSD.A"
+      },
+      {
+        "symbol": "XAUUSD.c",
+        "base": "XAU",
+        "quote": "USD",
+        "path": "Preliminary\\Spot Metals LS\\XAUUSD.c",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "XAUUSD.C"
+      },
+      {
+        "symbol": "XAUUSD.i",
+        "base": "XAU",
+        "quote": "USD",
+        "path": "Preliminary\\Spot Metals LS\\XAUUSD.i",
+        "mode": "SYMBOL_CALC_MODE_CFDLEVERAGE",
+        "identity": "XAUUSD.I"
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "base": "XAU",
+        "quote": "USD",
+        "path": "Standard\\Metals\\XAUUSD.s",
+        "mode": "SYMBOL_CALC_MODE_CFDLEVERAGE",
+        "identity": "XAUUSD.S"
+      },
+      {
+        "symbol": "XAUUSD24_7.s",
+        "base": "XAU",
+        "quote": "USD",
+        "path": "Standard\\Metals\\XAUUSD24_7.s",
+        "mode": "SYMBOL_CALC_MODE_CFDLEVERAGE",
+        "identity": "XAUUSD24_7.S"
+      },
+      {
+        "symbol": "XAUUSDAM",
+        "base": "XAU",
+        "quote": "USD",
+        "path": "Preliminary\\Spot Metals\\XAUUSDAM",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "XAUUSDAM"
+      },
+      {
+        "symbol": "XAUUSDPM",
+        "base": "XAU",
+        "quote": "USD",
+        "path": "Preliminary\\Spot Metals\\XAUUSDPM",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "XAUUSDPM"
+      },
+      {
+        "symbol": "XAUUSDT",
+        "base": "USD",
+        "quote": "USD",
+        "path": "Preliminary\\Crypto - USDT\\USDT Metals\\XAUUSDT",
+        "mode": "SYMBOL_CALC_MODE_CFDLEVERAGE"
+      }
+    ]
+  },
+  "easymarkets": {
+    "count": 145,
+    "paths": [
+      "Cryptos",
+      "Shares / EU",
+      "Shares / US",
+      "Cash Indices",
+      "Forex III",
+      "Forex II",
+      "Energy Products",
+      "Forex",
+      "Commodities",
+      "Metals",
+      "Indices"
+    ],
+    "common": [
+      {
+        "symbol": "BTCUSD",
+        "base": "USD",
+        "quote": "USD",
+        "path": "Cryptos\\BTCUSD",
+        "mode": "SYMBOL_CALC_MODE_CFDLEVERAGE",
+        "identity": "BTCUSD"
+      },
+      {
+        "symbol": "ETHUSD",
+        "base": "USD",
+        "quote": "USD",
+        "path": "Cryptos\\ETHUSD",
+        "mode": "SYMBOL_CALC_MODE_CFDLEVERAGE",
+        "identity": "ETHUSD"
+      },
+      {
+        "symbol": "EURUSD",
+        "base": "EUR",
+        "quote": "USD",
+        "path": "Forex\\EURUSD",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "EURUSD"
+      },
+      {
+        "symbol": "USDJPY",
+        "base": "USD",
+        "quote": "JPY",
+        "path": "Forex\\USDJPY",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "USDJPY"
+      },
+      {
+        "symbol": "XAUUSD",
+        "base": "XAU",
+        "quote": "USD",
+        "path": "Metals\\XAUUSD",
+        "mode": "SYMBOL_CALC_MODE_FOREX",
+        "identity": "XAUUSD"
+      }
+    ]
+  }
+}

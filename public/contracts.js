@@ -1,3 +1,4 @@
+import {initProviderStatuses} from './provider-status.js';
 import {formatAttribute,specificationTables} from './contract-spec.js';
 const $=id=>document.getElementById(id),esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fields=[['source','来源'],['symbol','品种代码'],['name','名称'],['category','类别'],['contractSize','合约大小'],['currencyBase','基础货币'],['currencyProfit','盈利货币'],['currencyMargin','保证金货币'],['digits','报价小数位'],['volumeRange','单笔手数'],['volumeStep','手数差值'],['stopsLevel','挂单距离'],['swapLong','隔夜利息多'],['swapShort','隔夜利息空'],['calculationMode','计算模式'],['swapCalculationType','库存费类型'],['swapRates','按星期库存费率（倍率）'],['quoteSessions','报价时段'],['tradeSessions','交易时段'],['swapRollover3Days','三倍库存费日'],['initialMargin','初始保证金（固定金额／手）'],['maintenanceMargin','维持保证金（固定金额／手）']];
@@ -30,4 +31,4 @@ async function loadJobs(){
 }
 setInterval(loadJobs,3000);
 $('sync-all').onclick=()=>sync(true);$('sync-filter').onclick=()=>sync(false);
-try{const config=await json('/api/config');sources=config.sources;$('source').innerHTML+=sources.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');await load();setInterval(load,15000);}catch(e){error(e);}
+try{const config=await json('/api/config');sources=config.sources;initProviderStatuses(sources);$('source').innerHTML+=sources.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');await load();setInterval(load,15000);}catch(e){error(e);}

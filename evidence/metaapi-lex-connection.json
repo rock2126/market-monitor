@@ -1,0 +1,65 @@
+{
+  "source": "lex",
+  "checkedAt": "2026-10-29T04:12:38.005Z",
+  "server": "LexMarkets-Trade",
+  "recovery": "existing-instance-redeploy",
+  "quoteSamples": [
+    {
+      "symbol": "EURUSD",
+      "bid": 1.11476,
+      "ask": 1.11489,
+      "time": "2026-10-29T04:11:57.440Z",
+      "brokerTime": "2026-10-29 06:11:57.440"
+    },
+    {
+      "symbol": "XAUUSD",
+      "bid": 4037.39,
+      "ask": 4037.55,
+      "time": "2026-10-29T04:11:57.495Z",
+      "brokerTime": "2026-10-29 06:11:57.495"
+    },
+    {
+      "symbol": "USDJPY",
+      "bid": 157.66,
+      "ask": 157.7,
+      "time": "2026-10-29T04:11:58.000Z",
+      "brokerTime": "2026-10-29 06:11:58.000"
+    }
+  ],
+  "state": "DEPLOYED",
+  "connectionStatus": "CONNECTED",
+  "resourceSlots": 1,
+  "identityMatched": true,
+  "investorMode": false,
+  "tradeAllowed": true,
+  "broker": "Lex Markets Ltd.",
+  "symbolCount": 10254,
+  "connectedBeforeRedeploy": true,
+  "followupQuotes": [
+    {
+      "symbol": "EURUSD",
+      "bid": 1.11478,
+      "ask": 1.11488,
+      "time": "2026-10-29T04:12:35.843Z",
+      "advanced": true,
+      "ageMs": 2162
+    },
+    {
+      "symbol": "XAUUSD",
+      "bid": 4037.341,
+      "ask": 4037.5,
+      "time": "2026-10-29T04:12:35.305Z",
+      "advanced": true,
+      "ageMs": 510
+    },
+    {
+      "symbol": "USDJPY",
+      "bid": 157.656,
+      "ask": 157.696,
+      "time": "2026-10-29T04:12:35.294Z",
+      "advanced": true,
+      "ageMs": 544
+    }
+  ],
+  "verified": true
+}

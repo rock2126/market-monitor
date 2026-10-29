@@ -3,7 +3,6 @@ import {MetaApiRoom,MetaApiControlRoom,MetaApiCatalogRoom} from './providers/met
 import {MetaApiSymbolRoom} from './providers/metaapi-symbol-room';
 import {MetaApiStreamRoom,MetaApiLiveRoom} from './providers/metaapi-stream-room';
 import {instrumentUniverse,watchInstrument,watchComparison} from './instruments';
-import {enrichContract} from './contract-attributes';
 import type {Env} from './env';
 export {MetaApiRoom,MetaApiControlRoom,MetaApiCatalogRoom,MetaApiSymbolRoom,MetaApiStreamRoom,MetaApiLiveRoom};
 import { ContractRoom, validateContracts } from './contracts';
@@ -87,6 +86,11 @@ export default {
       if(!METAAPI_SOURCES.includes(source as typeof METAAPI_SOURCES[number])||!sources.some(s=>s.id===source))return Response.json({error:'Unknown provider'},{status:404,headers});
       if(action==='status'&&request.method==='GET')return env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/status',source));
       if(!env.INGEST_TOKEN||request.headers.get('Authorization')!==`Bearer ${env.INGEST_TOKEN}`)return Response.json({error:'Unauthorized'},{status:401,headers});
+      if(action==='import'&&request.method==='POST'){
+        const body=await request.text();if(body.length>2_000_000)return new Response('Payload too large',{status:413});
+        try{return await env.METAAPI_CATALOG.get(env.METAAPI_CATALOG.idFromName(source)).fetch(providerUrl('/import',source),{method:'POST',body});}
+        catch{return Response.json({error:'合约目录导入失败，请重试'},{status:502,headers});}
+      }
       if(!['start','stop'].includes(action??'')||request.method!=='POST')return Response.json({error:'Not found'},{status:404,headers});
       try{return await env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/'+action,source),{method:'POST'});}
       catch(error){return Response.json({error:error instanceof Error?error.message:'Provider action failed'},{status:502,headers});}
@@ -95,10 +99,27 @@ export default {
       const store = env.CONTRACTS.get(env.CONTRACTS.idFromName('all'));
       if (url.pathname === '/api/contracts' && request.method === 'GET') {
         const query=new URL('https://contracts/'+url.search);query.searchParams.set('allowed',JSON.stringify(sources.map(s=>s.id)));
+        const limit=Math.min(20000,Math.max(1,Number(query.searchParams.get('limit'))||100));
+        if(limit>500){
+          const offset=Math.max(0,Number(query.searchParams.get('offset'))||0);let sent=0,started=false,finished=false;
+          const encoder=new TextEncoder();
+          const stream=new ReadableStream({async pull(controller){
+            if(finished){controller.close();return;}
+            try{
+              query.searchParams.set('limit',String(Math.min(500,limit-sent)));query.searchParams.set('offset',String(offset+sent));
+              const response=await store.fetch(new Request(query));if(!response.ok)throw Error('Catalog read failed');
+              const data=await response.json() as {total:number;rows:unknown[]};
+              const prefix=started?(data.rows.length?',':''):`{"total":${data.total},"rows":[`;
+              sent+=data.rows.length;finished=!data.rows.length||sent>=limit||offset+sent>=data.total;started=true;
+              controller.enqueue(encoder.encode(prefix+data.rows.map(row=>JSON.stringify(row)).join(',')+(finished?']}':'')));
+              if(finished)controller.close();
+            }catch(error){controller.error(error);}
+          }});
+          return new Response(stream,{headers:{...headers,'Content-Type':'application/json','X-Contract-Attributes':'1'}});
+        }
         const response=await store.fetch(new Request(query));
         if(!response.ok)return response;
-        const data=await response.json() as {total:number;rows:Record<string,unknown>[]};
-        return Response.json({...data,rows:data.rows.map(enrichContract)},{headers:{...headers,'X-Contract-Attributes':'1'}});
+        return new Response(response.body,{headers:{...headers,'Content-Type':'application/json','X-Contract-Attributes':'1'}});
       }
       if (!env.INGEST_TOKEN || request.headers.get('Authorization') !== `Bearer ${env.INGEST_TOKEN}`) return Response.json({error:'需要采集管理令牌'}, {status:401});
       try {

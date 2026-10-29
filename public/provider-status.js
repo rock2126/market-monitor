@@ -1,4 +1,12 @@
-const panels=[...document.querySelectorAll('[data-metaapi-source]')];
+export function initProviderStatuses(sources){
+ const container=document.getElementById('provider-statuses');
+ const panels=sources.filter(s=>s.metaApi).map(source=>{
+  const panel=document.createElement('section');panel.className='provider-status';panel.dataset.metaapiSource=source.id;panel.setAttribute('role','status');
+  const title=document.createElement('b');title.textContent=source.name;
+  const label=document.createElement('span');label.dataset.providerLabel='';label.textContent='读取连接状态…';
+  const detail=document.createElement('span');detail.dataset.providerDetail='';
+  panel.append(title,label,detail);container.append(panel);return panel;
+ });
 const labels={unconfigured:'等待配置','awaiting-profile':'等待服务器配置','awaiting-deployment':'等待托管部署',connecting:'连接中',connected:'账户已连接',partial:'部分可用',error:'连接异常',stopped:'已停止'};
 async function refresh(panel){
  try{
@@ -24,3 +32,5 @@ async function refresh(panel){
  }
 }
 await Promise.allSettled(panels.map(refresh));setInterval(()=>Promise.allSettled(panels.map(refresh)),5000);
+
+}
