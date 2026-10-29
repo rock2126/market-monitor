@@ -1,0 +1,8 @@
+{
+  "verifiedAt": "2026-10-29T03:53:22.957Z",
+  "source": "lex",
+  "requestedServer": "mt5-lexmarkets",
+  "knownBroker": "Lex Markets Ltd.",
+  "knownMt5Server": "LexMarkets-Trade",
+  "evidence": "MetaApi known-mt-servers/5/search"
+}

@@ -16,6 +16,9 @@ test('undeployed hosted terminals have an actionable state and deployment failur
  assert.equal(deploymentFailure(403,'{"message":"private upstream details"}').code,'METAAPI_REQUEST_FAILED');
  assert.equal(deploymentFailure(400,JSON.stringify({message:'private account reference',details:'E_SERVER_TIMEZONE'})).code,'METAAPI_SERVER_PROFILE_REQUIRED');
  assert.ok(!deploymentFailure(500,'private account info').message.includes('private'));
+ for(const [detail,code] of [['E_AUTH','METAAPI_BROKER_AUTH_FAILED'],['E_SRV_NOT_FOUND','METAAPI_SERVER_NOT_FOUND'],['E_RESOURCE_SLOTS','METAAPI_RESOURCE_SLOTS_REQUIRED']]){
+  for(const details of [detail,{code:detail}]){const failure=deploymentFailure(400,JSON.stringify({message:'private login/password',details}));assert.equal(failure.code,code);assert.ok(!failure.message.includes('private login/password'));}
+ }
 });
 test('MetaApi specifications preserve lots, swaps and raw fields; point follows digits, not tickSize',()=>{
  const contract=normalizeMetaApiContract(spec);

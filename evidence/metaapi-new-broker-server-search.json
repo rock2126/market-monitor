@@ -1,0 +1,165 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "query": "lex",
+      "http": 200,
+      "result": {
+        "Lex Markets Ltd.": [
+          "LexMarkets-Trade"
+        ],
+        "GLEX Limited": [
+          "GLEX-Server"
+        ],
+        "Plexy Trade Ltd.": [
+          "PlexyTrade-Server01"
+        ],
+        "Amillex Global Ltd": [
+          "AmillexGlobal-Major"
+        ],
+        "Forexer Limited": [
+          "FOREXer-Server"
+        ],
+        "Stablex Kripto Varlık Alım Satım Platformu A.Ş.": [
+          "StablexKriptoVarlik-Server"
+        ],
+        "Ravex Global Ltd": [
+          "RavexGlobal-UAE"
+        ],
+        "Fyexa Capital Ltd": [
+          "FyexaCapital-Trade"
+        ],
+        "Lirunex Limited": [
+          "LirunexLimited-Demo",
+          "LirunexLimited-Live2",
+          "LirunexLimited-Live-MT5",
+          "LirunexLimited-Live-MT5-2"
+        ],
+        "Nexus Fintrade Limited": [
+          "NexusFintrade-MT5-Live01-SG"
+        ]
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "query": "LexMarkets",
+      "http": 200,
+      "result": {
+        "Lex Markets Ltd.": [
+          "LexMarkets-Trade"
+        ],
+        "Aurelix Markets Ltd.": [
+          "AurelixMarkets-Live"
+        ],
+        "Treno Markets Limited": [
+          "TrenoMarketsLimited-Main"
+        ],
+        "YL Market Limited": [
+          "YLMarket-Server"
+        ],
+        "Assexmarkets Global Limited": [
+          "AssexmarketsGlobal-Trade"
+        ],
+        "Coral Markets Limited": [
+          "CoralMarkets-Server"
+        ],
+        "BLX Markets Limited": [
+          "BLXMarkets-Live7",
+          "BLXMarkets-Server"
+        ],
+        "Hantec Markets Limited": [
+          "HantecMarketsUK-MT5"
+        ],
+        "Hantec Markets Ltd": [
+          "HantecMarketsMU-MT5"
+        ],
+        "MEX Markets Financial Services L.L.C": [
+          "MEXMarkets-Real-3"
+        ]
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "query": "mt5-lexmarkets",
+      "http": 200,
+      "result": {
+        "Hantec Markets Limited": [
+          "HantecMarketsUK-MT5"
+        ],
+        "Hantec Markets Holdings Limited": [
+          "HantecMarkets-MT5"
+        ],
+        "Hantec Markets Ltd": [
+          "HantecMarketsMU-MT5"
+        ],
+        "Tenex Markets Ltd.": [
+          "TenexMarkets-Server"
+        ],
+        "Trovex Markets Limited": [
+          "TrovexMarkets-Live"
+        ],
+        "MEX Markets Financial Services L.L.C": [
+          "MEXMarkets-Real-3"
+        ],
+        "Austex Markets (Pty) Ltd": [
+          "AustexMarkets-Trade"
+        ],
+        "CMC Markets Plc": [
+          "CMCMarkets-MT5-DEMO",
+          "CMCMarkets-MT5-LIVE"
+        ],
+        "Assexmarkets Global Limited": [
+          "AssexmarketsGlobal-Trade"
+        ],
+        "Stryke Markets Ltd.": [
+          "StrykeMarkets-Live"
+        ]
+      }
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "query": "Top1Group",
+      "http": 200,
+      "result": {
+        "Top 1 Group Limited": [
+          "Top1Group-Live",
+          "Top1Group-Demo"
+        ],
+        "Opo group LLC": [
+          "Opogroup-Server1"
+        ],
+        "Pronto Group Ltd.": [
+          "ProntoGroup-Trade"
+        ],
+        "OTG Group Ltd.": [
+          "OTGGroup-MT5"
+        ],
+        "Otet Group Ltd.": [
+          "OtetGroup-MT5"
+        ],
+        "Stepup Group Corp.": [
+          "StepupGroupCorp-Live",
+          "StepupGroupCorp-Demo"
+        ],
+        "Xenon Group Inc.": [
+          "XenonGroup-Trade"
+        ],
+        "Innomp Group Limited": [
+          "InnompGroup-Live"
+        ],
+        "Wingo Group Ltd": [
+          "WingoGroupLtd-Server"
+        ],
+        "Phyntex Group Limited": [
+          "PhyntexGroupLimited-Live"
+        ]
+      }
+    }
+  }
+]

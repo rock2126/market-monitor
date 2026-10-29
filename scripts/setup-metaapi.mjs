@@ -9,8 +9,11 @@ await mkdir(privateDir,{recursive:true,mode:0o700});
 await chmod(privateDir,0o700);
 async function optionalJson(name){try{return JSON.parse(await readFile(path.join(privateDir,name),'utf8'));}catch(error){if(error.code==='ENOENT')return {};throw error;}}
 const source=process.argv.includes('--source')?process.argv[process.argv.indexOf('--source')+1]:'exness';
-if(!['exness','honorpro'].includes(source))throw Error('Unsupported MT5 source');
-const label=source==='exness'?'Exness':'HonorPro';
+const labels={exness:'Exness',honorpro:'HonorPro',vantage:'Vantage',xm:'XM',top1:'TOP1',lex:'LEX'};
+if(!Object.hasOwn(labels,source))throw Error('Unsupported MT5 source');
+const provisionOnly=process.argv.includes('--provision-only');
+if(!['exness','honorpro'].includes(source)&&!provisionOnly)throw Error('Use --provision-only to add a new broker without changing the deployed monitor configuration');
+const label=labels[source];
 const suffix=source==='exness'?'':'-'+source;
 const meta=await optionalJson('metaapi.json'),credentials=await optionalJson(source+'.json');
 const token=process.env.METAAPI_TOKEN??meta.token;
@@ -62,7 +65,7 @@ if(!account){
  if(process.argv.includes('--retry-detection')&&transaction.status!=='pending'||!transaction.id||transaction.profileId!==(provisioningProfileId??null)){transaction={id:randomUUID().replaceAll('-',''),profileId:provisioningProfileId??null};await writeFile(path.join(privateDir,'metaapi-provisioning'+suffix+'.json'),JSON.stringify(transaction),{mode:0o600});}
  let created;try{created=await api('/users/current/accounts',{name:'Market Monitor - '+label,login:String(credentials.login),password:credentials.password,server:credentials.server,
   platform:'mt5',...(provisioningProfileId?{provisioningProfileId}:{}),type:'cloud-g2',magic:20261028,reliability:'high',resourceSlots:1,quoteStreamingIntervalInSeconds:2.5,
-  riskManagementApiEnabled:false,metastatsApiEnabled:false,keywords:[label==='HonorPro'?'Honor Pro Ltd.':'Exness Technologies Ltd'],tags:['market-monitor',source]},transaction.id);transaction.status='complete';}catch(error){transaction.status=error.code==='METAAPI_PENDING'||['TimeoutError','AbortError','TypeError'].includes(error.name)?'pending':'failed';throw error;}finally{await writeFile(path.join(privateDir,'metaapi-provisioning'+suffix+'.json'),JSON.stringify(transaction),{mode:0o600});}
+  riskManagementApiEnabled:false,metastatsApiEnabled:false,...(credentials.brokerKeywords?{keywords:credentials.brokerKeywords}:source==='honorpro'?{keywords:['Honor Pro Ltd.']}:source==='exness'?{keywords:['Exness Technologies Ltd']}:{}),tags:['market-monitor',source]},transaction.id);transaction.status='complete';}catch(error){transaction.status=error.code==='METAAPI_PENDING'||['TimeoutError','AbortError','TypeError'].includes(error.name)?'pending':'failed';throw error;}finally{await writeFile(path.join(privateDir,'metaapi-provisioning'+suffix+'.json'),JSON.stringify(transaction),{mode:0o600});}
  if(!created?.id)throw Error('MetaApi did not return an account ID');
  account=await api(`/users/current/accounts/${encodeURIComponent(created.id)}`);
 }
@@ -71,6 +74,7 @@ const settings=await api('/users/current/servers/mt-client-api');
 if(!account.region||!settings.domain||!/^(?:[a-z0-9-]+\.)*agiliumtrade\.ai$/.test(settings.domain))throw Error('Unexpected MetaApi region or API domain');
 const result={accountId:account._id,region:account.region,apiDomain:settings.domain,login:String(credentials.login),server:credentials.server};
 await writeFile(path.join(privateDir,'metaapi-account'+suffix+'.json'),JSON.stringify(result,null,2)+'\n',{mode:0o600});
+if(!provisionOnly){
 const values=await optionalJson('metaapi-secrets.json');
 const registry=JSON.parse(values.METAAPI_ACCOUNTS_JSON??'{}');
 const legacy=await optionalJson('metaapi-account.json');
@@ -83,14 +87,15 @@ await chmod(path.join(privateDir,'metaapi-secrets.json'),0o600);
 const varsPath=path.join(root,'.dev.vars');let existing='';try{existing=await readFile(varsPath,'utf8');}catch(error){if(error.code!=='ENOENT')throw error;}
 const filtered=existing.split('\n').filter(line=>!Object.keys(values).some(key=>new RegExp(`^\\s*${key}\\s*=`).test(line))).join('\n').trimEnd();
 await writeFile(varsPath+'.tmp',filtered+'\n'+Object.entries(values).map(([key,value])=>`${key}=${JSON.stringify(value)}`).join('\n')+'\n',{mode:0o600});await rename(varsPath+'.tmp',varsPath);await chmod(varsPath,0o600);
-console.log('MetaApi '+label+' account matched. Private Worker settings saved.');
+}
+console.log('MetaApi '+label+' account matched. '+(provisionOnly?'Private account settings saved.':'Private Worker settings saved.'));
 try{
  if(!['DEPLOYED','DEPLOYING'].includes(account.state))await api(`/users/current/accounts/${encodeURIComponent(account._id)}/deploy`,{});
  const deadline=Date.now()+45000;
  while(true){
   account=await api(`/users/current/accounts/${encodeURIComponent(account._id)}`);
   if(account.state==='DEPLOYED'){
-   console.log(account.connectionStatus==='CONNECTED'?'MetaApi terminal deployed and connected. Worker will validate terminal identity and read market data.':'MetaApi terminal deployed; waiting for broker connection.');
+   console.log(account.connectionStatus==='CONNECTED'?'MetaApi terminal deployed and connected.':'MetaApi terminal deployed; waiting for broker connection.');
    break;
   }
   if(account.state!=='DEPLOYING')throw Error('MetaApi 托管终端未部署成功，请检查 MetaApi 控制台的余额和部署状态。');

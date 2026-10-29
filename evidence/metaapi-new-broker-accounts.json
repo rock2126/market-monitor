@@ -1,0 +1,44 @@
+{
+  "verifiedAt": "2026-10-29T03:57:00.840Z",
+  "operation": "Add requested MetaApi MT5 accounts",
+  "accounts": [
+    {
+      "source": "vantage",
+      "server": "VantageMarkets-Live 15",
+      "matchingAccounts": 1,
+      "created": true,
+      "state": "UNDEPLOYED",
+      "connectionStatus": "DISCONNECTED",
+      "version": 5,
+      "accountIdentityMatched": true,
+      "resourceSlots": 1,
+      "quoteStreamingIntervalInSeconds": 2.5
+    },
+    {
+      "source": "xm",
+      "server": "XMGlobal-MT5 2",
+      "matchingAccounts": 1,
+      "created": true,
+      "state": "UNDEPLOYED",
+      "connectionStatus": "DISCONNECTED",
+      "version": 5,
+      "accountIdentityMatched": true,
+      "resourceSlots": 1,
+      "quoteStreamingIntervalInSeconds": 2.5
+    },
+    {
+      "source": "top1",
+      "server": "Top1Group-Live",
+      "matchingAccounts": 0,
+      "created": false,
+      "blocker": "E_AUTH"
+    },
+    {
+      "source": "lex",
+      "server": "LexMarkets-Trade",
+      "matchingAccounts": 0,
+      "created": false,
+      "blocker": "METAAPI_BALANCE_REQUIRED"
+    }
+  ]
+}

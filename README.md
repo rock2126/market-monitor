@@ -134,3 +134,16 @@ npx wrangler deploy --dry-run
 ```
 
 集成测试会写入 tick / 合约 / 同步任务，只能针对独立本地测试实例，不要指向生产。
+
+### 仅添加 MetaApi 交易账户
+
+将已授权的登录配置放入 `.private/<来源>.json`（login / server / password），执行：
+
+```bash
+node scripts/setup-metaapi.mjs --source vantage --provision-only
+node scripts/setup-metaapi.mjs --source xm --provision-only
+node scripts/setup-metaapi.mjs --source top1 --provision-only
+node scripts/setup-metaapi.mjs --source lex --provision-only
+```
+
+此模式复用相同登录及服务器的现有 MT5 账户，保存独立私密连接文件，不改监控站点的账户注册表。新账户沿用 cloud-g2 / high reliability / 1 槽 / 2.5 秒默认配置；不自动升级实时行情资源。服务器认证、服务器不存在、资源不足分别报告固定错误，不打印上游私密响应。异步检测返回 pending 时，保留原事务 ID，用相同命令继续。

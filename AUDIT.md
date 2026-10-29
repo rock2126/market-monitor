@@ -123,7 +123,7 @@ Pyth 的 BTC/USD 示例是独立 BTCUSD，不映射到 BTCUSDT。priceFeedId 示
 - 属性补充计算模式、swap 类型、每日倍数、quote / trade sessions、三倍费日期、执行 / filling 类型、固定初始 / 维持保证金与 pipSize。418 个真实合约新增 11 项字段核对无差异，Exness 89 个 / HonorPro 4 个缺三倍费日期，保留空值。旧存储从 raw 读取补齐，列表、详情表与 CSV 支持新字段。
 - MetaApi 规格模型不提供每个买卖方向的保证金比例；详情明确显示“未提供”，固定 margin=0 不解释为零保证金。没有伪造截图中的比例或金额。
 - TypeScript、25 个 Node 测试与 workerd / SQLite 集成通过。集成验证真实 WebSocket 事件驱动链路、无 REST 取价、续订不重建认证连接、重复报价不重复写入、错误账户消息拒绝、独立停止。
-- Chrome 看到两来源“源端 WebSocket 推送 / 上游账户间隔 2.5 秒”；属性的 API 核验完成，最终详情截图因用户同时操作浏览器尚未取得，不冒充完成该项视觉验收。
+- Chrome 看到两来源“源端 WebSocket 推送 / 上游账户间隔 2.5 秒”；属性 API 核验完成；后续已在 Chrome 筛选 USDCAD.s、打开详情，核对计算模式、swap 倍率、每日报价 / 交易时段和保证金“未提供”说明，见最终视觉补充。
 
 ## 每 tick 推送最终验证（2026-10-29 11:41 CST）
 
@@ -132,3 +132,13 @@ Pyth 的 BTC/USD 示例是独立 BTCUSD，不映射到 BTCUSDT。priceFeedId 示
 - 源端帧处理不再等待行情存储逐条完成；每个品种独立顺序写入，写入期间新到的 ticks 合并为下一批立即发布，没有固定批量计时器。保留原始接收时间、批内顺序、去重与历史上限。页面用 requestAnimationFrame 合并绘制，tick 行只增量创建和移除，避免每条消息重建上千行。
 - 11:41 最终证据 evidence/metaapi-live-streaming.json：verified=true、perTickVerified=true、connectionsStable=true，两个连接均保持 reconnects=1，建立后两分多钟未重连。30 秒黄金 Exness 46 / HonorPro 48 条；USDJPY Exness 15 / HonorPro 43 条。均为新消息，价格和源时间对账一致，未把旧 snapshot 当新推送。短时验收不能代表永久零丢包归档。
 - 25 个 Node 测试、TypeScript、实际 workerd / SQLite 集成通过；集成额外验证同步握手、备用连接失败后切换主连接、批内 quote / tick 顺序、续约不重连和重复报价不重复写入。
+
+## 浏览器属性验收补充（2026-10-29 11:44 CST）
+
+Chrome 实际筛选 HonorPro USDCAD.s 并打开详情：外汇 / 点模式、周三 3 倍、周末 0、工作日 01:05:00.000–23:54:59.999、执行 / 填充模式均显示正确，买卖方向保证金比例明确“未提供”。截图 evidence/contract-specification-details.png 和 evidence/contract-specification-sessions-margin.png 已保存并视觉检查。两来源状态显示源端 WebSocket / 每 tick 推送。
+
+## 添加四家 MetaApi 账户（2026-10-29）
+
+用户明确授权将 Vantage、XM、TOP1、LEX 登录信息提交给 MetaApi，逐账号和服务器查重后创建。Vantage 与 XM 已添加成功，匹配账户各 1 个；最终状态为 UNDEPLOYED，不将账户创建描述为已接入监控或已持续报价。TOP1 的 Top1Group-Live 在 MetaApi MT5 已知服务器目录中存在，但创建返回 E_AUTH，未继续尝试密码。LEX 原提供的 mt5-lexmarkets 不存在；已从对应 Lex Markets Ltd. 查得正式服务器 LexMarkets-Trade，使用该名称提交后先进入后台检测，继续同一事务时返回余额不足 403，最终未创建。
+
+证据 evidence/metaapi-new-broker-accounts.json、metaapi-new-broker-server-search.json、metaapi-lex-server-resolution.json。待用户补充 MetaApi 余额和正确 TOP1 登录信息后继续。新增 provision-only 配置模式不改线上监控来源和账户注册表；凭据和事务只保存在 .private，权限 0600。25 个 Node 测试通过，新增错误类型和敏感响应隐藏验证。
