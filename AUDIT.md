@@ -117,10 +117,18 @@ Pyth 的 BTC/USD 示例是独立 BTCUSD，不映射到 BTCUSDT。priceFeedId 示
 
 ## 源端 WebSocket 推送与截图属性补齐（2026-10-29，替代 REST 采样状态）
 
-- 生产版本 f4c41c8b-b185-476f-b9b2-2de70560b82f。MetaApi 行情改为每来源独立的 Engine.IO 3 / Socket.IO WebSocket；白名单只允许订阅、续订与取消订阅。账户身份、合约规格仍由 REST 核验。METAAPI_STREAMING=true 时不调用 current-price；旧控制实例已显式停止，新控制和流式实例通过 stream-v5 名称隔离，合约和 QuoteRoom 历史保留。
-- 修正正在认证时续订导致的重连、重复报价写入、倒序和接收时间；心跳、断线重连、订阅租约与账户身份校验保留。当前两个账户为 1 resource slot / quoteStreamingIntervalInSeconds 2.5。MetaApi 对 interval=0 返回至少 4 槽的实际校验错误，未擅自增加账户资源或宣称每 tick 已开通。
+- 初次推送版本 f4c41c8b-b185-476f-b9b2-2de70560b82f；最终生产版本见下方补充。MetaApi 行情改为每来源独立的 Engine.IO 3 / Socket.IO WebSocket；白名单只允许订阅、续订与取消订阅。账户身份、合约规格仍由 REST 核验。METAAPI_STREAMING=true 时不调用 current-price；旧控制实例已显式停止，新控制和流式实例通过 stream-v5 名称隔离，合约和 QuoteRoom 历史保留。
+- 修正正在认证时续订导致的重连、重复报价写入、倒序和接收时间；心跳、断线重连、订阅租约与账户身份校验保留。初次验证时两个账户为 1 resource slot / quoteStreamingIntervalInSeconds 2.5。MetaApi 对 interval=0 返回至少 4 槽的实际校验错误，未擅自增加账户资源或宣称每 tick 已开通。
 - 03:14:16 UTC 线上实测：30 秒内黄金 Exness 22 条 / HonorPro 11 条，USDJPY Exness 6 条 / HonorPro 18 条，均为 snapshot 后的新推送；原始 bid / ask / UTC time 核对一致。两个来源连接与身份校验通过。证据 evidence/metaapi-live-streaming.json：verified=true，perTickVerified=false。该短时验证不代表每 tick 无损或全部品种时效验收。
 - 属性补充计算模式、swap 类型、每日倍数、quote / trade sessions、三倍费日期、执行 / filling 类型、固定初始 / 维持保证金与 pipSize。418 个真实合约新增 11 项字段核对无差异，Exness 89 个 / HonorPro 4 个缺三倍费日期，保留空值。旧存储从 raw 读取补齐，列表、详情表与 CSV 支持新字段。
 - MetaApi 规格模型不提供每个买卖方向的保证金比例；详情明确显示“未提供”，固定 margin=0 不解释为零保证金。没有伪造截图中的比例或金额。
 - TypeScript、25 个 Node 测试与 workerd / SQLite 集成通过。集成验证真实 WebSocket 事件驱动链路、无 REST 取价、续订不重建认证连接、重复报价不重复写入、错误账户消息拒绝、独立停止。
 - Chrome 看到两来源“源端 WebSocket 推送 / 上游账户间隔 2.5 秒”；属性的 API 核验完成，最终详情截图因用户同时操作浏览器尚未取得，不冒充完成该项视觉验收。
+
+## 每 tick 推送最终验证（2026-10-29 11:41 CST）
+
+- 最终生产版本 fc21c83f-c90e-41bf-8f4d-40fee2d1d00e。两个来源均已读取到实际 4 槽、interval=0、DEPLOYED / CONNECTED。资源升级由外部账户配置完成，本次代码没有擅自增加资源槽。配置证据 evidence/metaapi-per-tick-configuration.json。
+- 新增官方只读 synchronize 握手，历史起始时间为当前时间，不请求全部交易历史；收到的非行情账户数据不保存、不输出。支持实例 0 / 1 切换、断线和无报价恢复。握手超时成功后取消，不再于 15 秒后关闭已建立连接。
+- 源端帧处理不再等待行情存储逐条完成；每个品种独立顺序写入，写入期间新到的 ticks 合并为下一批立即发布，没有固定批量计时器。保留原始接收时间、批内顺序、去重与历史上限。页面用 requestAnimationFrame 合并绘制，tick 行只增量创建和移除，避免每条消息重建上千行。
+- 11:41 最终证据 evidence/metaapi-live-streaming.json：verified=true、perTickVerified=true、connectionsStable=true，两个连接均保持 reconnects=1，建立后两分多钟未重连。30 秒黄金 Exness 46 / HonorPro 48 条；USDJPY Exness 15 / HonorPro 43 条。均为新消息，价格和源时间对账一致，未把旧 snapshot 当新推送。短时验收不能代表永久零丢包归档。
+- 25 个 Node 测试、TypeScript、实际 workerd / SQLite 集成通过；集成额外验证同步握手、备用连接失败后切换主连接、批内 quote / tick 顺序、续约不重连和重复报价不重复写入。
