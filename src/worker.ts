@@ -1,0 +1,170 @@
+import {METAAPI_SOURCES,providerObjectName,providerUrl} from './providers/metaapi-settings';
+import {MetaApiRoom,MetaApiControlRoom,MetaApiCatalogRoom} from './providers/metaapi-room';
+import {MetaApiSymbolRoom} from './providers/metaapi-symbol-room';
+import {MetaApiStreamRoom,MetaApiLiveRoom} from './providers/metaapi-stream-room';
+import {instrumentUniverse,watchInstrument,watchComparison} from './instruments';
+import {enrichContract} from './contract-attributes';
+import type {Env} from './env';
+export {MetaApiRoom,MetaApiControlRoom,MetaApiCatalogRoom,MetaApiSymbolRoom,MetaApiStreamRoom,MetaApiLiveRoom};
+import { ContractRoom, validateContracts } from './contracts';
+export { ContractRoom };
+import { DurableObject } from 'cloudflare:workers';
+import { parseTick, type Tick } from './model';
+export class QuoteRoom extends DurableObject<Env> {
+  private ticks: Tick[] = [];
+  constructor(ctx: DurableObjectState, env: Env) {
+    super(ctx, env);
+    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS ticks (id INTEGER PRIMARY KEY AUTOINCREMENT, source TEXT NOT NULL, payload TEXT NOT NULL)');
+    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS histories (source TEXT PRIMARY KEY, payload TEXT NOT NULL)');
+    const enabled=new Set((JSON.parse(env.SOURCES) as {id:string}[]).map(s=>s.id));
+    const histories=[...ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM histories')];
+    if(histories.length)this.ticks=histories.flatMap(row=>JSON.parse(row.payload) as Tick[]).filter(t=>enabled.has(t.source));
+    else {
+      const legacy:Tick[]=[...ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM ticks ORDER BY id')].map(row=>JSON.parse(row.payload));
+      this.ticks=legacy.filter(t=>enabled.has(t.source));
+      if(legacy.length)ctx.storage.transactionSync(()=>{
+        for(const source of new Set(legacy.map(t=>t.source)))ctx.storage.sql.exec('INSERT OR REPLACE INTO histories VALUES(?,?)',source,JSON.stringify(legacy.filter(t=>t.source===source).slice(-500)));
+        ctx.storage.sql.exec('DELETE FROM ticks');
+      });
+    }
+    this.ticks.sort((a,b)=>a.received-b.received);
+  }
+  async fetch(request: Request): Promise<Response> {
+    if (request.method === 'POST') {
+      const incoming = await request.json() as Tick[];
+      const accepted: Tick[] = [];
+      for (const tick of incoming) {
+        const last = this.ticks.filter(t => t.source === tick.source).at(-1);
+        if (last && tick.time < last.time) continue;
+        if (this.ticks.some(t=>t.source===tick.source && (tick.eventId ? t.eventId===tick.eventId : t.time===tick.time && t.bid===tick.bid && t.ask===tick.ask))) continue;
+        tick.changedAt=last && last.bid===tick.bid && last.ask===tick.ask ? (last.changedAt??last.time) : tick.time;
+        this.ticks.push(tick);accepted.push(tick);
+      }
+      // Keep independent per-source histories, so a fast feed cannot evict a slow feed.
+      const kept: Tick[] = [];
+      for (const {id} of JSON.parse(this.env.SOURCES)) kept.push(...this.ticks.filter(t => t.source === id).slice(-500));
+      this.ticks = kept.sort((a,b) => a.received-b.received);
+      this.ctx.storage.transactionSync(()=>{
+        // One bounded history row per source avoids scanning 500 old rows on every tick.
+        for(const source of new Set(accepted.map(t=>t.source)))this.ctx.storage.sql.exec('INSERT OR REPLACE INTO histories VALUES(?,?)',source,JSON.stringify(this.ticks.filter(t=>t.source===source)));
+      });
+      const message = JSON.stringify({type:'ticks', ticks:accepted, serverTime:Date.now()});
+      for (const ws of this.ctx.getWebSockets()) { try { ws.send(message); } catch { ws.close(1011); } }
+      return Response.json({accepted:true});
+    }
+    if (request.headers.get('Upgrade')?.toLowerCase() === 'websocket') {
+      const pair = new WebSocketPair();
+      this.ctx.acceptWebSocket(pair[1]);
+      pair[1].send(JSON.stringify({type:'snapshot',ticks:this.ticks,serverTime:Date.now()}));
+      return new Response(null, {status:101,webSocket:pair[0]});
+    }
+    return Response.json({ticks:this.ticks,serverTime:Date.now()});
+  }
+  webSocketClose(ws: WebSocket) { ws.close(1000, "Connection closed"); }
+}
+export default {
+  async fetch(request: Request, env: Env, ctx:ExecutionContext): Promise<Response> {
+    const url = new URL(request.url);
+    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    const sources = JSON.parse(env.SOURCES) as {id:string;name:string;contractSync?:boolean}[];
+    const symbols = env.SYMBOLS.split(',').map(s => s.trim());
+    const headers = {'Cache-Control':'no-store'};
+    if(url.pathname==='/api/watch'||url.pathname==='/api/quote-status'){
+      try{
+        const renew=url.pathname==='/api/watch';
+        if(request.method!==(renew?'POST':'GET'))return new Response('Method not allowed',{status:405});
+        let symbol=url.searchParams.get('symbol');
+        if(renew){const body=await request.text();if(body.length>4096)throw new Error('Invalid request');symbol=JSON.parse(body).symbol;}
+        if(typeof symbol!=='string'||symbol.length>128)throw new Error('Invalid symbol');
+        const universe=await instrumentUniverse(env),instrument=universe.instruments.find(s=>s.id===symbol);
+        if(!universe.symbols.includes(symbol))return Response.json({error:'Unknown symbol'},{status:404,headers});
+        const comparison=universe.comparisons.find(s=>s.id===symbol);
+        return Response.json(comparison?await watchComparison(env,comparison,renew):instrument?await watchInstrument(env,instrument,renew):{symbol,phase:'unavailable',message:'该品种未映射到已接入的 MT5 合约'}, {headers});
+      }catch{return Response.json({error:'无法读取所选品种状态'},{status:400,headers});}
+    }
+    if(url.pathname.startsWith('/api/providers/metaapi/')){
+      const action=url.pathname.split('/').at(-1),source=url.searchParams.get('source')??'exness';
+      if(!METAAPI_SOURCES.includes(source as typeof METAAPI_SOURCES[number])||!sources.some(s=>s.id===source))return Response.json({error:'Unknown provider'},{status:404,headers});
+      if(action==='status'&&request.method==='GET')return env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/status',source));
+      if(!env.INGEST_TOKEN||request.headers.get('Authorization')!==`Bearer ${env.INGEST_TOKEN}`)return Response.json({error:'Unauthorized'},{status:401,headers});
+      if(!['start','stop'].includes(action??'')||request.method!=='POST')return Response.json({error:'Not found'},{status:404,headers});
+      try{return await env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/'+action,source),{method:'POST'});}
+      catch(error){return Response.json({error:error instanceof Error?error.message:'Provider action failed'},{status:502,headers});}
+    }
+    if (url.pathname.startsWith('/api/contracts')) {
+      const store = env.CONTRACTS.get(env.CONTRACTS.idFromName('all'));
+      if (url.pathname === '/api/contracts' && request.method === 'GET') {
+        const query=new URL('https://contracts/'+url.search);query.searchParams.set('allowed',JSON.stringify(sources.map(s=>s.id)));
+        const response=await store.fetch(new Request(query));
+        if(!response.ok)return response;
+        const data=await response.json() as {total:number;rows:Record<string,unknown>[]};
+        return Response.json({...data,rows:data.rows.map(enrichContract)},{headers:{...headers,'X-Contract-Attributes':'1'}});
+      }
+      if (!env.INGEST_TOKEN || request.headers.get('Authorization') !== `Bearer ${env.INGEST_TOKEN}`) return Response.json({error:'需要采集管理令牌'}, {status:401});
+      try {
+        if (['/api/contracts/jobs','/api/contracts/status'].includes(url.pathname) && request.method === 'GET') {
+          const result=await store.fetch('https://contracts/jobs');const data=await result.json() as {jobs:{source:string}[]};
+          return Response.json({jobs:data.jobs.filter(j=>sources.some(s=>s.id===j.source))},{headers});
+        }
+        if (request.method !== 'POST') return new Response('Method not allowed',{status:405});
+        const body = await request.text();
+        if(body.length>8_000_000) return new Response('Payload too large',{status:413});
+        const data = JSON.parse(body);
+        let path:string;
+        if(url.pathname==='/api/contracts/ingest') {
+          if(!sources.some(s=>s.id===data.source))throw new Error('unknown source');
+          data.contracts=validateContracts(data.contracts,data.source);path='/replace';
+        } else if(url.pathname==='/api/contracts/sync') {
+          if(!Array.isArray(data.sources)||!data.sources.length||!data.sources.every((id:unknown)=>sources.some(s=>s.id===id)))throw new Error('invalid sources');
+          if(!data.sources.every((id:string)=>sources.some(s=>s.id===id&&s.contractSync)))throw new Error('source does not support contract sync');
+          if(!Array.isArray(data.symbols)||data.symbols.length>20000||!data.symbols.every((s:unknown)=>typeof s==='string'&&s.length<=128))throw new Error('invalid symbols');
+          path='/sync';
+          for(const source of METAAPI_SOURCES.filter(id=>data.sources.includes(id)))ctx.waitUntil(env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/ensure',source),{method:'POST'}).then(()=>undefined));
+        } else if(['/api/contracts/ack','/api/contracts/claim','/api/contracts/progress'].includes(url.pathname)) {
+          if(typeof data.source!=='string'||typeof data.id!=='string')throw new Error('invalid job identity');
+          path=url.pathname.replace('/api/contracts','');
+        } else return new Response('Not found',{status:404});
+        return store.fetch('https://contracts'+path,{method:'POST',body:JSON.stringify(data)});
+      }catch(e){return Response.json({error:e instanceof Error?e.message:'Invalid request'},{status:400});}
+    }
+    if (url.pathname === '/api/config' && request.method === 'GET') {
+      const universe=await instrumentUniverse(env);
+      if(env.METAAPI_TOKEN)for(const source of METAAPI_SOURCES.filter(id=>sources.some(s=>s.id===id)))ctx.waitUntil(env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/ensure',source),{method:'POST'}).then(()=>undefined));
+      return Response.json({sources,...universe,defaults:{symbol:env.METAAPI_TOKEN&&symbols.includes('XAUUSD')?'XAUUSD':symbols[0],primary:env.METAAPI_TOKEN&&sources.some(s=>s.id==='exness')?'exness':sources[0]?.id},rules:{staleAfterMs:10000,futureToleranceMs:2000,deviationDirection:'reference-minus-primary',latency:'worker-received-minus-source-time',stagnation:'last-bid-or-ask-change',conversion:'explicit-mapping-only'}}, {headers});
+    }
+    if (url.pathname === '/api/ingest' && request.method === 'POST') {
+      if (!env.INGEST_TOKEN) return Response.json({error:'Ingestion is not configured'}, {status:503});
+      if (request.headers.get('Authorization') !== `Bearer ${env.INGEST_TOKEN}`) return Response.json({error:'Unauthorized'}, {status:401});
+      if (Number(request.headers.get('Content-Length')) > 131072) return new Response('Payload too large',{status:413});
+      try {
+        const body = await request.text();
+        if (body.length > 131072) return new Response('Payload too large',{status:413});
+        const raw = JSON.parse(body);
+        if (!Array.isArray(raw) || !raw.length || raw.length > 200) throw new Error('expected 1–200 ticks');
+        const allowed=(await instrumentUniverse(env)).symbols;
+        const ticks = raw.map(t => parseTick(t,sources.map(s=>s.id),allowed));
+        for (const symbol of new Set(ticks.map(t=>t.symbol))) {
+          const room = env.QUOTES.get(env.QUOTES.idFromName(symbol));
+          const result = await room.fetch('https://room/',{method:'POST',body:JSON.stringify(ticks.filter(t=>t.symbol===symbol))});
+          if (!result.ok) throw new Error('storage failed');
+        }
+        return Response.json({accepted:ticks.length},{headers});
+      } catch (e) { return Response.json({error:e instanceof Error ? e.message : 'Invalid request'}, {status:400,headers}); }
+    }
+    if (['/api/stream','/api/snapshot'].includes(url.pathname) && request.method === 'GET') {
+      const universe=await instrumentUniverse(env);
+      const symbol = url.searchParams.get('symbol') ?? symbols[0];
+      if (!universe.symbols.includes(symbol)) return Response.json({error:'Unknown symbol'},{status:400});
+      const instrument=universe.instruments.find(s=>s.id===symbol);
+      const comparison=universe.comparisons.find(s=>s.id===symbol);
+      if(env.METAAPI_TOKEN){
+        if(comparison)ctx.waitUntil(watchComparison(env,comparison).then(()=>undefined));
+        else if(instrument)ctx.waitUntil(watchInstrument(env,instrument).then(()=>undefined));
+      }
+      const response = await env.QUOTES.get(env.QUOTES.idFromName(symbol)).fetch(request);
+      if (response.status === 101) return response;
+      return new Response(response.body,{status:response.status,headers:{...Object.fromEntries(response.headers),...headers}});
+    }
+    return Response.json({error:'Not found'},{status:404});
+  }
+} satisfies ExportedHandler<Env>;

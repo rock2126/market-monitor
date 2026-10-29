@@ -1,0 +1,29 @@
+{
+  "url": "https://market-monitor.yzbingchuan.workers.dev",
+  "cloudDeployed": true,
+  "verifiedAt": "2026-10-28T09:19:19.943Z",
+  "provider": {
+    "phase": "connected",
+    "configured": true,
+    "symbols": {
+      "BTCUSD": "BTCUSDm",
+      "ETHUSD": "ETHUSDm",
+      "XAUUSD": "XAUUSDm",
+      "EURUSD": "EURUSDm"
+    },
+    "lastQuoteAt": 1793179157956
+  },
+  "contracts": {
+    "count": 355,
+    "jobs": [
+      {
+        "source": "exness",
+        "status": "completed",
+        "completed": 355,
+        "total": 355,
+        "error": null
+      }
+    ]
+  },
+  "adminWithoutTokenStatus": 401
+}

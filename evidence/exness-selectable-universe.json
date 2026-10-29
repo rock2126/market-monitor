@@ -1,0 +1,90 @@
+{
+  "url": "https://market-monitor.chenwei1996.com",
+  "checkedAt": "2026-10-28T09:38:29.154Z",
+  "nativeCount": 355,
+  "selectableExnessCount": 355,
+  "totalSymbols": 357,
+  "oneToOneNativeCatalog": true,
+  "categories": {
+    "加密货币": 30,
+    "股票": 102,
+    "外汇 / 贵金属": 141,
+    "指数": 11,
+    "加密交叉盘": 6,
+    "参考指标": 59,
+    "能源": 3,
+    "扩展指数": 3
+  },
+  "modes": {
+    "禁止交易": 114,
+    "可交易": 222,
+    "仅平仓": 19
+  },
+  "samples": [
+    {
+      "id": "AAPLm",
+      "nativeSymbol": "AAPLm",
+      "source": "exness",
+      "name": "Apple Inc.",
+      "category": "Standard / Stocks",
+      "categoryLabel": "股票",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "tradeModeLabel": "可交易",
+      "quoteCurrency": "USD",
+      "digits": 2,
+      "point": 0.01
+    },
+    {
+      "id": "BTCUSD",
+      "nativeSymbol": "BTCUSDm",
+      "source": "exness",
+      "name": "Bitcoin vs US Dollar",
+      "category": "Standard / Crypto",
+      "categoryLabel": "加密货币",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "tradeModeLabel": "可交易",
+      "quoteCurrency": "USD",
+      "digits": 2,
+      "point": 0.01
+    },
+    {
+      "id": "USDCNYm",
+      "nativeSymbol": "USDCNYm",
+      "source": "exness",
+      "name": "US Dollar vs Yuan Renminbi",
+      "category": "Standard / Forex_Indicator",
+      "categoryLabel": "参考指标",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "tradeModeLabel": "禁止交易",
+      "quoteCurrency": "CNY",
+      "digits": 4,
+      "point": 0.0001
+    },
+    {
+      "id": "USDJPYm",
+      "nativeSymbol": "USDJPYm",
+      "source": "exness",
+      "name": "US Dollar vs Japanese Yen",
+      "category": "Standard / Forex",
+      "categoryLabel": "外汇 / 贵金属",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "tradeModeLabel": "可交易",
+      "quoteCurrency": "JPY",
+      "digits": 3,
+      "point": 0.001
+    },
+    {
+      "id": "USOILm",
+      "nativeSymbol": "USOILm",
+      "source": "exness",
+      "name": "Crude Oil",
+      "category": "Standard / Energies",
+      "categoryLabel": "能源",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "tradeModeLabel": "可交易",
+      "quoteCurrency": "USD",
+      "digits": 3,
+      "point": 0.001
+    }
+  ]
+}

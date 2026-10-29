@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-10-28T11:10:54.530Z",
+  "symbol": "XAUUSD",
+  "snapshotReceived": true,
+  "liveBatches": 2,
+  "sources": [
+    "exness",
+    "honorpro"
+  ]
+}

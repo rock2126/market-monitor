@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-10-28T11:46:24.630Z",
+  "code": "USDJPY",
+  "id": "compare:%5B%22forex%22%2C%22USDJPY%22%2C%22JPY%22%2Cnull%2Cnull%5D",
+  "snapshot": true,
+  "liveBatches": 5,
+  "sources": [
+    "exness",
+    "honorpro"
+  ],
+  "members": [
+    {
+      "source": "exness",
+      "nativeSymbol": "USDJPYm",
+      "contractSize": 100000
+    },
+    {
+      "source": "honorpro",
+      "nativeSymbol": "USDJPY.s",
+      "contractSize": 100000
+    }
+  ]
+}

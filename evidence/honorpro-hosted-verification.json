@@ -1,0 +1,70 @@
+{
+  "source": "honorpro",
+  "url": "https://market-monitor.chenwei1996.com",
+  "checkedAt": "2026-10-28T11:06:44.150Z",
+  "realSample": true,
+  "identityVerified": true,
+  "deployment": {
+    "state": "DEPLOYED",
+    "connectionStatus": "CONNECTED"
+  },
+  "catalog": {
+    "native": 63,
+    "published": 63,
+    "selectable": 63,
+    "fieldsCompared": 945,
+    "mismatches": 0,
+    "unavailable": 8
+  },
+  "quotes": [
+    {
+      "symbol": "BTCUSD",
+      "nativeSymbol": "BTCUSD.s",
+      "source": "honorpro",
+      "quoteCurrency": "USD",
+      "bid": 81273.87,
+      "ask": 81288.13,
+      "time": 1793185599563,
+      "ageMs": 963,
+      "fresh": true,
+      "samplesVerified": 4
+    },
+    {
+      "symbol": "ETHUSD",
+      "nativeSymbol": "ETHUSD.s",
+      "source": "honorpro",
+      "quoteCurrency": "USD",
+      "bid": 2359.18,
+      "ask": 2361.18,
+      "time": 1793185599654,
+      "ageMs": 1448,
+      "fresh": true,
+      "samplesVerified": 4
+    },
+    {
+      "symbol": "XAUUSD",
+      "nativeSymbol": "XAUUSD.s",
+      "source": "honorpro",
+      "quoteCurrency": "USD",
+      "bid": 4043.4,
+      "ask": 4043.66,
+      "time": 1793185599599,
+      "ageMs": 3260,
+      "fresh": true,
+      "samplesVerified": 4
+    },
+    {
+      "symbol": "EURUSD",
+      "nativeSymbol": "EURUSD.s",
+      "source": "honorpro",
+      "quoteCurrency": "USD",
+      "bid": 1.11228,
+      "ask": 1.1124,
+      "time": 1793185596809,
+      "ageMs": 7341,
+      "fresh": true,
+      "samplesVerified": 4
+    }
+  ],
+  "liveQuotesVerified": true
+}

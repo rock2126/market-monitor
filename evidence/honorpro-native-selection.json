@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-10-28T11:10:52.573Z",
+  "source": "honorpro",
+  "symbol": "honorpro:USDJPY.s",
+  "bid": 157.895,
+  "ask": 157.907,
+  "quoteCurrency": "JPY",
+  "nativeSymbol": "USDJPY.s",
+  "time": 1793185847221,
+  "ageMs": 5353,
+  "status": {
+    "requestedUntil": 1793185941586,
+    "phase": "live",
+    "message": "所选品种行情已连接",
+    "failures": 0,
+    "source": "honorpro",
+    "symbol": "honorpro:USDJPY.s",
+    "nativeSymbol": "USDJPY.s",
+    "checkedIdentityAt": 1793185842728,
+    "lastPollAt": 1793185852302,
+    "lastQuoteAt": 1793185847221
+  }
+}

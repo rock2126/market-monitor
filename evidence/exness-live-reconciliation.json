@@ -1,0 +1,672 @@
+{
+  "verifiedAt": "2026-10-28T09:12:16.513Z",
+  "source": "exness",
+  "realSample": true,
+  "terminalIdentityVerified": true,
+  "catalog": {
+    "nativeCount": 355,
+    "publishedCount": 355,
+    "membershipVerified": true
+  },
+  "fields": {
+    "comparisons": 5325,
+    "mismatches": 0,
+    "unavailable": 162,
+    "missing": [
+      {
+        "symbol": "1INCHUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "1INCHUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "AAVEUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "AAVEUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "ADAUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "ADAUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "BATUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "BATUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "BNBUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "BNBUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "BWPUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "BWPUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "CAKEUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "CAKEUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "COMPUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "COMPUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "DOGEUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "DOGEUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "DOTUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "DOTUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "ENJUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "ENJUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "FILUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "FILUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "HBARUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "HBARUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "HTUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "HTUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "IOSTUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "IOSTUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "LINKUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "LINKUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "MANAUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "MANAUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "MATICUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "MATICUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "MBTUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "MBTUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "SNXUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "SNXUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "SOLUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "SOLUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "TETUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "TETUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "THETAUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "THETAUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "UNIUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "UNIUSDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDAEDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDAEDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDAMDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDAMDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDAOAm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDAOAm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDARSm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDARSm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDAZNm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDAZNm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDBDTm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDBDTm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDBGNm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDBGNm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDBHDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDBHDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDBNDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDBNDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDBRLm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDBRLm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDCLPm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDCLPm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDCNYm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDCNYm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDCOPm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDCOPm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDDZDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDDZDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDEGPm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDEGPm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDGELm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDGELm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDGHSm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDGHSm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDGTQm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDGTQm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDHNLm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDHNLm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDHRKm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDHRKm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDHUFm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDHUFm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDIDRm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDIDRm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDINRm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDINRm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDIQDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDIQDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDISKm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDISKm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDJODm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDJODm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDKESm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDKESm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDKGSm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDKGSm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDKRWm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDKRWm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDKWDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDKWDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDKZTm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDKZTm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDLBPm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDLBPm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDLKRm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDLKRm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDMADm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDMADm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDMYRm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDMYRm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDNGNm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDNGNm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDNPRm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDNPRm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDOMRm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDOMRm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDPHPm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDPHPm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDPKRm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDPKRm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDQARm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDQARm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDRONm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDRONm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDRUBm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDRUBm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDRURm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDRURm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDSARm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDSARm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDSYPm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDSYPm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDTJSm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDTJSm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDTMTm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDTMTm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDTNDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDTNDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDTWDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDTWDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDUAHm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDUAHm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDUGXm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDUGXm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDUZSm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDUZSm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDVNDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDVNDm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDVUVm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDVUVm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "USDXOFm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "USDXOFm",
+        "field": "swapShort"
+      },
+      {
+        "symbol": "XTZUSDm",
+        "field": "swapLong"
+      },
+      {
+        "symbol": "XTZUSDm",
+        "field": "swapShort"
+      }
+    ],
+    "providedFieldsVerified": true
+  },
+  "directSourceSpecificationsVerified": 4,
+  "quoteSamplesVerified": 40,
+  "usdUsdtSeparated": true,
+  "verified": false,
+  "monitorUrl": "https://market-monitor.yzbingchuan.workers.dev"
+}

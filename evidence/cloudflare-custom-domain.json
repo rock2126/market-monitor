@@ -1,0 +1,21 @@
+{
+  "url": "https://market-monitor.chenwei1996.com",
+  "verifiedAt": "2026-10-28T09:23:52.131Z",
+  "binding": {
+    "worker": "market-monitor",
+    "zone": "chenwei1996.com",
+    "environment": "production"
+  },
+  "https": true,
+  "providerPhase": "connected",
+  "contracts": 355,
+  "webSocket": {
+    "symbol": "XAUUSD",
+    "source": "exness",
+    "bid": 4053.331,
+    "ask": 4053.571,
+    "sourceTime": "2026-10-28T09:23:49.888Z",
+    "quoteAgeAtVerificationMs": 2243
+  },
+  "version": "68bf9a93-18e3-463e-ade3-055de4b829ea"
+}

@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-10-28T11:28:20.063Z",
+  "url": "https://market-monitor.chenwei1996.com",
+  "version": "c3317a71-b82b-4b4a-9b67-786712a9a87f",
+  "comparisonSymbols": [
+    "BTCUSD",
+    "ETHUSD",
+    "XAUUSD",
+    "EURUSD"
+  ],
+  "quotes": [
+    {
+      "source": "exness",
+      "count": 500,
+      "bid": 4047.033,
+      "ask": 4047.273,
+      "ageMs": 3003
+    },
+    {
+      "source": "honorpro",
+      "count": 363,
+      "bid": 4047.19,
+      "ask": 4047.45,
+      "ageMs": 2982
+    }
+  ]
+}

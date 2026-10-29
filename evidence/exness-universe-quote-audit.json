@@ -1,0 +1,5637 @@
+{
+  "checkedAt": "2026-10-28T09:47:45.165Z",
+  "realSample": true,
+  "nativeCount": 355,
+  "checked": 355,
+  "counts": {
+    "stale": 113,
+    "upstream-error": 154,
+    "fresh": 88
+  },
+  "results": [
+    {
+      "symbol": "1INCHUSDm",
+      "category": "Standard\\Crypto\\1INCHUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:35:57.804Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "1INCHUSDm",
+        "bid": 0.25473,
+        "ask": 0.25689,
+        "time": "2024-08-05T22:48:23.000Z",
+        "brokerTime": "2024-08-05 22:48:23.000",
+        "profitTickValue": 0.005,
+        "lossTickValue": 0.005,
+        "timestamps": {
+          "eventGenerated": "2024-08-05T22:48:23.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:01.338Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AAPLm",
+      "category": "Standard\\Stocks\\AAPLm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:35:57.806Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AAPLm",
+        "bid": 346.8,
+        "ask": 346.97,
+        "time": "2026-10-27T19:44:56.000Z",
+        "brokerTime": "2026-10-27 19:44:56.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:56.000Z",
+          "serverProcessingStarted": "2026-10-28T09:35:58.831Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AAVEUSDm",
+      "category": "Standard\\Crypto\\AAVEUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:35:58.853Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AAVEUSDm",
+        "bid": 142.9,
+        "ask": 150.87,
+        "time": "2024-10-23T19:45:41.000Z",
+        "brokerTime": "2024-10-23 19:45:41.000",
+        "profitTickValue": 0.01,
+        "lossTickValue": 0.01,
+        "timestamps": {
+          "eventGenerated": "2024-10-23T19:45:41.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:01.332Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "ABBVm",
+      "category": "Standard\\Stocks\\ABBVm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:01.362Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "ABBVm",
+        "bid": 286.26,
+        "ask": 286.48,
+        "time": "2026-10-27T19:44:53.000Z",
+        "brokerTime": "2026-10-27 19:44:53.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:53.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:01.705Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "ABTm",
+      "category": "Standard\\Stocks\\ABTm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:01.377Z",
+      "status": "upstream-error",
+      "httpStatus": null
+    },
+    {
+      "symbol": "ADAUSDm",
+      "category": "Standard\\Crypto\\ADAUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:36:01.723Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "ADAUSDm",
+        "bid": 0.3323,
+        "ask": 0.33507,
+        "time": "2024-08-08T13:38:23.000Z",
+        "brokerTime": "2024-08-08 13:38:23.000",
+        "profitTickValue": 0.01,
+        "lossTickValue": 0.01,
+        "timestamps": {
+          "eventGenerated": "2024-08-08T13:38:23.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:04.218Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "ADBEm",
+      "category": "Standard\\Stocks\\ADBEm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:04.246Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "ADBEm",
+        "bid": 247.9,
+        "ask": 248.09,
+        "time": "2026-10-27T19:44:55.000Z",
+        "brokerTime": "2026-10-27 19:44:55.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:55.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:04.603Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "ADPm",
+      "category": "Standard\\Stocks\\ADPm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:04.627Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "ADPm",
+        "bid": 292.28,
+        "ask": 292.49,
+        "time": "2026-10-27T19:44:56.000Z",
+        "brokerTime": "2026-10-27 19:44:56.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:56.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:07.107Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AMCm",
+      "category": "Standard\\Stocks\\AMCm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:36:07.165Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AMCm",
+        "bid": 4.86,
+        "ask": 4.91,
+        "time": "2024-02-15T20:43:46.000Z",
+        "brokerTime": "2024-02-15 20:43:46.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2024-02-15T20:43:46.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:07.488Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AMDm",
+      "category": "Standard\\Stocks\\AMDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:07.534Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AMDm",
+        "bid": 562.02,
+        "ask": 562.98,
+        "time": "2026-10-27T19:44:59.000Z",
+        "brokerTime": "2026-10-27 19:44:59.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:59.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:09.988Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AMGNm",
+      "category": "Standard\\Stocks\\AMGNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:10.004Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AMGNm",
+        "bid": 446.76,
+        "ask": 447.1,
+        "time": "2026-10-27T19:44:58.000Z",
+        "brokerTime": "2026-10-27 19:44:58.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:58.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:10.338Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AMTm",
+      "category": "Standard\\Stocks\\AMTm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:10.359Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AMTm",
+        "bid": 183.84,
+        "ask": 184.03,
+        "time": "2026-10-27T19:44:58.000Z",
+        "brokerTime": "2026-10-27 19:44:58.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:58.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:12.856Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AMZNm",
+      "category": "Standard\\Stocks\\AMZNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:12.976Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AMZNm",
+        "bid": 253.88,
+        "ask": 253.95,
+        "time": "2026-10-27T19:44:59.000Z",
+        "brokerTime": "2026-10-27 19:44:59.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:59.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:13.303Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "ATVIm",
+      "category": "Standard\\Stocks\\ATVIm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:36:13.321Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "ATVIm",
+        "bid": 94.38,
+        "ask": 94.47,
+        "time": "2023-10-12T19:44:00.000Z",
+        "brokerTime": "2023-10-12 19:44:00.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2023-10-12T19:44:00.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:15.798Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AUDCADm",
+      "category": "Standard\\Forex\\AUDCADm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:15.835Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AUDCADm",
+        "bid": 0.98835,
+        "ask": 0.98853,
+        "time": "2026-10-28T09:36:15.000Z",
+        "brokerTime": "2026-10-28 09:36:15.000",
+        "profitTickValue": 0.7115158845921234,
+        "lossTickValue": 0.7115867673324746,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:15.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:16.143Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AUDCHFm",
+      "category": "Standard\\Forex\\AUDCHFm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:16.164Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AUDCHFm",
+        "bid": 0.58396,
+        "ask": 0.58405,
+        "time": "2026-10-28T09:36:14.000Z",
+        "brokerTime": "2026-10-28 09:36:14.000",
+        "profitTickValue": 1.2042969314514187,
+        "lossTickValue": 1.204485504016959,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:14.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:18.644Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AUDCZKm",
+      "category": "Standard\\Forex\\AUDCZKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:36:16.381Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AUDCZKm",
+        "bid": 15.3983,
+        "ask": 15.4175,
+        "time": "2026-10-28T09:35:28.000Z",
+        "brokerTime": "2026-10-28 09:35:28.000",
+        "profitTickValue": 0.45622519275514395,
+        "lossTickValue": 0.45673779596609176,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:35:28.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:18.645Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AUDDKKm",
+      "category": "Standard\\Forex\\AUDDKKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:18.664Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AUDDKKm",
+        "bid": 4.72068,
+        "ask": 4.73116,
+        "time": "2026-10-28T09:36:21.000Z",
+        "brokerTime": "2026-10-28 09:36:21.000",
+        "profitTickValue": 0.14875484754859447,
+        "lossTickValue": 0.14890081418965198,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:21.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:21.509Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AUDHUFm",
+      "category": "Standard\\Forex\\AUDHUFm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:36:18.674Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AUDHUFm",
+        "bid": 232.104,
+        "ask": 232.331,
+        "time": "2026-10-28T09:35:34.000Z",
+        "brokerTime": "2026-10-28 09:35:34.000",
+        "profitTickValue": 0.3027303247993655,
+        "lossTickValue": 0.3029871503149551,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:35:34.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:18.992Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AUDJPYm",
+      "category": "Standard\\Forex\\AUDJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:19.014Z",
+      "status": "fresh",
+      "price": {
+        "symbol": "AUDJPYm",
+        "bid": 110.979,
+        "ask": 110.99,
+        "time": "2026-10-28T09:36:21.469Z",
+        "brokerTime": "2026-10-28 09:36:21.469",
+        "accountCurrencyExchangeRate": 1,
+        "profitTickValue": 0.6337095455668849,
+        "lossTickValue": 0.6337497068907605
+      }
+    },
+    {
+      "symbol": "AUDMXNm",
+      "category": "Standard\\Forex\\AUDMXNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:21.982Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AUDMXNm",
+        "bid": 13.12123,
+        "ask": 13.12767,
+        "time": "2026-10-28T09:36:20.000Z",
+        "brokerTime": "2026-10-28 09:36:20.000",
+        "profitTickValue": 0.05358117843228973,
+        "lossTickValue": 0.053600420656101315,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:20.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:22.365Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AUDNOKm",
+      "category": "Standard\\Forex\\AUDNOKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:21.985Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AUDNOKm",
+        "bid": 6.55622,
+        "ask": 6.56283,
+        "time": "2026-10-28T09:36:21.000Z",
+        "brokerTime": "2026-10-28 09:36:21.000",
+        "profitTickValue": 0.10710812350851937,
+        "lossTickValue": 0.10734451147512829,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:21.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:24.867Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AUDNZDm",
+      "category": "Standard\\Forex\\AUDNZDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:22.402Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AUDNZDm",
+        "bid": 1.25524,
+        "ask": 1.25542,
+        "time": "2026-10-28T09:36:22.000Z",
+        "brokerTime": "2026-10-28 09:36:22.000",
+        "profitTickValue": 0.56021,
+        "lossTickValue": 0.56035,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:22.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:24.867Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AUDPLNm",
+      "category": "Standard\\Forex\\AUDPLNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:24.901Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AUDPLNm",
+        "bid": 2.77726,
+        "ask": 2.79845,
+        "time": "2026-10-28T09:36:24.000Z",
+        "brokerTime": "2026-10-28 09:36:24.000",
+        "profitTickValue": 0.2513465893524558,
+        "lossTickValue": 0.25322994798656867,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:24.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:27.971Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AUDSEKm",
+      "category": "Standard\\Forex\\AUDSEKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:24.913Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AUDSEKm",
+        "bid": 6.98622,
+        "ask": 7.0065,
+        "time": "2026-10-28T09:36:21.000Z",
+        "brokerTime": "2026-10-28 09:36:21.000",
+        "profitTickValue": 0.10046808078839313,
+        "lossTickValue": 0.10059380523228618,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:21.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:25.469Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AUDSGDm",
+      "category": "Standard\\Forex\\AUDSGDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:25.776Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AUDSGDm",
+        "bid": 0.90149,
+        "ask": 0.90201,
+        "time": "2026-10-28T09:36:27.000Z",
+        "brokerTime": "2026-10-28 09:36:27.000",
+        "profitTickValue": 0.77951436255213,
+        "lossTickValue": 0.7802807450120554,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:27.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:27.971Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AUDTRYm",
+      "category": "Standard\\Forex\\AUDTRYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:36:28.096Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AUDTRYm",
+        "bid": 34.98067,
+        "ask": 35.11827,
+        "time": "2026-10-28T09:36:27.000Z",
+        "brokerTime": "2026-10-28 09:36:27.000",
+        "profitTickValue": 0.020054343259364223,
+        "lossTickValue": 0.020075907004383574,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:27.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:28.438Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AUDUSDm",
+      "category": "Standard\\Forex\\AUDUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:28.138Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AUDUSDm",
+        "bid": 0.70322,
+        "ask": 0.70331,
+        "time": "2026-10-28T09:36:26.000Z",
+        "brokerTime": "2026-10-28 09:36:26.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:26.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:30.948Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AUDZARm",
+      "category": "Standard\\Forex\\AUDZARm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:28.472Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AUDZARm",
+        "bid": 11.7102,
+        "ask": 11.72537,
+        "time": "2026-10-28T09:36:30.000Z",
+        "brokerTime": "2026-10-28 09:36:30.000",
+        "profitTickValue": 0.060010537850446535,
+        "lossTickValue": 0.06002458607045446,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:30.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:30.950Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AUS200m",
+      "category": "Standard\\Indices\\AUS200m",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:31.033Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AUS200m",
+        "bid": 8845.9,
+        "ask": 8847.3,
+        "time": "2026-10-28T09:36:30.000Z",
+        "brokerTime": "2026-10-28 09:36:30.000",
+        "profitTickValue": 0.0070322,
+        "lossTickValue": 0.0070331000000000005,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:30.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:31.375Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "AVGOm",
+      "category": "Standard\\Stocks\\AVGOm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:31.081Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "AVGOm",
+        "bid": 343.9,
+        "ask": 344.09,
+        "time": "2026-10-27T19:44:59.000Z",
+        "brokerTime": "2026-10-27 19:44:59.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:59.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:36.169Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BABAm",
+      "category": "Standard\\Stocks\\BABAm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:31.403Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BABAm",
+        "bid": 100.16,
+        "ask": 100.34,
+        "time": "2026-10-27T19:44:52.000Z",
+        "brokerTime": "2026-10-27 19:44:52.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:52.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:36.169Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BACm",
+      "category": "Standard\\Stocks\\BACm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:36.430Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BACm",
+        "bid": 50.55,
+        "ask": 50.65,
+        "time": "2026-10-27T19:44:34.000Z",
+        "brokerTime": "2026-10-27 19:44:34.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:34.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:39.268Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BAm",
+      "category": "Standard\\Stocks\\BAm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:36.780Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BAm",
+        "bid": 167.45,
+        "ask": 167.79,
+        "time": "2026-10-27T19:44:59.000Z",
+        "brokerTime": "2026-10-27 19:44:59.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:59.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:39.268Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BATUSDm",
+      "category": "Standard\\Crypto\\BATUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:36:36.433Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BATUSDm",
+        "bid": 0.1559,
+        "ask": 0.17861,
+        "time": "2024-10-23T19:45:29.000Z",
+        "brokerTime": "2024-10-23 19:45:29.000",
+        "profitTickValue": 0.005,
+        "lossTickValue": 0.005,
+        "timestamps": {
+          "eventGenerated": "2024-10-23T19:45:29.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:36.758Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BBBYm",
+      "category": "Standard\\Stocks\\BBBYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:36:39.351Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BBBYm",
+        "bid": 0.07,
+        "ask": 0.07,
+        "time": "2023-05-02T19:44:33.000Z",
+        "brokerTime": "2023-05-02 19:44:33.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2023-05-02T19:44:33.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:39.692Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BBm",
+      "category": "Standard\\Stocks\\BBm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:36:39.384Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BBm",
+        "bid": 9.48,
+        "ask": 9.63,
+        "time": "2026-10-27T19:44:42.000Z",
+        "brokerTime": "2026-10-27 19:44:42.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:42.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:42.195Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BCHUSDm",
+      "category": "Standard\\Crypto\\BCHUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:36:39.731Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BCHUSDm",
+        "bid": 292.56,
+        "ask": 307.56,
+        "time": "2026-10-28T09:36:39.000Z",
+        "brokerTime": "2026-10-28 09:36:39.000",
+        "profitTickValue": 0.01,
+        "lossTickValue": 0.01,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:39.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:42.196Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BEKEm",
+      "category": "Standard\\Stocks\\BEKEm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:42.313Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BEKEm",
+        "bid": 17.55,
+        "ask": 17.72,
+        "time": "2026-10-27T19:44:25.000Z",
+        "brokerTime": "2026-10-27 19:44:25.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:25.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:42.634Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BIDUm",
+      "category": "Standard\\Stocks\\BIDUm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:42.337Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BIDUm",
+        "bid": 78.25,
+        "ask": 78.48,
+        "time": "2026-10-27T19:44:56.000Z",
+        "brokerTime": "2026-10-27 19:44:56.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:56.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:45.135Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BIIBm",
+      "category": "Standard\\Stocks\\BIIBm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:42.664Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BIIBm",
+        "bid": 252.79,
+        "ask": 253.13,
+        "time": "2026-10-27T19:44:41.000Z",
+        "brokerTime": "2026-10-27 19:44:41.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:41.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:45.136Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BILIm",
+      "category": "Standard\\Stocks\\BILIm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:45.195Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BILIm",
+        "bid": 13.12,
+        "ask": 13.18,
+        "time": "2026-10-27T19:44:10.000Z",
+        "brokerTime": "2026-10-27 19:44:10.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:10.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:45.531Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BMYm",
+      "category": "Standard\\Stocks\\BMYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:45.219Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BMYm",
+        "bid": 61.38,
+        "ask": 61.45,
+        "time": "2026-10-27T19:44:51.000Z",
+        "brokerTime": "2026-10-27 19:44:51.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:51.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:45.654Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BNBUSDm",
+      "category": "Standard\\Crypto\\BNBUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:36:45.567Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BNBUSDm",
+        "bid": 750.263,
+        "ask": 752.263,
+        "time": "2026-10-28T09:36:47.000Z",
+        "brokerTime": "2026-10-28 09:36:47.000",
+        "profitTickValue": 0.01,
+        "lossTickValue": 0.01,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:47.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:48.029Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BRQSm",
+      "category": "Standard\\Stocks\\BRQSm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:36:45.729Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BRQSm",
+        "bid": 0.16,
+        "ask": 0.17,
+        "time": "2023-07-07T19:44:33.000Z",
+        "brokerTime": "2023-07-07 19:44:33.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2023-07-07T19:44:33.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:48.030Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BTCAUDm",
+      "category": "Standard\\CryptoCross\\BTCAUDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:36:48.100Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BTCAUDm",
+        "bid": 115574.6,
+        "ask": 115598.5,
+        "time": "2026-10-28T09:36:47.000Z",
+        "brokerTime": "2026-10-28 09:36:47.000",
+        "profitTickValue": 0.070322,
+        "lossTickValue": 0.070331,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:47.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:48.429Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BTCCNHm",
+      "category": "Standard\\CryptoCross\\BTCCNHm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:36:48.122Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BTCCNHm",
+        "bid": 541611.4,
+        "ask": 541941.6,
+        "time": "2026-10-28T09:36:47.000Z",
+        "brokerTime": "2026-10-28 09:36:47.000",
+        "profitTickValue": 0.015000195002535034,
+        "lossTickValue": 0.015008164441456154,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:47.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:50.932Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BTCJPYm",
+      "category": "Standard\\Crypto\\BTCJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:36:48.434Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BTCJPYm",
+        "bid": 12826307,
+        "ask": 12828114,
+        "time": "2026-10-28T09:36:49.000Z",
+        "brokerTime": "2026-10-28 09:36:49.000",
+        "profitTickValue": 0.006337015139129168,
+        "lossTickValue": 0.0063374167421875495,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:49.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:50.931Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BTCTHBm",
+      "category": "Standard\\CryptoCross\\BTCTHBm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:36:50.993Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BTCTHBm",
+        "bid": 2732051,
+        "ask": 2756654,
+        "time": "2026-10-28T09:36:47.000Z",
+        "brokerTime": "2026-10-28 09:36:47.000",
+        "profitTickValue": 0.029489565117383213,
+        "lossTickValue": 0.029752784116773724,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:47.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:51.355Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BTCUSDm",
+      "category": "Standard\\Crypto\\BTCUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:51.409Z",
+      "status": "fresh",
+      "price": {
+        "symbol": "BTCUSDm",
+        "bid": 81286.36,
+        "ask": 81292.76,
+        "time": "2026-10-28T09:36:51.329Z",
+        "brokerTime": "2026-10-28 09:36:51.329",
+        "accountCurrencyExchangeRate": 1,
+        "profitTickValue": 0.01,
+        "lossTickValue": 0.01
+      }
+    },
+    {
+      "symbol": "BTCUSDTm",
+      "category": "Standard\\Crypto\\BTCUSDTm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:51.005Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BTCUSDTm",
+        "bid": 81290.46,
+        "ask": 81296.86,
+        "time": "2026-10-28T09:36:53.000Z",
+        "brokerTime": "2026-10-28 09:36:53.000",
+        "profitTickValue": 0.0099988,
+        "lossTickValue": 0.010000400000000001,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:53.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:53.869Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BTCXAGm",
+      "category": "Standard\\CryptoCross\\BTCXAGm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:36:51.666Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BTCXAGm",
+        "bid": 1507.251,
+        "ask": 1508.069,
+        "time": "2026-10-28T09:36:52.000Z",
+        "brokerTime": "2026-10-28 09:36:52.000",
+        "profitTickValue": 0.053905,
+        "lossTickValue": 0.05393,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:52.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:53.869Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BTCXAUm",
+      "category": "Standard\\CryptoCross\\BTCXAUm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:36:53.963Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BTCXAUm",
+        "bid": 20.05757,
+        "ask": 20.06034,
+        "time": "2026-10-28T09:36:53.000Z",
+        "brokerTime": "2026-10-28 09:36:53.000",
+        "profitTickValue": 0.04052291,
+        "lossTickValue": 0.04052531,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:53.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:54.260Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BTCZARm",
+      "category": "Standard\\CryptoCross\\BTCZARm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:36:53.982Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BTCZARm",
+        "bid": 1353496,
+        "ask": 1355183,
+        "time": "2026-10-28T09:36:56.000Z",
+        "brokerTime": "2026-10-28 09:36:56.000",
+        "profitTickValue": 0.05998519565371266,
+        "lossTickValue": 0.06005522678655291,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:56.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:56.767Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BWPUSDm",
+      "category": "Standard\\Forex_Indicator\\BWPUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:36:54.286Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BWPUSDm",
+        "bid": 0.0674,
+        "ask": 0.0774,
+        "time": "2026-10-27T21:00:00.000Z",
+        "brokerTime": "2026-10-27 21:00:00.000",
+        "profitTickValue": 10,
+        "lossTickValue": 10,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T21:00:00.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:56.768Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "BYNDm",
+      "category": "Standard\\Stocks\\BYNDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:36:57.686Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "BYNDm",
+        "bid": 7.11,
+        "ask": 7.16,
+        "time": "2024-02-09T20:43:27.000Z",
+        "brokerTime": "2024-02-09 20:43:27.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2024-02-09T20:43:27.000Z",
+          "serverProcessingStarted": "2026-10-28T09:36:57.991Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "CADCHFm",
+      "category": "Standard\\Forex\\CADCHFm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:36:57.876Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "CADCHFm",
+        "bid": 0.59072,
+        "ask": 0.5908,
+        "time": "2026-10-28T09:36:55.000Z",
+        "brokerTime": "2026-10-28 09:36:55.000",
+        "profitTickValue": 1.2044129691188514,
+        "lossTickValue": 1.2046015780280672,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:55.000Z",
+          "serverProcessingStarted": "2026-10-28T09:37:00.510Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "CADCZKm",
+      "category": "Standard\\Forex\\CADCZKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:36:58.038Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "CADCZKm",
+        "bid": 15.576,
+        "ask": 15.595,
+        "time": "2026-10-28T09:36:57.000Z",
+        "brokerTime": "2026-10-28 09:36:57.000",
+        "profitTickValue": 0.45625641610585144,
+        "lossTickValue": 0.4567690895221738,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:57.000Z",
+          "serverProcessingStarted": "2026-10-28T09:37:00.510Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "CADJPYm",
+      "category": "Standard\\Forex\\CADJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:00.664Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "CADJPYm",
+        "bid": 112.276,
+        "ask": 112.287,
+        "time": "2026-10-28T09:36:59.000Z",
+        "brokerTime": "2026-10-28 09:36:59.000",
+        "profitTickValue": 0.6337095455668849,
+        "lossTickValue": 0.6337497068907605,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:59.000Z",
+          "serverProcessingStarted": "2026-10-28T09:37:00.993Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "CADMXNm",
+      "category": "Standard\\Forex\\CADMXNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:00.730Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "CADMXNm",
+        "bid": 13.27055,
+        "ask": 13.2834,
+        "time": "2026-10-28T09:36:57.000Z",
+        "brokerTime": "2026-10-28 09:36:57.000",
+        "profitTickValue": 0.05358094875785965,
+        "lossTickValue": 0.05360088034085871,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:57.000Z",
+          "serverProcessingStarted": "2026-10-28T09:37:02.730Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "CADNOKm",
+      "category": "Standard\\Forex\\CADNOKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:01.040Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "CADNOKm",
+        "bid": 6.62896,
+        "ask": 6.64423,
+        "time": "2026-10-28T09:36:59.000Z",
+        "brokerTime": "2026-10-28 09:36:59.000",
+        "profitTickValue": 0.10709481746759311,
+        "lossTickValue": 0.10733114664010579,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:59.000Z",
+          "serverProcessingStarted": "2026-10-28T09:37:02.730Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "CADPLNm",
+      "category": "Standard\\Forex\\CADPLNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:03.279Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "CADPLNm",
+        "bid": 2.80931,
+        "ask": 2.83081,
+        "time": "2026-10-28T09:36:59.000Z",
+        "brokerTime": "2026-10-28 09:36:59.000",
+        "profitTickValue": 0.2513668070131339,
+        "lossTickValue": 0.253257524914209,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:59.000Z",
+          "serverProcessingStarted": "2026-10-28T09:37:03.646Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "CADTRYm",
+      "category": "Standard\\Forex\\CADTRYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:37:03.690Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "CADTRYm",
+        "bid": 35.39098,
+        "ask": 35.52908,
+        "time": "2026-10-28T09:37:05.000Z",
+        "brokerTime": "2026-10-28 09:37:05.000",
+        "profitTickValue": 0.020054339237598195,
+        "lossTickValue": 0.02007590297396396,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:37:05.000Z",
+          "serverProcessingStarted": "2026-10-28T09:37:06.302Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "CAKEUSDm",
+      "category": "Standard\\Crypto\\CAKEUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:37:03.749Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "CAKEUSDm",
+        "bid": 1.5188,
+        "ask": 1.5338,
+        "time": "2024-08-08T13:38:17.000Z",
+        "brokerTime": "2024-08-08 13:38:17.000",
+        "profitTickValue": 0.01,
+        "lossTickValue": 0.01,
+        "timestamps": {
+          "eventGenerated": "2024-08-08T13:38:17.000Z",
+          "serverProcessingStarted": "2026-10-28T09:37:06.302Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "CANm",
+      "category": "Standard\\Stocks\\CANm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:37:06.358Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "CANm",
+        "bid": 1.59,
+        "ask": 1.64,
+        "time": "2024-02-09T20:43:15.000Z",
+        "brokerTime": "2024-02-09 20:43:15.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2024-02-09T20:43:15.000Z",
+          "serverProcessingStarted": "2026-10-28T09:37:07.167Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "CHFDKKm",
+      "category": "Standard\\Forex\\CHFDKKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:06.794Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "CHFDKKm",
+        "bid": 8.08837,
+        "ask": 8.09756,
+        "time": "2026-10-28T09:37:06.000Z",
+        "brokerTime": "2026-10-28 09:37:06.000",
+        "profitTickValue": 0.1487667976310375,
+        "lossTickValue": 0.1489134529902566,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:37:06.000Z",
+          "serverProcessingStarted": "2026-10-28T09:37:09.563Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "CHFHUFm",
+      "category": "Standard\\Forex\\CHFHUFm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:37:07.282Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "CHFHUFm",
+        "bid": 397.416,
+        "ask": 397.811,
+        "time": "2026-10-28T09:36:34.000Z",
+        "brokerTime": "2026-10-28 09:36:34.000",
+        "profitTickValue": 0.3027899061956871,
+        "lossTickValue": 0.3030440777611103,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:36:34.000Z",
+          "serverProcessingStarted": "2026-10-28T09:37:09.563Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "CHFJPYm",
+      "category": "Standard\\Forex\\CHFJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:09.590Z",
+      "status": "fresh",
+      "price": {
+        "symbol": "CHFJPYm",
+        "bid": 190.053,
+        "ask": 190.074,
+        "time": "2026-10-28T09:37:17.332Z",
+        "brokerTime": "2026-10-28 09:37:17.332",
+        "accountCurrencyExchangeRate": 1,
+        "profitTickValue": 0.6337537233031244,
+        "lossTickValue": 0.6337938902268982
+      }
+    },
+    {
+      "symbol": "CHFMXNm",
+      "category": "Standard\\Forex\\CHFMXNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:09.599Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "CHFMXNm",
+        "bid": 22.47027,
+        "ask": 22.48199,
+        "time": "2026-10-28T09:37:06.000Z",
+        "brokerTime": "2026-10-28 09:37:06.000",
+        "profitTickValue": 0.053581149722878293,
+        "lossTickValue": 0.05360079414936612,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:37:06.000Z",
+          "serverProcessingStarted": "2026-10-28T09:37:09.946Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "CHFNOKm",
+      "category": "Standard\\Forex\\CHFNOKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:10.145Z",
+      "status": "fresh",
+      "price": {
+        "symbol": "CHFNOKm",
+        "bid": 11.2217,
+        "ask": 11.24817,
+        "time": "2026-10-28T09:37:15.505Z",
+        "brokerTime": "2026-10-28 09:37:15.505",
+        "accountCurrencyExchangeRate": 1,
+        "profitTickValue": 0.10709986419737219,
+        "lossTickValue": 0.10733621566851141
+      }
+    },
+    {
+      "symbol": "CHFPLNm",
+      "category": "Standard\\Forex\\CHFPLNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:22.768Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "CHFSEKm",
+      "category": "Standard\\Forex\\CHFSEKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:22.792Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "CHFSGDm",
+      "category": "Standard\\Forex\\CHFSGDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:28.271Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "CHFTRYm",
+      "category": "Standard\\Forex\\CHFTRYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:37:28.450Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "CHFZARm",
+      "category": "Standard\\Forex\\CHFZARm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:33.735Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "CHTRm",
+      "category": "Standard\\Stocks\\CHTRm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:34.862Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "Cm",
+      "category": "Standard\\Stocks\\Cm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:01.856Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "CMCSAm",
+      "category": "Standard\\Stocks\\CMCSAm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:39.327Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "CMEm",
+      "category": "Standard\\Stocks\\CMEm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:40.367Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "COMPUSDm",
+      "category": "Standard\\Crypto\\COMPUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:37:45.449Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "COSTm",
+      "category": "Standard\\Stocks\\COSTm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:45.598Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "CSCOm",
+      "category": "Standard\\Stocks\\CSCOm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:50.840Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "CSXm",
+      "category": "Standard\\Stocks\\CSXm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:51.381Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "CVSm",
+      "category": "Standard\\Stocks\\CVSm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:37:56.603Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "CZKPLNm",
+      "category": "Standard\\Forex\\CZKPLNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:37:56.632Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "DE30m",
+      "category": "Standard\\Indices\\DE30m",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:02.312Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "DKKCZKm",
+      "category": "Standard\\Forex\\DKKCZKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:38:07.596Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "DKKHUFm",
+      "category": "Standard\\Forex\\DKKHUFm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:38:07.989Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "DKKJPYm",
+      "category": "Standard\\Forex\\DKKJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:13.208Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "DKKPLNm",
+      "category": "Standard\\Forex\\DKKPLNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:13.210Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "DKKSGDm",
+      "category": "Standard\\Forex\\DKKSGDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:18.449Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "DKKZARm",
+      "category": "Standard\\Forex\\DKKZARm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:18.864Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "DOGEUSDm",
+      "category": "Standard\\Crypto\\DOGEUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:38:24.092Z",
+      "status": "upstream-error",
+      "httpStatus": null
+    },
+    {
+      "symbol": "DOTUSDm",
+      "category": "Standard\\Crypto\\DOTUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:38:24.131Z",
+      "status": "upstream-error",
+      "httpStatus": null
+    },
+    {
+      "symbol": "DXYm",
+      "category": "Standard\\Forex\\DXYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:39.095Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "EAm",
+      "category": "Standard\\Stocks\\EAm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:38:39.133Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "EBAYm",
+      "category": "Standard\\Stocks\\EBAYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:44.866Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EBAYm",
+        "bid": 117.67,
+        "ask": 117.77,
+        "time": "2026-10-27T19:44:55.000Z",
+        "brokerTime": "2026-10-27 19:44:55.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:55.000Z",
+          "serverProcessingStarted": "2026-10-28T09:38:48.376Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EDUm",
+      "category": "Standard\\Stocks\\EDUm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:44.930Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EDUm",
+        "bid": 57.01,
+        "ask": 58.75,
+        "time": "2026-10-27T19:44:55.000Z",
+        "brokerTime": "2026-10-27 19:44:55.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:55.000Z",
+          "serverProcessingStarted": "2026-10-28T09:38:48.377Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "ENJUSDm",
+      "category": "Standard\\Crypto\\ENJUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:38:48.601Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "ENJUSDm",
+        "bid": 0.13276,
+        "ask": 0.1351,
+        "time": "2024-08-08T13:38:23.000Z",
+        "brokerTime": "2024-08-08 13:38:23.000",
+        "profitTickValue": 0.01,
+        "lossTickValue": 0.01,
+        "timestamps": {
+          "eventGenerated": "2024-08-08T13:38:23.000Z",
+          "serverProcessingStarted": "2026-10-28T09:38:49.694Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EQIXm",
+      "category": "Standard\\Stocks\\EQIXm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:48.695Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EQIXm",
+        "bid": 994.14,
+        "ask": 995.52,
+        "time": "2026-10-27T19:44:59.000Z",
+        "brokerTime": "2026-10-27 19:44:59.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:59.000Z",
+          "serverProcessingStarted": "2026-10-28T09:38:52.189Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "ETHBTCm",
+      "category": "Standard\\Crypto\\ETHBTCm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:49.769Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "ETHBTCm",
+        "bid": 0.029085,
+        "ask": 0.029103,
+        "time": "2026-10-28T09:38:48.000Z",
+        "brokerTime": "2026-10-28 09:38:48.000",
+        "profitTickValue": 8.129434999999999,
+        "lossTickValue": 8.130075,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:38:48.000Z",
+          "serverProcessingStarted": "2026-10-28T09:38:52.189Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "ETHUSDm",
+      "category": "Standard\\Crypto\\ETHUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:52.240Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "ETHUSDm",
+        "bid": 2364.62,
+        "ask": 2365.62,
+        "time": "2026-10-28T09:38:51.029Z",
+        "brokerTime": "2026-10-28 09:38:51.029",
+        "profitTickValue": 0.01,
+        "lossTickValue": 0.01,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:38:51.029Z",
+          "serverProcessingStarted": "2026-10-28T09:38:51.082Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURAUDm",
+      "category": "Standard\\Forex\\EURAUDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:52.242Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURAUDm",
+        "bid": 1.58213,
+        "ask": 1.5823,
+        "time": "2026-10-28T09:38:49.000Z",
+        "brokerTime": "2026-10-28 09:38:49.000",
+        "profitTickValue": 0.70312,
+        "lossTickValue": 0.70321,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:38:49.000Z",
+          "serverProcessingStarted": "2026-10-28T09:38:53.095Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURCADm",
+      "category": "Standard\\Forex\\EURCADm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:53.201Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURCADm",
+        "bid": 1.56352,
+        "ask": 1.56367,
+        "time": "2026-10-28T09:38:53.000Z",
+        "brokerTime": "2026-10-28 09:38:53.000",
+        "profitTickValue": 0.7114855105975767,
+        "lossTickValue": 0.7115563872859104,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:38:53.000Z",
+          "serverProcessingStarted": "2026-10-28T09:38:55.601Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURCHFm",
+      "category": "Standard\\Forex\\EURCHFm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:53.966Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURCHFm",
+        "bid": 0.92349,
+        "ask": 0.92365,
+        "time": "2026-10-28T09:38:55.000Z",
+        "brokerTime": "2026-10-28 09:38:55.000",
+        "profitTickValue": 1.2046015780280672,
+        "lossTickValue": 1.2047902460181683,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:38:55.000Z",
+          "serverProcessingStarted": "2026-10-28T09:38:55.601Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURCZKm",
+      "category": "Standard\\Forex\\EURCZKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:38:55.815Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURCZKm",
+        "bid": 24.3604,
+        "ask": 24.3739,
+        "time": "2026-10-28T09:38:12.000Z",
+        "brokerTime": "2026-10-28 09:38:12.000",
+        "profitTickValue": 0.4563209579089549,
+        "lossTickValue": 0.45683377646209644,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:38:12.000Z",
+          "serverProcessingStarted": "2026-10-28T09:38:56.537Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURDKKm",
+      "category": "Standard\\Forex\\EURDKKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:55.820Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURDKKm",
+        "bid": 7.47117,
+        "ask": 7.47728,
+        "time": "2026-10-28T09:38:54.000Z",
+        "brokerTime": "2026-10-28 09:38:54.000",
+        "profitTickValue": 0.14878206997518315,
+        "lossTickValue": 0.14892809007170887,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:38:54.000Z",
+          "serverProcessingStarted": "2026-10-28T09:38:59.029Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURGBPm",
+      "category": "Standard\\Forex\\EURGBPm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:38:56.571Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURGBPm",
+        "bid": 0.83684,
+        "ask": 0.83697,
+        "time": "2026-10-28T09:38:29.000Z",
+        "brokerTime": "2026-10-28 09:38:29.000",
+        "profitTickValue": 1.32933,
+        "lossTickValue": 1.32943,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:38:29.000Z",
+          "serverProcessingStarted": "2026-10-28T09:38:59.031Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURHKDm",
+      "category": "Standard\\Forex\\EURHKDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:38:59.131Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURHKDm",
+        "bid": 8.72626,
+        "ask": 8.73037,
+        "time": "2026-10-28T09:38:32.000Z",
+        "brokerTime": "2026-10-28 09:38:32.000",
+        "profitTickValue": 0.12743593795399052,
+        "lossTickValue": 0.1274994676897224,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:38:32.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:02.577Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURHUFm",
+      "category": "Standard\\Forex\\EURHUFm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:38:59.132Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURHUFm",
+        "bid": 367.076,
+        "ask": 367.409,
+        "time": "2026-10-28T09:38:46.000Z",
+        "brokerTime": "2026-10-28 09:38:46.000",
+        "profitTickValue": 0.30283300274063873,
+        "lossTickValue": 0.3030863280788267,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:38:46.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:00.065Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURJPYm",
+      "category": "Standard\\Forex\\EURJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:00.137Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURJPYm",
+        "bid": 175.556,
+        "ask": 175.572,
+        "time": "2026-10-28T09:39:02.000Z",
+        "brokerTime": "2026-10-28 09:39:02.000",
+        "profitTickValue": 0.6337055297144523,
+        "lossTickValue": 0.6337456905293044,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:39:02.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:02.574Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURMXNm",
+      "category": "Standard\\Forex\\EURMXNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:02.679Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURMXNm",
+        "bid": 20.75894,
+        "ask": 20.76853,
+        "time": "2026-10-28T09:39:02.000Z",
+        "brokerTime": "2026-10-28 09:39:02.000",
+        "profitTickValue": 0.05357400203688356,
+        "lossTickValue": 0.053594129513429616,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:39:02.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:06.080Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURNOKm",
+      "category": "Standard\\Forex\\EURNOKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:02.682Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURNOKm",
+        "bid": 10.37215,
+        "ask": 10.38155,
+        "time": "2026-10-28T09:39:03.000Z",
+        "brokerTime": "2026-10-28 09:39:03.000",
+        "profitTickValue": 0.1070994053841013,
+        "lossTickValue": 0.10733575482796225,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:39:03.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:03.471Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURNZDm",
+      "category": "Standard\\Forex\\EURNZDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:03.476Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURNZDm",
+        "bid": 1.98547,
+        "ask": 1.98569,
+        "time": "2026-10-28T09:39:05.000Z",
+        "brokerTime": "2026-10-28 09:39:05.000",
+        "profitTickValue": 0.56026,
+        "lossTickValue": 0.5604,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:39:05.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:06.081Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURPLNm",
+      "category": "Standard\\Forex\\EURPLNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:06.165Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURPLNm",
+        "bid": 4.40092,
+        "ask": 4.41727,
+        "time": "2026-10-28T09:39:06.000Z",
+        "brokerTime": "2026-10-28 09:39:06.000",
+        "profitTickValue": 0.2513990356332993,
+        "lossTickValue": 0.25329088178154674,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:39:06.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:06.947Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURSEKm",
+      "category": "Standard\\Forex\\EURSEKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:06.181Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURSEKm",
+        "bid": 11.04814,
+        "ask": 11.07934,
+        "time": "2026-10-28T09:39:07.000Z",
+        "brokerTime": "2026-10-28 09:39:07.000",
+        "profitTickValue": 0.10050321962064054,
+        "lossTickValue": 0.10062903207952913,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:39:07.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:09.454Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURSGDm",
+      "category": "Standard\\Forex\\EURSGDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:06.995Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURSGDm",
+        "bid": 1.42614,
+        "ask": 1.42694,
+        "time": "2026-10-28T09:39:09.000Z",
+        "brokerTime": "2026-10-28 09:39:09.000",
+        "profitTickValue": 0.7795568998581206,
+        "lossTickValue": 0.7803233660028716,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:39:09.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:09.454Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURTRYm",
+      "category": "Standard\\Forex\\EURTRYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:39:09.486Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURTRYm",
+        "bid": 55.3787,
+        "ask": 55.52294,
+        "time": "2026-10-28T09:39:09.000Z",
+        "brokerTime": "2026-10-28 09:39:09.000",
+        "profitTickValue": 0.020054327172309788,
+        "lossTickValue": 0.02007589088271484,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:39:09.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:10.404Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "EURUSDm",
+      "category": "Standard\\Forex\\EURUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:09.494Z",
+      "status": "fresh",
+      "price": {
+        "symbol": "EURUSDm",
+        "bid": 1.11258,
+        "ask": 1.11266,
+        "time": "2026-10-28T09:39:09.722Z",
+        "brokerTime": "2026-10-28 09:39:09.722",
+        "accountCurrencyExchangeRate": 1,
+        "profitTickValue": 1,
+        "lossTickValue": 1
+      }
+    },
+    {
+      "symbol": "EURZARm",
+      "category": "Standard\\Forex\\EURZARm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:10.189Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "EURZARm",
+        "bid": 18.51928,
+        "ask": 18.55145,
+        "time": "2026-10-28T09:39:10.000Z",
+        "brokerTime": "2026-10-28 09:39:10.000",
+        "profitTickValue": 0.05999250093738283,
+        "lossTickValue": 0.06006254913867302,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:39:10.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:12.908Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "FBm",
+      "category": "Standard\\Stocks\\FBm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:39:10.421Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "FBm",
+        "bid": 622.54,
+        "ask": 623.18,
+        "time": "2026-10-27T18:45:00.000Z",
+        "brokerTime": "2026-10-27 18:45:00.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T18:45:00.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:12.908Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "FILUSDm",
+      "category": "Standard\\Crypto\\FILUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:39:12.979Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "FILUSDm",
+        "bid": 3.5289,
+        "ask": 3.5566,
+        "time": "2024-08-08T13:38:28.000Z",
+        "brokerTime": "2024-08-08 13:38:28.000",
+        "profitTickValue": 0.005,
+        "lossTickValue": 0.005,
+        "timestamps": {
+          "eventGenerated": "2024-08-08T13:38:28.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:16.653Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "Fm",
+      "category": "Standard\\Stocks\\Fm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:17.090Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "Fm",
+        "bid": 11.69,
+        "ask": 11.85,
+        "time": "2026-10-27T19:44:49.000Z",
+        "brokerTime": "2026-10-27 19:44:49.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:49.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:21.555Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "FR40m",
+      "category": "Standard\\Indices\\FR40m",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:13.038Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "FR40m",
+        "bid": 7886.66,
+        "ask": 7887.64,
+        "time": "2026-10-28T09:39:12.000Z",
+        "brokerTime": "2026-10-28 09:39:12.000",
+        "profitTickValue": 0.0111257,
+        "lossTickValue": 0.0111265,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:39:12.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:14.103Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "FTNTm",
+      "category": "Standard\\Stocks\\FTNTm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:14.658Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "FTNTm",
+        "bid": 185.25,
+        "ask": 185.46,
+        "time": "2026-10-27T19:44:59.000Z",
+        "brokerTime": "2026-10-27 19:44:59.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:59.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:16.653Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "FUTUm",
+      "category": "Standard\\Stocks\\FUTUm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:17.029Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "FUTUm",
+        "bid": 102.01,
+        "ask": 102.36,
+        "time": "2026-10-27T19:44:39.000Z",
+        "brokerTime": "2026-10-27 19:44:39.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:39.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:18.035Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "GBPAUDm",
+      "category": "Standard\\Forex\\GBPAUDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:18.816Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "GBPAUDm",
+        "bid": 1.8904,
+        "ask": 1.89061,
+        "time": "2026-10-28T09:39:21.000Z",
+        "brokerTime": "2026-10-28 09:39:21.000",
+        "profitTickValue": 0.70313,
+        "lossTickValue": 0.70322,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:39:21.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:22.285Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "GBPCADm",
+      "category": "Standard\\Forex\\GBPCADm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:22.231Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "GBPCADm",
+        "bid": 1.86816,
+        "ask": 1.86834,
+        "time": "2026-10-28T09:39:24.000Z",
+        "brokerTime": "2026-10-28 09:39:24.000",
+        "profitTickValue": 0.7114602009163608,
+        "lossTickValue": 0.7115310725619388,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:39:24.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:24.793Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "GBPCHFm",
+      "category": "Standard\\Forex\\GBPCHFm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:22.325Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "GBPCHFm",
+        "bid": 1.10351,
+        "ask": 1.10366,
+        "time": "2026-10-28T09:39:24.000Z",
+        "brokerTime": "2026-10-28 09:39:24.000",
+        "profitTickValue": 1.2044709963384082,
+        "lossTickValue": 1.2046596234234017,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:39:24.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:24.794Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "GBPCZKm",
+      "category": "Standard\\Forex\\GBPCZKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:39:25.486Z",
+      "status": "upstream-error",
+      "httpStatus": null
+    },
+    {
+      "symbol": "GBPDKKm",
+      "category": "Standard\\Forex\\GBPDKKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:25.494Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "GBPDKKm",
+        "bid": 8.923,
+        "ask": 8.93619,
+        "time": "2026-10-28T09:39:24.000Z",
+        "brokerTime": "2026-10-28 09:39:24.000",
+        "profitTickValue": 0.1487931388507813,
+        "lossTickValue": 0.14893940251469287,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:39:24.000Z",
+          "serverProcessingStarted": "2026-10-28T09:39:26.721Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "GBPHUFm",
+      "category": "Standard\\Forex\\GBPHUFm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:39:26.759Z",
+      "status": "upstream-error",
+      "httpStatus": null
+    },
+    {
+      "symbol": "GBPILSm",
+      "category": "Standard\\Forex\\GBPILSm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:40.487Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "GBPJPYm",
+      "category": "Standard\\Forex\\GBPJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:41.761Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "GBPMXNm",
+      "category": "Standard\\Forex\\GBPMXNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:46.424Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "GBPNOKm",
+      "category": "Standard\\Forex\\GBPNOKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:47.361Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "GBPNZDm",
+      "category": "Standard\\Forex\\GBPNZDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:52.272Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "GBPPLNm",
+      "category": "Standard\\Forex\\GBPPLNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:53.009Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "GBPSEKm",
+      "category": "Standard\\Forex\\GBPSEKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:58.084Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "GBPSGDm",
+      "category": "Standard\\Forex\\GBPSGDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:39:58.689Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "GBPTRYm",
+      "category": "Standard\\Forex\\GBPTRYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:40:03.768Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "GBPUSDm",
+      "category": "Standard\\Forex\\GBPUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:40:05.124Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "GBPZARm",
+      "category": "Standard\\Forex\\GBPZARm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:40:09.628Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "GILDm",
+      "category": "Standard\\Stocks\\GILDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:40:10.837Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "GOOGLm",
+      "category": "Standard\\Stocks\\GOOGLm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:40:15.547Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "HBARUSDm",
+      "category": "Standard\\Crypto\\HBARUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:40:17.102Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "HDm",
+      "category": "Standard\\Stocks\\HDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:40:21.183Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "HK50m",
+      "category": "Standard\\Indices\\HK50m",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:40:22.949Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "HKDJPYm",
+      "category": "Standard\\Forex\\HKDJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:40:26.829Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "HTUSDm",
+      "category": "Standard\\Crypto\\HTUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:40:28.862Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "HUFJPYm",
+      "category": "Standard\\Forex\\HUFJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:40:32.536Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "IBMm",
+      "category": "Standard\\Stocks\\IBMm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:40:34.891Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "IN50m",
+      "category": "Standard\\Indices\\IN50m",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:40:38.342Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "INTCm",
+      "category": "Standard\\Stocks\\INTCm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:40:41.226Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "INTUm",
+      "category": "Standard\\Stocks\\INTUm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:40:44.069Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "IOSTUSDm",
+      "category": "Standard\\Crypto\\IOSTUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:40:47.775Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "IQm",
+      "category": "Standard\\Stocks\\IQm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:40:50.051Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "ISRGm",
+      "category": "Standard\\Stocks\\ISRGm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:40:53.394Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "JDm",
+      "category": "Standard\\Stocks\\JDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:40:56.210Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "JNJm",
+      "category": "Standard\\Stocks\\JNJm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:40:59.276Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "JP225m",
+      "category": "Standard\\Indices\\JP225m",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:41:01.894Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "JPMm",
+      "category": "Standard\\Stocks\\JPMm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:41:04.910Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "KOm",
+      "category": "Standard\\Stocks\\KOm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:41:07.521Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "LIm",
+      "category": "Standard\\Stocks\\LIm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:41:16.473Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "LINKUSDm",
+      "category": "Standard\\Crypto\\LINKUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:41:10.827Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "LINm",
+      "category": "Standard\\Stocks\\LINm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:41:13.456Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "LLYm",
+      "category": "Standard\\Stocks\\LLYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:41:19.126Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "LMTm",
+      "category": "Standard\\Stocks\\LMTm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:41:22.724Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "LTCUSDm",
+      "category": "Standard\\Crypto\\LTCUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:41:25.056Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "MAm",
+      "category": "Standard\\Stocks\\MAm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:41:35.111Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "MANAUSDm",
+      "category": "Standard\\Crypto\\MANAUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:41:29.262Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "MATICUSDm",
+      "category": "Standard\\Crypto\\MATICUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:41:30.697Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "MBTUSDm",
+      "category": "Standard\\Forex_Indicator\\MBTUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:41:36.570Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "MCDm",
+      "category": "Standard\\Stocks\\MCDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:41:40.713Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "MDLZm",
+      "category": "Standard\\Stocks\\MDLZm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:41:42.450Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "METAm",
+      "category": "Standard\\Stocks\\METAm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:41:46.785Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "MMMm",
+      "category": "Standard\\Stocks\\MMMm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:41:48.335Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "MOm",
+      "category": "Standard\\Stocks\\MOm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:41:54.462Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "MRKm",
+      "category": "Standard\\Stocks\\MRKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:41:54.847Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "MSFTm",
+      "category": "Standard\\Stocks\\MSFTm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:00.172Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "MSm",
+      "category": "Standard\\Stocks\\MSm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:00.858Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "MXNJPYm",
+      "category": "Standard\\Forex\\MXNJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:05.921Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NFLXm",
+      "category": "Standard\\Stocks\\NFLXm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:06.680Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NIOm",
+      "category": "Standard\\Stocks\\NIOm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:11.575Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NKEm",
+      "category": "Standard\\Stocks\\NKEm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:12.648Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NOKDKKm",
+      "category": "Standard\\Forex\\NOKDKKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:17.311Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NOKJPYm",
+      "category": "Standard\\Forex\\NOKJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:18.300Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NOKSEKm",
+      "category": "Standard\\Forex\\NOKSEKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:23.223Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NTESm",
+      "category": "Standard\\Stocks\\NTESm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:23.956Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NVDAm",
+      "category": "Standard\\Stocks\\NVDAm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:29.313Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NZDCADm",
+      "category": "Standard\\Forex\\NZDCADm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:29.673Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NZDCHFm",
+      "category": "Standard\\Forex\\NZDCHFm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:35.599Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NZDCZKm",
+      "category": "Standard\\Forex\\NZDCZKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:42:36.302Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NZDDKKm",
+      "category": "Standard\\Forex\\NZDDKKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:41.227Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NZDHUFm",
+      "category": "Standard\\Forex\\NZDHUFm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:42:42.195Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NZDJPYm",
+      "category": "Standard\\Forex\\NZDJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:46.839Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NZDMXNm",
+      "category": "Standard\\Forex\\NZDMXNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:48.013Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NZDNOKm",
+      "category": "Standard\\Forex\\NZDNOKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:52.711Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NZDPLNm",
+      "category": "Standard\\Forex\\NZDPLNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:53.857Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NZDSEKm",
+      "category": "Standard\\Forex\\NZDSEKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:42:58.351Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NZDSGDm",
+      "category": "Standard\\Forex\\NZDSGDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:00.382Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NZDTRYm",
+      "category": "Standard\\Forex\\NZDTRYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:43:04.158Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NZDUSDm",
+      "category": "Standard\\Forex\\NZDUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:07.829Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "NZDZARm",
+      "category": "Standard\\Forex\\NZDZARm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:09.978Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "ORCLm",
+      "category": "Standard\\Stocks\\ORCLm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:13.507Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "PDDm",
+      "category": "Standard\\Stocks\\PDDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:15.999Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "PEPm",
+      "category": "Standard\\Stocks\\PEPm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:19.146Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "PFEm",
+      "category": "Standard\\Stocks\\PFEm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:21.682Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "PGm",
+      "category": "Standard\\Stocks\\PGm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:24.961Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "PLNDKKm",
+      "category": "Standard\\Forex\\PLNDKKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:27.646Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "PLNHUFm",
+      "category": "Standard\\Forex\\PLNHUFm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:43:30.944Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "PLNJPYm",
+      "category": "Standard\\Forex\\PLNJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:33.336Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "PLNSEKm",
+      "category": "Standard\\Forex\\PLNSEKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:37.158Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "PMm",
+      "category": "Standard\\Stocks\\PMm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:39.316Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "PYPLm",
+      "category": "Standard\\Stocks\\PYPLm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:43.073Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "REGNm",
+      "category": "Standard\\Stocks\\REGNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:45.427Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "RLXm",
+      "category": "Standard\\Stocks\\RLXm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:43:48.930Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "SBUXm",
+      "category": "Standard\\Stocks\\SBUXm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:51.379Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "SEKDKKm",
+      "category": "Standard\\Forex\\SEKDKKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:54.894Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "SEKJPYm",
+      "category": "Standard\\Forex\\SEKJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:43:58.264Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "SEKPLNm",
+      "category": "Standard\\Forex\\SEKPLNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:44:00.838Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "SGDHKDm",
+      "category": "Standard\\Forex\\SGDHKDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:44:03.974Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "SGDJPYm",
+      "category": "Standard\\Forex\\SGDJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:44:06.853Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "SNXUSDm",
+      "category": "Standard\\Crypto\\SNXUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:44:09.644Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "SOLUSDm",
+      "category": "Standard\\Crypto\\SOLUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:44:12.793Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "SPCXm",
+      "category": "Standard\\Stocks\\SPCXm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:44:16.265Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "STOXX50m",
+      "category": "Standard\\Indices\\STOXX50m",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:44:18.680Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "TALm",
+      "category": "Standard\\Stocks\\TALm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:44:22.154Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "TETUSDm",
+      "category": "Standard\\Forex_Indicator\\TETUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:44:24.341Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "THETAUSDm",
+      "category": "Standard\\Crypto\\THETAUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:44:28.350Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "TIGRm",
+      "category": "Standard\\Stocks\\TIGRm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:44:30.029Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "Tm",
+      "category": "Standard\\Stocks\\Tm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:44:59.766Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "TMEm",
+      "category": "Standard\\Stocks\\TMEm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:44:34.208Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "TMOm",
+      "category": "Standard\\Stocks\\TMOm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:44:35.645Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "TMUSm",
+      "category": "Standard\\Stocks\\TMUSm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:44:39.866Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "TRYDKKm",
+      "category": "Standard\\Forex\\TRYDKKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:44:41.598Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "TRYJPYm",
+      "category": "Standard\\Forex\\TRYJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:44:46.477Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "TRYZARm",
+      "category": "Standard\\Forex\\TRYZARm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:44:48.259Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "TSLAm",
+      "category": "Standard\\Stocks\\TSLAm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:44:52.951Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "TSMm",
+      "category": "Standard\\Stocks\\TSMm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:44:53.899Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "UK100m",
+      "category": "Standard\\Indices\\UK100m",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:44:59.944Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "UKOILm",
+      "category": "Standard\\Energies\\UKOILm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:45:05.604Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "UNHm",
+      "category": "Standard\\Stocks\\UNHm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:45:05.677Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "UNIUSDm",
+      "category": "Standard\\Crypto\\UNIUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:45:11.310Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "UPSm",
+      "category": "Standard\\Stocks\\UPSm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:45:11.358Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "US30_x10m",
+      "category": "Standard\\Idx_Enlarge\\US30_x10m",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:45:16.952Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "US30m",
+      "category": "Standard\\Indices\\US30m",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:45:18.091Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "US500_x100m",
+      "category": "Standard\\Idx_Enlarge\\US500_x100m",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:45:22.950Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "US500m",
+      "category": "Standard\\Indices\\US500m",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:45:23.752Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "USDAEDm",
+      "category": "Standard\\Forex_Indicator\\USDAEDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:45:28.712Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "USDAMDm",
+      "category": "Standard\\Forex_Indicator\\USDAMDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:45:29.493Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "USDAOAm",
+      "category": "Standard\\Forex_Indicator\\USDAOAm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:45:34.666Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "USDARSm",
+      "category": "Standard\\Forex_Indicator\\USDARSm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:45:35.382Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "USDAZNm",
+      "category": "Standard\\Forex_Indicator\\USDAZNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:45:40.542Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "USDBDTm",
+      "category": "Standard\\Forex_Indicator\\USDBDTm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:45:41.231Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "USDBGNm",
+      "category": "Standard\\Forex_Indicator\\USDBGNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:45:46.405Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "USDBHDm",
+      "category": "Standard\\Forex_Indicator\\USDBHDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:45:46.927Z",
+      "status": "upstream-error",
+      "httpStatus": 504
+    },
+    {
+      "symbol": "USDBNDm",
+      "category": "Standard\\Forex_Indicator\\USDBNDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:45:52.260Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDBNDm",
+        "bid": 1.2819,
+        "ask": 1.2828,
+        "time": "2026-10-28T09:45:12.000Z",
+        "brokerTime": "2026-10-28 09:45:12.000",
+        "profitTickValue": 7.795447458684129,
+        "lossTickValue": 7.800920508620017,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:45:12.000Z",
+          "serverProcessingStarted": "2026-10-28T09:45:53.005Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDBRLm",
+      "category": "Standard\\Forex_Indicator\\USDBRLm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:45:52.894Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDBRLm",
+        "bid": 5.3487,
+        "ask": 5.3523,
+        "time": "2026-10-28T09:25:18.000Z",
+        "brokerTime": "2026-10-28 09:25:18.000",
+        "profitTickValue": 1.8683556601834728,
+        "lossTickValue": 1.869613177033672,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:25:18.000Z",
+          "serverProcessingStarted": "2026-10-28T09:45:55.509Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDCADm",
+      "category": "Standard\\Forex\\USDCADm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:45:53.003Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDCADm",
+        "bid": 1.40563,
+        "ask": 1.40577,
+        "time": "2026-10-28T09:45:48.000Z",
+        "brokerTime": "2026-10-28 09:45:48.000",
+        "profitTickValue": 0.7113539199157757,
+        "lossTickValue": 0.7114247703876554,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:45:48.000Z",
+          "serverProcessingStarted": "2026-10-28T09:45:55.508Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDCHFm",
+      "category": "Standard\\Forex\\USDCHFm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:45:55.510Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDCHFm",
+        "bid": 0.83016,
+        "ask": 0.83029,
+        "time": "2026-10-28T09:45:55.000Z",
+        "brokerTime": "2026-10-28 09:45:55.000",
+        "profitTickValue": 1.204398463187561,
+        "lossTickValue": 1.2045870675532426,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:45:55.000Z",
+          "serverProcessingStarted": "2026-10-28T09:45:56.531Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDCLPm",
+      "category": "Standard\\Forex_Indicator\\USDCLPm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:45:55.522Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDCLPm",
+        "bid": 977.6831,
+        "ask": 991.2831,
+        "time": "2026-10-27T21:17:12.000Z",
+        "brokerTime": "2026-10-27 21:17:12.000",
+        "profitTickValue": 0.010087935525179437,
+        "lossTickValue": 0.010228263125341943,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T21:17:12.000Z",
+          "serverProcessingStarted": "2026-10-28T09:45:59.036Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDCNHm",
+      "category": "Standard\\Forex\\USDCNHm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:45:56.528Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDCNHm",
+        "bid": 6.66309,
+        "ask": 6.66663,
+        "time": "2026-10-28T09:45:34.000Z",
+        "brokerTime": "2026-10-28 09:45:34.000",
+        "profitTickValue": 0.15000082500453754,
+        "lossTickValue": 0.1500805181980132,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:45:34.000Z",
+          "serverProcessingStarted": "2026-10-28T09:45:59.036Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDCNYm",
+      "category": "Standard\\Forex_Indicator\\USDCNYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:45:59.035Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDCNYm",
+        "bid": 6.6307,
+        "ask": 6.6651,
+        "time": "2026-10-28T09:45:22.000Z",
+        "brokerTime": "2026-10-28 09:45:22.000",
+        "profitTickValue": 1.5003525828569715,
+        "lossTickValue": 1.5081363958556413,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:45:22.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:02.318Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDCOPm",
+      "category": "Standard\\Forex_Indicator\\USDCOPm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:45:59.116Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDCOPm",
+        "bid": 3127.4214,
+        "ask": 3160.0214,
+        "time": "2026-10-28T09:00:10.000Z",
+        "brokerTime": "2026-10-28 09:00:10.000",
+        "profitTickValue": 0.0031645355313100094,
+        "lossTickValue": 0.0031975224061586323,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:00:10.000Z",
+          "serverProcessingStarted": "2026-10-28T09:45:59.816Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDCZKm",
+      "category": "Standard\\Forex\\USDCZKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:45:59.817Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDCZKm",
+        "bid": 21.8829,
+        "ask": 21.9077,
+        "time": "2026-10-28T09:45:43.000Z",
+        "brokerTime": "2026-10-28 09:45:43.000",
+        "profitTickValue": 0.4564605138832466,
+        "lossTickValue": 0.4569778228662563,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:45:43.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:02.320Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDDKKm",
+      "category": "Standard\\Forex\\USDDKKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:46:02.326Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDDKKm",
+        "bid": 6.71304,
+        "ask": 6.71967,
+        "time": "2026-10-28T09:46:02.000Z",
+        "brokerTime": "2026-10-28 09:46:02.000",
+        "profitTickValue": 0.14881683177894153,
+        "lossTickValue": 0.14896380775326826,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:02.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:03.210Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDDZDm",
+      "category": "Standard\\Forex_Indicator\\USDDZDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:02.333Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDDZDm",
+        "bid": 134.92779,
+        "ask": 135.68384,
+        "time": "2026-10-28T09:25:18.000Z",
+        "brokerTime": "2026-10-28 09:25:18.000",
+        "profitTickValue": 0.007370074431855702,
+        "lossTickValue": 0.007411371667763921,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:25:18.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:05.712Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDEGPm",
+      "category": "Standard\\Forex_Indicator\\USDEGPm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:03.211Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDEGPm",
+        "bid": 53.3475,
+        "ask": 57.7931,
+        "time": "2026-10-28T09:43:09.000Z",
+        "brokerTime": "2026-10-28 09:43:09.000",
+        "profitTickValue": 0.17303103657703078,
+        "lossTickValue": 0.187450208538357,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:43:09.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:05.713Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDGELm",
+      "category": "Standard\\Forex_Indicator\\USDGELm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:05.722Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDGELm",
+        "bid": 2.5625,
+        "ask": 2.5764,
+        "time": "2026-10-27T21:00:00.000Z",
+        "brokerTime": "2026-10-27 21:00:00.000",
+        "profitTickValue": 3.8813848781245146,
+        "lossTickValue": 3.902439024390244,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T21:00:00.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:09.601Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDGHSm",
+      "category": "Standard\\Forex_Indicator\\USDGHSm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:05.728Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDGHSm",
+        "bid": 11.35829,
+        "ask": 12.00442,
+        "time": "2026-10-28T09:43:09.000Z",
+        "brokerTime": "2026-10-28 09:43:09.000",
+        "profitTickValue": 0.08330265019051317,
+        "lossTickValue": 0.08804142172809463,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:43:09.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:07.099Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDGTQm",
+      "category": "Standard\\Forex_Indicator\\USDGTQm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:07.149Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDGTQm",
+        "bid": 7.5873,
+        "ask": 7.702,
+        "time": "2026-10-27T22:15:20.000Z",
+        "brokerTime": "2026-10-27 22:15:20.000",
+        "profitTickValue": 1.2983640612827838,
+        "lossTickValue": 1.3179919075296878,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T22:15:20.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:09.602Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDHKDm",
+      "category": "Standard\\Forex\\USDHKDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:46:09.628Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDHKDm",
+        "bid": 7.84314,
+        "ask": 7.84705,
+        "time": "2026-10-28T09:46:00.000Z",
+        "brokerTime": "2026-10-28 09:46:00.000",
+        "profitTickValue": 0.1274364251534016,
+        "lossTickValue": 0.12749995537501563,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:00.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:10.349Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDHNLm",
+      "category": "Standard\\Forex_Indicator\\USDHNLm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:10.317Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDHNLm",
+        "bid": 26.6964,
+        "ask": 27.0999,
+        "time": "2026-10-27T22:15:20.000Z",
+        "brokerTime": "2026-10-27 22:15:20.000",
+        "profitTickValue": 0.3690050516791574,
+        "lossTickValue": 0.3745823406901305,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T22:15:20.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:12.854Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDHRKm",
+      "category": "Standard\\Forex_Indicator\\USDHRKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:10.343Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDHRKm",
+        "bid": 7.0211,
+        "ask": 7.06804,
+        "time": "2022-12-30T21:58:41.000Z",
+        "brokerTime": "2022-12-30 21:58:41.000",
+        "profitTickValue": 0.14148193841574186,
+        "lossTickValue": 0.14242782469983337,
+        "timestamps": {
+          "eventGenerated": "2022-12-30T21:58:41.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:12.853Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDHUFm",
+      "category": "Standard\\Forex_Indicator\\USDHUFm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:12.876Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDHUFm",
+        "bid": 329.814,
+        "ask": 330.095,
+        "time": "2026-10-28T09:46:02.000Z",
+        "brokerTime": "2026-10-28 09:46:02.000",
+        "profitTickValue": 0.3029430921401414,
+        "lossTickValue": 0.30320119825113545,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:02.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:15.446Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDIDRm",
+      "category": "Standard\\Forex_Indicator\\USDIDRm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:12.879Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDIDRm",
+        "bid": 18141.1375,
+        "ask": 18211.1375,
+        "time": "2026-10-28T09:46:00.000Z",
+        "brokerTime": "2026-10-28 09:46:00.000",
+        "profitTickValue": 0.0005491145185192302,
+        "lossTickValue": 0.0005512333501689185,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:00.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:15.447Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDILSm",
+      "category": "Standard\\Forex\\USDILSm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:46:15.469Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDILSm",
+        "bid": 3.09549,
+        "ask": 3.09855,
+        "time": "2026-10-28T09:46:17.000Z",
+        "brokerTime": "2026-10-28 09:46:17.000",
+        "profitTickValue": 0.32273160026463993,
+        "lossTickValue": 0.32305063172551035,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:17.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:18.914Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDINRm",
+      "category": "Standard\\Forex_Indicator\\USDINRm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:15.488Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDINRm",
+        "bid": 102.966,
+        "ask": 105.573,
+        "time": "2026-10-28T09:43:11.000Z",
+        "brokerTime": "2026-10-28 09:43:11.000",
+        "profitTickValue": 0.9472118818258457,
+        "lossTickValue": 0.971194374842181,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:43:11.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:16.415Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDIQDm",
+      "category": "Standard\\Forex_Indicator\\USDIQDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:16.424Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDIQDm",
+        "bid": 1486.2,
+        "ask": 1536.2,
+        "time": "2026-10-27T22:15:20.000Z",
+        "brokerTime": "2026-10-27 22:15:20.000",
+        "profitTickValue": 0.6509569066527796,
+        "lossTickValue": 0.6728569506122998,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T22:15:20.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:18.915Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDISKm",
+      "category": "Standard\\Forex_Indicator\\USDISKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:19.274Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDISKm",
+        "bid": 122.4409,
+        "ask": 122.6615,
+        "time": "2026-10-28T09:45:44.000Z",
+        "brokerTime": "2026-10-28 09:45:44.000",
+        "profitTickValue": 0.08152517293527309,
+        "lossTickValue": 0.08167205566113937,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:45:44.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:20.508Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDJODm",
+      "category": "Standard\\Forex_Indicator\\USDJODm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:19.700Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDJODm",
+        "bid": 0.7084,
+        "ask": 0.7096,
+        "time": "2026-10-28T04:22:20.000Z",
+        "brokerTime": "2026-10-28 04:22:20.000",
+        "profitTickValue": 14.092446448703495,
+        "lossTickValue": 14.11631846414455,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T04:22:20.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:23.011Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDJPYm",
+      "category": "Standard\\Forex\\USDJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:46:20.726Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDJPYm",
+        "bid": 157.813,
+        "ask": 157.823,
+        "time": "2026-10-28T09:46:22.000Z",
+        "brokerTime": "2026-10-28 09:46:22.000",
+        "profitTickValue": 0.6336212085690932,
+        "lossTickValue": 0.6336613586966854,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:22.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:23.012Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDKESm",
+      "category": "Standard\\Forex_Indicator\\USDKESm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:23.034Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDKESm",
+        "bid": 126.77635,
+        "ask": 132.1028,
+        "time": "2026-10-28T09:43:09.000Z",
+        "brokerTime": "2026-10-28 09:43:09.000",
+        "profitTickValue": 0.007569862258786339,
+        "lossTickValue": 0.007887906537773015,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:43:09.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:26.406Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDKGSm",
+      "category": "Standard\\Forex_Indicator\\USDKGSm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:23.097Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDKGSm",
+        "bid": 87.4256,
+        "ask": 87.4743,
+        "time": "2025-10-16T21:55:47.000Z",
+        "brokerTime": "2025-10-16 21:55:47.000",
+        "profitTickValue": 0.11431929149475903,
+        "lossTickValue": 0.11438297249318277,
+        "timestamps": {
+          "eventGenerated": "2025-10-16T21:55:47.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:23.905Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDKRWm",
+      "category": "Standard\\Forex_Indicator\\USDKRWm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:23.912Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDKRWm",
+        "bid": 1337.7819,
+        "ask": 1340.1065,
+        "time": "2026-10-28T09:46:24.000Z",
+        "brokerTime": "2026-10-28 09:46:24.000",
+        "profitTickValue": 0.007462093497792899,
+        "lossTickValue": 0.007475060022863219,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:24.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:26.407Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDKWDm",
+      "category": "Standard\\Forex_Indicator\\USDKWDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:26.418Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDKWDm",
+        "bid": 0.3102,
+        "ask": 0.312,
+        "time": "2026-10-28T09:25:17.000Z",
+        "brokerTime": "2026-10-28 09:25:17.000",
+        "profitTickValue": 32.05128205128205,
+        "lossTickValue": 32.23726627981947,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:25:17.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:29.982Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDKZTm",
+      "category": "Standard\\Forex_Indicator\\USDKZTm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:26.431Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDKZTm",
+        "bid": 455.02,
+        "ask": 458.62,
+        "time": "2026-10-27T21:00:00.000Z",
+        "brokerTime": "2026-10-27 21:00:00.000",
+        "profitTickValue": 2.180454406698356,
+        "lossTickValue": 2.197705595358446,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T21:00:00.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:27.481Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDLBPm",
+      "category": "Standard\\Forex_Indicator\\USDLBPm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:27.697Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDLBPm",
+        "bid": 89425.55074,
+        "ask": 89674.57241,
+        "time": "2026-10-27T21:00:00.000Z",
+        "brokerTime": "2026-10-27 21:00:00.000",
+        "profitTickValue": 0.000011151433155743553,
+        "lossTickValue": 0.00001118248634450624,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T21:00:00.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:29.983Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDLKRm",
+      "category": "Standard\\Forex_Indicator\\USDLKRm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:29.984Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDLKRm",
+        "bid": 330.21319,
+        "ask": 340.90082,
+        "time": "2026-10-28T09:43:09.000Z",
+        "brokerTime": "2026-10-28 09:43:09.000",
+        "profitTickValue": 0.002933404501637749,
+        "lossTickValue": 0.003028346626614158,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:43:09.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:30.992Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDMADm",
+      "category": "Standard\\Forex_Indicator\\USDMADm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:29.986Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDMADm",
+        "bid": 9.8149,
+        "ask": 9.89067,
+        "time": "2026-10-28T09:46:10.000Z",
+        "brokerTime": "2026-10-28 09:46:10.000",
+        "profitTickValue": 0.10110538517613063,
+        "lossTickValue": 0.1018859081600424,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:10.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:33.494Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDMXNm",
+      "category": "Standard\\Forex\\USDMXNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:46:30.998Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDMXNm",
+        "bid": 18.6536,
+        "ask": 18.66027,
+        "time": "2026-10-28T09:46:32.000Z",
+        "brokerTime": "2026-10-28 09:46:32.000",
+        "profitTickValue": 0.053589792645015316,
+        "lossTickValue": 0.05360895483981644,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:32.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:33.495Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDMYRm",
+      "category": "Standard\\Forex_Indicator\\USDMYRm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:33.539Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDMYRm",
+        "bid": 4.0753,
+        "ask": 4.0776,
+        "time": "2026-10-28T09:43:59.000Z",
+        "brokerTime": "2026-10-28 09:43:59.000",
+        "profitTickValue": 2.452422993917991,
+        "lossTickValue": 2.4538070816872377,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:43:59.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:34.281Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDNGNm",
+      "category": "Standard\\Forex_Indicator\\USDNGNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:33.541Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDNGNm",
+        "bid": 1372.6674,
+        "ask": 1390.5999,
+        "time": "2026-10-28T09:38:09.000Z",
+        "brokerTime": "2026-10-28 09:38:09.000",
+        "profitTickValue": 0.007191141032010718,
+        "lossTickValue": 0.007285085957457721,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:38:09.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:36.784Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDNOKm",
+      "category": "Standard\\Forex\\USDNOKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:46:34.305Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDNOKm",
+        "bid": 9.31733,
+        "ask": 9.33789,
+        "time": "2026-10-28T09:46:36.000Z",
+        "brokerTime": "2026-10-28 09:46:36.000",
+        "profitTickValue": 0.10709057399476755,
+        "lossTickValue": 0.1073268844186049,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:36.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:36.786Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDNPRm",
+      "category": "Standard\\Forex_Indicator\\USDNPRm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:36.814Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDNPRm",
+        "bid": 151.4988,
+        "ask": 152.95037,
+        "time": "2026-10-28T09:37:34.000Z",
+        "brokerTime": "2026-10-28 09:37:34.000",
+        "profitTickValue": 0.0065380685251039275,
+        "lossTickValue": 0.006600712348876691,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:37:34.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:37.841Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDOMRm",
+      "category": "Standard\\Forex_Indicator\\USDOMRm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:37.455Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDOMRm",
+        "bid": 0.3807,
+        "ask": 0.3883,
+        "time": "2026-10-27T21:00:00.000Z",
+        "brokerTime": "2026-10-27 21:00:00.000",
+        "profitTickValue": 2.5753283543651815,
+        "lossTickValue": 2.6267402153926978,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T21:00:00.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:40.348Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDPHPm",
+      "category": "Standard\\Forex_Indicator\\USDPHPm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:37.846Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDPHPm",
+        "bid": 63.7149,
+        "ask": 64.1949,
+        "time": "2026-10-28T09:46:10.000Z",
+        "brokerTime": "2026-10-28 09:46:10.000",
+        "profitTickValue": 0.1557756145737434,
+        "lossTickValue": 0.15694915945877652,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:10.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:40.349Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDPKRm",
+      "category": "Standard\\Forex_Indicator\\USDPKRm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:40.414Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDPKRm",
+        "bid": 283.1251,
+        "ask": 287.0169,
+        "time": "2026-10-28T09:43:12.000Z",
+        "brokerTime": "2026-10-28 09:43:12.000",
+        "profitTickValue": 0.03484115395295538,
+        "lossTickValue": 0.03532007582513878,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:43:12.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:41.502Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDPLNm",
+      "category": "Standard\\Forex\\USDPLNm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:46:40.422Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDPLNm",
+        "bid": 3.94622,
+        "ask": 3.9759,
+        "time": "2026-10-28T09:46:43.000Z",
+        "brokerTime": "2026-10-28 09:46:43.000",
+        "profitTickValue": 0.2515153801654971,
+        "lossTickValue": 0.2534070578933765,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:43.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:43.949Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDQARm",
+      "category": "Standard\\Forex_Indicator\\USDQARm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:41.580Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDQARm",
+        "bid": 3.60903,
+        "ask": 3.68103,
+        "time": "2026-10-26T21:00:00.000Z",
+        "brokerTime": "2026-10-26 21:00:00.000",
+        "profitTickValue": 0.27166309429697666,
+        "lossTickValue": 0.277082761850137,
+        "timestamps": {
+          "eventGenerated": "2026-10-26T21:00:00.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:43.949Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDRONm",
+      "category": "Standard\\Forex_Indicator\\USDRONm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:43.971Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDRONm",
+        "bid": 4.8053,
+        "ask": 4.8103,
+        "time": "2026-10-28T09:46:02.000Z",
+        "brokerTime": "2026-10-28 09:46:02.000",
+        "profitTickValue": 2.0788724195996093,
+        "lossTickValue": 2.0810355232763826,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:02.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:44.892Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDRUBm",
+      "category": "Standard\\Forex_Indicator\\USDRUBm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:43.973Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDRUBm",
+        "bid": 92.6393,
+        "ask": 107.215,
+        "time": "2024-11-15T14:55:09.000Z",
+        "brokerTime": "2024-11-15 14:55:09.000",
+        "profitTickValue": 0.09327053117567505,
+        "lossTickValue": 0.10794554794779321,
+        "timestamps": {
+          "eventGenerated": "2024-11-15T14:55:09.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:47.403Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDRURm",
+      "category": "Standard\\Forex_Indicator\\USDRURm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:44.893Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDRURm",
+        "bid": 92.6393,
+        "ask": 107.215,
+        "time": "2024-11-15T14:55:09.000Z",
+        "brokerTime": "2024-11-15 14:55:09.000",
+        "profitTickValue": 0.09327053117567505,
+        "lossTickValue": 0.10794554794779321,
+        "timestamps": {
+          "eventGenerated": "2024-11-15T14:55:09.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:47.404Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDSARm",
+      "category": "Standard\\Forex_Indicator\\USDSARm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:47.407Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDSARm",
+        "bid": 3.752,
+        "ask": 3.7532,
+        "time": "2026-10-28T08:08:49.000Z",
+        "brokerTime": "2026-10-28 08:08:49.000",
+        "profitTickValue": 2.6643930512629224,
+        "lossTickValue": 2.6652452025586353,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T08:08:49.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:50.666Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDSEKm",
+      "category": "Standard\\Forex\\USDSEKm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:46:47.415Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDSEKm",
+        "bid": 9.93494,
+        "ask": 9.94738,
+        "time": "2026-10-28T09:46:47.000Z",
+        "brokerTime": "2026-10-28 09:46:47.000",
+        "profitTickValue": 0.10052898351123611,
+        "lossTickValue": 0.10065486052255979,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:47.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:48.165Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDSGDm",
+      "category": "Standard\\Forex\\USDSGDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:46:48.406Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDSGDm",
+        "bid": 1.28148,
+        "ask": 1.28274,
+        "time": "2026-10-28T09:46:37.000Z",
+        "brokerTime": "2026-10-28 09:46:37.000",
+        "profitTickValue": 0.7795812089745389,
+        "lossTickValue": 0.7803477229453445,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:37.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:50.667Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDSYPm",
+      "category": "Standard\\Forex_Indicator\\USDSYPm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:50.691Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDSYPm",
+        "bid": 121.37539,
+        "ask": 121.71189,
+        "time": "2026-10-27T22:15:20.000Z",
+        "brokerTime": "2026-10-27 22:15:20.000",
+        "profitTickValue": 0.008216124160096438,
+        "lossTickValue": 0.008238902466142436,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T22:15:20.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:51.456Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDTHBm",
+      "category": "Standard\\Forex\\USDTHBm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:46:50.693Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDTHBm",
+        "bid": 33.5979,
+        "ask": 33.8979,
+        "time": "2026-10-28T09:46:53.000Z",
+        "brokerTime": "2026-10-28 09:46:53.000",
+        "profitTickValue": 0.29500352529212726,
+        "lossTickValue": 0.29763764997217085,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:53.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:53.954Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDTJSm",
+      "category": "Standard\\Forex_Indicator\\USDTJSm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:51.582Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDTJSm",
+        "bid": 9.3085,
+        "ask": 9.3141,
+        "time": "2026-06-22T05:56:55.000Z",
+        "brokerTime": "2026-06-22 05:56:55.000",
+        "profitTickValue": 1.0736410388550692,
+        "lossTickValue": 1.0742869420422194,
+        "timestamps": {
+          "eventGenerated": "2026-06-22T05:56:55.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:53.955Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDTMTm",
+      "category": "Standard\\Forex_Indicator\\USDTMTm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:53.986Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDTMTm",
+        "bid": 3.4944,
+        "ask": 3.5061,
+        "time": "2026-10-27T21:00:00.000Z",
+        "brokerTime": "2026-10-27 21:00:00.000",
+        "profitTickValue": 2.852171928923876,
+        "lossTickValue": 2.8617216117216113,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T21:00:00.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:57.214Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDTNDm",
+      "category": "Standard\\Forex_Indicator\\USDTNDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:53.995Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDTNDm",
+        "bid": 3.15522,
+        "ask": 3.20291,
+        "time": "2026-10-27T21:00:00.000Z",
+        "brokerTime": "2026-10-27 21:00:00.000",
+        "profitTickValue": 0.31221607850361077,
+        "lossTickValue": 0.3169351107054342,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T21:00:00.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:54.713Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDTRYm",
+      "category": "Standard\\Forex\\USDTRYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "checkedAt": "2026-10-28T09:46:54.717Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDTRYm",
+        "bid": 49.81113,
+        "ask": 49.86469,
+        "time": "2026-10-28T09:46:21.000Z",
+        "brokerTime": "2026-10-28 09:46:21.000",
+        "profitTickValue": 0.0200542708678225,
+        "lossTickValue": 0.020075834457078168,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:21.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:57.215Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDTWDm",
+      "category": "Standard\\Forex_Indicator\\USDTWDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:57.227Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDTWDm",
+        "bid": 32.3927,
+        "ask": 32.4201,
+        "time": "2026-10-28T09:46:32.000Z",
+        "brokerTime": "2026-10-28 09:46:32.000",
+        "profitTickValue": 0.30845062168222803,
+        "lossTickValue": 0.3087115306843826,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:32.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:00.456Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDUAHm",
+      "category": "Standard\\Forex_Indicator\\USDUAHm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:57.229Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDUAHm",
+        "bid": 45.3014,
+        "ask": 45.9089,
+        "time": "2026-10-28T09:46:35.000Z",
+        "brokerTime": "2026-10-28 09:46:35.000",
+        "profitTickValue": 0.2178226879755341,
+        "lossTickValue": 0.22074372977435575,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:46:35.000Z",
+          "serverProcessingStarted": "2026-10-28T09:46:57.949Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDUGXm",
+      "category": "Standard\\Forex_Indicator\\USDUGXm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:46:57.945Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDUGXm",
+        "bid": 4345.8787,
+        "ask": 4411.55949,
+        "time": "2026-10-27T21:00:00.000Z",
+        "brokerTime": "2026-10-27 21:00:00.000",
+        "profitTickValue": 0.00022667721069312842,
+        "lossTickValue": 0.00023010306293178408,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T21:00:00.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:00.456Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDUZSm",
+      "category": "Standard\\Forex_Indicator\\USDUZSm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:47:00.450Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDUZSm",
+        "bid": 11805,
+        "ask": 12185,
+        "time": "2026-10-26T20:12:34.000Z",
+        "brokerTime": "2026-10-26 20:12:34.000",
+        "profitTickValue": 8.206811653672549,
+        "lossTickValue": 8.470986869970352,
+        "timestamps": {
+          "eventGenerated": "2026-10-26T20:12:34.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:01.196Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDVNDm",
+      "category": "Standard\\Forex_Indicator\\USDVNDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:47:00.455Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDVNDm",
+        "bid": 25901.1744,
+        "ask": 26121.1744,
+        "time": "2026-10-28T09:45:25.000Z",
+        "brokerTime": "2026-10-28 09:45:25.000",
+        "profitTickValue": 0.0003828311792903155,
+        "lossTickValue": 0.000386082879701393,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:45:25.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:03.699Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDVUVm",
+      "category": "Standard\\Forex_Indicator\\USDVUVm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:47:01.209Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDVUVm",
+        "bid": 118.4074,
+        "ask": 120.1969,
+        "time": "2026-10-27T22:15:20.000Z",
+        "brokerTime": "2026-10-27 22:15:20.000",
+        "profitTickValue": 0.08319682121585499,
+        "lossTickValue": 0.08445418107314238,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T22:15:20.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:03.698Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDXOFm",
+      "category": "Standard\\Forex_Indicator\\USDXOFm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:47:03.708Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDXOFm",
+        "bid": 603.9462,
+        "ask": 611.93312,
+        "time": "2026-10-28T09:40:14.000Z",
+        "brokerTime": "2026-10-28 09:40:14.000",
+        "profitTickValue": 0.0016341655114205944,
+        "lossTickValue": 0.0016557766238118562,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:40:14.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:04.489Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USDZARm",
+      "category": "Standard\\Forex\\USDZARm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:03.790Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USDZARm",
+        "bid": 16.64399,
+        "ask": 16.66343,
+        "time": "2026-10-28T09:47:06.000Z",
+        "brokerTime": "2026-10-28 09:47:06.000",
+        "profitTickValue": 0.06001165426325792,
+        "lossTickValue": 0.06008174722527471,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:06.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:06.990Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USOILm",
+      "category": "Standard\\Energies\\USOILm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:04.529Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USOILm",
+        "bid": 100.617,
+        "ask": 100.631,
+        "time": "2026-10-28T09:47:06.000Z",
+        "brokerTime": "2026-10-28 09:47:06.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:06.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:06.991Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USTEC_x100m",
+      "category": "Standard\\Idx_Enlarge\\USTEC_x100m",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:06.997Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "USTEC_x100m",
+        "bid": 29796.74,
+        "ask": 29797.86,
+        "time": "2026-10-28T09:47:07.000Z",
+        "brokerTime": "2026-10-28 09:47:07.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:07.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:07.730Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "USTECm",
+      "category": "Standard\\Indices\\USTECm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:06.999Z",
+      "status": "fresh",
+      "price": {
+        "symbol": "USTECm",
+        "bid": 29796.24,
+        "ask": 29797.36,
+        "time": "2026-10-28T09:47:10.242Z",
+        "brokerTime": "2026-10-28 09:47:10.242",
+        "accountCurrencyExchangeRate": 1,
+        "profitTickValue": 0.01,
+        "lossTickValue": 0.01
+      }
+    },
+    {
+      "symbol": "VIPSm",
+      "category": "Standard\\Stocks\\VIPSm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:07.738Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "VIPSm",
+        "bid": 12.67,
+        "ask": 12.69,
+        "time": "2026-10-27T19:44:15.000Z",
+        "brokerTime": "2026-10-27 19:44:15.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:15.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:10.232Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "Vm",
+      "category": "Standard\\Stocks\\Vm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:11.090Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "Vm",
+        "bid": 399.82,
+        "ask": 400.06,
+        "time": "2026-10-27T19:44:57.000Z",
+        "brokerTime": "2026-10-27 19:44:57.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:57.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:13.590Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "VRTXm",
+      "category": "Standard\\Stocks\\VRTXm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:10.354Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "VRTXm",
+        "bid": 519.11,
+        "ask": 519.44,
+        "time": "2026-10-27T19:44:59.000Z",
+        "brokerTime": "2026-10-27 19:44:59.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:59.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:11.087Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "VZm",
+      "category": "Standard\\Stocks\\VZm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:10.360Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "VZm",
+        "bid": 43.8,
+        "ask": 43.9,
+        "time": "2026-10-27T19:44:48.000Z",
+        "brokerTime": "2026-10-27 19:44:48.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:48.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:13.590Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "WFCm",
+      "category": "Standard\\Stocks\\WFCm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:13.622Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "WFCm",
+        "bid": 82.64,
+        "ask": 82.84,
+        "time": "2026-10-27T19:44:47.000Z",
+        "brokerTime": "2026-10-27 19:44:47.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:47.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:14.336Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "WMTm",
+      "category": "Standard\\Stocks\\WMTm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:13.624Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "WMTm",
+        "bid": 118.7,
+        "ask": 118.84,
+        "time": "2026-10-27T19:44:45.000Z",
+        "brokerTime": "2026-10-27 19:44:45.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:45.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:16.838Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XAGAUDm",
+      "category": "Standard\\Forex\\XAGAUDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:15.174Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XAGAUDm",
+        "bid": 76.661,
+        "ask": 76.706,
+        "time": "2026-10-28T09:47:15.000Z",
+        "brokerTime": "2026-10-28 09:47:15.000",
+        "profitTickValue": 3.51555,
+        "lossTickValue": 3.516,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:15.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:16.840Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XAGEURm",
+      "category": "Standard\\Forex\\XAGEURm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:16.856Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XAGEURm",
+        "bid": 48.439,
+        "ask": 48.465,
+        "time": "2026-10-28T09:47:15.000Z",
+        "brokerTime": "2026-10-28 09:47:15.000",
+        "profitTickValue": 5.5641,
+        "lossTickValue": 5.5645,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:15.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:20.275Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XAGGBPm",
+      "category": "Standard\\Forex\\XAGGBPm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:16.863Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XAGGBPm",
+        "bid": 40.572,
+        "ask": 40.594,
+        "time": "2026-10-28T09:47:17.000Z",
+        "brokerTime": "2026-10-28 09:47:17.000",
+        "profitTickValue": 6.64365,
+        "lossTickValue": 6.64415,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:17.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:17.776Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XAGJPYm",
+      "category": "Standard\\Forex\\XAGJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:47:17.783Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XAGJPYm",
+        "bid": 8507.88,
+        "ask": 8512.35,
+        "time": "2026-10-28T09:47:01.000Z",
+        "brokerTime": "2026-10-28 09:47:01.000",
+        "profitTickValue": 0.3168106042845466,
+        "lossTickValue": 0.3168306793483427,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:01.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:20.276Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XAGUSDm",
+      "category": "Standard\\Forex\\XAGUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:20.338Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XAGUSDm",
+        "bid": 53.915,
+        "ask": 53.94,
+        "time": "2026-10-28T09:47:24.000Z",
+        "brokerTime": "2026-10-28 09:47:24.000",
+        "profitTickValue": 5,
+        "lossTickValue": 5,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:24.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:24.471Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XALUSDm",
+      "category": "Standard\\Forex\\XALUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:20.977Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XALUSDm",
+        "bid": 3101.53,
+        "ask": 3105.13,
+        "time": "2026-10-28T09:47:10.000Z",
+        "brokerTime": "2026-10-28 09:47:10.000",
+        "profitTickValue": 0.01,
+        "lossTickValue": 0.01,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:10.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:21.970Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XAUAUDm",
+      "category": "Standard\\Forex\\XAUAUDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:22.031Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XAUAUDm",
+        "bid": 5764.841,
+        "ask": 5765.92,
+        "time": "2026-10-28T09:47:21.000Z",
+        "brokerTime": "2026-10-28 09:47:21.000",
+        "profitTickValue": 0.070312,
+        "lossTickValue": 0.07032100000000001,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:21.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:24.472Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XAUEURm",
+      "category": "Standard\\Forex\\XAUEURm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:24.492Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XAUEURm",
+        "bid": 3642.641,
+        "ask": 3643.122,
+        "time": "2026-10-28T09:47:25.000Z",
+        "brokerTime": "2026-10-28 09:47:25.000",
+        "profitTickValue": 0.111279,
+        "lossTickValue": 0.11128700000000001,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:25.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:25.453Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XAUGBPm",
+      "category": "Standard\\Forex\\XAUGBPm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:24.494Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XAUGBPm",
+        "bid": 3050.782,
+        "ask": 3051.183,
+        "time": "2026-10-28T09:47:25.000Z",
+        "brokerTime": "2026-10-28 09:47:25.000",
+        "profitTickValue": 0.132864,
+        "lossTickValue": 0.13287400000000002,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:25.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:27.955Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XAUUSD247m",
+      "category": "Standard\\Forex\\XAUUSD247m",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:25.547Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XAUUSD247m",
+        "bid": 4053.591,
+        "ask": 4053.831,
+        "time": "2026-10-28T09:47:27.000Z",
+        "brokerTime": "2026-10-28 09:47:27.000",
+        "profitTickValue": 0.1,
+        "lossTickValue": 0.1,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:27.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:27.956Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XAUUSDm",
+      "category": "Standard\\Forex\\XAUUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:28.044Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XAUUSDm",
+        "bid": 4053.539,
+        "ask": 4053.779,
+        "time": "2026-10-28T09:47:28.556Z",
+        "brokerTime": "2026-10-28 09:47:28.556",
+        "profitTickValue": 0.1,
+        "lossTickValue": 0.1,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:28.556Z",
+          "serverProcessingStarted": "2026-10-28T09:47:29.019Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XCUUSDm",
+      "category": "Standard\\Forex\\XCUUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:28.050Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XCUUSDm",
+        "bid": 14462.43,
+        "ask": 14468.43,
+        "time": "2026-10-28T09:47:26.000Z",
+        "brokerTime": "2026-10-28 09:47:26.000",
+        "profitTickValue": 0.01,
+        "lossTickValue": 0.01,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:26.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:29.056Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XNGUSDm",
+      "category": "Standard\\Energies\\XNGUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:29.061Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XNGUSDm",
+        "bid": 3.1495,
+        "ask": 3.1585,
+        "time": "2026-10-28T09:47:11.000Z",
+        "brokerTime": "2026-10-28 09:47:11.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:11.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:31.557Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XNIUSDm",
+      "category": "Standard\\Forex\\XNIUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:29.147Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XNIUSDm",
+        "bid": 15730.73,
+        "ask": 15745.53,
+        "time": "2026-10-28T09:47:04.000Z",
+        "brokerTime": "2026-10-28 09:47:04.000",
+        "profitTickValue": 0.01,
+        "lossTickValue": 0.01,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:04.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:31.558Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XOMm",
+      "category": "Standard\\Stocks\\XOMm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:31.625Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XOMm",
+        "bid": 180.01,
+        "ask": 180.15,
+        "time": "2026-10-27T19:44:58.000Z",
+        "brokerTime": "2026-10-27 19:44:58.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:58.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:32.451Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XPBUSDm",
+      "category": "Standard\\Forex\\XPBUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:31.979Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XPBUSDm",
+        "bid": 1931.43,
+        "ask": 1935.43,
+        "time": "2026-10-28T09:47:28.000Z",
+        "brokerTime": "2026-10-28 09:47:28.000",
+        "profitTickValue": 0.01,
+        "lossTickValue": 0.01,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:28.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:34.953Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XPDUSDm",
+      "category": "Standard\\Forex\\XPDUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:32.466Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XPDUSDm",
+        "bid": 1020.89,
+        "ask": 1026.89,
+        "time": "2026-10-28T09:47:34.000Z",
+        "brokerTime": "2026-10-28 09:47:34.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:34.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:34.954Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XPEVm",
+      "category": "Standard\\Stocks\\XPEVm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:34.967Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XPEVm",
+        "bid": 9.25,
+        "ask": 9.29,
+        "time": "2026-10-27T19:44:00.000Z",
+        "brokerTime": "2026-10-27 19:44:00.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:00.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:35.773Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XPTUSDm",
+      "category": "Standard\\Forex\\XPTUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:34.969Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XPTUSDm",
+        "bid": 1537.03,
+        "ask": 1541.03,
+        "time": "2026-10-28T09:47:35.000Z",
+        "brokerTime": "2026-10-28 09:47:35.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:35.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:38.272Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XRPUSDm",
+      "category": "Standard\\Crypto\\XRPUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:47:36.515Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XRPUSDm",
+        "bid": 1.32428,
+        "ask": 1.33428,
+        "time": "2026-10-28T09:47:36.000Z",
+        "brokerTime": "2026-10-28 09:47:36.000",
+        "profitTickValue": 0.00001,
+        "lossTickValue": 0.00001,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:36.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:38.272Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XTZUSDm",
+      "category": "Standard\\Crypto\\XTZUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "checkedAt": "2026-10-28T09:47:38.512Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XTZUSDm",
+        "bid": 0.66194,
+        "ask": 0.6664,
+        "time": "2024-08-08T13:38:26.000Z",
+        "brokerTime": "2024-08-08 13:38:26.000",
+        "profitTickValue": 0.005,
+        "lossTickValue": 0.005,
+        "timestamps": {
+          "eventGenerated": "2024-08-08T13:38:26.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:41.763Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "XZNUSDm",
+      "category": "Standard\\Forex\\XZNUSDm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:38.550Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "XZNUSDm",
+        "bid": 3867.16,
+        "ask": 3871.56,
+        "time": "2026-10-28T09:47:33.000Z",
+        "brokerTime": "2026-10-28 09:47:33.000",
+        "profitTickValue": 0.01,
+        "lossTickValue": 0.01,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:33.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:39.263Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "YUMCm",
+      "category": "Standard\\Stocks\\YUMCm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:39.272Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "YUMCm",
+        "bid": 45.37,
+        "ask": 45.46,
+        "time": "2026-10-27T19:44:40.000Z",
+        "brokerTime": "2026-10-27 19:44:40.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:40.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:41.763Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "ZARJPYm",
+      "category": "Standard\\Forex\\ZARJPYm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:41.822Z",
+      "status": "fresh",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "ZARJPYm",
+        "bid": 9.465,
+        "ask": 9.487,
+        "time": "2026-10-28T09:47:41.000Z",
+        "brokerTime": "2026-10-28 09:47:41.000",
+        "profitTickValue": 0.6335569789469017,
+        "lossTickValue": 0.6335971209346825,
+        "timestamps": {
+          "eventGenerated": "2026-10-28T09:47:41.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:42.638Z"
+        },
+        "equity": 0
+      }
+    },
+    {
+      "symbol": "ZTOm",
+      "category": "Standard\\Stocks\\ZTOm",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "checkedAt": "2026-10-28T09:47:41.828Z",
+      "status": "stale",
+      "price": {
+        "accountCurrencyExchangeRate": 1,
+        "symbol": "ZTOm",
+        "bid": 20.04,
+        "ask": 20.09,
+        "time": "2026-10-27T19:44:50.000Z",
+        "brokerTime": "2026-10-27 19:44:50.000",
+        "profitTickValue": 1,
+        "lossTickValue": 1,
+        "timestamps": {
+          "eventGenerated": "2026-10-27T19:44:50.000Z",
+          "serverProcessingStarted": "2026-10-28T09:47:45.129Z"
+        },
+        "equity": 0
+      }
+    }
+  ]
+}

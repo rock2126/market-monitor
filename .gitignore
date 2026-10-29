@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.dev.vars
+collector/config.json
+__pycache__/
+.venv/
+collector/config.*.json
+!collector/config.*.example.json
+.private/
+.runtime/

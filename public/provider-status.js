@@ -1,0 +1,26 @@
+const panels=[...document.querySelectorAll('[data-metaapi-source]')];
+const labels={unconfigured:'等待配置','awaiting-profile':'等待服务器配置','awaiting-deployment':'等待托管部署',connecting:'连接中',connected:'账户已连接',partial:'部分可用',error:'连接异常',stopped:'已停止'};
+async function refresh(panel){
+ try{
+  const response=await fetch('/api/providers/metaapi/status?source='+encodeURIComponent(panel.dataset.metaapiSource),{cache:'no-store'});
+  if(!response.ok)throw new Error('无法读取连接状态');
+  const state=await response.json();
+  const phase=state.configured?state.phase:state.setupRequired==='server-profile'?'awaiting-profile':'unconfigured';
+  panel.dataset.phase=phase;
+  panel.querySelector('[data-provider-label]').textContent=labels[phase]||phase;
+  const details=[state.configured?state.message:state.setupRequired==='server-profile'?'MetaApi 自动识别未成功，等待 servers.dat 服务器文件':'等待配置 MetaApi Token 与托管账户'];
+  if(state.catalogCount)details.push(`可选择 ${state.catalogCount} 个品种`);
+  if(state.lastQuoteAt)details.push(`最近源端报价 ${new Date(state.lastQuoteAt).toLocaleString('zh-CN')}`);
+  if(state.streaming&&state.lastReceivedAt)details.push(`最近接收 ${new Date(state.lastReceivedAt).toLocaleTimeString('zh-CN')}`);
+  if(state.syncError)details.push(`合约同步：${state.syncError}`);
+  for(const [symbol,message] of Object.entries(state.symbolErrors||{}))details.push(`${symbol}：${message}`);
+  if(state.streaming)details.push(state.connected?`源端 WebSocket 推送 · ${state.perTickEnabled?'每 tick 推送':state.upstreamIntervalMs!=null?'上游账户间隔 '+state.upstreamIntervalMs/1000+' 秒':'等待上游频率确认'}`:'实时订阅连接中');
+  else if(['connected','partial'].includes(phase))details.push('REST 定时读取');
+  panel.querySelector('[data-provider-detail]').textContent=details.join(' · ');
+ }catch{
+  panel.dataset.phase='error';
+  panel.querySelector('[data-provider-label]').textContent='状态读取失败';
+  panel.querySelector('[data-provider-detail]').textContent='稍后自动重试';
+ }
+}
+await Promise.allSettled(panels.map(refresh));setInterval(()=>Promise.allSettled(panels.map(refresh)),5000);

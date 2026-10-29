@@ -1,0 +1,17 @@
+{
+  "workerUrl": "http://localhost:8787",
+  "apiKeyEnv": "PYTH_API_KEY",
+  "tokenEnv": "INGEST_TOKEN",
+  "channel": "fixed_rate@200ms",
+  "feeds": [
+    {
+      "priceFeedId": 1,
+      "symbol": "BTCUSD",
+      "nativeSymbol": "BTC/USD",
+      "nativeQuote": "USD",
+      "canonicalQuote": "USD",
+      "point": 0.01,
+      "priceMultiplier": 1
+    }
+  ]
+}

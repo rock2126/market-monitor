@@ -1,0 +1,329 @@
+[
+  {
+    "source": "exness",
+    "prices": [
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4043.259,
+        "ask": 4043.499,
+        "time": "2026-10-29T02:42:53.281Z",
+        "received": 1793241779902,
+        "ageMs": 6621
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4043.259,
+        "ask": 4043.499,
+        "time": "2026-10-29T02:42:53.281Z",
+        "received": 1793241779903,
+        "ageMs": 6622
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4043.259,
+        "ask": 4043.499,
+        "time": "2026-10-29T02:42:53.281Z",
+        "received": 1793241780107,
+        "ageMs": 6826
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4042.912,
+        "ask": 4043.152,
+        "time": "2026-10-29T02:42:56.710Z",
+        "received": 1793241780714,
+        "ageMs": 4004
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4042.912,
+        "ask": 4043.152,
+        "time": "2026-10-29T02:42:56.710Z",
+        "received": 1793241781498,
+        "ageMs": 4788
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4042.912,
+        "ask": 4043.152,
+        "time": "2026-10-29T02:42:56.710Z",
+        "received": 1793241783361,
+        "ageMs": 6651
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4042.912,
+        "ask": 4043.152,
+        "time": "2026-10-29T02:42:56.710Z",
+        "received": 1793241783361,
+        "ageMs": 6651
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4042.912,
+        "ask": 4043.152,
+        "time": "2026-10-29T02:42:56.710Z",
+        "received": 1793241784113,
+        "ageMs": 7403
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4042.912,
+        "ask": 4043.152,
+        "time": "2026-10-29T02:42:56.710Z",
+        "received": 1793241784113,
+        "ageMs": 7403
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4042.912,
+        "ask": 4043.152,
+        "time": "2026-10-29T02:42:56.710Z",
+        "received": 1793241784113,
+        "ageMs": 7403
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4042.912,
+        "ask": 4043.152,
+        "time": "2026-10-29T02:42:56.710Z",
+        "received": 1793241784113,
+        "ageMs": 7403
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4042.912,
+        "ask": 4043.152,
+        "time": "2026-10-29T02:42:56.710Z",
+        "received": 1793241784113,
+        "ageMs": 7403
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4043.057,
+        "ask": 4043.297,
+        "time": "2026-10-29T02:42:59.912Z",
+        "received": 1793241786901,
+        "ageMs": 6989
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4043.057,
+        "ask": 4043.297,
+        "time": "2026-10-29T02:42:59.912Z",
+        "received": 1793241787118,
+        "ageMs": 7206
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4043.057,
+        "ask": 4043.297,
+        "time": "2026-10-29T02:42:59.912Z",
+        "received": 1793241787118,
+        "ageMs": 7206
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4043.057,
+        "ask": 4043.297,
+        "time": "2026-10-29T02:42:59.912Z",
+        "received": 1793241787118,
+        "ageMs": 7206
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4042.994,
+        "ask": 4043.234,
+        "time": "2026-10-29T02:43:00.000Z",
+        "received": 1793241790555,
+        "ageMs": 10555
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4043.725,
+        "ask": 4043.965,
+        "time": "2026-10-29T02:43:06.158Z",
+        "received": 1793241790570,
+        "ageMs": 4412
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4043.725,
+        "ask": 4043.965,
+        "time": "2026-10-29T02:43:06.158Z",
+        "received": 1793241790797,
+        "ageMs": 4639
+      },
+      {
+        "symbol": "XAUUSDm",
+        "bid": 4043.725,
+        "ask": 4043.965,
+        "time": "2026-10-29T02:43:06.158Z",
+        "received": 1793241790797,
+        "ageMs": 4639
+      }
+    ],
+    "events": {
+      "metadata:other": 1,
+      "synchronization:prices": 71,
+      "processingError:TimeoutError": 1,
+      "response:response": 1
+    }
+  },
+  {
+    "source": "honorpro",
+    "prices": [
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.08,
+        "ask": 4043.34,
+        "time": "2026-10-29T02:42:56.457Z",
+        "received": 1793241779996,
+        "ageMs": 3539
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.08,
+        "ask": 4043.34,
+        "time": "2026-10-29T02:42:56.457Z",
+        "received": 1793241779996,
+        "ageMs": 3539
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.18,
+        "ask": 4043.44,
+        "time": "2026-10-29T02:42:57.880Z",
+        "received": 1793241783360,
+        "ageMs": 5480
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.23,
+        "ask": 4043.49,
+        "time": "2026-10-29T02:42:59.843Z",
+        "received": 1793241783361,
+        "ageMs": 3518
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.23,
+        "ask": 4043.49,
+        "time": "2026-10-29T02:42:59.843Z",
+        "received": 1793241783895,
+        "ageMs": 4052
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.22,
+        "ask": 4043.48,
+        "time": "2026-10-29T02:42:59.945Z",
+        "received": 1793241786914,
+        "ageMs": 6969
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.46,
+        "ask": 4043.72,
+        "time": "2026-10-29T02:43:02.705Z",
+        "received": 1793241786915,
+        "ageMs": 4210
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.46,
+        "ask": 4043.72,
+        "time": "2026-10-29T02:43:02.705Z",
+        "received": 1793241787164,
+        "ageMs": 4459
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.46,
+        "ask": 4043.72,
+        "time": "2026-10-29T02:43:02.705Z",
+        "received": 1793241787164,
+        "ageMs": 4459
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.54,
+        "ask": 4043.8,
+        "time": "2026-10-29T02:43:03.003Z",
+        "received": 1793241790613,
+        "ageMs": 7610
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.89,
+        "ask": 4044.15,
+        "time": "2026-10-29T02:43:06.263Z",
+        "received": 1793241790614,
+        "ageMs": 4351
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.89,
+        "ask": 4044.15,
+        "time": "2026-10-29T02:43:06.263Z",
+        "received": 1793241790862,
+        "ageMs": 4599
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.89,
+        "ask": 4044.15,
+        "time": "2026-10-29T02:43:06.263Z",
+        "received": 1793241791118,
+        "ageMs": 4855
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.89,
+        "ask": 4044.15,
+        "time": "2026-10-29T02:43:06.263Z",
+        "received": 1793241791381,
+        "ageMs": 5118
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.89,
+        "ask": 4044.15,
+        "time": "2026-10-29T02:43:06.263Z",
+        "received": 1793241791629,
+        "ageMs": 5366
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.89,
+        "ask": 4044.15,
+        "time": "2026-10-29T02:43:06.263Z",
+        "received": 1793241791629,
+        "ageMs": 5366
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.89,
+        "ask": 4044.15,
+        "time": "2026-10-29T02:43:06.263Z",
+        "received": 1793241792374,
+        "ageMs": 6111
+      },
+      {
+        "symbol": "XAUUSD.s",
+        "bid": 4043.89,
+        "ask": 4044.15,
+        "time": "2026-10-29T02:43:06.263Z",
+        "received": 1793241792450,
+        "ageMs": 6187
+      }
+    ],
+    "events": {
+      "metadata:other": 1,
+      "synchronization:prices": 97,
+      "processingError:TimeoutError": 1,
+      "response:response": 1,
+      "synchronization:status": 1
+    }
+  }
+]

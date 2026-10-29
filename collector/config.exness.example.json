@@ -1,0 +1,63 @@
+{
+  "workerUrl": "http://localhost:8787",
+  "tokenEnv": "INGEST_TOKEN",
+  "pollSeconds": 0.25,
+  "contractIntervalSeconds": 3600,
+  "sources": [
+    {
+      "id": "exness",
+      "type": "terminal",
+      "terminalPath": "C:\\MarketMonitor\\Exness\\terminal64.exe",
+      "login": 196371744,
+      "server": "Exness-MT5Real11",
+      "passwordEnv": "EXNESS_MT5_PASSWORD",
+      "portable": true,
+      "symbols": {
+        "BTCUSD": {
+          "nativeCandidates": [
+            "BTCUSD",
+            "BTCUSDm",
+            "BTCUSDc"
+          ],
+          "nativeQuote": "USD",
+          "canonicalQuote": "USD",
+          "baseCurrency": "BTC",
+          "priceMultiplier": 1
+        },
+        "ETHUSD": {
+          "nativeCandidates": [
+            "ETHUSD",
+            "ETHUSDm",
+            "ETHUSDc"
+          ],
+          "nativeQuote": "USD",
+          "canonicalQuote": "USD",
+          "baseCurrency": "ETH",
+          "priceMultiplier": 1
+        },
+        "XAUUSD": {
+          "nativeCandidates": [
+            "XAUUSD",
+            "XAUUSDm",
+            "XAUUSDc"
+          ],
+          "nativeQuote": "USD",
+          "canonicalQuote": "USD",
+          "baseCurrency": "XAU",
+          "priceMultiplier": 1
+        },
+        "EURUSD": {
+          "nativeCandidates": [
+            "EURUSD",
+            "EURUSDm",
+            "EURUSDc"
+          ],
+          "nativeQuote": "USD",
+          "canonicalQuote": "USD",
+          "baseCurrency": "EUR",
+          "priceMultiplier": 1
+        }
+      }
+    }
+  ]
+}

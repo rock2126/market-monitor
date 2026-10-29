@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-10-28T11:11:02.868Z",
+  "source": "honorpro",
+  "server": "HonorPro-Server",
+  "deployment": {
+    "state": "DEPLOYED",
+    "connectionStatus": "CONNECTED"
+  },
+  "identityVerified": true,
+  "catalog": {
+    "native": 63,
+    "published": 63,
+    "selectable": 63,
+    "fieldsCompared": 945,
+    "mismatches": 0,
+    "unavailable": 8
+  },
+  "liveQuotesVerified": true,
+  "connectionUses": "MetaApi hosted Web API",
+  "serverConfiguration": {
+    "origin": "Official MetaTrader 5 broker search; Honor Pro Ltd. / HonorPro-Server"
+  }
+}

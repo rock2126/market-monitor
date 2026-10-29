@@ -1,0 +1,1851 @@
+{
+  "url": "https://market-monitor.chenwei1996.com",
+  "startedAt": "2026-10-28T11:36:02.041Z",
+  "realSamples": true,
+  "nativeCount": 418,
+  "comparisonCount": 56,
+  "groups": [
+    {
+      "code": "AUDCAD",
+      "id": "compare:%5B%22forex%22%2C%22AUDCAD%22%2C%22CAD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "CAD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "AUDCADm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 2,
+          "bid": 0.9875,
+          "ask": 0.98768,
+          "time": 1793187366938,
+          "ageMs": 2114,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "AUDCAD.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 0.98749,
+          "ask": 0.98765,
+          "time": 1793187367000,
+          "ageMs": 2052,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "AUDCHF",
+      "id": "compare:%5B%22forex%22%2C%22AUDCHF%22%2C%22CHF%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "CHF",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "AUDCHFm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 0.58373,
+          "ask": 0.58382,
+          "time": 1793187364000,
+          "ageMs": 3576,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "AUDCHF.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 0.58372,
+          "ask": 0.58387,
+          "time": 1793187364000,
+          "ageMs": 3576,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "AUDJPY",
+      "id": "compare:%5B%22forex%22%2C%22AUDJPY%22%2C%22JPY%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "JPY",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "AUDJPYm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 111.064,
+          "ask": 111.075,
+          "time": 1793187367000,
+          "ageMs": 2708,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "AUDJPY.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 111.061,
+          "ask": 111.077,
+          "time": 1793187367081,
+          "ageMs": 2627,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "AUDNZD",
+      "id": "compare:%5B%22forex%22%2C%22AUDNZD%22%2C%22NZD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "NZD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "AUDNZDm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.2541,
+          "ask": 1.25428,
+          "time": 1793187369000,
+          "ageMs": 3256,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "AUDNZD.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.25412,
+          "ask": 1.25428,
+          "time": 1793187369000,
+          "ageMs": 3256,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "AUDUSD",
+      "id": "compare:%5B%22forex%22%2C%22AUDUSD%22%2C%22USD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "AUDUSDm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 0.70338,
+          "ask": 0.70347,
+          "time": 1793187371000,
+          "ageMs": 4570,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "AUDUSD.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 0.70337,
+          "ask": 0.70349,
+          "time": 1793187372000,
+          "ageMs": 3570,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "BCHUSD",
+      "id": "compare:%5B%22crypto%22%2C%22BCHUSD%22%2C%22USD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "BCHUSDm",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 1,
+          "bid": 290.34,
+          "ask": 305.34,
+          "time": 1793187370000,
+          "ageMs": 5175,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "BCHUSD.s",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 1,
+          "bid": 297.89,
+          "ask": 298.29,
+          "time": 1793187368000,
+          "ageMs": 7175,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "BTCUSD",
+      "id": "BTCUSD",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "BTCUSDm",
+          "contractSize": 1,
+          "phase": "connected",
+          "samples": 500,
+          "bid": 81303.53,
+          "ask": 81309.93,
+          "time": 1793187371940,
+          "ageMs": 2478,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "BTCUSD.s",
+          "contractSize": 1,
+          "phase": "connected",
+          "samples": 294,
+          "bid": 81302.86,
+          "ask": 81321.14,
+          "time": 1793187361099,
+          "ageMs": 13320,
+          "fresh": false
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "CADCHF",
+      "id": "compare:%5B%22forex%22%2C%22CADCHF%22%2C%22CHF%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "CHF",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "CADCHFm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 0.59108,
+          "ask": 0.59116,
+          "time": 1793187373000,
+          "ageMs": 5724,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "CADCHF.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 0.59106,
+          "ask": 0.59121,
+          "time": 1793187375000,
+          "ageMs": 3724,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "CADJPY",
+      "id": "compare:%5B%22forex%22%2C%22CADJPY%22%2C%22JPY%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "JPY",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "CADJPYm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 112.465,
+          "ask": 112.476,
+          "time": 1793187378000,
+          "ageMs": 1658,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "CADJPY.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 112.468,
+          "ask": 112.483,
+          "time": 1793187378000,
+          "ageMs": 1658,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "CHFJPY",
+      "id": "compare:%5B%22forex%22%2C%22CHFJPY%22%2C%22JPY%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "JPY",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "CHFJPYm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 190.253,
+          "ask": 190.274,
+          "time": 1793187372000,
+          "ageMs": 8830,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "CHFJPY.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 190.254,
+          "ask": 190.271,
+          "time": 1793187378000,
+          "ageMs": 2830,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "DE30",
+      "id": "compare:%5B%22index%22%2C%22DE30%22%2C%22EUR%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "EUR",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "DE30m",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 1,
+          "bid": 25618,
+          "ask": 25618.7,
+          "time": 1793187380000,
+          "ageMs": 3671,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "DE30.s",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 1,
+          "bid": 25613.7,
+          "ask": 25616.2,
+          "time": 1793187377000,
+          "ageMs": 6671,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "ETHUSD",
+      "id": "ETHUSD",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "ETHUSDm",
+          "contractSize": 1,
+          "phase": "connected",
+          "samples": 500,
+          "bid": 2361.92,
+          "ask": 2362.92,
+          "time": 1793187372512,
+          "ageMs": 9222,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "ETHUSD.s",
+          "contractSize": 1,
+          "phase": "connected",
+          "samples": 461,
+          "bid": 2361.44,
+          "ask": 2363.44,
+          "time": 1793187374038,
+          "ageMs": 7698,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "EURAUD",
+      "id": "compare:%5B%22forex%22%2C%22EURAUD%22%2C%22AUD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "AUD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "EURAUDm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.58168,
+          "ask": 1.58185,
+          "time": 1793187381000,
+          "ageMs": 4874,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "EURAUD.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.58174,
+          "ask": 1.5818,
+          "time": 1793187382000,
+          "ageMs": 3874,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "EURCAD",
+      "id": "compare:%5B%22forex%22%2C%22EURCAD%22%2C%22CAD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "CAD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "EURCADm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.56191,
+          "ask": 1.56206,
+          "time": 1793187382000,
+          "ageMs": 3895,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "EURCAD.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.56196,
+          "ask": 1.56201,
+          "time": 1793187382000,
+          "ageMs": 3895,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "EURCHF",
+      "id": "compare:%5B%22forex%22%2C%22EURCHF%22%2C%22CHF%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "CHF",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "EURCHFm",
+          "contractSize": 100000,
+          "phase": "stale",
+          "samples": 1,
+          "bid": 0.92329,
+          "ask": 0.92345,
+          "time": 1793187368000,
+          "ageMs": 20286,
+          "fresh": false
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "EURCHF.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 0.92332,
+          "ask": 0.9234,
+          "time": 1793187382000,
+          "ageMs": 6286,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "EURJPY",
+      "id": "compare:%5B%22forex%22%2C%22EURJPY%22%2C%22JPY%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "JPY",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "EURJPYm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 2,
+          "bid": 175.675,
+          "ask": 175.691,
+          "time": 1793187390024,
+          "ageMs": 3441,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "EURJPY.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 175.683,
+          "ask": 175.687,
+          "time": 1793187390000,
+          "ageMs": 3465,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "EURNZD",
+      "id": "compare:%5B%22forex%22%2C%22EURNZD%22%2C%22NZD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "NZD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "EURNZDm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.98361,
+          "ask": 1.98383,
+          "time": 1793187390000,
+          "ageMs": 2238,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "EURNZD.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 2,
+          "bid": 1.98366,
+          "ask": 1.98386,
+          "time": 1793187390366,
+          "ageMs": 1872,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "EURSEK",
+      "id": "compare:%5B%22forex%22%2C%22EURSEK%22%2C%22SEK%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "SEK",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "EURSEKm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 11.04007,
+          "ask": 11.07095,
+          "time": 1793187390000,
+          "ageMs": 3299,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "EURSEK.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 11.05065,
+          "ask": 11.06065,
+          "time": 1793187389000,
+          "ageMs": 4299,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "EURUSD",
+      "id": "EURUSD",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "EURUSDm",
+          "contractSize": 100000,
+          "phase": "connected",
+          "samples": 500,
+          "bid": 1.11258,
+          "ask": 1.11266,
+          "time": 1793187389957,
+          "ageMs": 4929,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "EURUSD.s",
+          "contractSize": 100000,
+          "phase": "connected",
+          "samples": 349,
+          "bid": 1.11258,
+          "ask": 1.1127,
+          "time": 1793187389451,
+          "ageMs": 5435,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "EURZAR",
+      "id": "compare:%5B%22forex%22%2C%22EURZAR%22%2C%22ZAR%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "ZAR",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "EURZARm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 32,
+          "bid": 18.52863,
+          "ask": 18.56081,
+          "time": 1793187937881,
+          "ageMs": 12672,
+          "fresh": false
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "EURZAR.s",
+          "contractSize": 100000,
+          "phase": "error",
+          "samples": 0,
+          "message": "报价服务暂时不可用（HTTP 504），自动重试"
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": false
+    },
+    {
+      "code": "GBPAUD",
+      "id": "compare:%5B%22forex%22%2C%22GBPAUD%22%2C%22AUD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "AUD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "GBPAUDm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.88908,
+          "ask": 1.88929,
+          "time": 1793187397000,
+          "ageMs": 2185,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "GBPAUD.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.88908,
+          "ask": 1.88926,
+          "time": 1793187397000,
+          "ageMs": 2185,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "GBPCAD",
+      "id": "compare:%5B%22forex%22%2C%22GBPCAD%22%2C%22CAD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "CAD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "GBPCADm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.86533,
+          "ask": 1.86551,
+          "time": 1793187397000,
+          "ageMs": 2584,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "GBPCAD.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.86535,
+          "ask": 1.86549,
+          "time": 1793187396000,
+          "ageMs": 3584,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "GBPCHF",
+      "id": "compare:%5B%22forex%22%2C%22GBPCHF%22%2C%22CHF%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "CHF",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "GBPCHFm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.10269,
+          "ask": 1.10284,
+          "time": 1793187397000,
+          "ageMs": 7102,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "GBPCHF.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.10269,
+          "ask": 1.10283,
+          "time": 1793187401000,
+          "ageMs": 3102,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "GBPJPY",
+      "id": "compare:%5B%22forex%22%2C%22GBPJPY%22%2C%22JPY%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "JPY",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "GBPJPYm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 37,
+          "bid": 209.793,
+          "ask": 209.813,
+          "time": 1793187942178,
+          "ageMs": 8848,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "GBPJPY.s",
+          "contractSize": 100000,
+          "phase": "error",
+          "samples": 0,
+          "message": "The operation was aborted due to timeout"
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": false
+    },
+    {
+      "code": "GBPNOK",
+      "id": "compare:%5B%22forex%22%2C%22GBPNOK%22%2C%22NOK%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "NOK",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "GBPNOKm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 12.33816,
+          "ask": 12.36637,
+          "time": 1793187400000,
+          "ageMs": 8140,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "GBPNOK.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 12.34745,
+          "ask": 12.35745,
+          "time": 1793187407000,
+          "ageMs": 1140,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "GBPNZD",
+      "id": "compare:%5B%22forex%22%2C%22GBPNZD%22%2C%22NZD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "NZD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "GBPNZDm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 2.36918,
+          "ask": 2.36942,
+          "time": 1793187407000,
+          "ageMs": 7151,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "GBPNZD.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 2.3692,
+          "ask": 2.36945,
+          "time": 1793187410000,
+          "ageMs": 4151,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "GBPUSD",
+      "id": "compare:%5B%22forex%22%2C%22GBPUSD%22%2C%22USD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "GBPUSDm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.32883,
+          "ask": 1.32893,
+          "time": 1793187415000,
+          "ageMs": 3212,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "GBPUSD.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.32886,
+          "ask": 1.32898,
+          "time": 1793187416000,
+          "ageMs": 2212,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "JP225",
+      "id": "compare:%5B%22index%22%2C%22JP225%22%2C%22JPY%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "JPY",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "JP225m",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 1,
+          "bid": 64290.4,
+          "ask": 64293.5,
+          "time": 1793187418000,
+          "ageMs": 4443,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "JP225.s",
+          "contractSize": 100,
+          "phase": "stale",
+          "samples": 1,
+          "bid": 63964.2,
+          "ask": 63979.6,
+          "time": 1793169007000,
+          "ageMs": 18415443,
+          "fresh": false
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "LTCUSD",
+      "id": "compare:%5B%22crypto%22%2C%22LTCUSD%22%2C%22USD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "LTCUSDm",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 1,
+          "bid": 56.85,
+          "ask": 58.65,
+          "time": 1793187425000,
+          "ageMs": 2106,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "LTCUSD.s",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 1,
+          "bid": 57.07,
+          "ask": 58.41,
+          "time": 1793187424000,
+          "ageMs": 3106,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "NZDCAD",
+      "id": "compare:%5B%22forex%22%2C%22NZDCAD%22%2C%22CAD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "CAD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "NZDCADm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 0.78733,
+          "ask": 0.78751,
+          "time": 1793187422000,
+          "ageMs": 9092,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "NZDCAD.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 0.78735,
+          "ask": 0.78749,
+          "time": 1793187427000,
+          "ageMs": 4092,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "NZDCHF",
+      "id": "compare:%5B%22forex%22%2C%22NZDCHF%22%2C%22CHF%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "CHF",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "NZDCHFm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 0.4654,
+          "ask": 0.46554,
+          "time": 1793187431000,
+          "ageMs": 5304,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "NZDCHF.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 0.4654,
+          "ask": 0.46556,
+          "time": 1793187433000,
+          "ageMs": 3304,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "NZDJPY",
+      "id": "compare:%5B%22forex%22%2C%22NZDJPY%22%2C%22JPY%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "JPY",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "NZDJPYm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 88.553,
+          "ask": 88.567,
+          "time": 1793187433000,
+          "ageMs": 8186,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "NZDJPY.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 88.553,
+          "ask": 88.567,
+          "time": 1793187433000,
+          "ageMs": 8186,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "NZDUSD",
+      "id": "compare:%5B%22forex%22%2C%22NZDUSD%22%2C%22USD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "NZDUSDm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 0.56081,
+          "ask": 0.56095,
+          "time": 1793187441299,
+          "ageMs": 8253,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "NZDUSD.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 0.56083,
+          "ask": 0.56095,
+          "time": 1793187447407,
+          "ageMs": 2145,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "STOXX50",
+      "id": "compare:%5B%22index%22%2C%22STOXX50%22%2C%22EUR%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "EUR",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "STOXX50m",
+          "contractSize": 1,
+          "phase": "stale",
+          "samples": 7,
+          "bid": 6161.2,
+          "ask": 6162.6,
+          "time": 1793187901291,
+          "ageMs": 15640,
+          "fresh": false
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "ESX50.s",
+          "contractSize": 1,
+          "phase": "stale",
+          "samples": 0,
+          "message": "仅有历史报价，可能休市或停止报价"
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": false
+    },
+    {
+      "code": "UK100",
+      "id": "compare:%5B%22index%22%2C%22UK100%22%2C%22GBP%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "GBP",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "UK100m",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 1,
+          "bid": 10661.71,
+          "ask": 10662.69,
+          "time": 1793187461000,
+          "ageMs": 3972,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "UK100.s",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 3,
+          "bid": 10655.7,
+          "ask": 10658.2,
+          "time": 1793187457956,
+          "ageMs": 7016,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "UKOIL",
+      "id": "compare:%5B%22energy%22%2C%22UKOIL%22%2C%22USD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "UKOILm",
+          "contractSize": 1000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 111.2,
+          "ask": 111.217,
+          "time": 1793187454605,
+          "ageMs": 3307,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "UKOIL.s",
+          "contractSize": 100,
+          "phase": "live",
+          "samples": 2,
+          "bid": 110.72,
+          "ask": 110.92,
+          "time": 1793187452211,
+          "ageMs": 5701,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "US30",
+      "id": "compare:%5B%22index%22%2C%22US30%22%2C%22USD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "US30m",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 1,
+          "bid": 52364.3,
+          "ask": 52365.6,
+          "time": 1793187459000,
+          "ageMs": 2978,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "US30.s",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 1,
+          "bid": 52318.9,
+          "ask": 52321.4,
+          "time": 1793187460311,
+          "ageMs": 1667,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "US500",
+      "id": "compare:%5B%22index%22%2C%22US500%22%2C%22USD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "US500m",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 3,
+          "bid": 7745.07,
+          "ask": 7745.47,
+          "time": 1793187468500,
+          "ageMs": 3148,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "US500.s",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 1,
+          "bid": 7735.2,
+          "ask": 7740.5,
+          "time": 1793187468000,
+          "ageMs": 3648,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "USDCAD",
+      "id": "compare:%5B%22forex%22%2C%22USDCAD%22%2C%22CAD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "CAD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "USDCADm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.40378,
+          "ask": 1.40392,
+          "time": 1793187466745,
+          "ageMs": 3936,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDCAD.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.40378,
+          "ask": 1.4039,
+          "time": 1793187467505,
+          "ageMs": 3176,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "USDCHF",
+      "id": "compare:%5B%22forex%22%2C%22USDCHF%22%2C%22CHF%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "CHF",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "USDCHFm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 0.82981,
+          "ask": 0.82994,
+          "time": 1793187471192,
+          "ageMs": 2797,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDCHF.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 0.8298,
+          "ask": 0.82992,
+          "time": 1793187469371,
+          "ageMs": 4618,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "USDCZK",
+      "id": "compare:%5B%22forex%22%2C%22USDCZK%22%2C%22CZK%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "CZK",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "USDCZKm",
+          "contractSize": 100000,
+          "phase": "stale",
+          "samples": 1,
+          "bid": 21.8786,
+          "ask": 21.9033,
+          "time": 1793187436495,
+          "ageMs": 37924,
+          "fresh": false
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDCZK.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 21.88417,
+          "ask": 21.89623,
+          "time": 1793187471000,
+          "ageMs": 3419,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "USDJPY",
+      "id": "compare:%5B%22forex%22%2C%22USDJPY%22%2C%22JPY%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "JPY",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "USDJPYm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 157.895,
+          "ask": 157.905,
+          "time": 1793187472391,
+          "ageMs": 4342,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDJPY.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 157.894,
+          "ask": 157.906,
+          "time": 1793187469304,
+          "ageMs": 7429,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "USDNOK",
+      "id": "compare:%5B%22forex%22%2C%22USDNOK%22%2C%22NOK%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "NOK",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "USDNOKm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 9.28683,
+          "ask": 9.30739,
+          "time": 1793187475924,
+          "ageMs": 3499,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDNOK.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 9.2921,
+          "ask": 9.3021,
+          "time": 1793187475856,
+          "ageMs": 3567,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "USDSEK",
+      "id": "compare:%5B%22forex%22%2C%22USDSEK%22%2C%22SEK%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "SEK",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "USDSEKm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 9.93013,
+          "ask": 9.94257,
+          "time": 1793187474898,
+          "ageMs": 3298,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDSEK.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 9.9314,
+          "ask": 9.9414,
+          "time": 1793187471633,
+          "ageMs": 6563,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "USDSGD",
+      "id": "compare:%5B%22forex%22%2C%22USDSGD%22%2C%22SGD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "SGD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "USDSGDm",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.28155,
+          "ask": 1.2828,
+          "time": 1793187473000,
+          "ageMs": 8385,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDSGD.s",
+          "contractSize": 100000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.27719,
+          "ask": 1.28719,
+          "time": 1793187471000,
+          "ageMs": 10385,
+          "fresh": false
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "USOIL",
+      "id": "compare:%5B%22energy%22%2C%22USOIL%22%2C%22USD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "USOILm",
+          "contractSize": 1000,
+          "phase": "live",
+          "samples": 2,
+          "bid": 101.058,
+          "ask": 101.072,
+          "time": 1793187483215,
+          "ageMs": 1944,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USOIL.s",
+          "contractSize": 100,
+          "phase": "live",
+          "samples": 1,
+          "bid": 100.95,
+          "ask": 101.15,
+          "time": 1793187479000,
+          "ageMs": 6159,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "USTEC",
+      "id": "compare:%5B%22index%22%2C%22USTEC%22%2C%22USD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "USTECm",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 1,
+          "bid": 29808.49,
+          "ask": 29809.61,
+          "time": 1793187482000,
+          "ageMs": 3233,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "US100.s",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 1,
+          "bid": 29805.9,
+          "ask": 29808.4,
+          "time": 1793187481729,
+          "ageMs": 3504,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "XAGUSD",
+      "id": "compare:%5B%22metal%22%2C%22XAGUSD%22%2C%22USD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "XAGUSDm",
+          "contractSize": 5000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 53.824,
+          "ask": 53.849,
+          "time": 1793187482000,
+          "ageMs": 5108,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "XAGUSD.s",
+          "contractSize": 5000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 53.835,
+          "ask": 53.861,
+          "time": 1793187483759,
+          "ageMs": 3349,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "XAUEUR",
+      "id": "compare:%5B%22metal%22%2C%22XAUEUR%22%2C%22EUR%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "EUR",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "XAUEURm",
+          "contractSize": 100,
+          "phase": "live",
+          "samples": 2,
+          "bid": 3637.851,
+          "ask": 3638.332,
+          "time": 1793187491256,
+          "ageMs": 3759,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "XAUEUR.s",
+          "contractSize": 100,
+          "phase": "live",
+          "samples": 1,
+          "bid": 3637.78,
+          "ask": 3638.32,
+          "time": 1793187491000,
+          "ageMs": 4015,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "XAUGBP",
+      "id": "compare:%5B%22metal%22%2C%22XAUGBP%22%2C%22GBP%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "GBP",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "XAUGBPm",
+          "contractSize": 100,
+          "phase": "live",
+          "samples": 3,
+          "bid": 3046.136,
+          "ask": 3046.537,
+          "time": 1793187491256,
+          "ageMs": 3955,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "XAUGBP.s",
+          "contractSize": 100,
+          "phase": "live",
+          "samples": 1,
+          "bid": 3046.17,
+          "ask": 3046.43,
+          "time": 1793187493000,
+          "ageMs": 2211,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "XAUUSD",
+      "id": "XAUUSD",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "XAUUSDm",
+          "contractSize": 100,
+          "phase": "connected",
+          "samples": 500,
+          "bid": 4047.782,
+          "ask": 4048.022,
+          "time": 1793187487596,
+          "ageMs": 1744,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "XAUUSD.s",
+          "contractSize": 100,
+          "phase": "connected",
+          "samples": 500,
+          "bid": 4047.87,
+          "ask": 4048.13,
+          "time": 1793187485538,
+          "ageMs": 3802,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "XAUUSD247",
+      "id": "compare:%5B%22metal%22%2C%22XAUUSD247%22%2C%22USD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "XAUUSD247m",
+          "contractSize": 100,
+          "phase": "live",
+          "samples": 1,
+          "bid": 4047.761,
+          "ask": 4048.001,
+          "time": 1793187491000,
+          "ageMs": 3897,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "XAUUSD24_7.s",
+          "contractSize": 100,
+          "phase": "live",
+          "samples": 1,
+          "bid": 4047.9,
+          "ask": 4048.66,
+          "time": 1793187491000,
+          "ageMs": 3897,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "XNGUSD",
+      "id": "compare:%5B%22energy%22%2C%22XNGUSD%22%2C%22USD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "XNGUSDm",
+          "contractSize": 10000,
+          "phase": "live",
+          "samples": 1,
+          "bid": 3.1753,
+          "ask": 3.1847,
+          "time": 1793187491000,
+          "ageMs": 10190,
+          "fresh": false
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "NATGAS.s",
+          "contractSize": 10000,
+          "phase": "stale",
+          "samples": 1,
+          "bid": 3.061,
+          "ask": 3.077,
+          "time": 1793187489000,
+          "ageMs": 12190,
+          "fresh": false
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "XPDUSD",
+      "id": "compare:%5B%22metal%22%2C%22XPDUSD%22%2C%22USD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "XPDUSDm",
+          "contractSize": 100,
+          "phase": "stale",
+          "samples": 19,
+          "bid": 1023.54,
+          "ask": 1029.54,
+          "time": 1793187624687,
+          "ageMs": 295541,
+          "fresh": false
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "XPDUSD.s",
+          "contractSize": 1,
+          "phase": "stale",
+          "samples": 0,
+          "message": "仅有历史报价，可能休市或停止报价"
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": false
+    },
+    {
+      "code": "XPTUSD",
+      "id": "compare:%5B%22metal%22%2C%22XPTUSD%22%2C%22USD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "XPTUSDm",
+          "contractSize": 100,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1542.32,
+          "ask": 1546.32,
+          "time": 1793187496000,
+          "ageMs": 3659,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "XPTUSD.s",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1542.53,
+          "ask": 1546.56,
+          "time": 1793187496000,
+          "ageMs": 3659,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    },
+    {
+      "code": "XRPUSD",
+      "id": "compare:%5B%22crypto%22%2C%22XRPUSD%22%2C%22USD%22%2Cnull%2Cnull%5D",
+      "quoteCurrency": "USD",
+      "members": [
+        {
+          "source": "exness",
+          "nativeSymbol": "XRPUSDm",
+          "contractSize": 1,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.32141,
+          "ask": 1.33141,
+          "time": 1793187501000,
+          "ageMs": 5446,
+          "fresh": true
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "XRPUSD.s",
+          "contractSize": 100,
+          "phase": "live",
+          "samples": 1,
+          "bid": 1.32628,
+          "ask": 1.32748,
+          "time": 1793187501000,
+          "ageMs": 5446,
+          "fresh": true
+        }
+      ],
+      "mismatches": 0,
+      "twoSourcesVerified": true
+    }
+  ],
+  "checkedAt": "2026-10-28T11:45:51.037Z",
+  "twoSourceGroups": 52,
+  "freshGroups": 46,
+  "mismatches": 0,
+  "pending": [
+    "EURZAR",
+    "GBPJPY",
+    "STOXX50",
+    "XPDUSD"
+  ]
+}

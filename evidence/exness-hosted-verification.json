@@ -1,0 +1,70 @@
+{
+  "source": "exness",
+  "url": "https://market-monitor.chenwei1996.com",
+  "checkedAt": "2026-10-28T11:08:00.227Z",
+  "realSample": true,
+  "identityVerified": true,
+  "deployment": {
+    "state": "DEPLOYED",
+    "connectionStatus": "CONNECTED"
+  },
+  "catalog": {
+    "native": 355,
+    "published": 355,
+    "selectable": 355,
+    "fieldsCompared": 5325,
+    "mismatches": 0,
+    "unavailable": 162
+  },
+  "quotes": [
+    {
+      "symbol": "BTCUSD",
+      "nativeSymbol": "BTCUSDm",
+      "source": "exness",
+      "quoteCurrency": "USD",
+      "bid": 81318.85,
+      "ask": 81325.25,
+      "time": 1793185676429,
+      "ageMs": 729,
+      "fresh": true,
+      "samplesVerified": 5
+    },
+    {
+      "symbol": "ETHUSD",
+      "nativeSymbol": "ETHUSDm",
+      "source": "exness",
+      "quoteCurrency": "USD",
+      "bid": 2361.31,
+      "ask": 2362.31,
+      "time": 1793185667910,
+      "ageMs": 10131,
+      "fresh": false,
+      "samplesVerified": 5
+    },
+    {
+      "symbol": "XAUUSD",
+      "nativeSymbol": "XAUUSDm",
+      "source": "exness",
+      "quoteCurrency": "USD",
+      "bid": 4045.044,
+      "ask": 4045.284,
+      "time": 1793185675666,
+      "ageMs": 3293,
+      "fresh": true,
+      "samplesVerified": 5
+    },
+    {
+      "symbol": "EURUSD",
+      "nativeSymbol": "EURUSDm",
+      "source": "exness",
+      "quoteCurrency": "USD",
+      "bid": 1.11241,
+      "ask": 1.11249,
+      "time": 1793185679231,
+      "ageMs": 996,
+      "fresh": true,
+      "samplesVerified": 5
+    }
+  ],
+  "liveQuotesVerified": true
+}

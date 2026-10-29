@@ -1,0 +1,136 @@
+{
+  "symbol": "EURUSDm",
+  "tickSize": 0.00001,
+  "minVolume": 0.01,
+  "maxVolume": 200,
+  "volumeStep": 0.01,
+  "fillingModes": [
+    "SYMBOL_FILLING_FOK",
+    "SYMBOL_FILLING_IOC"
+  ],
+  "executionMode": "SYMBOL_TRADE_EXECUTION_MARKET",
+  "contractSize": 100000,
+  "initialMargin": 0,
+  "maintenanceMargin": 0,
+  "priceCalculationMode": "SYMBOL_CALC_MODE_FOREX",
+  "marginCurrency": "EUR",
+  "profitCurrency": "USD",
+  "baseCurrency": "EUR",
+  "swapMode": "SYMBOL_SWAP_MODE_POINTS",
+  "swapRates": [
+    0,
+    1,
+    1,
+    3,
+    1,
+    1,
+    0
+  ],
+  "allowedExpirationModes": [
+    "SYMBOL_EXPIRATION_GTC",
+    "SYMBOL_EXPIRATION_DAY",
+    "SYMBOL_EXPIRATION_SPECIFIED",
+    "SYMBOL_EXPIRATION_SPECIFIED_DAY"
+  ],
+  "allowedOrderTypes": [
+    "SYMBOL_ORDER_MARKET",
+    "SYMBOL_ORDER_LIMIT",
+    "SYMBOL_ORDER_STOP",
+    "SYMBOL_ORDER_STOP_LIMIT",
+    "SYMBOL_ORDER_SL",
+    "SYMBOL_ORDER_TP",
+    "SYMBOL_ORDER_CLOSEBY"
+  ],
+  "orderGTCMode": "SYMBOL_ORDERS_GTC",
+  "digits": 5,
+  "path": "Standard\\Forex\\EURUSDm",
+  "point": 0.00001,
+  "description": "Euro vs US Dollar",
+  "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+  "stopsLevel": 0,
+  "freezeLevel": 0,
+  "quoteSessions": {
+    "SUNDAY": [
+      {
+        "from": "21:05:00.000",
+        "to": "23:59:59.999"
+      }
+    ],
+    "MONDAY": [
+      {
+        "from": "00:00:00.000",
+        "to": "23:59:59.999"
+      }
+    ],
+    "TUESDAY": [
+      {
+        "from": "00:00:00.000",
+        "to": "23:59:59.999"
+      }
+    ],
+    "WEDNESDAY": [
+      {
+        "from": "00:00:00.000",
+        "to": "23:59:59.999"
+      }
+    ],
+    "THURSDAY": [
+      {
+        "from": "00:00:00.000",
+        "to": "23:59:59.999"
+      }
+    ],
+    "FRIDAY": [
+      {
+        "from": "00:00:00.000",
+        "to": "20:58:59.999"
+      }
+    ],
+    "SATURDAY": []
+  },
+  "tradeSessions": {
+    "SUNDAY": [
+      {
+        "from": "21:05:00.000",
+        "to": "23:59:59.999"
+      }
+    ],
+    "MONDAY": [
+      {
+        "from": "00:00:00.000",
+        "to": "23:59:59.999"
+      }
+    ],
+    "TUESDAY": [
+      {
+        "from": "00:00:00.000",
+        "to": "23:59:59.999"
+      }
+    ],
+    "WEDNESDAY": [
+      {
+        "from": "00:00:00.000",
+        "to": "23:59:59.999"
+      }
+    ],
+    "THURSDAY": [
+      {
+        "from": "00:00:00.000",
+        "to": "23:59:59.999"
+      }
+    ],
+    "FRIDAY": [
+      {
+        "from": "00:00:00.000",
+        "to": "20:58:59.999"
+      }
+    ],
+    "SATURDAY": []
+  },
+  "optionStrike": 0,
+  "expirationTime": null,
+  "swapLong": -5.9,
+  "swapShort": 0,
+  "swapRollover3Days": "WEDNESDAY",
+  "pipSize": 0.0001
+}

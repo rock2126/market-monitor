@@ -1,0 +1,65 @@
+{
+  "verifiedAt": "2026-10-29T03:09:19.044Z",
+  "url": "https://market-monitor.chenwei1996.com",
+  "realSample": true,
+  "statuses": [
+    {
+      "source": "exness",
+      "transport": "MetaApi WebSocket",
+      "streaming": true,
+      "connected": false,
+      "phase": "connecting",
+      "quoteCount": 1500,
+      "reconnects": 92,
+      "identityVerified": true,
+      "upstreamIntervalMs": 2500,
+      "requestedIntervalMs": 0,
+      "perTickEnabled": false,
+      "lastQuoteAt": 1793243043669,
+      "lastReceivedAt": 1793243053969,
+      "symbolErrors": {
+        "compare:%5B%22forex%22%2C%22GBPNZD%22%2C%22NZD%22%2Cnull%2Cnull%5D": "实时订阅暂时不可用（TimeoutError），自动重试",
+        "XAUUSD": "实时订阅暂时不可用（TimeoutError），自动重试",
+        "BTCUSD": "实时订阅暂时不可用（TimeoutError），自动重试",
+        "ETHUSD": "实时订阅暂时不可用（TimeoutError），自动重试",
+        "EURUSD": "实时订阅暂时不可用（TimeoutError），自动重试"
+      }
+    },
+    {
+      "source": "honorpro",
+      "transport": "MetaApi WebSocket",
+      "streaming": true,
+      "connected": false,
+      "phase": "connecting",
+      "quoteCount": 1557,
+      "reconnects": 81,
+      "identityVerified": true,
+      "upstreamIntervalMs": 2500,
+      "requestedIntervalMs": 0,
+      "perTickEnabled": false,
+      "lastQuoteAt": 1793243040209,
+      "lastReceivedAt": 1793243050558,
+      "symbolErrors": {}
+    }
+  ],
+  "probes": [
+    {
+      "symbol": "XAUUSD",
+      "counts": {
+        "exness": 0,
+        "honorpro": 0
+      },
+      "samples": []
+    },
+    {
+      "symbol": "compare:%5B%22forex%22%2C%22USDJPY%22%2C%22JPY%22%2Cnull%2Cnull%5D",
+      "counts": {
+        "exness": 0,
+        "honorpro": 0
+      },
+      "samples": []
+    }
+  ],
+  "verified": false,
+  "perTickVerified": false
+}

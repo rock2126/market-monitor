@@ -1,0 +1,182 @@
+import {DurableObject} from 'cloudflare:workers';
+import type {Env} from '../env';
+import {parseTick} from '../model';
+import {MetaApiClient} from './metaapi-client';
+import {providerSettings,providerObjectName,providerUrl,METAAPI_SOURCES} from './metaapi-settings';
+import {comparisonIdentity} from './comparison-model';
+import {exnessInstrumentCatalog,normalizeMetaApiPrice,type MetaApiSpecification} from './metaapi-model';
+import {streamUrl,streamRequest,decodeStreamEvent} from './metaapi-stream-protocol';
+interface Target {symbol:string;nativeSymbol:string;comparison:boolean;until:number;permanent:boolean;spec:MetaApiSpecification;error?:string;lastQuoteAt?:number;lastReceivedAt?:number;lastEventId?:string}
+interface StreamState {source?:string;enabled:boolean;phase:string;message:string;lastPacketAt?:number;lastQuoteAt?:number;lastReceivedAt?:number;connectedAt?:number;quoteCount:number;reconnects:number;brokerConnected?:boolean;identityVerified?:boolean;upstreamIntervalMs?:number;downgraded?:boolean}
+// One outbound streaming connection per broker account. Quotes are never polled.
+export class MetaApiStreamRoom extends DurableObject<Env>{
+ private state:StreamState={enabled:false,phase:'idle',message:'等待实时行情订阅',quoteCount:0,reconnects:0};
+ private targets=new Map<string,Target>();private ws?:WebSocket;private opening?:Promise<void>;private serial=Promise.resolve();
+ private session='';private index=-1;private generation=0;private lastEnvelope=-1;private pingInterval=30000;private lastPing=0;private lastRefresh=0;
+ private ready=false;private pending=new Map<string,{type:string;native?:string;at:number}>();private subscribed=new Set<string>();
+ constructor(ctx:DurableObjectState,env:Env){super(ctx,env);ctx.blockConcurrencyWhile(async()=>{
+  this.state=await ctx.storage.get<StreamState>('state')??this.state;
+  this.targets=new Map(await ctx.storage.get<[string,Target][]>('targets')??[]);
+ });}
+ private get source(){return this.state.source??'exness';}
+ private get settings(){return providerSettings(this.env,this.source);}
+ private store(){return this.ctx.storage.put({state:this.state,targets:[...this.targets]});}
+ private active(){return [...this.targets.values()].filter(t=>t.permanent||t.until>Date.now());}
+ private publicState(){return {...this.state,implementation:'stream-v2',transport:'MetaApi WebSocket',streaming:true,connected:this.ready&&this.ws?.readyState===1,
+  activeSymbols:new Set(this.active().map(t=>t.nativeSymbol)).size,requestedIntervalMs:0,perTickEnabled:this.state.upstreamIntervalMs===0&&!this.state.downgraded,
+  symbolErrors:Object.fromEntries(this.active().filter(t=>t.error).map(t=>[t.symbol,t.error]))};}
+ async fetch(request:Request):Promise<Response>{
+  const url=new URL(request.url),source=url.searchParams.get('source')??this.source;
+  if(!METAAPI_SOURCES.includes(source as typeof METAAPI_SOURCES[number])||this.state.source&&this.state.source!==source)return new Response('Invalid provider',{status:409});
+  this.state.source=source;
+  if(url.pathname==='/status'){
+   const target=url.searchParams.get('symbol');
+   if(target){const t=this.targets.get(target);return Response.json({...this.publicState(),symbol:target,nativeSymbol:t?.nativeSymbol,lastQuoteAt:t?.lastQuoteAt,lastReceivedAt:t?.lastReceivedAt,
+    phase:t?.error?'error':t?.lastQuoteAt?(Date.now()-t.lastQuoteAt>10000?'stale':this.ready?'live':this.state.phase):this.state.phase,
+    message:t?.error??(t?.lastQuoteAt&&Date.now()-t.lastQuoteAt>10000?'源端报价已过期，等待新推送':this.state.message)});}
+   return Response.json(this.publicState());
+  }
+  if(url.pathname==='/stop'&&request.method==='POST'){
+   this.state.enabled=false;this.state.phase='stopped';this.state.message='实时订阅已停止';this.disconnect();await this.ctx.storage.deleteAlarm();await this.store();return Response.json({ok:true});
+  }
+  if(url.pathname!=='/watch'||request.method!=='POST')return new Response('Not found',{status:404});
+  const {symbol,nativeSymbol,comparison=false,permanent=false}=await request.json() as {symbol:string;nativeSymbol:string;comparison?:boolean;permanent?:boolean};
+  if(typeof symbol!=='string'||symbol.length>128||typeof nativeSymbol!=='string'||nativeSymbol.length>128)return new Response('Invalid symbol',{status:400});
+  const provider=await(await this.env.METAAPI.get(this.env.METAAPI.idFromName(providerObjectName(this.env,source))).fetch(providerUrl('/status',source))).json() as {enabled:boolean;configured:boolean};
+  if(!provider.enabled||!provider.configured)return Response.json({phase:'stopped',message:'实时订阅未启动',streaming:true});
+  let t=this.targets.get(symbol);
+  if(t&&t.nativeSymbol!==nativeSymbol)return new Response('Native instrument changed',{status:409});
+  if(!t){
+   const r=await this.env.CONTRACTS.get(this.env.CONTRACTS.idFromName('all')).fetch('https://contracts/lookup?'+new URLSearchParams({source,symbol:nativeSymbol}));
+   if(!r.ok)return Response.json({phase:'unavailable',message:'等待真实合约规格同步',streaming:true});
+   const {raw:spec}=await r.json() as {raw:MetaApiSpecification};
+   if(comparison?comparisonIdentity(spec,source)?.id!==symbol:exnessInstrumentCatalog([spec],source)[0].id!==symbol&&symbol!==nativeSymbol)return new Response('Invalid instrument mapping',{status:409});
+   t={symbol,nativeSymbol,comparison,permanent,until:Date.now()+90000,spec};this.targets.set(symbol,t);
+  }else {t.until=Date.now()+90000;t.permanent||=permanent;}
+  this.state.enabled=true;await this.store();
+  if(this.ready)this.subscribe(nativeSymbol);
+  else this.ctx.waitUntil(this.connectStream());
+  if(await this.ctx.storage.getAlarm()===null)await this.ctx.storage.setAlarm(Date.now()+1000);
+  return Response.json({...this.publicState(),symbol,nativeSymbol,phase:t.error?'error':this.ready?'live':'connecting',message:t.error??'已订阅源端实时推送'});
+ }
+ private disconnect(){this.generation++;this.ready=false;const socket=this.ws;this.ws=undefined;try{socket?.close(1000,'Reconnect');}catch{}this.pending.clear();this.subscribed.clear();}
+ private request(body:Record<string,unknown>){
+  if(!this.ws||this.ws.readyState!==1)return;
+  const requestId=crypto.randomUUID().replaceAll('-','');
+  this.pending.set(requestId,{type:String(body.type),native:typeof body.symbol==='string'?body.symbol:undefined,at:Date.now()});
+  this.ws.send(streamRequest({...body,requestId},this.settings.METAAPI_ACCOUNT_ID!,this.session,++this.index));
+ }
+ private subscribe(native:string){
+  if(!this.ready||this.subscribed.has(native)||[...this.pending.values()].some(p=>p.native===native&&p.type==='subscribeToMarketData'))return;
+  this.request({type:'subscribeToMarketData',symbol:native,subscriptions:[{type:'quotes',intervalInMilliseconds:0},{type:'ticks',intervalInMilliseconds:0}]});
+ }
+ private async connectStream(){
+  if(this.opening)return this.opening;
+  // Lease renewals must not tear down an open socket awaiting authentication.
+  if(this.ws?.readyState===1)return;
+  if(!this.state.enabled||!this.active().length)return;
+  this.opening=this.open();try{await this.opening;}finally{this.opening=undefined;}
+ }
+ private async open(){
+  this.disconnect();const generation=this.generation;
+  this.state.phase='connecting';this.state.message='正在连接 MetaApi 实时行情';
+  try{
+   const settings=this.settings;
+   const client=new MetaApiClient(settings.METAAPI_TOKEN!,settings.METAAPI_ACCOUNT_ID!,settings.METAAPI_REGION!,settings.METAAPI_DOMAIN!);
+   const account=await client.account();
+   if(String(account.login)!==settings.METAAPI_EXPECTED_LOGIN||account.server!==settings.METAAPI_EXPECTED_SERVER)throw new Error('MetaApi 实时账户身份不匹配');
+   this.state.upstreamIntervalMs=typeof account.quoteStreamingIntervalInSeconds==='number'?account.quoteStreamingIntervalInSeconds*1000:undefined;
+   const identity=await client.accountInformation();
+   if(String(identity.login)!==settings.METAAPI_EXPECTED_LOGIN||identity.server!==settings.METAAPI_EXPECTED_SERVER)throw new Error('MetaApi 实时账户身份不匹配');
+   if(generation!==this.generation||!this.state.enabled)return;
+   this.state.identityVerified=true;this.session=crypto.randomUUID().replaceAll('-','');this.index=-1;this.lastEnvelope=-1;
+   const response=await fetch(streamUrl(settings.METAAPI_REGION!,settings.METAAPI_DOMAIN!,settings.METAAPI_TOKEN!),{headers:{Upgrade:'websocket'},signal:AbortSignal.timeout(15000)});
+   const socket=response.webSocket;
+   if(!socket)throw new Error('MetaApi 实时连接未升级');
+   if(generation!==this.generation||!this.state.enabled){socket.accept();socket.close();return;}
+   this.ws=socket;socket.accept();this.state.connectedAt=Date.now();this.state.lastPacketAt=Date.now();this.state.reconnects++;
+   socket.addEventListener('message',event=>{
+    const received=Date.now();if(generation!==this.generation)return;
+    const frame=typeof event.data==='string'?event.data:new TextDecoder().decode(event.data);
+    this.serial=this.serial.then(()=>this.handle(frame,received,generation)).catch(()=>{this.state.message='实时消息处理失败，等待自动重连';});
+    this.ctx.waitUntil(this.serial);
+   });
+   const closed=()=>{if(generation!==this.generation)return;this.ready=false;this.ws=undefined;this.state.phase='connecting';this.state.message='实时连接中断，正在重连';this.ctx.waitUntil(this.store().then(()=>this.ctx.storage.setAlarm(Date.now()+1000)));};
+   socket.addEventListener('close',closed);socket.addEventListener('error',closed);
+  }catch(error){this.state.phase='error';this.state.message=error instanceof Error&&error.message.includes('身份')?error.message:'MetaApi 实时连接暂时不可用，自动重试';}
+  await this.store();
+ }
+ private async handle(frame:string,received:number,generation:number){
+  if(generation!==this.generation||!this.state.enabled)return;
+  this.state.lastPacketAt=received;
+  if(frame.startsWith('0')){const hello=JSON.parse(frame.slice(1));this.pingInterval=Math.min(30000,Math.max(1000,Number(hello.pingInterval)||30000));this.lastPing=Date.now();return;}
+  if(frame==='40'){this.request({type:'subscribe'});return;}
+  if(frame==='2'){this.ws?.send('3');return;}
+  if(frame==='41'||frame==='1'){this.disconnect();this.state.phase='connecting';this.state.message='实时连接中断，正在重连';return;}
+  const packet=decodeStreamEvent(frame);if(!packet)return;
+  if(packet.index!==undefined){if(packet.index<=this.lastEnvelope)return;this.lastEnvelope=packet.index;}
+  const {event,data}=packet;
+  if(data.accountId&&data.accountId!==this.settings.METAAPI_ACCOUNT_ID)return;
+  if(data.instanceIndex!==undefined&&data.instanceIndex!==0)return;
+  if(event==='response'||event==='processingError'){
+   const pending=this.pending.get(data.requestId);this.pending.delete(data.requestId);
+   if(!pending)return;
+   if(event==='processingError'){
+    const message=`实时订阅暂时不可用（${String(data.error??'UpstreamError').replace(/[^A-Za-z]/g,'')}），自动重试`;
+    if(pending.native){for(const t of this.targets.values())if(t.nativeSymbol===pending.native)t.error=message;}
+    else if(!this.ready)this.state.message=message;
+   }else if(pending.type==='subscribe'){this.authenticated();}
+   else if(pending.type==='subscribeToMarketData'&&pending.native){this.subscribed.add(pending.native);for(const t of this.targets.values())if(t.nativeSymbol===pending.native)t.error=undefined;}
+   return;
+  }
+  if(event!=='synchronization')return;
+  if(data.accountId!==this.settings.METAAPI_ACCOUNT_ID)return;
+  if(data.type==='authenticated'){if(data.sessionId&&data.sessionId!==this.session)return;this.authenticated();}
+  if(data.type==='disconnected'){this.ready=false;this.state.brokerConnected=false;this.state.phase='connecting';this.state.message='券商实时连接中断，正在重连';this.disconnect();return;}
+  if(data.type==='status'){this.state.brokerConnected=Boolean(data.connected);if(data.authenticated&&data.connected){if(!this.ready)this.authenticated();else {this.state.phase='connected';this.state.message='源端实时推送已连接';}}if(!data.connected){this.state.phase='connecting';this.state.message='等待券商实时连接';}}
+  if(data.type==='downgradeSubscription'){
+   this.state.downgraded=true;for(const t of this.targets.values())if(t.nativeSymbol===data.symbol)t.error='上游限制了实时订阅频率';return;
+  }
+  if(data.type!=='prices')return;
+  // Matching account prices also prove the subscription is active; upstream
+  // subscribe acknowledgements can time out while valid quotes keep arriving.
+  if(!this.ready)this.authenticated();
+  const prices=[...(data.prices??[]),...(data.ticks??[])];
+  for(const price of prices){
+   for(const t of this.active().filter(t=>t.nativeSymbol===price.symbol)){
+    try{
+     const nativeId=exnessInstrumentCatalog([t.spec],this.source)[0].id;
+     const tick=normalizeMetaApiPrice(price,t.spec,nativeId,received,this.source);tick.symbol=t.symbol;
+     if(t.lastEventId===tick.eventId||tick.time<(t.lastQuoteAt??0))continue;
+     tick.original={...tick.original,transport:'MetaApi WebSocket',streamEvent:(data.ticks??[]).includes(price)?'ticks':'quotes'};
+     if(received-tick.time>86400000){t.error='仅有历史报价，等待源端实时推送';continue;}
+     const checked=parseTick({...tick,latencyMs:undefined},[this.source],[t.symbol],received);
+     const result=await this.env.QUOTES.get(this.env.QUOTES.idFromName(t.symbol)).fetch('https://room/',{method:'POST',body:JSON.stringify([checked])});
+     if(!result.ok)throw new Error('实时行情存储失败');
+     t.lastQuoteAt=tick.time;t.lastReceivedAt=received;t.lastEventId=tick.eventId;t.error=undefined;this.state.lastQuoteAt=Math.max(this.state.lastQuoteAt??0,tick.time);this.state.lastReceivedAt=received;this.state.quoteCount++;
+    }catch{t.error='实时报价校验或存储失败，等待新推送';}
+   }
+  }
+ }
+ private authenticated(){this.ready=true;this.state.brokerConnected=true;this.state.phase='connected';this.state.message='源端实时推送已连接';for(const t of this.active())this.subscribe(t.nativeSymbol);}
+ async alarm(){
+  if(!this.state.enabled)return;
+  try{
+   for(const [key,t] of this.targets)if(!t.permanent&&t.until<Date.now())this.targets.delete(key);
+   if(!this.active().length){this.disconnect();this.state.phase='idle';this.state.message='无活动行情订阅';return;}
+   if(this.ws?.readyState===1&&(Date.now()-(this.state.lastPacketAt??0)>60000||!this.ready&&Date.now()-(this.state.connectedAt??0)>60000))this.disconnect();
+   if(!this.ws||this.ws.readyState!==1)await this.connectStream();
+   if(this.ws?.readyState===1){
+    if(Date.now()-this.lastPing>=this.pingInterval-1000){this.ws.send('2');this.lastPing=Date.now();}
+    for(const [id,p] of this.pending)if(Date.now()-p.at>20000){this.pending.delete(id);if(p.native)for(const t of this.targets.values())if(t.nativeSymbol===p.native&&!t.lastReceivedAt)t.error='等待实时订阅响应，自动重试';}
+    if(this.ready){
+     const natives=[...new Set(this.active().map(t=>t.nativeSymbol))];
+     for(const native of this.subscribed)if(!natives.includes(native)){this.request({type:'unsubscribeFromMarketData',symbol:native,subscriptions:[{type:'quotes'},{type:'ticks'}]});this.subscribed.delete(native);}
+     for(const native of natives)this.subscribe(native);
+     if(Date.now()-this.lastRefresh>30000){this.request({type:'refreshMarketDataSubscriptions',subscriptions:natives.map(symbol=>({symbol,subscriptions:[{type:'quotes',intervalInMilliseconds:0},{type:'ticks',intervalInMilliseconds:0}]}))});this.lastRefresh=Date.now();}
+    }
+   }
+  }finally{await this.store();if(this.state.enabled)await this.ctx.storage.setAlarm(Date.now()+5000);}
+ }
+}
+export class MetaApiLiveRoom extends MetaApiStreamRoom {}

@@ -1,0 +1,40 @@
+{
+  "source": "honorpro",
+  "readOnly": true,
+  "initialized": true,
+  "identityVerified": true,
+  "loginAccepted": true,
+  "nativeCount": 63,
+  "symbols": [
+    {
+      "symbol": "EURUSD.s",
+      "baseCurrency": "EUR",
+      "profitCurrency": "USD",
+      "digits": 5
+    },
+    {
+      "symbol": "BTCUSD.s",
+      "baseCurrency": "USD",
+      "profitCurrency": "USD",
+      "digits": 2
+    },
+    {
+      "symbol": "ETHUSD.s",
+      "baseCurrency": "USD",
+      "profitCurrency": "USD",
+      "digits": 2
+    },
+    {
+      "symbol": "XAUUSD.s",
+      "baseCurrency": "USD",
+      "profitCurrency": "USD",
+      "digits": 2
+    },
+    {
+      "symbol": "XAUUSD24_7.s",
+      "baseCurrency": "USD",
+      "profitCurrency": "USD",
+      "digits": 2
+    }
+  ]
+}

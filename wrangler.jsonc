@@ -1,0 +1,96 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "market-monitor",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "market-monitor.chenwei1996.com",
+      "zone_name": "chenwei1996.com",
+      "custom_domain": true
+    }
+  ],
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "QUOTES",
+        "class_name": "QuoteRoom"
+      },
+      {
+        "name": "CONTRACTS",
+        "class_name": "ContractRoom"
+      },
+      {
+        "name": "METAAPI",
+        "class_name": "MetaApiControlRoom"
+      },
+      {
+        "name": "METAAPI_CATALOG",
+        "class_name": "MetaApiCatalogRoom"
+      },
+      {
+        "name": "METAAPI_SYMBOLS",
+        "class_name": "MetaApiSymbolRoom"
+      },
+      {
+        "name": "METAAPI_STREAM",
+        "class_name": "MetaApiLiveRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "QuoteRoom",
+        "ContractRoom"
+      ]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": [
+        "MetaApiRoom"
+      ]
+    },
+    {
+      "tag": "v3",
+      "new_sqlite_classes": [
+        "MetaApiCatalogRoom"
+      ]
+    },
+    {
+      "tag": "v4",
+      "new_sqlite_classes": [
+        "MetaApiSymbolRoom"
+      ]
+    },
+    {
+      "tag": "v5",
+      "new_sqlite_classes": [
+        "MetaApiStreamRoom"
+      ]
+    },
+    {
+      "tag": "v6",
+      "renamed_classes": [{"from":"MetaApiRoom","to":"MetaApiControlRoom"}]
+    },
+    {
+      "tag": "v7",
+      "renamed_classes": [{"from":"MetaApiStreamRoom","to":"MetaApiLiveRoom"}]
+    }
+  ],
+  "vars": {
+    "SOURCES": "[{\"id\":\"binance\",\"name\":\"币安现货\",\"contractSync\":false},{\"id\":\"exness\",\"name\":\"Exness MT5\",\"contractSync\":true},{\"id\":\"honorpro\",\"name\":\"HonorPro MT5\",\"contractSync\":true},{\"id\":\"bybit\",\"name\":\"Bybit MT5\",\"contractSync\":true},{\"id\":\"chuangfu\",\"name\":\"ChuangFu MT5\",\"contractSync\":true},{\"id\":\"equiti\",\"name\":\"Equiti MT5\",\"contractSync\":true},{\"id\":\"lex\",\"name\":\"LEX\",\"contractSync\":true},{\"id\":\"pyth\",\"name\":\"Pyth Lazer\",\"contractSync\":false},{\"id\":\"wetrade\",\"name\":\"WeTrade MT5\",\"contractSync\":true}]",
+    "SYMBOLS": "BTCUSDT,ETHUSDT,XAUUSD,EURUSD,BTCUSD,ETHUSD",
+    "METAAPI_POLL_MS": "2500",
+    "METAAPI_STREAMING": "true"
+  }
+}

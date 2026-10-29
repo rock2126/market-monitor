@@ -1,0 +1,125 @@
+{
+  "url": "https://market-monitor.chenwei1996.com",
+  "verifiedAt": "2026-10-28T09:40:25.862Z",
+  "realSample": true,
+  "selectableCount": 355,
+  "results": [
+    {
+      "symbol": "USDJPYm",
+      "nativeSymbol": "USDJPYm",
+      "category": "外汇 / 贵金属",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "phase": "error",
+      "message": "报价服务暂时不可用（HTTP 504），自动重试",
+      "storedTicks": 0,
+      "quote": null
+    },
+    {
+      "symbol": "USOILm",
+      "nativeSymbol": "USOILm",
+      "category": "能源",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "phase": "error",
+      "message": "报价服务暂时不可用（HTTP 504），自动重试",
+      "storedTicks": 0,
+      "quote": null
+    },
+    {
+      "symbol": "AAPLm",
+      "nativeSymbol": "AAPLm",
+      "category": "股票",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "phase": "error",
+      "message": "报价服务暂时不可用（HTTP 504），自动重试",
+      "storedTicks": 0,
+      "quote": null
+    },
+    {
+      "symbol": "USDCNYm",
+      "nativeSymbol": "USDCNYm",
+      "category": "参考指标",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "phase": "error",
+      "message": "报价服务暂时不可用（HTTP 504），自动重试",
+      "storedTicks": 0,
+      "quote": null
+    },
+    {
+      "symbol": "BTCUSD",
+      "nativeSymbol": "BTCUSDm",
+      "category": "加密货币",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "phase": "error",
+      "message": "MetaApi quote: HTTP 504",
+      "storedTicks": 500,
+      "quote": {
+        "bid": 81311.68,
+        "ask": 81318.08,
+        "point": 0.01,
+        "quoteCurrency": "USD",
+        "time": "2026-10-28T09:39:27.720Z",
+        "age": 35984
+      }
+    },
+    {
+      "symbol": "AUDCADm",
+      "nativeSymbol": "AUDCADm",
+      "category": "外汇 / 贵金属",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "phase": "error",
+      "message": "报价服务暂时不可用（HTTP 504），自动重试",
+      "storedTicks": 0,
+      "quote": null
+    },
+    {
+      "symbol": "AUS200m",
+      "nativeSymbol": "AUS200m",
+      "category": "指数",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "phase": "error",
+      "message": "报价服务暂时不可用（HTTP 504），自动重试",
+      "storedTicks": 0,
+      "quote": null
+    },
+    {
+      "symbol": "BTCAUDm",
+      "nativeSymbol": "BTCAUDm",
+      "category": "加密交叉盘",
+      "tradeMode": "SYMBOL_TRADE_MODE_CLOSEONLY",
+      "phase": "error",
+      "message": "报价服务暂时不可用（HTTP 504），自动重试",
+      "storedTicks": 0,
+      "quote": null
+    },
+    {
+      "symbol": "BWPUSDm",
+      "nativeSymbol": "BWPUSDm",
+      "category": "参考指标",
+      "tradeMode": "SYMBOL_TRADE_MODE_DISABLED",
+      "phase": "error",
+      "message": "报价服务暂时不可用（HTTP 504），自动重试",
+      "storedTicks": 0,
+      "quote": null
+    },
+    {
+      "symbol": "UKOILm",
+      "nativeSymbol": "UKOILm",
+      "category": "能源",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "phase": "error",
+      "message": "报价服务暂时不可用（HTTP 504），自动重试",
+      "storedTicks": 0,
+      "quote": null
+    },
+    {
+      "symbol": "US30_x10m",
+      "nativeSymbol": "US30_x10m",
+      "category": "扩展指数",
+      "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+      "phase": "error",
+      "message": "报价服务暂时不可用（HTTP 504），自动重试",
+      "storedTicks": 0,
+      "quote": null
+    }
+  ]
+}

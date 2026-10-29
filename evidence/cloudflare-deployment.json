@@ -1,0 +1,50 @@
+{
+  "url": "https://market-monitor.yzbingchuan.workers.dev",
+  "checkedAt": "2026-10-28T09:17:59.485Z",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/contracts",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/quote-math.js",
+      "status": 200
+    },
+    {
+      "path": "/contracts.js",
+      "status": 200
+    },
+    {
+      "path": "/provider-status.js",
+      "status": 200
+    },
+    {
+      "path": "/style.css",
+      "status": 200
+    },
+    {
+      "path": "/api/config",
+      "status": 200
+    },
+    {
+      "path": "/api/providers/metaapi/status",
+      "status": 200
+    },
+    {
+      "path": "/api/contracts",
+      "status": 200
+    },
+    {
+      "webSocket": "snapshot",
+      "ticks": 0
+    }
+  ]
+}

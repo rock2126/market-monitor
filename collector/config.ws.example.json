@@ -1,0 +1,12 @@
+{
+  "workerUrl":"http://localhost:8787", "tokenEnv":"INGEST_TOKEN",
+  "sources":[{
+    "id":"custom_source", "type":"json-ws", "url":"wss://replace-with-vendor-endpoint",
+    "headersEnv":{"Authorization":"SOURCE_WS_AUTH"},
+    "subscribe":[{"action":"subscribe","symbol":"BTCUSDT"}],
+    "fields":{"symbol":"data.symbol","bid":"data.bid","ask":"data.ask","time":"data.timestamp","eventId":"data.sequence"},
+    "timeUnit":"ms", "controlField":"type", "controlValues":["heartbeat","subscribed"],
+    "symbols":{"BTCUSDT":{"native":"BTCUSDT","nativeQuote":"USDT","canonicalQuote":"USDT","priceMultiplier":1}},
+    "points":{"BTCUSDT":0.01}
+  }]
+}

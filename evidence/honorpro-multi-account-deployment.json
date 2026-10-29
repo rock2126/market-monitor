@@ -1,0 +1,135 @@
+{
+  "checkedAt": "2026-10-28T11:11:02.868Z",
+  "url": "https://market-monitor.chenwei1996.com",
+  "version": "58f071b5-8e62-45e8-ac11-3041c284f0a0",
+  "providers": {
+    "exness": {
+      "source": "exness",
+      "transport": "MetaApi REST",
+      "configured": true,
+      "enabled": true,
+      "phase": "connected",
+      "message": "账户行情服务已连接",
+      "failures": 0,
+      "checkedIdentityAt": 1793185821453,
+      "stoppedByUser": false,
+      "lastContractAt": 1793182359858,
+      "lastSpecAt": 1793185635556,
+      "catalogEnsureAt": 1793185821473,
+      "lastQuoteAt": 1793185860480,
+      "symbolErrors": {},
+      "lastPollAt": 1793185861701,
+      "mappingCandidates": {
+        "BTCUSD": [
+          "BTCUSD",
+          "BTCUSDm",
+          "BTCUSDc"
+        ],
+        "ETHUSD": [
+          "ETHUSD",
+          "ETHUSDm",
+          "ETHUSDc"
+        ],
+        "XAUUSD": [
+          "XAUUSD",
+          "XAUUSDm",
+          "XAUUSDc"
+        ],
+        "EURUSD": [
+          "EURUSD",
+          "EURUSDm",
+          "EURUSDc"
+        ]
+      },
+      "catalogCount": 355,
+      "contractSync": {
+        "enabled": true,
+        "phase": "connected",
+        "message": "合约同步后台运行中"
+      },
+      "symbols": {
+        "BTCUSD": "BTCUSDm",
+        "ETHUSD": "ETHUSDm",
+        "XAUUSD": "XAUUSDm",
+        "EURUSD": "EURUSDm"
+      }
+    },
+    "honorpro": {
+      "source": "honorpro",
+      "transport": "MetaApi REST",
+      "configured": true,
+      "enabled": true,
+      "phase": "connected",
+      "message": "账户行情服务已连接",
+      "failures": 0,
+      "checkedIdentityAt": 1793185841715,
+      "stoppedByUser": false,
+      "lastContractAt": 1793185630373,
+      "lastSpecAt": 1793185577991,
+      "catalogEnsureAt": 1793185841731,
+      "symbolErrors": {},
+      "lastPollAt": 1793185863099,
+      "catalogCount": 63,
+      "lastQuoteAt": 1793185862505,
+      "mappingCandidates": {
+        "BTCUSD": [
+          "BTCUSD.s"
+        ],
+        "ETHUSD": [
+          "ETHUSD.s"
+        ],
+        "XAUUSD": [
+          "XAUUSD.s"
+        ],
+        "EURUSD": [
+          "EURUSD.s"
+        ]
+      },
+      "contractSync": {
+        "enabled": true,
+        "phase": "connected",
+        "message": "合约同步后台运行中"
+      },
+      "symbols": {
+        "BTCUSD": "BTCUSD.s",
+        "ETHUSD": "ETHUSD.s",
+        "XAUUSD": "XAUUSD.s",
+        "EURUSD": "EURUSD.s"
+      }
+    }
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": "087fc975-27d6-4fbf-a341-55da074964c7",
+        "source": "exness",
+        "symbols": [],
+        "status": "completed",
+        "completed": 355,
+        "total": 355,
+        "attempts": 1,
+        "requestedAt": 1793182188600,
+        "updatedAt": 1793182359683,
+        "startedAt": 1793182188647,
+        "error": null,
+        "finishedAt": 1793182359683,
+        "offline": false
+      },
+      {
+        "id": "e6e67bdc-5eaa-4053-861e-32827da99010",
+        "source": "honorpro",
+        "symbols": [],
+        "status": "completed",
+        "completed": 63,
+        "total": 63,
+        "attempts": 1,
+        "requestedAt": 1793185508337,
+        "updatedAt": 1793185630269,
+        "startedAt": 1793185508683,
+        "error": null,
+        "finishedAt": 1793185630269,
+        "offline": false
+      }
+    ]
+  }
+}

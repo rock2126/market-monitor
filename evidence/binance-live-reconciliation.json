@@ -1,0 +1,61 @@
+{
+  "realSample": true,
+  "verified": true,
+  "source": "binance",
+  "checkedAt": 1793156652675,
+  "updates": 10,
+  "checks": {
+    "bid": true,
+    "ask": true,
+    "point": true,
+    "time": true,
+    "eventId": true,
+    "symbol": true,
+    "original": true
+  },
+  "sent": {
+    "symbol": "BTCUSDT",
+    "bid": 80910.66,
+    "ask": 80910.67,
+    "point": 0.01,
+    "time": 1793156652814,
+    "eventId": "101983429731",
+    "original": {
+      "bid": 80910.66,
+      "ask": 80910.67,
+      "point": 0.01,
+      "time": 1793156652814,
+      "nativeSymbol": "BTCUSDT",
+      "nativeQuote": "USDT",
+      "canonicalQuote": "USDT",
+      "priceMultiplier": 1.0,
+      "conversionRate": 1,
+      "conversionTime": null
+    },
+    "source": "binance"
+  },
+  "stored": {
+    "eventId": "101983429731",
+    "original": {
+      "bid": 80910.66,
+      "ask": 80910.67,
+      "point": 0.01,
+      "time": 1793156652814,
+      "nativeSymbol": "BTCUSDT",
+      "nativeQuote": "USDT",
+      "canonicalQuote": "USDT",
+      "priceMultiplier": 1,
+      "conversionRate": 1,
+      "conversionTime": null
+    },
+    "source": "binance",
+    "symbol": "BTCUSDT",
+    "bid": 80910.66,
+    "ask": 80910.67,
+    "time": 1793156652814,
+    "point": 0.01,
+    "received": 1793156652667,
+    "latencyMs": null,
+    "changedAt": 1793156651915
+  }
+}

@@ -1,0 +1,516 @@
+{
+  "checkedAt": "2026-10-29T02:34:42.130Z",
+  "url": "https://market-monitor.chenwei1996.com",
+  "sources": [
+    {
+      "source": "exness",
+      "contracts": 355,
+      "fieldsCompared": 3905,
+      "mismatches": 0,
+      "unavailable": {
+        "swapRollover3Days": 89
+      },
+      "schema": "1"
+    },
+    {
+      "source": "honorpro",
+      "contracts": 63,
+      "fieldsCompared": 693,
+      "mismatches": 0,
+      "unavailable": {
+        "swapRollover3Days": 4
+      },
+      "schema": "1"
+    }
+  ],
+  "samples": [
+    {
+      "source": "exness",
+      "symbol": "USDCADm",
+      "name": "US Dollar vs Canadian Dollar",
+      "category": "Standard\\Forex\\USDCADm",
+      "contractSize": 100000,
+      "currencyBase": "USD",
+      "currencyProfit": "CAD",
+      "currencyMargin": "USD",
+      "digits": 5,
+      "point": 0.00001,
+      "volumeMin": 0.01,
+      "volumeMax": 200,
+      "volumeStep": 0.01,
+      "stopsLevel": 0,
+      "freezeLevel": 0,
+      "swapLong": 0,
+      "swapShort": -8.2,
+      "raw": {
+        "symbol": "USDCADm",
+        "tickSize": 0.00001,
+        "minVolume": 0.01,
+        "maxVolume": 200,
+        "volumeStep": 0.01,
+        "fillingModes": [
+          "SYMBOL_FILLING_FOK",
+          "SYMBOL_FILLING_IOC"
+        ],
+        "executionMode": "SYMBOL_TRADE_EXECUTION_MARKET",
+        "contractSize": 100000,
+        "initialMargin": 0,
+        "maintenanceMargin": 0,
+        "priceCalculationMode": "SYMBOL_CALC_MODE_FOREX",
+        "marginCurrency": "USD",
+        "profitCurrency": "CAD",
+        "baseCurrency": "USD",
+        "swapMode": "SYMBOL_SWAP_MODE_POINTS",
+        "swapRates": [
+          0,
+          1,
+          1,
+          1,
+          3,
+          1,
+          0
+        ],
+        "allowedExpirationModes": [
+          "SYMBOL_EXPIRATION_GTC",
+          "SYMBOL_EXPIRATION_DAY",
+          "SYMBOL_EXPIRATION_SPECIFIED",
+          "SYMBOL_EXPIRATION_SPECIFIED_DAY"
+        ],
+        "allowedOrderTypes": [
+          "SYMBOL_ORDER_MARKET",
+          "SYMBOL_ORDER_LIMIT",
+          "SYMBOL_ORDER_STOP",
+          "SYMBOL_ORDER_STOP_LIMIT",
+          "SYMBOL_ORDER_SL",
+          "SYMBOL_ORDER_TP",
+          "SYMBOL_ORDER_CLOSEBY"
+        ],
+        "orderGTCMode": "SYMBOL_ORDERS_GTC",
+        "digits": 5,
+        "path": "Standard\\Forex\\USDCADm",
+        "point": 0.00001,
+        "description": "US Dollar vs Canadian Dollar",
+        "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+        "stopsLevel": 0,
+        "freezeLevel": 0,
+        "quoteSessions": {
+          "SUNDAY": [
+            {
+              "from": "21:05:00.000",
+              "to": "23:59:59.999"
+            }
+          ],
+          "MONDAY": [
+            {
+              "from": "00:00:00.000",
+              "to": "23:59:59.999"
+            }
+          ],
+          "TUESDAY": [
+            {
+              "from": "00:00:00.000",
+              "to": "23:59:59.999"
+            }
+          ],
+          "WEDNESDAY": [
+            {
+              "from": "00:00:00.000",
+              "to": "23:59:59.999"
+            }
+          ],
+          "THURSDAY": [
+            {
+              "from": "00:00:00.000",
+              "to": "23:59:59.999"
+            }
+          ],
+          "FRIDAY": [
+            {
+              "from": "00:00:00.000",
+              "to": "20:58:59.999"
+            }
+          ],
+          "SATURDAY": []
+        },
+        "tradeSessions": {
+          "SUNDAY": [
+            {
+              "from": "21:05:00.000",
+              "to": "23:59:59.999"
+            }
+          ],
+          "MONDAY": [
+            {
+              "from": "00:00:00.000",
+              "to": "23:59:59.999"
+            }
+          ],
+          "TUESDAY": [
+            {
+              "from": "00:00:00.000",
+              "to": "23:59:59.999"
+            }
+          ],
+          "WEDNESDAY": [
+            {
+              "from": "00:00:00.000",
+              "to": "23:59:59.999"
+            }
+          ],
+          "THURSDAY": [
+            {
+              "from": "00:00:00.000",
+              "to": "23:59:59.999"
+            }
+          ],
+          "FRIDAY": [
+            {
+              "from": "00:00:00.000",
+              "to": "20:58:59.999"
+            }
+          ],
+          "SATURDAY": []
+        },
+        "optionStrike": 0,
+        "expirationTime": null,
+        "swapLong": 0,
+        "swapShort": -8.2,
+        "swapRollover3Days": "THURSDAY",
+        "pipSize": 0.0001
+      },
+      "updatedAt": 1793240703675,
+      "calculationMode": "SYMBOL_CALC_MODE_FOREX",
+      "swapCalculationType": "SYMBOL_SWAP_MODE_POINTS",
+      "swapRates": [
+        0,
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "quoteSessions": {
+        "SUNDAY": [
+          {
+            "from": "21:05:00.000",
+            "to": "23:59:59.999"
+          }
+        ],
+        "MONDAY": [
+          {
+            "from": "00:00:00.000",
+            "to": "23:59:59.999"
+          }
+        ],
+        "TUESDAY": [
+          {
+            "from": "00:00:00.000",
+            "to": "23:59:59.999"
+          }
+        ],
+        "WEDNESDAY": [
+          {
+            "from": "00:00:00.000",
+            "to": "23:59:59.999"
+          }
+        ],
+        "THURSDAY": [
+          {
+            "from": "00:00:00.000",
+            "to": "23:59:59.999"
+          }
+        ],
+        "FRIDAY": [
+          {
+            "from": "00:00:00.000",
+            "to": "20:58:59.999"
+          }
+        ],
+        "SATURDAY": []
+      },
+      "tradeSessions": {
+        "SUNDAY": [
+          {
+            "from": "21:05:00.000",
+            "to": "23:59:59.999"
+          }
+        ],
+        "MONDAY": [
+          {
+            "from": "00:00:00.000",
+            "to": "23:59:59.999"
+          }
+        ],
+        "TUESDAY": [
+          {
+            "from": "00:00:00.000",
+            "to": "23:59:59.999"
+          }
+        ],
+        "WEDNESDAY": [
+          {
+            "from": "00:00:00.000",
+            "to": "23:59:59.999"
+          }
+        ],
+        "THURSDAY": [
+          {
+            "from": "00:00:00.000",
+            "to": "23:59:59.999"
+          }
+        ],
+        "FRIDAY": [
+          {
+            "from": "00:00:00.000",
+            "to": "20:58:59.999"
+          }
+        ],
+        "SATURDAY": []
+      },
+      "executionMode": "SYMBOL_TRADE_EXECUTION_MARKET",
+      "fillingModes": [
+        "SYMBOL_FILLING_FOK",
+        "SYMBOL_FILLING_IOC"
+      ],
+      "initialMargin": 0,
+      "maintenanceMargin": 0,
+      "swapRollover3Days": "THURSDAY",
+      "pipSize": 0.0001
+    },
+    {
+      "source": "honorpro",
+      "symbol": "USDCAD.s",
+      "name": "US Dollar vs Canadian Dollar",
+      "category": "Standard\\Forex\\Major\\USDCAD.s",
+      "contractSize": 100000,
+      "currencyBase": "USD",
+      "currencyProfit": "CAD",
+      "currencyMargin": "USD",
+      "digits": 5,
+      "point": 0.00001,
+      "volumeMin": 0.01,
+      "volumeMax": 10,
+      "volumeStep": 0.01,
+      "stopsLevel": 50,
+      "freezeLevel": 0,
+      "swapLong": 2.38,
+      "swapShort": -13.28,
+      "raw": {
+        "symbol": "USDCAD.s",
+        "tickSize": 0.00001,
+        "minVolume": 0.01,
+        "maxVolume": 10,
+        "volumeStep": 0.01,
+        "fillingModes": [
+          "SYMBOL_FILLING_FOK",
+          "SYMBOL_FILLING_IOC"
+        ],
+        "executionMode": "SYMBOL_TRADE_EXECUTION_MARKET",
+        "contractSize": 100000,
+        "initialMargin": 0,
+        "maintenanceMargin": 0,
+        "priceCalculationMode": "SYMBOL_CALC_MODE_FOREX",
+        "marginCurrency": "USD",
+        "profitCurrency": "CAD",
+        "baseCurrency": "USD",
+        "swapMode": "SYMBOL_SWAP_MODE_POINTS",
+        "swapRates": [
+          0,
+          1,
+          1,
+          3,
+          1,
+          1,
+          0
+        ],
+        "allowedExpirationModes": [
+          "SYMBOL_EXPIRATION_GTC",
+          "SYMBOL_EXPIRATION_DAY",
+          "SYMBOL_EXPIRATION_SPECIFIED",
+          "SYMBOL_EXPIRATION_SPECIFIED_DAY"
+        ],
+        "allowedOrderTypes": [
+          "SYMBOL_ORDER_MARKET",
+          "SYMBOL_ORDER_LIMIT",
+          "SYMBOL_ORDER_STOP",
+          "SYMBOL_ORDER_STOP_LIMIT",
+          "SYMBOL_ORDER_SL",
+          "SYMBOL_ORDER_TP",
+          "SYMBOL_ORDER_CLOSEBY"
+        ],
+        "orderGTCMode": "SYMBOL_ORDERS_GTC",
+        "digits": 5,
+        "path": "Standard\\Forex\\Major\\USDCAD.s",
+        "point": 0.00001,
+        "description": "US Dollar vs Canadian Dollar",
+        "tradeMode": "SYMBOL_TRADE_MODE_FULL",
+        "stopsLevel": 50,
+        "freezeLevel": 0,
+        "quoteSessions": {
+          "SUNDAY": [],
+          "MONDAY": [
+            {
+              "from": "01:05:00.000",
+              "to": "23:54:59.999"
+            }
+          ],
+          "TUESDAY": [
+            {
+              "from": "01:05:00.000",
+              "to": "23:54:59.999"
+            }
+          ],
+          "WEDNESDAY": [
+            {
+              "from": "01:05:00.000",
+              "to": "23:54:59.999"
+            }
+          ],
+          "THURSDAY": [
+            {
+              "from": "01:05:00.000",
+              "to": "23:54:59.999"
+            }
+          ],
+          "FRIDAY": [
+            {
+              "from": "01:05:00.000",
+              "to": "23:54:59.999"
+            }
+          ],
+          "SATURDAY": []
+        },
+        "tradeSessions": {
+          "SUNDAY": [],
+          "MONDAY": [
+            {
+              "from": "01:05:00.000",
+              "to": "23:54:59.999"
+            }
+          ],
+          "TUESDAY": [
+            {
+              "from": "01:05:00.000",
+              "to": "23:54:59.999"
+            }
+          ],
+          "WEDNESDAY": [
+            {
+              "from": "01:05:00.000",
+              "to": "23:54:59.999"
+            }
+          ],
+          "THURSDAY": [
+            {
+              "from": "01:05:00.000",
+              "to": "23:54:59.999"
+            }
+          ],
+          "FRIDAY": [
+            {
+              "from": "01:05:00.000",
+              "to": "23:54:59.999"
+            }
+          ],
+          "SATURDAY": []
+        },
+        "optionStrike": 0,
+        "expirationTime": null,
+        "swapLong": 2.38,
+        "swapShort": -13.28,
+        "swapRollover3Days": "WEDNESDAY",
+        "pipSize": 0.0001
+      },
+      "updatedAt": 1793240576998,
+      "calculationMode": "SYMBOL_CALC_MODE_FOREX",
+      "swapCalculationType": "SYMBOL_SWAP_MODE_POINTS",
+      "swapRates": [
+        0,
+        1,
+        1,
+        3,
+        1,
+        1,
+        0
+      ],
+      "quoteSessions": {
+        "SUNDAY": [],
+        "MONDAY": [
+          {
+            "from": "01:05:00.000",
+            "to": "23:54:59.999"
+          }
+        ],
+        "TUESDAY": [
+          {
+            "from": "01:05:00.000",
+            "to": "23:54:59.999"
+          }
+        ],
+        "WEDNESDAY": [
+          {
+            "from": "01:05:00.000",
+            "to": "23:54:59.999"
+          }
+        ],
+        "THURSDAY": [
+          {
+            "from": "01:05:00.000",
+            "to": "23:54:59.999"
+          }
+        ],
+        "FRIDAY": [
+          {
+            "from": "01:05:00.000",
+            "to": "23:54:59.999"
+          }
+        ],
+        "SATURDAY": []
+      },
+      "tradeSessions": {
+        "SUNDAY": [],
+        "MONDAY": [
+          {
+            "from": "01:05:00.000",
+            "to": "23:54:59.999"
+          }
+        ],
+        "TUESDAY": [
+          {
+            "from": "01:05:00.000",
+            "to": "23:54:59.999"
+          }
+        ],
+        "WEDNESDAY": [
+          {
+            "from": "01:05:00.000",
+            "to": "23:54:59.999"
+          }
+        ],
+        "THURSDAY": [
+          {
+            "from": "01:05:00.000",
+            "to": "23:54:59.999"
+          }
+        ],
+        "FRIDAY": [
+          {
+            "from": "01:05:00.000",
+            "to": "23:54:59.999"
+          }
+        ],
+        "SATURDAY": []
+      },
+      "executionMode": "SYMBOL_TRADE_EXECUTION_MARKET",
+      "fillingModes": [
+        "SYMBOL_FILLING_FOK",
+        "SYMBOL_FILLING_IOC"
+      ],
+      "initialMargin": 0,
+      "maintenanceMargin": 0,
+      "swapRollover3Days": "WEDNESDAY",
+      "pipSize": 0.0001
+    }
+  ]
+}

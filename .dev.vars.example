@@ -1,0 +1,9 @@
+INGEST_TOKEN=replace-with-a-long-random-secret
+# Preferred Exness connection: run node scripts/setup-metaapi.mjs after adding your token.
+# The script fills these from the actual provisioned account; do not guess the regional domain.
+# METAAPI_TOKEN=
+# METAAPI_ACCOUNT_ID=
+# METAAPI_REGION=
+# METAAPI_DOMAIN=
+# METAAPI_EXPECTED_LOGIN=
+# METAAPI_EXPECTED_SERVER=
