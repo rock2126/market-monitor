@@ -10,7 +10,8 @@
     "test": "node --experimental-strip-types --test test/*.test.ts",
     "test:metaapi": "node test/metaapi-runtime.mjs",
     "setup:metaapi": "node scripts/setup-metaapi.mjs",
-    "test:lexapp": "node test/lexapp-runtime.mjs"
+    "test:lexapp": "node test/lexapp-runtime.mjs",
+    "test:portal": "node test/portal-runtime.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261028.1",

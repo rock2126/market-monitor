@@ -6,6 +6,7 @@ import {LexAppStreamRoom} from './providers/lexapp-stream-room';
 import {LexAppCatalogRoom} from './providers/lexapp-catalog-room';
 import {instrumentUniverse,watchInstrument,watchComparison} from './instruments';
 import type {Env} from './env';
+import {portal} from './portal';
 export {MetaApiRoom,MetaApiControlRoom,MetaApiCatalogRoom,MetaApiSymbolRoom,MetaApiStreamRoom,MetaApiLiveRoom};
 export {LexAppStreamRoom,LexAppCatalogRoom};
 import { ContractRoom, ContractStoreRoom, validateContracts } from './contracts';
@@ -67,6 +68,7 @@ export class QuoteRoom extends DurableObject<Env> {
 export default {
   async fetch(request: Request, env: Env, ctx:ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    if(url.pathname.startsWith('/api/portal/'))return portal(request,env);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     const sources = JSON.parse(env.SOURCES) as {id:string;name:string;contractSync?:boolean}[];
     const symbols = env.SYMBOLS.split(',').map(s => s.trim());

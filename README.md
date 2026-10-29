@@ -168,3 +168,16 @@ node --experimental-strip-types scripts/verify-expanded-sources.mjs
 前两条同样支持 vantage / xm / easymarkets。采集器先核验终端身份，只保存合约规格，不保存资金、持仓或历史交易。导入使用管理令牌，分批暂存、完整后统一发布；失败时保留已有可用目录。SQLite 目录分页保存，大批属性响应分段输出；后续后台同步仍支持完整 / 筛选任务与进度。生产存储类通过 v8 rename 迁移保留旧数据，不能删除已有 migration。
 
 验收 evidence/expanded-sources-live.json：四家全部 12021 个新增合约的标准化字段及 raw 规格与真实快照一致；黄金、USDJPY、USDCAD 六源新推送通过。315 组并未逐组全量核验当前报价时效。截图 evidence/expanded-sources-comparison.png、expanded-sources-lex-contract.png。
+
+
+## Lex App ws 与菜单加载优化（2026-10-29）
+
+新增独立来源 `lexapp` / **Lex App ws**，来源顺序紧跟 LEX MT5。接入地址来自 `trade-app/.env.test`，是 App 测试环境：`https://trade-app.trade777.online` 与 `wss://trader-market-wss.trade777.online/ws/cfd/v1/market`，并非凭空推断的生产地址。公开行情无需交易账户凭据；仅调用品种目录、公开详情、一次性 ws-ticket 和 TICKER 订阅，不调用账户或交易接口。
+
+159 个 App 合约全部发布，158 个纳入跨源组，另 1 个保留单源。合计 12598 原生合约、428 比价组。按真实 instrumentId 订阅，连接复用、PING、租约续订、断线重取 Ticket；报价直接推送到现有浏览器流，不用 REST 定时取价。源端 TICKER 是约 250ms 合并的显示行情，不能称为每个原生 tick 无损流；源端 `stale` / `marketStatus=STALE` 如实保留并排除偏离计算，不能改时间戳伪装为新鲜报价。当前实际消息没有 epoch/sequence，存在时才校验。
+
+属性保留原始十进制值和全部公开详情；展示真实交易时段（Etc/UTC）、库存费每日倍率、买卖方向初始/维持保证金比例。上游未提供的 MT5 执行/报价时段、账户每手金额等保持未提供。`wrangler.jsonc` 的 v9 增加独立 App SQLite Durable Objects；不删旧迁移。
+
+菜单性能：合约页用 `/api/config?view=summary` 并行读取首屏属性，不再下载完整品种搜索索引。页面导航/筛选显示加载转圈；过期请求取消，后台刷新不打断手动筛选。品种菜单最多创建 200 项，预先建立全目录搜索索引，搜索/分类仍覆盖全部合约，保存的当前品种不会因分页消失。Tick 默认显示最近 300 行，可切换 100 / 全部；内存每源保留 500 条，CSV 仍导出当前来源筛选下全部保留记录。页面绘制最多每秒 10 次合并处理，上游订阅和 Tick 存储仍由消息即时驱动。
+
+验证：`npm run check`、28 个 Node 测试、`npm run test:metaapi`、`npm run test:lexapp` 通过。真实对账脚本 `node --experimental-strip-types scripts/verify-lexapp.mjs` 对 App 目录、字段和四品种浏览器新推送逐字段核验。结果 `evidence/lex-app-live-verification.json`；菜单数据量/耗时 `evidence/menu-performance.json`。最终版本与界面验收见 AUDIT.md。

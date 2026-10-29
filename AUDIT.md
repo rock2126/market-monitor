@@ -170,3 +170,16 @@ LEX 最初 DEPLOYED / DISCONNECTED，真实账户信息读取超时。随后在�
 ## 移除尚未接通来源（2026-10-29）
 
 版本 cbfabf0f-c22c-4517-9b18-e5a6a4063570 已部署。按用户要求，从 SOURCES 移除 Binance / Bybit / ChuangFu / Equiti / Pyth / WeTrade，只保留已接通六家 MT5。两页来源选项、报价行、图例和同步任务入口均由该配置生成。移除 Binance / Pyth 遗留的 BTCUSDT / ETHUSDT 空行情选项。TypeScript 检查通过；线上 config、合约目录与黄金 snapshot 的来源白名单验证通过，移除来源的属性查询均返回 0，现有 12439 合约与 315 比价组保留。证据 evidence/source-menu-cleanup.json。
+
+
+## Lex App ws 接入与菜单优化（2026-10-29 14:50 CST）
+
+- 最终生产版本 `d3d6ddfe-6416-4686-9a63-4e7565bdbb30`，https://market-monitor.chenwei1996.com 。新增 `lexapp`，独立于原 LEX MT5；来源配置、报价表、主源、图例和属性筛选中紧跟 LEX。没有重新加入已移除来源。
+- 按 trader-market-wss 实际 Java TickerPushMessage / WebSocket handler、trade-app 实际客户端协议核对。地址取自 App `.env.test`：trade-app.trade777.online 与 trader-market-wss.trade777.online，是已部署测试环境。原服务工程无代码变更，git status 干净。公开行情匿名，只申请一次性 30 秒 Ticket；每次重连重新申请，Ticket 不输出和保存。订阅 instrumentId、每批 20、PING、断线退避、200 品种上限与订阅租约已实现。
+- 目录分页和详情分批同步，以队列、租约、重试和暂存/完整后原子发布实现。159 原生/159 发布/159 可选一致，158 个可归组，1 个保留单源；总计 12598 合约与 428 比价组。不能把可选目录数量解释为全部同时有新鲜行情。保留币种、到期与歧义约束，新增 App FRA40 核验别名；未进行静默价格乘手数或换币。
+- 行情是 TICKER 事件推送，无 REST 价格轮询。保留原始 bid/ask 十进制字符串、sourceTimeMsc、publishedTimeMsc、flags、stale、marketStatus；拒绝错误 ID、精度、未来时间、倒序和重复事件。实际当前消息不带 sourceEpoch/sourceSequence，只在提供时校验游标。上游约 250ms latest-only 合并，不能宣称逐原生 tick 无损归档。
+- 真实 App 源有时在新时间戳上返回 stale=true / STALE；监控保留价格和原时间并显示过期，暂停该源偏离计算。用户已告知该源端行为，不覆盖原值或伪造活跃状态。
+- 45 秒生产真实验证通过：XAUUSD 135 条新消息（26 条源端 stale）、EURUSD 53（8）、USDJPY 36（7）、USDCAD 53（10）；均排除初始 snapshot，与同时直连源端 WS 样本的 instrumentId、raw bid/ask、UTC time、stale 一致。最后样本年龄 814/1608/1508/1876ms，连接 reconnects=1、285 条写入、rejected=0。证据 `evidence/lex-app-live-verification.json`，不能据此推断所有 159 品种时效。
+- 属性源详情完整保留，显示真实 point/digits、手数/大小、币种、库存费、Etc/UTC 交易时段、买卖方向保证金比例；没有提供的字段显示未提供。Safari 实际筛选 Lex App ws 得到 159 条、搜索 XAUUSD 仅 1 条，详情每手100、digits3、swap -87.54 / 21.57、周三3倍、方向初始/维持比例2及金额未提供均可见。截图 `lex-app-contracts-159.png`、`lex-app-contract-details.png`。浏览器成功切换 Lex App 主源，并看到独立 Tick 与图表图例，截图 `lex-app-comparison.png`。
+- 菜单慢的实测原因包含约 4.4MB 全量配置传输、12k 原生 select 选项、3500 Tick 行高频更新。合约页改轻配置/首屏属性并行加载，配置787字节、单次实测769ms；100条属性752ms。完整比价配置仍需约3.8秒（受网络和目录冷缓存影响），已增加初始/导航/筛选的转圈状态。品种菜单最多200项，搜索覆盖全量并保留当前选择；追加12598条目录的筛选回归测试。Tick默认最近300行、100/全部可选、每源500条保留与CSV范围不变，绘制以100ms合并更新，行情接收/存储没有改成定时取价。
+- 品种目录并发读、同 Worker 并发请求共享重建；目录未变时前端不重建下拉 DOM。属性请求取消过期请求，后台刷新不会抢占手动查询。28个Node测试、TypeScript、两个实际workerd/SQLite集成与前端脚本语法检查均通过。上线菜单顺序、轻配置体积、12598总数、428组和App159/connected已核验，证据 `menu-performance.json`、`deployment-latest.json`。没有交易调用或资源槽配置改动。

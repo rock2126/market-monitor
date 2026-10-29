@@ -1,0 +1,24 @@
+// Real read-only verification. Sensitive data and screenshots stay in .private.
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+const base=process.argv[2]??'https://market-monitor.chenwei1996.com',token=(await readFile('.private/portal-access.txt','utf8')).trim(),checkedAt=new Date().toISOString();
+let cookie='';
+async function call(path,{auth=true,method='GET',body}={}){const r=await fetch(base+'/api/portal'+path,{method,headers:{...auth&&cookie?{Cookie:cookie}:{},...method==='POST'?{Origin:base,'Content-Type':'application/json'}:{}},...body===undefined?{}:{body:JSON.stringify(body)},signal:AbortSignal.timeout(75000)});const data=await r.json();return {r,data};}
+assert.equal((await call('/accounts')).r.status,401);
+const session=await call('/session',{method:'POST',body:{token}});assert.equal(session.r.status,200);cookie=session.r.headers.get('set-cookie').split(';')[0];assert.match(session.r.headers.get('set-cookie'),/HttpOnly; Secure; SameSite=Strict/);
+const sources=(await call('/sources')).data.sources;assert.equal(sources.length,6);assert.ok(!sources.some(s=>s.id==='lexapp'));
+const report={checkedAt,url:base,auth:{anonymousBlocked:true,httpOnlySession:true},sources:sources.map(s=>s.id)};
+const accounts=await call('/accounts');await writeFile('.private/portal-live-accounts.json',JSON.stringify(accounts.data),{mode:0o600});assert.equal(accounts.r.status,200);assert.equal(accounts.data.accounts.length,6);
+report.accounts=accounts.data.accounts.map(a=>({source:a.source,ok:a.ok,identityVerified:a.ok,numericFieldsValid:a.ok&&['balance','equity','margin','freeMargin'].every(k=>a.data.information[k]==null||Number.isFinite(a.data.information[k])),metastatsApiEnabled:a.data?.hosting.metastatsApiEnabled,error:a.message}));
+assert.ok(report.accounts.every(a=>a.ok&&a.numericFieldsValid));
+assert.ok(!JSON.stringify(accounts.data).includes('password'));assert.ok(!JSON.stringify(accounts.data).includes('accessToken'));assert.ok(!JSON.stringify(accounts.data).includes('METAAPI_TOKEN'));
+const symbols=await call('/symbols?source=exness&q=XAUUSD');assert.ok(symbols.data.rows.some(r=>r.symbol==='XAUUSDm'));
+const history=await call('/history?'+new URLSearchParams({source:'exness',symbol:'XAUUSDm',kind:'candles',timeframe:'1m',limit:'30'}));assert.equal(history.r.status,200);assert.ok(history.data.rows.length>0);await writeFile('.private/portal-live-history.json',JSON.stringify(history.data),{mode:0o600});
+report.history={candles:history.data.rows.length,symbolValidated:history.data.rows.every(r=>r.symbol==='XAUUSDm'),utcTimes:history.data.rows.every(r=>r.time.endsWith('Z')),nextPageAvailable:Boolean(history.data.next)};
+if(history.data.next){const next=await call('/history?'+new URLSearchParams({source:'exness',symbol:'XAUUSDm',kind:'candles',timeframe:'1m',limit:'30',...history.data.next}));assert.equal(next.r.status,200);assert.ok(next.data.rows.every(r=>!history.data.rows.some(p=>p.time===r.time)));report.history.nextPageNoOverlap=true;}
+const ticks=await call('/history?'+new URLSearchParams({source:'exness',symbol:'XAUUSDm',kind:'ticks',limit:'30',startTime:new Date(Date.now()-300000).toISOString()}));assert.equal(ticks.r.status,200);await writeFile('.private/portal-live-history-ticks.json',JSON.stringify(ticks.data),{mode:0o600});report.history.ticks=ticks.data.rows.length;report.history.tickEmptyIsUpstreamEmpty=ticks.data.rows.length===0;
+const metrics=await call('/metrics?source=exness');await writeFile('.private/portal-live-metrics.json',JSON.stringify(metrics.data),{mode:0o600});report.statistics={status:metrics.r.status,available:metrics.r.status===200,code:metrics.data.code};assert.ok(metrics.r.status===200||metrics.data.code==='FEATURE_DISABLED');
+const billing=await call('/billing');assert.equal(billing.r.status,200);await writeFile('.private/portal-live-billing.json',JSON.stringify(billing.data),{mode:0o600});report.billing=Object.fromEntries(['balance','statuses','pending','bills'].map(k=>[k,{ok:billing.data[k].ok,upstreamStatus:billing.data[k].upstreamStatus}]));assert.equal(billing.data.balance.ok,true);assert.equal(billing.data.bills.ok,true);assert.equal(billing.data.statuses.ok,true);assert.ok(!JSON.stringify(billing.data).includes('paymentMethods'));assert.ok(!JSON.stringify(billing.data).includes('paymentMethodIds'));assert.ok(!JSON.stringify(billing.data).includes('userIds'));
+const logout=await call('/session',{method:'DELETE'});assert.match(logout.r.headers.get('set-cookie'),/Max-Age=0/);assert.equal((await call('/accounts',{auth:false})).r.status,401);
+report.auth.logoutClearsCookie=true;report.verified=report.accounts.every(a=>a.ok)&&report.history.symbolValidated&&report.billing.balance.ok;
+await writeFile('evidence/portal-live-verification.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
