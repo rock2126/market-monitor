@@ -2,7 +2,7 @@ import type {Env} from '../env';
 export const METAAPI_SOURCES=['exness','honorpro'] as const;
 // Separate the streaming runtime from long-lived legacy polling instances.
 // Contract catalogs and quote room names are unchanged.
-export function providerObjectName(env:Env,source:string){return env.METAAPI_STREAMING==='true'?'stream-v4:'+source:source;}
+export function providerObjectName(env:Env,source:string){return env.METAAPI_STREAMING==='true'?'stream-v5:'+source:source;}
 export function providerSettings(env:Env,source:string):Env {
  // An absent second account must never inherit the legacy Exness credentials.
  let registry:Record<string,{accountId?:string;region?:string;apiDomain?:string;login?:string;server?:string}>={};

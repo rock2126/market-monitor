@@ -117,7 +117,7 @@ Pyth 的 BTC/USD 示例是独立 BTCUSD，不映射到 BTCUSDT。priceFeedId 示
 
 ## 源端 WebSocket 推送与截图属性补齐（2026-10-29，替代 REST 采样状态）
 
-- 生产版本 f4c41c8b-b185-476f-b9b2-2de70560b82f。MetaApi 行情改为每来源独立的 Engine.IO 3 / Socket.IO WebSocket；白名单只允许订阅、续订与取消订阅。账户身份、合约规格仍由 REST 核验。METAAPI_STREAMING=true 时不调用 current-price；旧控制实例已显式停止，新控制和流式实例通过 stream-v4 名称隔离，合约和 QuoteRoom 历史保留。
+- 生产版本 f4c41c8b-b185-476f-b9b2-2de70560b82f。MetaApi 行情改为每来源独立的 Engine.IO 3 / Socket.IO WebSocket；白名单只允许订阅、续订与取消订阅。账户身份、合约规格仍由 REST 核验。METAAPI_STREAMING=true 时不调用 current-price；旧控制实例已显式停止，新控制和流式实例通过 stream-v5 名称隔离，合约和 QuoteRoom 历史保留。
 - 修正正在认证时续订导致的重连、重复报价写入、倒序和接收时间；心跳、断线重连、订阅租约与账户身份校验保留。当前两个账户为 1 resource slot / quoteStreamingIntervalInSeconds 2.5。MetaApi 对 interval=0 返回至少 4 槽的实际校验错误，未擅自增加账户资源或宣称每 tick 已开通。
 - 03:14:16 UTC 线上实测：30 秒内黄金 Exness 22 条 / HonorPro 11 条，USDJPY Exness 6 条 / HonorPro 18 条，均为 snapshot 后的新推送；原始 bid / ask / UTC time 核对一致。两个来源连接与身份校验通过。证据 evidence/metaapi-live-streaming.json：verified=true，perTickVerified=false。该短时验证不代表每 tick 无损或全部品种时效验收。
 - 属性补充计算模式、swap 类型、每日倍数、quote / trade sessions、三倍费日期、执行 / filling 类型、固定初始 / 维持保证金与 pipSize。418 个真实合约新增 11 项字段核对无差异，Exness 89 个 / HonorPro 4 个缺三倍费日期，保留空值。旧存储从 raw 读取补齐，列表、详情表与 CSV 支持新字段。

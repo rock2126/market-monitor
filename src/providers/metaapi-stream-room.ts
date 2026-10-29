@@ -14,6 +14,8 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
  private targets=new Map<string,Target>();private ws?:WebSocket;private opening?:Promise<void>;private serial=Promise.resolve();
  private session='';private index=-1;private generation=0;private lastEnvelope=-1;private pingInterval=30000;private lastPing=0;private lastRefresh=0;
  private ready=false;private pending=new Map<string,{type:string;native?:string;at:number}>();private subscribed=new Set<string>();
+ private synchronizedHosts=new Set<string>();
+ private deliveries=new Map<Target,{ticks:ReturnType<typeof parseTick>[];running:boolean;retryAt:number}>();
  constructor(ctx:DurableObjectState,env:Env){super(ctx,env);ctx.blockConcurrencyWhile(async()=>{
   this.state=await ctx.storage.get<StreamState>('state')??this.state;
   this.targets=new Map(await ctx.storage.get<[string,Target][]>('targets')??[]);
@@ -23,7 +25,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
  private get instance(){return this.state.instanceIndex??1;}
  private store(){return this.ctx.storage.put({state:this.state,targets:[...this.targets]});}
  private active(){return [...this.targets.values()].filter(t=>t.permanent||t.until>Date.now());}
- private publicState(){return {...this.state,implementation:'stream-v4',instanceIndex:this.instance,transport:'MetaApi WebSocket',streaming:true,connected:this.ready&&this.ws?.readyState===1,
+ private publicState(){return {...this.state,implementation:'stream-v5',instanceIndex:this.instance,transport:'MetaApi WebSocket',streaming:true,connected:this.ready&&this.ws?.readyState===1,
   activeSymbols:new Set(this.active().map(t=>t.nativeSymbol)).size,requestedIntervalMs:0,perTickEnabled:this.state.upstreamIntervalMs===0&&!this.state.downgraded,
   symbolErrors:Object.fromEntries(this.active().filter(t=>t.error).map(t=>[t.symbol,t.error]))};}
  async fetch(request:Request):Promise<Response>{
@@ -60,7 +62,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
   if(await this.ctx.storage.getAlarm()===null)await this.ctx.storage.setAlarm(Date.now()+1000);
   return Response.json({...this.publicState(),symbol,nativeSymbol,phase:t.error?'error':this.ready?'live':'connecting',message:t.error??'已订阅源端实时推送'});
  }
- private disconnect(){this.generation++;this.ready=false;const socket=this.ws;this.ws=undefined;try{socket?.close(1000,'Reconnect');}catch{}this.pending.clear();this.subscribed.clear();}
+ private disconnect(){this.generation++;this.ready=false;const socket=this.ws;this.ws=undefined;try{socket?.close(1000,'Reconnect');}catch{}this.pending.clear();this.subscribed.clear();this.synchronizedHosts.clear();}
  private failover(){this.state.instanceIndex=this.instance===1?0:1;this.disconnect();}
  private request(body:Record<string,unknown>){
   if(!this.ws||this.ws.readyState!==1)return;
@@ -138,7 +140,12 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
   }
   if(event!=='synchronization')return;
   if(data.accountId!==this.settings.METAAPI_ACCOUNT_ID)return;
-  if(data.type==='authenticated'){if(data.sessionId&&data.sessionId!==this.session)return;this.authenticated();}
+  if(data.type==='authenticated'){if(data.sessionId&&data.sessionId!==this.session)return;this.authenticated();
+   if(typeof data.host==='string'&&!this.synchronizedHosts.has(data.host)){
+    this.synchronizedHosts.add(data.host);const since=new Date().toISOString();
+    this.request({type:'synchronize',version:2,host:data.host,startingHistoryOrderTime:since,startingDealTime:since,specificationsHashes:[],positionsHashes:[],ordersHashes:[]});
+   }
+  }
   if(data.type==='disconnected'){this.state.brokerConnected=false;this.state.phase='connecting';this.state.message='券商实时连接中断，正在切换备用连接';this.failover();return;}
   if(data.type==='status'){this.state.brokerConnected=Boolean(data.connected);if(data.authenticated&&data.connected){if(!this.ready)this.authenticated();else {this.state.phase='connected';this.state.message='源端实时推送已连接';}}if(!data.connected){this.state.phase='connecting';this.state.message='等待券商实时连接';}}
   if(data.type==='downgradeSubscription'){
@@ -149,7 +156,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
   // subscribe acknowledgements can time out while valid quotes keep arriving.
   if(!this.ready)this.authenticated();
   const prices=[...(data.prices??[]),...(data.ticks??[])];
-  await Promise.all(this.active().map(async t=>{
+  for(const t of this.active()){
    const batch:ReturnType<typeof parseTick>[]=[],seen=new Set<string>();
    for(const price of prices.filter(price=>price.symbol===t.nativeSymbol)){
     try{
@@ -163,19 +170,34 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
      batch.push(checked);
     }catch{t.error='实时报价校验或存储失败，等待新推送';}
    }
-   if(!batch.length)return;
+   if(!batch.length)continue;
    batch.sort((a,b)=>a.time-b.time);
-   try{
-    const result=await this.env.QUOTES.get(this.env.QUOTES.idFromName(t.symbol)).fetch('https://room/',{method:'POST',body:JSON.stringify(batch)});
-    if(!result.ok)throw new Error('实时行情存储失败');
-    const tick=batch.at(-1)!;t.lastQuoteAt=tick.time;t.lastReceivedAt=received;t.lastEventId=tick.eventId;t.error=undefined;this.state.lastQuoteAt=Math.max(this.state.lastQuoteAt??0,tick.time);this.state.lastReceivedAt=received;this.state.quoteCount+=batch.length;
-   }catch{t.error='实时报价存储失败，等待新推送';}
-  }));
+   const tick=batch.at(-1)!;t.lastQuoteAt=tick.time;t.lastReceivedAt=received;t.lastEventId=tick.eventId;
+   let queue=this.deliveries.get(t);if(!queue){queue={ticks:[],running:false,retryAt:0};this.deliveries.set(t,queue);}
+   queue.ticks.push(...batch);this.publish(t,queue);
+  }
+ }
+ private publish(t:Target,queue:{ticks:ReturnType<typeof parseTick>[];running:boolean;retryAt:number}){
+  if(queue.running||queue.retryAt>Date.now()||!this.state.enabled)return;
+  queue.running=true;
+  this.ctx.waitUntil((async()=>{
+   try{while(this.state.enabled&&queue.ticks.length){
+    // Drain what has arrived while the preceding storage commit was in flight.
+    // No polling timer or fixed batching delay is introduced.
+    const batch=queue.ticks.splice(0,1000);
+    try{
+     const result=await this.env.QUOTES.get(this.env.QUOTES.idFromName(t.symbol)).fetch('https://room/',{method:'POST',body:JSON.stringify(batch)});
+     if(!result.ok)throw new Error('Quote storage failed');
+     const tick=batch.at(-1)!;t.error=undefined;this.state.lastQuoteAt=Math.max(this.state.lastQuoteAt??0,tick.time);this.state.lastReceivedAt=Math.max(this.state.lastReceivedAt??0,tick.received);this.state.quoteCount+=batch.length;
+    }catch{queue.ticks.unshift(...batch);queue.retryAt=Date.now()+5000;t.error='实时报价存储失败，正在重试';break;}
+   }}finally{queue.running=false;if(!queue.ticks.length)this.deliveries.delete(t);}
+  })());
  }
  private authenticated(){this.ready=true;this.state.brokerConnected=true;this.state.phase='connected';this.state.message='源端实时推送已连接';for(const t of this.active())this.subscribe(t.nativeSymbol);}
  async alarm(){
   if(!this.state.enabled)return;
   try{
+   for(const [t,queue] of this.deliveries)this.publish(t,queue);
    for(const [key,t] of this.targets)if(!t.permanent&&t.until<Date.now())this.targets.delete(key);
    if(!this.active().length){this.disconnect();this.state.phase='idle';this.state.message='无活动行情订阅';return;}
    if(this.ws?.readyState===1&&(Date.now()-(this.state.lastPacketAt??0)>60000||!this.ready&&Date.now()-(this.state.connectedAt??0)>60000||this.ready&&Date.now()-Math.max(this.state.lastReceivedAt??0,this.state.connectedAt??0)>30000))this.failover();

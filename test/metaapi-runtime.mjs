@@ -29,10 +29,11 @@ async function runtime({configured=true,wrongIdentity=false,undeployed=false,mul
      if(!frame.startsWith('42'))return;
      const [name,envelope]=JSON.parse(frame.slice(2)),body=envelope.data[0];assert.equal(name,'request');
      assert.equal(body.instanceIndex,streamInstance);
-     assert.ok(['subscribe','subscribeToMarketData','unsubscribeFromMarketData','refreshMarketDataSubscriptions'].includes(body.type));streamRequests.push(body.type);
+     assert.ok(['subscribe','synchronize','subscribeToMarketData','unsubscribeFromMarketData','refreshMarketDataSubscriptions'].includes(body.type));streamRequests.push(body.type);
      accountId=body.accountId;
      send('response',{accountId,requestId:body.requestId,type:'response'});
-     if(body.type==='subscribe')send('synchronization',{accountId,type:'authenticated',sessionId:body.sessionId,instanceIndex:streamInstance});
+     if(body.type==='subscribe')send('synchronization',{accountId,type:'authenticated',sessionId:body.sessionId,instanceIndex:streamInstance,host:'fixture-host'});
+     if(body.type==='synchronize'){assert.ok(Date.now()-Date.parse(body.startingDealTime)<5000);assert.equal(body.host,'fixture-host');}
      if(body.type==='subscribeToMarketData')send('synchronization',{accountId,type:'prices',instanceIndex:streamInstance,prices:[{symbol:body.symbol,bid:1.11,ask:1.12,time:new Date().toISOString()}]});
     });
     setTimeout(()=>{peer.send('0'+JSON.stringify({sid:'fixture',pingInterval:30000,pingTimeout:30000}));peer.send('40');},streamHelloDelay);
@@ -74,6 +75,7 @@ try{
  const pushed=await until(()=>realtime.call('/api/snapshot?symbol=EURUSD'),r=>r.data.ticks.some(t=>t.original.transport==='MetaApi WebSocket'));
  assert.equal(pushed.data.ticks.at(-1).bid,1.11);assert.ok(!realtime.requests.some(p=>p.endsWith('/current-price')));
  const statusStream=await realtime.call('/api/providers/metaapi/status');assert.equal(statusStream.data.streaming,true);assert.equal(statusStream.data.perTickEnabled,true);
+ assert.ok(realtime.streamRequests.includes('synchronize'));
  // An unsolicited next quote reaches the browser room without a polling request.
  const peer=realtime.streamPeers.at(-1),nextTime=Date.now();
  peer.send('42'+JSON.stringify(['synchronization',{index:100,data:[JSON.stringify({accountId:'fixture-account',instanceIndex:1,type:'prices',prices:[{symbol:'EURUSDm',bid:1.2,ask:1.21,time:new Date(nextTime).toISOString()}]})]}]));

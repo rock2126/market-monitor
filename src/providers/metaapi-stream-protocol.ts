@@ -1,6 +1,6 @@
 // MetaApi's published SDK uses Engine.IO 3 + Socket.IO events, protocol=3,
 // with indexed sticky-socket envelopes. Only read-only subscription RPCs exist here.
-export const streamRequests=new Set(['subscribe','subscribeToMarketData','unsubscribeFromMarketData','refreshMarketDataSubscriptions','unsubscribe']);
+export const streamRequests=new Set(['subscribe','synchronize','subscribeToMarketData','unsubscribeFromMarketData','refreshMarketDataSubscriptions','unsubscribe']);
 export function streamUrl(region:string,domain:string,token:string,instance=0){
  if(!/^[a-z0-9-]+$/.test(region)||!/^(?:[a-z0-9-]+\.)*agiliumtrade\.ai$/.test(domain)||![0,1].includes(instance))throw new Error('Invalid streaming endpoint');
  const url=new URL(`https://mt-client-api-v1.${region}-${instance?'b':'a'}.${domain}/ws/`);
