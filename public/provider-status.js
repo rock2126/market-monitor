@@ -31,6 +31,6 @@ async function refresh(panel){
   panel.querySelector('[data-provider-detail]').textContent='稍后自动重试';
  }
 }
-await Promise.allSettled(panels.map(refresh));setInterval(()=>Promise.allSettled(panels.map(refresh)),5000);
+Promise.allSettled(panels.map(refresh));setInterval(()=>Promise.allSettled(panels.map(refresh)),5000);
 
 }

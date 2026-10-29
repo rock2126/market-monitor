@@ -247,7 +247,7 @@ export class MetaApiRoom extends DurableObject<Env>{
    }
    const response=await this.contracts().fetch('https://contracts/commit-staged',{method:'POST',body:JSON.stringify({source:this.source,id:sync.id,lease:sync.lease,total:sync.total})});
    if(!response.ok)throw new Error(`合约存储 HTTP ${response.status}`);
-   this.adoptStaging(sync.full);
+   this.adoptStaging(sync.full,job?.symbols??[]);
    this.state.lastContractAt=Date.now();this.state.catalogCount=[...this.ctx.storage.sql.exec<{n:number}>('SELECT count(*) as n FROM specifications')][0].n;this.quoteCache=undefined;this.state.syncError=undefined;await this.ctx.storage.delete('sync');
   }catch(error){
    if(error instanceof MetaApiError&&([408,429].includes(error.status)||error.status>=500)||error instanceof Error&&['TimeoutError','AbortError','TypeError'].includes(error.name)){
@@ -258,9 +258,10 @@ export class MetaApiRoom extends DurableObject<Env>{
    await this.failSync(sync,error);
   }
  }
- private adoptStaging(full=true){
+ private adoptStaging(full=true,selected:string[]=[]){
   this.ctx.storage.transactionSync(()=>{
    if(full)this.ctx.storage.sql.exec('DELETE FROM specifications');
+   else this.ctx.storage.sql.exec('DELETE FROM specifications WHERE symbol IN (SELECT value FROM json_each(?))',JSON.stringify(selected));
    this.ctx.storage.sql.exec('INSERT OR REPLACE INTO specifications SELECT symbol,payload FROM staging');
    this.ctx.storage.sql.exec('DELETE FROM staging');
   });

@@ -74,6 +74,7 @@ export class ContractRoom extends DurableObject<unknown> {
    const now=Date.now();Object.assign(job,{status:'completed',completed:total,total,updatedAt:now,finishedAt:now});
    this.ctx.storage.transactionSync(()=>{
     if(!job.symbols.length)sql.exec('DELETE FROM contracts WHERE source=?',source);
+    else sql.exec('DELETE FROM contracts WHERE source=? AND symbol IN (SELECT value FROM json_each(?))',source,JSON.stringify(job.symbols));
     sql.exec('INSERT OR REPLACE INTO contracts SELECT source,symbol,payload FROM contract_staging WHERE source=? AND id=?',source,id);
     this.rebuildCatalog(source);
     sql.exec('DELETE FROM contract_staging WHERE source=?',source);

@@ -33,10 +33,14 @@ try{
  report.catalog={native:symbols.length,published:published.total,selectable:instruments.length,fieldsCompared:compared,mismatches:0,unavailable};
  report.quotes=[];
  const statePublic=await get('/api/providers/metaapi/status?source='+source);
- for(const [canonical,native] of Object.entries(statePublic.symbols)){
+ const selected=Object.entries(statePublic.symbols??{});
+ if(!selected.length)for(const code of ['XAUUSD','EURUSD','USDJPY']){const group=config.comparisons.find(g=>g.code===code),member=group?.members.find(m=>m.source===source);if(member)selected.push([group.id,member.nativeSymbol]);}
+ for(const [canonical,native] of selected){
+  await fetch(new URL('/api/watch',base),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({symbol:canonical}),signal:AbortSignal.timeout(20000)});
   const direct=await client.specification(native),stored=published.rows.find(r=>r.symbol===native);
   for(const nativeField of Object.values(fields))assert.deepEqual(stored.raw[nativeField]??null,direct[nativeField]??null,`${native}.${nativeField}`);
-  const snapshot=await get('/api/snapshot?symbol='+canonical),ticks=snapshot.ticks.filter(t=>t.source===source).slice(-5);
+  let snapshot,ticks=[];const deadline=Date.now()+45000;
+  do{snapshot=await get('/api/snapshot?symbol='+encodeURIComponent(canonical));ticks=snapshot.ticks.filter(t=>t.source===source).slice(-5);if(ticks.length&&Date.now()-ticks.at(-1).time<10000)break;await new Promise(resolve=>setTimeout(resolve,1000));}while(Date.now()<deadline);
   assert.ok(ticks.length,`${canonical}: no real samples`);
   for(const tick of ticks){
    assert.equal(tick.original.nativeSymbol,native);assert.equal(tick.bid,tick.original.bid);assert.equal(tick.ask,tick.original.ask);assert.equal(tick.time,tick.original.time);
