@@ -1,28 +1,36 @@
 {
-  "verifiedAt": "2026-10-29T03:09:19.044Z",
+  "verifiedAt": "2026-10-29T03:24:48.329Z",
   "url": "https://market-monitor.chenwei1996.com",
   "realSample": true,
+  "before": [
+    {
+      "source": "exness",
+      "reconnects": 1,
+      "connectedAt": 1793244053285
+    },
+    {
+      "source": "honorpro",
+      "reconnects": 2,
+      "connectedAt": 1793244194229
+    }
+  ],
   "statuses": [
     {
       "source": "exness",
       "transport": "MetaApi WebSocket",
       "streaming": true,
-      "connected": false,
-      "phase": "connecting",
-      "quoteCount": 1500,
-      "reconnects": 92,
+      "connected": true,
+      "phase": "connected",
+      "quoteCount": 1063,
+      "reconnects": 1,
       "identityVerified": true,
-      "upstreamIntervalMs": 2500,
+      "upstreamIntervalMs": 0,
       "requestedIntervalMs": 0,
-      "perTickEnabled": false,
-      "lastQuoteAt": 1793243043669,
-      "lastReceivedAt": 1793243053969,
+      "perTickEnabled": true,
+      "lastQuoteAt": 1793244248389,
+      "lastReceivedAt": 1793244248531,
       "symbolErrors": {
-        "compare:%5B%22forex%22%2C%22GBPNZD%22%2C%22NZD%22%2Cnull%2Cnull%5D": "实时订阅暂时不可用（TimeoutError），自动重试",
-        "XAUUSD": "实时订阅暂时不可用（TimeoutError），自动重试",
-        "BTCUSD": "实时订阅暂时不可用（TimeoutError），自动重试",
-        "ETHUSD": "实时订阅暂时不可用（TimeoutError），自动重试",
-        "EURUSD": "实时订阅暂时不可用（TimeoutError），自动重试"
+        "compare:%5B%22forex%22%2C%22USDJPY%22%2C%22JPY%22%2Cnull%2Cnull%5D": "等待实时订阅响应，自动重试"
       }
     },
     {
@@ -30,34 +38,253 @@
       "transport": "MetaApi WebSocket",
       "streaming": true,
       "connected": false,
-      "phase": "connecting",
-      "quoteCount": 1557,
-      "reconnects": 81,
+      "phase": "error",
+      "quoteCount": 232,
+      "reconnects": 2,
       "identityVerified": true,
-      "upstreamIntervalMs": 2500,
+      "upstreamIntervalMs": 0,
       "requestedIntervalMs": 0,
-      "perTickEnabled": false,
-      "lastQuoteAt": 1793243040209,
-      "lastReceivedAt": 1793243050558,
+      "perTickEnabled": true,
+      "lastQuoteAt": 1793244274241,
+      "lastReceivedAt": 1793244274362,
       "symbolErrors": {}
     }
   ],
+  "connectionsStable": true,
   "probes": [
     {
       "symbol": "XAUUSD",
       "counts": {
         "exness": 0,
-        "honorpro": 0
+        "honorpro": 6
       },
-      "samples": []
+      "samples": [
+        {
+          "source": "honorpro",
+          "nativeSymbol": "XAUUSD.s",
+          "bid": 4039.09,
+          "ask": 4039.35,
+          "time": 1793244258083,
+          "received": 1793244259055,
+          "broadcast": 1793244260614,
+          "observed": 1793244260969,
+          "transport": "MetaApi WebSocket",
+          "event": "quotes"
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "XAUUSD.s",
+          "bid": 4039.1,
+          "ask": 4039.36,
+          "time": 1793244261419,
+          "received": 1793244261557,
+          "broadcast": 1793244262671,
+          "observed": 1793244262839,
+          "transport": "MetaApi WebSocket",
+          "event": "quotes"
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "XAUUSD.s",
+          "bid": 4039.3,
+          "ask": 4039.56,
+          "time": 1793244264092,
+          "received": 1793244264214,
+          "broadcast": 1793244264667,
+          "observed": 1793244264839,
+          "transport": "MetaApi WebSocket",
+          "event": "quotes"
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "XAUUSD.s",
+          "bid": 4039.54,
+          "ask": 4039.8,
+          "time": 1793244266661,
+          "received": 1793244266818,
+          "broadcast": 1793244266934,
+          "observed": 1793244267099,
+          "transport": "MetaApi WebSocket",
+          "event": "quotes"
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "XAUUSD.s",
+          "bid": 4039.93,
+          "ask": 4040.19,
+          "time": 1793244269254,
+          "received": 1793244269492,
+          "broadcast": 1793244269814,
+          "observed": 1793244269978,
+          "transport": "MetaApi WebSocket",
+          "event": "quotes"
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "XAUUSD.s",
+          "bid": 4039.75,
+          "ask": 4040.01,
+          "time": 1793244271819,
+          "received": 1793244271934,
+          "broadcast": 1793244272549,
+          "observed": 1793244273251,
+          "transport": "MetaApi WebSocket",
+          "event": "quotes"
+        }
+      ]
     },
     {
       "symbol": "compare:%5B%22forex%22%2C%22USDJPY%22%2C%22JPY%22%2Cnull%2Cnull%5D",
       "counts": {
         "exness": 0,
-        "honorpro": 0
+        "honorpro": 12
       },
-      "samples": []
+      "samples": [
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDJPY.s",
+          "bid": 157.76,
+          "ask": 157.772,
+          "time": 1793244258000,
+          "received": 1793244259727,
+          "broadcast": 1793244260866,
+          "observed": 1793244261080,
+          "transport": "MetaApi WebSocket",
+          "event": "quotes"
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDJPY.s",
+          "bid": 157.762,
+          "ask": 157.774,
+          "time": 1793244261445,
+          "received": 1793244261572,
+          "broadcast": 1793244262859,
+          "observed": 1793244263073,
+          "transport": "MetaApi WebSocket",
+          "event": "quotes"
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDJPY.s",
+          "bid": 157.761,
+          "ask": 157.773,
+          "time": 1793244263972,
+          "received": 1793244264098,
+          "broadcast": 1793244264307,
+          "observed": 1793244264520,
+          "transport": "MetaApi WebSocket",
+          "event": "quotes"
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDJPY.s",
+          "bid": 157.76,
+          "ask": 157.772,
+          "time": 1793244266507,
+          "received": 1793244266615,
+          "broadcast": 1793244266782,
+          "observed": 1793244266996,
+          "transport": "MetaApi WebSocket",
+          "event": "quotes"
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDJPY.s",
+          "bid": 157.747,
+          "ask": 157.759,
+          "time": 1793244269153,
+          "received": 1793244269297,
+          "broadcast": 1793244269442,
+          "observed": 1793244269657,
+          "transport": "MetaApi WebSocket",
+          "event": "quotes"
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDJPY.s",
+          "bid": 157.749,
+          "ask": 157.761,
+          "time": 1793244269255,
+          "received": 1793244271850,
+          "broadcast": 1793244271868,
+          "observed": 1793244272081,
+          "transport": "MetaApi WebSocket",
+          "event": "ticks"
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDJPY.s",
+          "bid": 157.75,
+          "ask": 157.762,
+          "time": 1793244269364,
+          "received": 1793244271850,
+          "broadcast": 1793244271953,
+          "observed": 1793244272172,
+          "transport": "MetaApi WebSocket",
+          "event": "ticks"
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDJPY.s",
+          "bid": 157.749,
+          "ask": 157.761,
+          "time": 1793244269457,
+          "received": 1793244271850,
+          "broadcast": 1793244272043,
+          "observed": 1793244272262,
+          "transport": "MetaApi WebSocket",
+          "event": "ticks"
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDJPY.s",
+          "bid": 157.75,
+          "ask": 157.762,
+          "time": 1793244271328,
+          "received": 1793244271850,
+          "broadcast": 1793244272131,
+          "observed": 1793244272348,
+          "transport": "MetaApi WebSocket",
+          "event": "ticks"
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDJPY.s",
+          "bid": 157.749,
+          "ask": 157.761,
+          "time": 1793244271442,
+          "received": 1793244271850,
+          "broadcast": 1793244272259,
+          "observed": 1793244272475,
+          "transport": "MetaApi WebSocket",
+          "event": "ticks"
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDJPY.s",
+          "bid": 157.747,
+          "ask": 157.759,
+          "time": 1793244271737,
+          "received": 1793244271850,
+          "broadcast": 1793244272385,
+          "observed": 1793244273103,
+          "transport": "MetaApi WebSocket",
+          "event": "ticks"
+        },
+        {
+          "source": "honorpro",
+          "nativeSymbol": "USDJPY.s",
+          "bid": 157.755,
+          "ask": 157.767,
+          "time": 1793244274241,
+          "received": 1793244274362,
+          "broadcast": 1793244274498,
+          "observed": 1793244274714,
+          "transport": "MetaApi WebSocket",
+          "event": "quotes"
+        }
+      ]
     }
   ],
   "verified": false,

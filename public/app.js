@@ -8,6 +8,9 @@ const time=t=>new Date(t).toLocaleTimeString('zh-CN',{hour12:false,hour:'2-digit
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mid=t=>(t.bid+t.ask)/2;
 let rules=DEFAULT_RULES, hidden=new Set(), view=null, bounds=null, dragging=null, selectedSources=null;
+let pendingFrame=0;
+const tickRows=new Map();
+function scheduleRender(){if(!pendingFrame)pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;render();});}
 function latest(){return new Map(sources.map(s=>[s.id,ticks.filter(t=>t.source===s.id).at(-1)]));}
 function render(refreshHistory=true){
  const last=latest(), base=last.get(primary), now=Date.now()+offset;
@@ -19,7 +22,17 @@ function render(refreshHistory=true){
  if(refreshHistory){if(!paused) renderList();draw();}
 }
 function selectedTicks(){return ticks.filter(t=>!$('filter').value||t.source===$('filter').value).slice().sort((a,b)=>b.received-a.received||b.time-a.time);}
-function renderList(){const rows=selectedTicks();$('ticks').innerHTML=rows.length?rows.map(t=>`<tr><td class="source">${escape(sources.find(s=>s.id===t.source)?.name||t.source)}</td><td>${time(t.time)}</td><td class="muted">${time(t.received)}</td><td class="buy">${formatPrice(t.bid,t.point)}</td><td class="sell">${formatPrice(t.ask,t.point)}</td><td>${formatPrice(mid(t),t.point)}</td><td>${n((t.ask-t.bid)/t.point,1)}</td></tr>`).join(''):'<tr><td colspan="7" class="empty-cell">暂无 tick · 等待采集端推送真实报价</td></tr>';}
+function renderList(){
+ const rows=selectedTicks(),body=$('ticks'),visible=new Set(rows);
+ for(const [tick,node] of tickRows)if(!visible.has(tick)){node.remove();tickRows.delete(tick);}
+ if(!rows.length){body.innerHTML='<tr><td colspan="7" class="empty-cell">暂无 tick · 等待采集端推送真实报价</td></tr>';return;}
+ if(!tickRows.size)body.replaceChildren();
+ let next=null;
+ for(let i=rows.length-1;i>=0;i--){const t=rows[i];let row=tickRows.get(t);
+  if(!row){row=document.createElement('tr');row.innerHTML=`<td class="source">${escape(sources.find(s=>s.id===t.source)?.name||t.source)}</td><td>${time(t.time)}</td><td class="muted">${time(t.received)}</td><td class="buy">${formatPrice(t.bid,t.point)}</td><td class="sell">${formatPrice(t.ask,t.point)}</td><td>${formatPrice(mid(t),t.point)}</td><td>${n((t.ask-t.bid)/t.point,1)}</td>`;tickRows.set(t,row);}
+  if(row.parentNode!==body||row.nextSibling!==next)body.insertBefore(row,next);next=row;
+ }
+}
 function draw(){
  const canvas=$('chart'),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
  canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;const c=canvas.getContext('2d');c.scale(dpr,dpr);
@@ -64,7 +77,7 @@ function connect(selection){
  const token=++generation;if(socket)socket.close();ticks=[];offset=0;view=null;hover=null;render();$('connection').textContent='连接中';$('connection').className='connection';
  const url=new URL('/api/stream',location.href);url.protocol=location.protocol==='https:'?'wss:':'ws:';url.searchParams.set('symbol',$('symbol').value);socket=new WebSocket(url);
  socket.onopen=()=>{if(token!==generation)return;$('connection').textContent='● 实时连接';$('connection').className='connection live';};
- socket.onmessage=e=>{if(token!==generation)return;try{const data=JSON.parse(e.data);if(data.type==='snapshot')ticks=data.ticks;else{ticks.push(...data.ticks);ticks=sources.flatMap(s=>ticks.filter(t=>t.source===s.id).slice(-500)).sort((a,b)=>a.received-b.received);}offset=data.serverTime-Date.now();render();}catch{showError('行情数据解析失败');}};
+ socket.onmessage=e=>{if(token!==generation)return;try{const data=JSON.parse(e.data);if(data.type==='snapshot')ticks=data.ticks;else{ticks.push(...data.ticks);ticks=sources.flatMap(s=>ticks.filter(t=>t.source===s.id).slice(-500)).sort((a,b)=>a.received-b.received);}offset=data.serverTime-Date.now();scheduleRender();}catch{showError('行情数据解析失败');}};
  socket.onclose=()=>{if(token!==generation)return;$('connection').textContent='连接断开 · 重连中';$('connection').className='connection';setTimeout(()=>{if(token===generation)connect();},2500);};socket.onerror=()=>socket.close();
 }
 function showError(message){$('error').hidden=false;$('error').textContent=message;}

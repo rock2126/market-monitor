@@ -1,0 +1,50 @@
+[
+  {
+    "source": "exness",
+    "instance": 1,
+    "events": {
+      "metadata:other": 1,
+      "response:response": 4,
+      "synchronization:authenticated": 1,
+      "synchronization:specifications": 4,
+      "synchronization:prices": 114
+    },
+    "quoteCount": 59,
+    "first": {
+      "bid": 4039.443,
+      "ask": 4039.683,
+      "time": "2026-10-29T03:27:53.000Z",
+      "received": 1793244473540
+    },
+    "last": {
+      "bid": 4039.705,
+      "ask": 4039.945,
+      "time": "2026-10-29T03:28:11.245Z",
+      "received": 1793244491545
+    }
+  },
+  {
+    "source": "honorpro",
+    "instance": 1,
+    "events": {
+      "metadata:other": 1,
+      "response:response": 8,
+      "synchronization:authenticated": 1,
+      "synchronization:specifications": 4,
+      "synchronization:prices": 144
+    },
+    "quoteCount": 74,
+    "first": {
+      "bid": 4039.68,
+      "ask": 4039.94,
+      "time": "2026-10-29T03:27:54.000Z",
+      "received": 1793244475006
+    },
+    "last": {
+      "bid": 4039.84,
+      "ask": 4040.1,
+      "time": "2026-10-29T03:28:11.444Z",
+      "received": 1793244491566
+    }
+  }
+]

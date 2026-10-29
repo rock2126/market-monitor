@@ -22,16 +22,18 @@ async function runtime({configured=true,wrongIdentity=false,undeployed=false,mul
    if(url.pathname==='/ws/'){
     assert.equal(url.searchParams.get('auth-token'),'fixture-token');assert.equal(url.searchParams.get('EIO'),'3');
     const pair=new WebSocketPair(),peer=pair[1];peer.accept();streamPeers.push(peer);let packetIndex=-1,accountId;
+    const streamInstance=url.hostname.includes('london-b.')?1:0;
     function send(event,data){peer.send('42'+JSON.stringify([event,{index:++packetIndex,data:[JSON.stringify(data)]}]));}
     peer.addEventListener('message',event=>{
      const frame=String(event.data);if(frame==='2'){peer.send('3');return;}
      if(!frame.startsWith('42'))return;
      const [name,envelope]=JSON.parse(frame.slice(2)),body=envelope.data[0];assert.equal(name,'request');
+     assert.equal(body.instanceIndex,streamInstance);
      assert.ok(['subscribe','subscribeToMarketData','unsubscribeFromMarketData','refreshMarketDataSubscriptions'].includes(body.type));streamRequests.push(body.type);
      accountId=body.accountId;
      send('response',{accountId,requestId:body.requestId,type:'response'});
-     if(body.type==='subscribe')send('synchronization',{accountId,type:'authenticated',sessionId:body.sessionId,instanceIndex:0});
-     if(body.type==='subscribeToMarketData')send('synchronization',{accountId,type:'prices',instanceIndex:0,prices:[{symbol:body.symbol,bid:1.11,ask:1.12,time:new Date().toISOString()}]});
+     if(body.type==='subscribe')send('synchronization',{accountId,type:'authenticated',sessionId:body.sessionId,instanceIndex:streamInstance});
+     if(body.type==='subscribeToMarketData')send('synchronization',{accountId,type:'prices',instanceIndex:streamInstance,prices:[{symbol:body.symbol,bid:1.11,ask:1.12,time:new Date().toISOString()}]});
     });
     setTimeout(()=>{peer.send('0'+JSON.stringify({sid:'fixture',pingInterval:30000,pingTimeout:30000}));peer.send('40');},streamHelloDelay);
     return new Response(null,{status:101,webSocket:pair[0]});
@@ -74,14 +76,21 @@ try{
  const statusStream=await realtime.call('/api/providers/metaapi/status');assert.equal(statusStream.data.streaming,true);assert.equal(statusStream.data.perTickEnabled,true);
  // An unsolicited next quote reaches the browser room without a polling request.
  const peer=realtime.streamPeers.at(-1),nextTime=Date.now();
- peer.send('42'+JSON.stringify(['synchronization',{index:100,data:[JSON.stringify({accountId:'fixture-account',instanceIndex:0,type:'prices',prices:[{symbol:'EURUSDm',bid:1.2,ask:1.21,time:new Date(nextTime).toISOString()}]})]}]));
+ peer.send('42'+JSON.stringify(['synchronization',{index:100,data:[JSON.stringify({accountId:'fixture-account',instanceIndex:1,type:'prices',prices:[{symbol:'EURUSDm',bid:1.2,ask:1.21,time:new Date(nextTime).toISOString()}]})]}]));
  await until(()=>realtime.call('/api/snapshot?symbol=EURUSD'),r=>r.data.ticks.some(t=>t.time===nextTime&&t.bid===1.2));
  const quoteCount=(await realtime.call('/api/providers/metaapi/status')).data.quoteCount;
- peer.send('42'+JSON.stringify(['synchronization',{index:101,data:[JSON.stringify({accountId:'fixture-account',instanceIndex:0,type:'prices',prices:[{symbol:'EURUSDm',bid:1.2,ask:1.21,time:new Date(nextTime).toISOString()}]})]}]));
+ peer.send('42'+JSON.stringify(['synchronization',{index:101,data:[JSON.stringify({accountId:'fixture-account',instanceIndex:1,type:'prices',prices:[{symbol:'EURUSDm',bid:1.2,ask:1.21,time:new Date(nextTime).toISOString()}]})]}]));
  await new Promise(resolve=>setTimeout(resolve,50));
  assert.equal((await realtime.call('/api/providers/metaapi/status')).data.quoteCount,quoteCount,'Repeated upstream quotes must not be written again');
- peer.send('42'+JSON.stringify(['synchronization',{index:102,data:[JSON.stringify({accountId:'wrong-account',instanceIndex:0,type:'prices',prices:[{symbol:'EURUSDm',bid:9,ask:10,time:new Date().toISOString()}]})]}]));
+ peer.send('42'+JSON.stringify(['synchronization',{index:102,data:[JSON.stringify({accountId:'wrong-account',instanceIndex:1,type:'prices',prices:[{symbol:'EURUSDm',bid:9,ask:10,time:new Date().toISOString()}]})]}]));
  assert.ok(!(await realtime.call('/api/snapshot?symbol=EURUSD')).data.ticks.some(t=>t.bid===9));
+ // A quote plus earlier ticks in the same packet must retain both chronologically.
+ peer.send('42'+JSON.stringify(['synchronization',{index:103,data:[JSON.stringify({accountId:'fixture-account',instanceIndex:1,type:'prices',prices:[{symbol:'EURUSDm',bid:1.3,ask:1.31,time:new Date(nextTime+2).toISOString()}],ticks:[{symbol:'EURUSDm',bid:1.25,ask:1.26,time:new Date(nextTime+1).toISOString()}]})]}]));
+ const batch=await until(()=>realtime.call('/api/snapshot?symbol=EURUSD'),r=>r.data.ticks.some(t=>t.bid===1.3));
+ assert.ok(batch.data.ticks.some(t=>t.bid===1.25));
+ peer.close(1000,'fixture reconnect');
+ const recovered=await until(()=>realtime.call('/api/providers/metaapi/status'),r=>r.data.connected&&r.data.reconnects>=2);
+ assert.equal(recovered.data.instanceIndex,0,'Closed backup socket fails over to primary instance');
  await realtime.call('/api/providers/metaapi/stop',{});assert.equal((await realtime.call('/api/providers/metaapi/status')).data.enabled,false);
  const empty=await runtime({configured:false});
  assert.equal((await empty.call('/api/providers/metaapi/start',{},false)).status,401);

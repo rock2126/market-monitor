@@ -1,0 +1,10 @@
+{
+  "verifiedAt": "2026-10-29T03:22:41.144Z",
+  "source": "honorpro",
+  "previousResourceSlots": 4,
+  "resourceSlots": 4,
+  "previousInterval": 0,
+  "quoteStreamingIntervalInSeconds": 0,
+  "state": "DEPLOYED",
+  "connectionStatus": "CONNECTED"
+}
