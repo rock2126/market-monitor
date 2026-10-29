@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-10-29T06:40:04.429Z",
+  "results": [
+    {
+      "path": "/api/config?view=summary",
+      "ms": 769,
+      "bytes": 787,
+      "order": [
+        "exness",
+        "honorpro",
+        "lex",
+        "lexapp",
+        "vantage",
+        "xm",
+        "easymarkets"
+      ]
+    },
+    {
+      "path": "/api/config",
+      "ms": 3766,
+      "bytes": 4544381,
+      "order": [
+        "exness",
+        "honorpro",
+        "lex",
+        "lexapp",
+        "vantage",
+        "xm",
+        "easymarkets"
+      ],
+      "instruments": 12598,
+      "comparisons": 428
+    },
+    {
+      "path": "/api/contracts?limit=100",
+      "ms": 752,
+      "bytes": 346312,
+      "total": 12598
+    },
+    {
+      "path": "/api/providers/lexapp/status",
+      "ms": 903,
+      "bytes": 559,
+      "connected": true,
+      "catalogCount": 159
+    }
+  ]
+}

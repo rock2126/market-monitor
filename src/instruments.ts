@@ -3,19 +3,29 @@ import type {Env} from './env';
 import {exnessInstrumentCatalog,type ExnessInstrument,type MetaApiSpecification,EXNESS_INSTRUMENTS} from './providers/metaapi-model';
 import {buildComparisons,type ComparisonInstrument} from './providers/comparison-model';
 let cached:{key:string;until:number;instruments:ExnessInstrument[];comparisons:ComparisonInstrument[]}|undefined;
+let pending:{key:string;promise:Promise<void>}|undefined;
 export async function instrumentUniverse(env:Env){
  const key='comparisons-v2:'+(env.METAAPI_ACCOUNTS_JSON??env.METAAPI_ACCOUNT_ID??'')+env.SOURCES;
  if(!cached||cached.key!==key||Date.now()>cached.until){
+  if(!pending||pending.key!==key){
+   const promise=(async()=>{
   let instruments:ExnessInstrument[]=[];const catalogs:Record<string,MetaApiSpecification[]>={};
-  for(const source of [...METAAPI_SOURCES,'lexapp'].filter(id=>(JSON.parse(env.SOURCES) as {id:string}[]).some(s=>s.id===id))){
+  await Promise.all([...METAAPI_SOURCES,'lexapp'].filter(id=>(JSON.parse(env.SOURCES) as {id:string}[]).some(s=>s.id===id)).map(async source=>{
    const response=await env.CONTRACTS.get(env.CONTRACTS.idFromName('all')).fetch('https://contracts/catalog?'+new URLSearchParams({source}));
    if(!response.ok)throw new Error('无法读取品种目录');
    const data=await response.json() as {specifications:MetaApiSpecification[]};
    catalogs[source]=data.specifications;
-   instruments.push(...exnessInstrumentCatalog(data.specifications,source));
+  }));
+  // Preserve configured source ordering even when catalog reads finish in a
+  // different order. Concurrent page/status requests share this rebuild.
+  for(const {id} of JSON.parse(env.SOURCES) as {id:string}[])if(catalogs[id])instruments.push(...exnessInstrumentCatalog(catalogs[id],id));
+  const ordered=Object.fromEntries((JSON.parse(env.SOURCES) as {id:string}[]).filter(s=>catalogs[s.id]).map(s=>[s.id,catalogs[s.id]]));
+  cached={key,until:Date.now()+(instruments.length?15000:1000),instruments,comparisons:buildComparisons(ordered)};
+   })();pending={key,promise};
   }
-  cached={key,until:Date.now()+(instruments.length?15000:1000),instruments,comparisons:buildComparisons(catalogs)};
+  const current=pending;try{await current.promise;}finally{if(pending===current)pending=undefined;}
  }
+ if(!cached||cached.key!==key)throw Error('目录加载失败');
  const symbols=[...new Set([...env.SYMBOLS.split(',').map(s=>s.trim()),...cached.instruments.map(s=>s.id),...cached.comparisons.map(s=>s.id)])];
  return {symbols,instruments:cached.instruments,comparisons:cached.comparisons,comparisonSymbols:cached.comparisons.map(s=>s.id),comparisonSchema:2};
 }

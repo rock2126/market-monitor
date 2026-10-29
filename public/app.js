@@ -1,3 +1,4 @@
+import {pageLoading} from './ui-loading.js';
 import {initProviderStatuses} from './provider-status.js';
 import { formatPrice, asOfTick, DEFAULT_RULES, quoteState, compareQuotes, quoteMetrics } from './quote-math.js';
 import {initInstrumentPicker} from './instrument-picker.js';
@@ -9,9 +10,9 @@ const time=t=>new Date(t).toLocaleTimeString('zh-CN',{hour12:false,hour:'2-digit
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mid=t=>(t.bid+t.ask)/2;
 let rules=DEFAULT_RULES, hidden=new Set(), view=null, bounds=null, dragging=null, selectedSources=null;
-let pendingFrame=0;
+let pendingFrame=0,lastRender=0;
 const tickRows=new Map();
-function scheduleRender(){if(!pendingFrame)pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;render();});}
+function scheduleRender(){if(!pendingFrame)pendingFrame=setTimeout(()=>requestAnimationFrame(()=>{pendingFrame=0;lastRender=performance.now();render();}),Math.max(0,100-(performance.now()-lastRender)));}
 function latest(){return new Map(sources.map(s=>[s.id,ticks.filter(t=>t.source===s.id).at(-1)]));}
 function render(refreshHistory=true){
  const last=latest(), base=last.get(primary), now=Date.now()+offset;
@@ -24,7 +25,7 @@ function render(refreshHistory=true){
 }
 function selectedTicks(){return ticks.filter(t=>!$('filter').value||t.source===$('filter').value).slice().sort((a,b)=>b.received-a.received||b.time-a.time);}
 function renderList(){
- const rows=selectedTicks(),body=$('ticks'),visible=new Set(rows);
+ const rows=selectedTicks().slice(0,Number($('list-window').value)),body=$('ticks'),visible=new Set(rows);
  for(const [tick,node] of tickRows)if(!visible.has(tick)){node.remove();tickRows.delete(tick);}
  if(!rows.length){body.innerHTML='<tr><td colspan="7" class="empty-cell">暂无 tick · 等待采集端推送真实报价</td></tr>';return;}
  if(!tickRows.size)body.replaceChildren();
@@ -84,7 +85,7 @@ function connect(selection){
 function showError(message){$('error').hidden=false;$('error').textContent=message;}
 $('symbol').onchange=()=>{localStorage.setItem('symbol',$('symbol').value);connect();};$('primary').onchange=()=>{primary=$('primary').value;localStorage.setItem('primary',primary);render();};
 for(const m of ['bid','mid'])$(m).onclick=()=>{mode=m;$('bid').classList.toggle('active',m==='bid');$('mid').classList.toggle('active',m==='mid');draw();};
-$('filter').onchange=()=>{if(!paused)renderList();};$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'继续列表':'暂停列表';if(!paused)renderList();};
+$('filter').onchange=$('list-window').onchange=()=>{if(!paused)renderList();};$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'继续列表':'暂停列表';if(!paused)renderList();};
 $('export').onclick=()=>{const rows=[['source','symbol','time_utc','received_utc','bid','ask','mid','spread_points'],...selectedTicks().map(t=>[t.source,t.symbol,new Date(t.time).toISOString(),new Date(t.received).toISOString(),t.bid,t.ask,mid(t),(t.ask-t.bid)/t.point])];const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download=`ticks-${$('symbol').value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
 $('window').onchange=()=>{view=null;draw();};$('reset-chart').onclick=()=>{view=null;draw();};
 $('legend').onclick=e=>{const b=e.target.closest('button[data-source]');if(!b)return;hidden.has(b.dataset.source)?hidden.delete(b.dataset.source):hidden.add(b.dataset.source);draw();};
@@ -92,4 +93,4 @@ $('chart').onwheel=e=>{if(!bounds)return;e.preventDefault();const span=bounds.xm
 $('chart').onpointerdown=e=>{if(!bounds)return;dragging={x:e.offsetX,range:[bounds.xmin,bounds.xmax],width:bounds.right-bounds.left};$('chart').setPointerCapture(e.pointerId);};
 $('chart').onpointerup=()=>{dragging=null;};$('chart').onpointercancel=()=>{dragging=null;};$('chart').ondblclick=()=>{view=null;draw();};
 $('chart').onmousemove=e=>{if(dragging){const shift=(e.offsetX-dragging.x)/dragging.width*(dragging.range[1]-dragging.range[0]);view=dragging.range.map(t=>t-shift);}hover=e.offsetX;draw();};$('chart').onmouseleave=()=>{hover=null;$('tooltip').style.display='none';draw();};new ResizeObserver(draw).observe($('chart'));
-try{const r=await fetch('/api/config');if(!r.ok)throw new Error('无法读取来源配置');const config=await r.json();sources=config.sources;initProviderStatuses(sources);rules={...DEFAULT_RULES,...config.rules};$('rules').textContent='偏离 = (参考价 / 主源价 − 1) × 10000 bps，正值表示参考源更高。延迟 = Worker 接收时间 − 源端报价时间，负值显示 — 并提示时钟偏差。停价 = 当前时间 − Bid 或 Ask 最后一次变化时间。超过 '+rules.staleAfterMs/1000+' 秒视为过期，过期源不参与偏离计算。换算必须显式配置币种与倍率；原始报价保留用于核对。';if(!sources.some(s=>s.id===primary))primary=config.defaults?.primary||sources[0].id;$('symbol').innerHTML=config.symbols.map(s=>`<option>${escape(s)}</option>`).join('');const preferred=localStorage.getItem('symbol')||config.defaults?.symbol;if(config.symbols.includes(preferred))$('symbol').value=preferred;$('primary').innerHTML=sources.map(s=>`<option value="${escape(s.id)}">${escape(s.name)}</option>`).join('');$('primary').value=primary;initInstrumentPicker(config,connect);$('filter').innerHTML+=sources.map(s=>`<option value="${escape(s.id)}">${escape(s.name)}</option>`).join('');setInterval(()=>render(false),1000);}catch(e){showError(e.message);}
+try{const r=await fetch('/api/config');if(!r.ok)throw new Error('无法读取来源配置');const config=await r.json();sources=config.sources;initProviderStatuses(sources);rules={...DEFAULT_RULES,...config.rules};$('rules').textContent='偏离 = (参考价 / 主源价 − 1) × 10000 bps，正值表示参考源更高。延迟 = Worker 接收时间 − 源端报价时间，负值显示 — 并提示时钟偏差。停价 = 当前时间 − Bid 或 Ask 最后一次变化时间。超过 '+rules.staleAfterMs/1000+' 秒视为过期，过期源不参与偏离计算。换算必须显式配置币种与倍率；原始报价保留用于核对。';if(!sources.some(s=>s.id===primary))primary=config.defaults?.primary||sources[0].id;$('primary').innerHTML=sources.map(s=>`<option value="${escape(s.id)}">${escape(s.name)}</option>`).join('');$('primary').value=primary;initInstrumentPicker(config,connect);$('filter').innerHTML+=sources.map(s=>`<option value="${escape(s.id)}">${escape(s.name)}</option>`).join('');for(const id of ['symbol','symbol-category','primary'])$(id).disabled=false;pageLoading('');setInterval(()=>render(false),1000);}catch(e){pageLoading('');showError(e.message);}

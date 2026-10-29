@@ -44,7 +44,9 @@ async function call(route,body,auth=true){const r=await mf.dispatchFetch('https:
 async function until(read,predicate,timeout=30000){const deadline=Date.now()+timeout;let result;do{result=await read();if(predicate(result))return result;await new Promise(resolve=>setTimeout(resolve,100));}while(Date.now()<deadline);throw Error('Fixture state timeout '+JSON.stringify(result));}
 try{
  assert.equal((await call('/api/providers/lexapp/start',{},false)).status,401);
- await call('/api/config');
+ const summary=await call('/api/config?view=summary');assert.equal(summary.status,200);assert.equal(summary.data.sources[0].id,'lexapp');
+ assert.ok(!('instruments' in summary.data)&&!('symbols' in summary.data),'Attribute page config must not load the full instrument universe');
+ assert.ok(JSON.stringify(summary.data).length<2000);
  await until(()=>call('/api/providers/lexapp/status'),r=>r.data.syncError);
  assert.equal((await call('/api/contracts?source=lexapp')).data.total,0,'Failed catalog batch must not publish partial data');
  const catalog=await until(()=>call('/api/contracts?source=lexapp'),r=>r.data.total===3);

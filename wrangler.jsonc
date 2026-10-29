@@ -96,7 +96,7 @@
     {"tag":"v9","new_sqlite_classes":["LexAppStreamRoom","LexAppCatalogRoom"]}
   ],
   "vars": {
-    "SOURCES": "[{\"id\":\"exness\",\"name\":\"Exness MT5\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"honorpro\",\"name\":\"HonorPro MT5\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"lex\",\"name\":\"LEX\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"vantage\",\"name\":\"Vantage MT5\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"xm\",\"name\":\"XM MT5\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"easymarkets\",\"name\":\"easyMarkets MT5\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"lexapp\",\"name\":\"Lex App ws\",\"contractSync\":true,\"provider\":\"lexapp\"}]",
+    "SOURCES": "[{\"id\":\"exness\",\"name\":\"Exness MT5\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"honorpro\",\"name\":\"HonorPro MT5\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"lex\",\"name\":\"LEX\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"lexapp\",\"name\":\"Lex App ws\",\"contractSync\":true,\"provider\":\"lexapp\"},{\"id\":\"vantage\",\"name\":\"Vantage MT5\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"xm\",\"name\":\"XM MT5\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"easymarkets\",\"name\":\"easyMarkets MT5\",\"contractSync\":true,\"metaApi\":true}]",
     "SYMBOLS": "XAUUSD,EURUSD,BTCUSD,ETHUSD",
     "METAAPI_POLL_MS": "2500",
     "METAAPI_STREAMING": "true",

@@ -165,7 +165,9 @@ export default {
       }catch(e){return Response.json({error:e instanceof Error?e.message:'Invalid request'},{status:400});}
     }
     if (url.pathname === '/api/config' && request.method === 'GET') {
-      const universe=await instrumentUniverse(env);
+      // Attribute navigation only needs the source list; avoid transferring the
+      // entire 12k-instrument comparison/search index before loading its rows.
+      const universe=url.searchParams.get('view')==='summary'?{}:await instrumentUniverse(env);
       if(sources.some(s=>s.id==='lexapp'))ctx.waitUntil(env.LEXAPP_CATALOG.get(env.LEXAPP_CATALOG.idFromName('lexapp')).fetch('https://catalog/ensure',{method:'POST'}).then(()=>undefined));
       if(env.METAAPI_TOKEN)for(const source of METAAPI_SOURCES.filter(id=>sources.some(s=>s.id===id)))ctx.waitUntil(env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/ensure',source),{method:'POST'}).then(()=>undefined));
       return Response.json({sources,...universe,defaults:{symbol:env.METAAPI_TOKEN&&symbols.includes('XAUUSD')?'XAUUSD':symbols[0],primary:env.METAAPI_TOKEN&&sources.some(s=>s.id==='exness')?'exness':sources[0]?.id},rules:{staleAfterMs:10000,futureToleranceMs:2000,deviationDirection:'reference-minus-primary',latency:'worker-received-minus-source-time',stagnation:'last-bid-or-ask-change',conversion:'explicit-mapping-only'}}, {headers});
