@@ -142,3 +142,9 @@ Chrome 实际筛选 HonorPro USDCAD.s 并打开详情：外汇 / 点模式、周
 用户明确授权将 Vantage、XM、TOP1、LEX 登录信息提交给 MetaApi，逐账号和服务器查重后创建。Vantage 与 XM 已添加成功，匹配账户各 1 个；最终状态为 UNDEPLOYED，不将账户创建描述为已接入监控或已持续报价。TOP1 的 Top1Group-Live 在 MetaApi MT5 已知服务器目录中存在，但创建返回 E_AUTH，未继续尝试密码。LEX 原提供的 mt5-lexmarkets 不存在；已从对应 Lex Markets Ltd. 查得正式服务器 LexMarkets-Trade，使用该名称提交后先进入后台检测，继续同一事务时返回余额不足 403，最终未创建。
 
 证据 evidence/metaapi-new-broker-accounts.json、metaapi-new-broker-server-search.json、metaapi-lex-server-resolution.json。待用户补充 MetaApi 余额和正确 TOP1 登录信息后继续。新增 provision-only 配置模式不改线上监控来源和账户注册表；凭据和事务只保存在 .private，权限 0600。25 个 Node 测试通过，新增错误类型和敏感响应隐藏验证。
+
+## 充值后继续添加及 easyMarkets 只读账户（2026-10-29）
+
+充值后 LEX 已按 LexMarkets-Trade 成功添加并部署；当前仍在等待券商连接。Vantage、XM 复用原账户恢复部署，DEPLOYED / CONNECTED，真实终端登录及服务器身份核验通过，分别返回 1415、207 个品种。TOP1 仍因 E_AUTH 等待更正登录信息，未重复尝试已知失败的密码。
+
+easyMarkets 已按已知服务器目录中的 easyMarkets-Live 添加并部署，真实账户身份核验通过，终端 investorMode=true、tradeAllowed=false，145 个品种。只使用用户提供的只读密码，没有下单或交易权限试验。证据 evidence/metaapi-easymarkets-account.json、metaapi-easymarkets-server-search.json；汇总 evidence/metaapi-new-broker-accounts.json。新账户仍采用 1 槽 / 2.5 秒基础配置，本次仅配置 MetaApi 交易账户，不改变监控 Worker 账户注册表。

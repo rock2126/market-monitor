@@ -1,0 +1,16 @@
+{
+  "source": "easymarkets",
+  "server": "easyMarkets-Live",
+  "created": true,
+  "readOnlyPasswordProvided": true,
+  "identityVerified": true,
+  "state": "DEPLOYED",
+  "connectionStatus": "CONNECTED",
+  "version": 5,
+  "resourceSlots": 1,
+  "quoteStreamingIntervalInSeconds": 2.5,
+  "investorMode": true,
+  "tradeAllowed": false,
+  "symbolCount": 145,
+  "verifiedAt": "2026-10-29T04:04:48.763Z"
+}

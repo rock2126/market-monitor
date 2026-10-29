@@ -147,3 +147,5 @@ node scripts/setup-metaapi.mjs --source lex --provision-only
 ```
 
 此模式复用相同登录及服务器的现有 MT5 账户，保存独立私密连接文件，不改监控站点的账户注册表。新账户沿用 cloud-g2 / high reliability / 1 槽 / 2.5 秒默认配置；不自动升级实时行情资源。服务器认证、服务器不存在、资源不足分别报告固定错误，不打印上游私密响应。异步检测返回 pending 时，保留原事务 ID，用相同命令继续。
+
+easyMarkets 同样支持 `node scripts/setup-metaapi.mjs --source easymarkets --provision-only`。账户文件可以使用 MT5 投资者只读密码；实际只读权限以终端返回的 investorMode / tradeAllowed 核验，不通过交易请求试验。

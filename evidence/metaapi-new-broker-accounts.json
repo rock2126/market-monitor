@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-10-29T04:02:31.321Z",
-  "operation": "Resume MetaApi account provisioning after balance top-up",
+  "verifiedAt": "2026-10-29T04:06:08.944Z",
+  "operation": "Add MetaApi accounts after balance top-up, including read-only easyMarkets",
   "accounts": [
     {
       "source": "vantage",
@@ -38,11 +38,25 @@
       "quoteStreamingIntervalInSeconds": 2.5
     },
     {
+      "source": "easymarkets",
+      "server": "easyMarkets-Live",
+      "created": true,
+      "readOnlyPasswordProvided": true,
+      "identityVerified": true,
+      "state": "DEPLOYED",
+      "connectionStatus": "CONNECTED",
+      "version": 5,
+      "resourceSlots": 1,
+      "quoteStreamingIntervalInSeconds": 2.5,
+      "investorMode": true,
+      "tradeAllowed": false,
+      "symbolCount": 145
+    },
+    {
       "source": "top1",
       "server": "Top1Group-Live",
       "created": false,
-      "blocker": "E_AUTH",
-      "message": "Awaiting corrected broker login information"
+      "blocker": "E_AUTH"
     }
   ]
 }
