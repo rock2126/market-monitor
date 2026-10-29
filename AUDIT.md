@@ -183,3 +183,15 @@ LEX 最初 DEPLOYED / DISCONNECTED，真实账户信息读取超时。随后在�
 - 属性源详情完整保留，显示真实 point/digits、手数/大小、币种、库存费、Etc/UTC 交易时段、买卖方向保证金比例；没有提供的字段显示未提供。Safari 实际筛选 Lex App ws 得到 159 条、搜索 XAUUSD 仅 1 条，详情每手100、digits3、swap -87.54 / 21.57、周三3倍、方向初始/维持比例2及金额未提供均可见。截图 `lex-app-contracts-159.png`、`lex-app-contract-details.png`。浏览器成功切换 Lex App 主源，并看到独立 Tick 与图表图例，截图 `lex-app-comparison.png`。
 - 菜单慢的实测原因包含约 4.4MB 全量配置传输、12k 原生 select 选项、3500 Tick 行高频更新。合约页改轻配置/首屏属性并行加载，配置787字节、单次实测769ms；100条属性752ms。完整比价配置仍需约3.8秒（受网络和目录冷缓存影响），已增加初始/导航/筛选的转圈状态。品种菜单最多200项，搜索覆盖全量并保留当前选择；追加12598条目录的筛选回归测试。Tick默认最近300行、100/全部可选、每源500条保留与CSV范围不变，绘制以100ms合并更新，行情接收/存储没有改成定时取价。
 - 品种目录并发读、同 Worker 并发请求共享重建；目录未变时前端不重建下拉 DOM。属性请求取消过期请求，后台刷新不会抢占手动查询。28个Node测试、TypeScript、两个实际workerd/SQLite集成与前端脚本语法检查均通过。上线菜单顺序、轻配置体积、12598总数、428组和App159/connected已核验，证据 `menu-performance.json`、`deployment-latest.json`。没有交易调用或资源槽配置改动。
+
+
+## 账户工作台、公开读取与 Lark 报警（2026-10-29）
+
+- 已接入六家 MetaApi 账户概览、MetaStats 查询、历史 K 线/Tick、Billing 查询。按用户最终指示，仅移除交易统计菜单，其旧 hash 回到账户概览；账户、历史、费用账单和报警四个新入口保留。没有开通 MetaStats。官方 enableFeaturesOrApis 文档说明收费且会暂停终端，用户明确选择暂不开通，本次未发启用请求。
+- 六家账户身份核验和资金字段读取通过；账单余额、状态、待结单、已生成账单接口均通过。Exness 黄金 30 根历史 K 线、下一页无重叠、UTC 与原生代码验证通过；历史 Tick 上游返回空数组，如实显示空结果。MetaStats 返回 FEATURE_DISABLED，不能把错误或空值展示为统计为零。详细样本仅存 .private，摘要 evidence/portal-live-verification.json。
+- 口令机制最初实现并做了会话/CSRF测试；用户明确要求取消口令后改为 PORTAL_PUBLIC_READ=true，已解释公开站点访客可以查看这些数据。访问模式由环境显式控制，后台管理与 Lark 测试仍需 INGEST_TOKEN。上游密码/Token、支付方式、团队用户清单不返回前端。
+- Lark 使用已授权目标群机器人，Webhook 置于 Worker secret。Cloudflare 每分钟 Cron 读取现有状态/活跃订阅健康度，不轮询价格、不打开交易接口。SQLite 保存异常生命周期与待发送消息，持续确认、去重、恢复、退避重试已通过实际 workerd 集成。公开的报警中心只读，发送测试为管理接口。真实通道测试 code=0、attempts=0，事件 ec789f70-850c-48d6-99c3-7865d670d721，evidence/lark-live-verification.json；不能将接口确认等同于群成员已读。
+- 规则：断连持续120秒；心跳年龄90秒并持续确认；同步失败300秒；报价60秒未更新/源端stale、至少2同品种新鲜对照源、持续120秒；连续恢复60秒。休市、闲置、人工停止不触发对应报价/连接项。仅覆盖活跃订阅及后台基准订阅，不宣称全12598合约都持续订阅。网络不确定时通知可能重发，事件ID可识别；自身Cloudflare停机须外部监控。
+- 30个Node测试、TypeScript、Portal与Alerts实际workerd/SQLite集成，以及既有MetaApi/LexApp集成通过。后续菜单移除仅做前端语法和TypeScript检查、上线导航核验；未反复请求计费统计。部署最终版本与菜单/报警Cron核验见 evidence/portal-menu-final.json。
+
+2026-10-29 菜单调整：按用户最新要求移除账户概览入口，保留多源比价、合约属性、历史行情、费用账单、报警中心。旧账户概览链接回到历史行情；只移除菜单与对应前端路由。

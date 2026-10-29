@@ -181,3 +181,16 @@ node --experimental-strip-types scripts/verify-expanded-sources.mjs
 菜单性能：合约页用 `/api/config?view=summary` 并行读取首屏属性，不再下载完整品种搜索索引。页面导航/筛选显示加载转圈；过期请求取消，后台刷新不打断手动筛选。品种菜单最多创建 200 项，预先建立全目录搜索索引，搜索/分类仍覆盖全部合约，保存的当前品种不会因分页消失。Tick 默认显示最近 300 行，可切换 100 / 全部；内存每源保留 500 条，CSV 仍导出当前来源筛选下全部保留记录。页面绘制最多每秒 10 次合并处理，上游订阅和 Tick 存储仍由消息即时驱动。
 
 验证：`npm run check`、28 个 Node 测试、`npm run test:metaapi`、`npm run test:lexapp` 通过。真实对账脚本 `node --experimental-strip-types scripts/verify-lexapp.mjs` 对 App 目录、字段和四品种浏览器新推送逐字段核验。结果 `evidence/lex-app-live-verification.json`；菜单数据量/耗时 `evidence/menu-performance.json`。最终版本与界面验收见 AUDIT.md。
+
+
+## 账户工作台与 Lark 报警（2026-10-29）
+
+当前侧栏保留多源比价、合约属性、账户概览、历史行情、费用账单、报警中心。按用户最终要求仅移除交易统计入口，其旧 hash 回到账户概览。MetaStats 未开通，没有调用 enable-account-features 或修改资源槽。账户与账单查询接口已接入并核验，费用账单菜单保留。
+
+按用户明确要求，生产 `PORTAL_PUBLIC_READ=true`，工作台直接打开、不要求口令；服务端 MetaApi Token 和账户注册表仍在 Cloudflare secrets。此模式允许站点访客读取账户信息。`PORTAL_PUBLIC_READ` 关闭时可使用独立 `PORTAL_ACCESS_TOKEN` 与 8 小时 HttpOnly / Secure / SameSite cookie。所有上游工作台接口使用固定 GET 白名单，身份先核验，账单只返回必要字段，不输出支付方式或凭据。历史 K 线向前翻页，Tick 从起始时间向后读，UTC 时间与原生代码保留。Exness 历史 Tick 本次源端为空，不伪造数据。
+
+报警使用每分钟 Cloudflare Cron 与 v10 SQLite Durable Object。连接异常持续 120 秒、心跳超过 90 秒且持续异常、合约同步错误持续 300 秒后通知。报价异常需要当前活跃订阅，源端过期或 60 秒未更新，至少两个同品种对照源在 10 秒内有报价，并持续 120 秒；确认休市、人工停止与闲置不计该项。连续正常 60 秒发送恢复，同一事件不重复新建，Lark 失败自动退避重试。超时重试仍可能重复送达，消息附事件编号；不能宣称跨网络恰好一次送达。Cloudflare 自身完全停机需独立外部监控，本应用 Cron 不能覆盖自身停机。
+
+机器人地址保存在 `LARK_WEBHOOK_URL` secret，可选签名密钥为 `LARK_SIGNING_SECRET`，不进入前端。发送测试需要现有 INGEST_TOKEN；公开访客不能触发测试。Lark 测试已获 code=0 确认，证据 `evidence/lark-live-verification.json`。`npm run test:portal`、`npm run test:alerts`、30 个 Node 测试和 TypeScript 检查通过。账户/账单真实样本仅存 .private，公开证据 `evidence/portal-live-verification.json` 不含资金数额或凭据。
+
+2026-10-29 菜单调整：按用户最新要求移除账户概览入口，保留多源比价、合约属性、历史行情、费用账单、报警中心。旧账户概览链接回到历史行情；只移除菜单与对应前端路由。
