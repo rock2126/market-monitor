@@ -53,8 +53,8 @@ export function initInstrumentPicker(config,onSelect){
  renderCategories();renderOptions();detail('正在读取报价');status(true);onSelect(selection());
  setInterval(()=>status(true),30000);setInterval(()=>status(false),5000);
  setInterval(async()=>{
-  try{const r=await fetch('/api/config');if(!r.ok)return;const data=await r.json();applyConfig(data);
-   const previous=selected;selected=aliases.get(selected)??selected;if(!symbols.includes(selected))selected=data.defaults?.symbol||symbols[0];const changed=previous!==selected;
+  try{const r=await fetch('/api/config');if(!r.ok)return;const data=await r.json(),previousSelection=JSON.stringify(selection());applyConfig(data);
+   const previous=selected;selected=aliases.get(selected)??selected;if(!symbols.includes(selected))selected=data.defaults?.symbol||symbols[0];const changed=previous!==selected||previousSelection!==JSON.stringify(selection());
    renderCategories();renderOptions();if(changed){status(true);onSelect(selection());}
   }catch{}
  },60000);

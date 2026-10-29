@@ -137,3 +137,5 @@ export class ContractRoom extends DurableObject<unknown> {
   return Response.json({total,rows});
  }
 }
+// Rename the deployed class while retaining its SQLite namespace and existing data.
+export class ContractStoreRoom extends ContractRoom {}

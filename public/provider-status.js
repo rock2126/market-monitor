@@ -7,7 +7,7 @@ export function initProviderStatuses(sources){
   const detail=document.createElement('span');detail.dataset.providerDetail='';
   panel.append(title,label,detail);container.append(panel);return panel;
  });
-const labels={unconfigured:'等待配置','awaiting-profile':'等待服务器配置','awaiting-deployment':'等待托管部署',connecting:'连接中',connected:'账户已连接',partial:'部分可用',error:'连接异常',stopped:'已停止'};
+const labels={idle:'待订阅',unconfigured:'等待配置','awaiting-profile':'等待服务器配置','awaiting-deployment':'等待托管部署',connecting:'连接中',connected:'账户已连接',partial:'部分可用',error:'连接异常',stopped:'已停止'};
 async function refresh(panel){
  try{
   const response=await fetch('/api/providers/metaapi/status?source='+encodeURIComponent(panel.dataset.metaapiSource),{cache:'no-store'});
@@ -22,7 +22,7 @@ async function refresh(panel){
   if(state.streaming&&state.lastReceivedAt)details.push(`最近接收 ${new Date(state.lastReceivedAt).toLocaleTimeString('zh-CN')}`);
   if(state.syncError)details.push(`合约同步：${state.syncError}`);
   for(const [symbol,message] of Object.entries(state.symbolErrors||{}))details.push(`${symbol}：${message}`);
-  if(state.streaming)details.push(state.connected?`源端 WebSocket 推送 · ${state.perTickEnabled?'每 tick 推送':state.upstreamIntervalMs!=null?'上游账户间隔 '+state.upstreamIntervalMs/1000+' 秒':'等待上游频率确认'}`:'实时订阅连接中');
+  if(state.streaming)details.push(state.connected?`源端 WebSocket 推送 · ${state.perTickEnabled?'每 tick 推送':state.upstreamIntervalMs!=null?'上游账户间隔 '+state.upstreamIntervalMs/1000+' 秒':'等待上游频率确认'}`:phase==='idle'?'选择品种后接收实时推送':'实时订阅连接中');
   else if(['connected','partial'].includes(phase))details.push('REST 定时读取');
   panel.querySelector('[data-provider-detail]').textContent=details.join(' · ');
  }catch{

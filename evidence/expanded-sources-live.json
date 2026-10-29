@@ -1,0 +1,300 @@
+{
+  "checkedAt": "2026-10-29T04:37:54.441Z",
+  "url": "https://market-monitor.chenwei1996.com",
+  "contracts": [
+    {
+      "source": "vantage",
+      "native": 1415,
+      "published": 1415,
+      "selectable": 1415,
+      "allFieldsVerified": true
+    },
+    {
+      "source": "xm",
+      "native": 207,
+      "published": 207,
+      "selectable": 207,
+      "allFieldsVerified": true
+    },
+    {
+      "source": "lex",
+      "native": 10254,
+      "published": 10254,
+      "selectable": 10254,
+      "allFieldsVerified": true
+    },
+    {
+      "source": "easymarkets",
+      "native": 145,
+      "published": 145,
+      "selectable": 145,
+      "allFieldsVerified": true
+    }
+  ],
+  "contractsVerifiedAt": "2026-10-29T04:35:06.540Z",
+  "comparisons": 315,
+  "probes": [
+    {
+      "code": "XAUUSD",
+      "symbol": "XAUUSD",
+      "counts": {
+        "exness": 73,
+        "honorpro": 79,
+        "vantage": 48,
+        "xm": 23,
+        "lex": 473,
+        "easymarkets": 34
+      },
+      "latest": {
+        "lex": {
+          "bid": 4036.031,
+          "ask": 4036.19,
+          "time": 1793248718631,
+          "received": 1793248718796,
+          "nativeSymbol": "XAUUSD"
+        },
+        "honorpro": {
+          "bid": 4036.03,
+          "ask": 4036.29,
+          "time": 1793248718818,
+          "received": 1793248718828,
+          "nativeSymbol": "XAUUSD.s"
+        },
+        "easymarkets": {
+          "bid": 4036.02,
+          "ask": 4036.25,
+          "time": 1793248717797,
+          "received": 1793248717825,
+          "nativeSymbol": "XAUUSD"
+        },
+        "xm": {
+          "bid": 4035.8,
+          "ask": 4036.36,
+          "time": 1793248716289,
+          "received": 1793248716304,
+          "nativeSymbol": "GOLD_"
+        },
+        "exness": {
+          "bid": 4036.149,
+          "ask": 4036.389,
+          "time": 1793248717981,
+          "received": 1793248718039,
+          "nativeSymbol": "XAUUSDm"
+        },
+        "vantage": {
+          "bid": 4036.01,
+          "ask": 4036.23,
+          "time": 1793248717816,
+          "received": 1793248717941,
+          "nativeSymbol": "XAUUSD"
+        }
+      }
+    },
+    {
+      "code": "USDJPY",
+      "symbol": "compare:%5B%22forex%22%2C%22USDJPY%22%2C%22JPY%22%2Cnull%2Cnull%5D",
+      "counts": {
+        "exness": 34,
+        "honorpro": 49,
+        "vantage": 13,
+        "xm": 23,
+        "lex": 198,
+        "easymarkets": 53
+      },
+      "latest": {
+        "easymarkets": {
+          "bid": 157.753,
+          "ask": 157.77,
+          "time": 1793248716366,
+          "received": 1793248716382,
+          "nativeSymbol": "USDJPY"
+        },
+        "xm": {
+          "bid": 157.749,
+          "ask": 157.776,
+          "time": 1793248716216,
+          "received": 1793248716228,
+          "nativeSymbol": "USDJPY"
+        },
+        "honorpro": {
+          "bid": 157.755,
+          "ask": 157.767,
+          "time": 1793248717968,
+          "received": 1793248717996,
+          "nativeSymbol": "USDJPY.s"
+        },
+        "vantage": {
+          "bid": 157.75,
+          "ask": 157.775,
+          "time": 1793248716490,
+          "received": 1793248716608,
+          "nativeSymbol": "USDJPY"
+        },
+        "lex": {
+          "bid": 157.747,
+          "ask": 157.787,
+          "time": 1793248718635,
+          "received": 1793248718801,
+          "nativeSymbol": "USDJPY"
+        },
+        "exness": {
+          "bid": 157.756,
+          "ask": 157.766,
+          "time": 1793248716793,
+          "received": 1793248716850,
+          "nativeSymbol": "USDJPYm"
+        }
+      }
+    },
+    {
+      "code": "USDCAD",
+      "symbol": "compare:%5B%22forex%22%2C%22USDCAD%22%2C%22CAD%22%2Cnull%2Cnull%5D",
+      "counts": {
+        "exness": 6,
+        "honorpro": 12,
+        "vantage": 6,
+        "xm": 4,
+        "lex": 83,
+        "easymarkets": 52
+      },
+      "latest": {
+        "easymarkets": {
+          "bid": 1.39835,
+          "ask": 1.39848,
+          "time": 1793248715832,
+          "received": 1793248715850,
+          "nativeSymbol": "USDCAD"
+        },
+        "xm": {
+          "bid": 1.39825,
+          "ask": 1.39854,
+          "time": 1793248711177,
+          "received": 1793248712218,
+          "nativeSymbol": "USDCAD"
+        },
+        "honorpro": {
+          "bid": 1.39837,
+          "ask": 1.39849,
+          "time": 1793248712099,
+          "received": 1793248712121,
+          "nativeSymbol": "USDCAD.s"
+        },
+        "vantage": {
+          "bid": 1.39833,
+          "ask": 1.39844,
+          "time": 1793248710487,
+          "received": 1793248710610,
+          "nativeSymbol": "USDCAD"
+        },
+        "lex": {
+          "bid": 1.39827,
+          "ask": 1.39867,
+          "time": 1793248711390,
+          "received": 1793248711557,
+          "nativeSymbol": "USDCAD"
+        },
+        "exness": {
+          "bid": 1.39835,
+          "ask": 1.39849,
+          "time": 1793248712495,
+          "received": 1793248712550,
+          "nativeSymbol": "USDCADm"
+        }
+      }
+    }
+  ],
+  "statuses": [
+    {
+      "source": "exness",
+      "configured": true,
+      "connected": true,
+      "identityVerified": true,
+      "phase": "connected",
+      "catalogCount": 355,
+      "streaming": true,
+      "upstreamIntervalMs": 0,
+      "perTickEnabled": true,
+      "reconnects": 8,
+      "lastQuoteAt": 1793248719877
+    },
+    {
+      "source": "honorpro",
+      "configured": true,
+      "connected": true,
+      "identityVerified": true,
+      "phase": "connected",
+      "catalogCount": 63,
+      "streaming": true,
+      "upstreamIntervalMs": 0,
+      "perTickEnabled": true,
+      "reconnects": 8,
+      "lastQuoteAt": 1793248720057
+    },
+    {
+      "source": "vantage",
+      "configured": true,
+      "connected": true,
+      "identityVerified": true,
+      "phase": "connected",
+      "catalogCount": 1415,
+      "streaming": true,
+      "upstreamIntervalMs": 2500,
+      "perTickEnabled": false,
+      "reconnects": 1,
+      "lastQuoteAt": 1793248717816
+    },
+    {
+      "source": "xm",
+      "configured": true,
+      "connected": true,
+      "identityVerified": true,
+      "phase": "connected",
+      "catalogCount": 207,
+      "streaming": true,
+      "upstreamIntervalMs": 2500,
+      "perTickEnabled": false,
+      "reconnects": 2,
+      "lastQuoteAt": 1793248719540
+    },
+    {
+      "source": "lex",
+      "configured": true,
+      "connected": true,
+      "identityVerified": true,
+      "phase": "connected",
+      "catalogCount": 10254,
+      "streaming": true,
+      "upstreamIntervalMs": 0,
+      "perTickEnabled": true,
+      "reconnects": 2,
+      "lastQuoteAt": 1793248719753
+    },
+    {
+      "source": "easymarkets",
+      "configured": true,
+      "connected": true,
+      "identityVerified": true,
+      "phase": "connected",
+      "catalogCount": 145,
+      "streaming": true,
+      "upstreamIntervalMs": 2500,
+      "perTickEnabled": false,
+      "reconnects": 2,
+      "lastQuoteAt": 1793248719628
+    }
+  ],
+  "verified": true,
+  "versionId": "95bbfacc-2179-49b9-8629-9c3e51e660b0",
+  "browserVerification": {
+    "checkedAt": "2026-10-29T04:42:37.528531+00:00",
+    "totalContracts": 12439,
+    "comparisonGroups": 315,
+    "sixSourceGoldVisible": true,
+    "newSourceFilterOptionsVisible": true,
+    "lexSearchAndDetailVerified": true,
+    "screenshots": [
+      "expanded-sources-comparison.png",
+      "expanded-sources-lex-contract.png"
+    ]
+  }
+}

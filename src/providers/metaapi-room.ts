@@ -65,6 +65,7 @@ export class MetaApiRoom extends DurableObject<Env>{
     // Stage remotely first; retrying the same batch remains safe if the caller disconnects.
     const staged=await this.contracts().fetch('https://contracts/stage',{method:'POST',body:JSON.stringify({source:this.source,id:pending.id,lease:pending.lease,contracts})});
     if(!staged.ok)return staged;
+    if((await staged.json() as {accepted?:number}).accepted!==contracts.length)throw new Error('合约暂存未确认');
     this.ctx.storage.transactionSync(()=>{for(const spec of data.specifications!)this.ctx.storage.sql.exec('INSERT OR REPLACE INTO import_specifications VALUES(?,?)',spec.symbol,JSON.stringify(spec));});
     pending.completed+=contracts.length;pending.updatedAt=Date.now();await this.ctx.storage.put('import',pending);
     await this.jobCall('/progress',{source:this.source,id:pending.id,lease:pending.lease,completed:pending.completed,total:pending.total});
@@ -75,6 +76,7 @@ export class MetaApiRoom extends DurableObject<Env>{
    if(count!==pending.total)return Response.json({error:'Duplicate or missing native symbols'},{status:409});
    const committed=await this.contracts().fetch('https://contracts/commit-staged',{method:'POST',body:JSON.stringify({source:this.source,id:pending.id,lease:pending.lease,total:pending.total})});
    if(!committed.ok)return committed;
+   if((await committed.json() as {accepted?:number}).accepted!==pending.total)throw new Error('合约发布未确认');
    this.ctx.storage.transactionSync(()=>{this.ctx.storage.sql.exec('DELETE FROM specifications');this.ctx.storage.sql.exec('INSERT INTO specifications SELECT symbol,payload FROM import_specifications');this.ctx.storage.sql.exec('DELETE FROM import_specifications');this.ctx.storage.sql.exec('DELETE FROM staging');this.ctx.storage.sql.exec('DELETE FROM sync_queue');});
    this.state.accountKey=this.settings.METAAPI_ACCOUNT_ID!;this.state.lastContractAt=Date.now();this.state.catalogCount=count;this.state.syncError=undefined;this.quoteCache=undefined;
    await this.ctx.storage.delete('sync');await this.ctx.storage.delete('import');await this.store();return Response.json({accepted:count});
@@ -230,6 +232,7 @@ export class MetaApiRoom extends DurableObject<Env>{
      if(spec.symbol!==symbol)throw new Error('MetaApi 合约标识不匹配');
      normalizeMetaApiContract(spec);return spec;
     }));
+    if(await this.ctx.storage.get('import')||(await this.ctx.storage.get<Sync>('sync'))?.id!==sync.id)return;
     for(const result of results){
      if(result.status==='rejected')throw result.reason;
      const spec=result.value;
@@ -244,12 +247,15 @@ export class MetaApiRoom extends DurableObject<Env>{
     const contracts=validateContracts(specs.map(spec=>normalizeMetaApiContract(spec,this.source)),this.source);
     const staged=await this.contracts().fetch('https://contracts/stage',{method:'POST',body:JSON.stringify({source:this.source,id:sync.id,lease:sync.lease,contracts})});
     if(!staged.ok)throw new Error(`合约暂存 HTTP ${staged.status}`);
+    if((await staged.json() as {accepted?:number}).accepted!==contracts.length)throw new Error('合约暂存未确认');
    }
    const response=await this.contracts().fetch('https://contracts/commit-staged',{method:'POST',body:JSON.stringify({source:this.source,id:sync.id,lease:sync.lease,total:sync.total})});
    if(!response.ok)throw new Error(`合约存储 HTTP ${response.status}`);
+   if((await response.json() as {accepted?:number}).accepted!==sync.total)throw new Error('合约发布未确认');
    this.adoptStaging(sync.full,job?.symbols??[]);
    this.state.lastContractAt=Date.now();this.state.catalogCount=[...this.ctx.storage.sql.exec<{n:number}>('SELECT count(*) as n FROM specifications')][0].n;this.quoteCache=undefined;this.state.syncError=undefined;await this.ctx.storage.delete('sync');
   }catch(error){
+   if(await this.ctx.storage.get('import')||(await this.ctx.storage.get<Sync>('sync'))?.id!==sync.id)return;
    if(error instanceof MetaApiError&&([408,429].includes(error.status)||error.status>=500)||error instanceof Error&&['TimeoutError','AbortError','TypeError'].includes(error.name)){
     this.state.syncError='上游暂时不可用，保留同步进度并重试';
     await this.jobCall('/progress',{source:this.source,id:sync.id,lease:sync.lease,completed:sync.completed,total:sync.total});

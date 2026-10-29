@@ -1,6 +1,6 @@
 {
   "url": "https://market-monitor.chenwei1996.com",
-  "checkedAt": "2026-10-28T11:07:51.633Z",
+  "checkedAt": "2026-10-29T04:36:41.414Z",
   "checks": [
     {
       "path": "/",
@@ -50,5 +50,8 @@
       "webSocket": "snapshot",
       "ticks": 0
     }
-  ]
+  ],
+  "versionId": "95bbfacc-2179-49b9-8629-9c3e51e660b0",
+  "expandedSourcesVerified": true,
+  "verificationEvidence": "expanded-sources-live.json"
 }

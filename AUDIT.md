@@ -152,3 +152,17 @@ easyMarkets 已按已知服务器目录中的 easyMarkets-Live 添加并部署�
 ## LEX 连接复核（2026-10-29）
 
 LEX 最初 DEPLOYED / DISCONNECTED，真实账户信息读取超时。随后在重启请求发出前，MetaApi 已自行变为 CONNECTED；不能将连接恢复归因于重启。对现有实例执行一次 redeploy（HTTP 204），未修改凭据、资源槽或报价间隔。重启后 DEPLOYED / CONNECTED，真实终端登录与 LexMarkets-Trade 服务器身份一致，券商 Lex Markets Ltd.；目录返回 10254 个代码。EURUSD、XAUUSD、USDJPY 两次读取均返回新时间戳与有效 Bid/Ask，后次样本均在 30 秒内。目录总数不代表全部品种均可交易或都有新鲜报价。证据 evidence/metaapi-lex-connection.json。仅核验 MetaApi 接通，未将 LEX 加入监控 Worker 来源。
+
+
+## 新增四来源加入生产比价与合约属性（2026-10-29 12:41 CST）
+
+- 最终版本 95bbfacc-2179-49b9-8629-9c3e51e660b0，主域名 https://market-monitor.chenwei1996.com 。Vantage / XM / LEX / easyMarkets 私密账户配置已加入 Worker 注册表，两页来源列表、主源、原生品种、跨源分组和状态面板生效。TOP1 仍因 E_AUTH 未创建，本次没有重试已知失败的密码。
+- 完整目录通过只读 MetaApi 同步握手取得，真实终端身份先行核验。四家数量 1415 / 207 / 10254 / 145，源端目录、发布属性和可选品种逐一对应；全部 12021 条标准化字段与 raw 规格核对一致。Exness 355 与 HonorPro 63 保留，总数 12439。MetaApi 未提供的字段仍为空；目录条目数不代表全部当前可交易或有新鲜报价。
+- 根据实账号规格补充 XM GOLD_ / SILVER_、已核验的现金指数及股票别名；保留克重黄金、期货到期、24/7、24H、币种差别及账户内歧义，不静默换算计价。当前 315 个跨源组，不宣称全部 315 组当前都存在有效行情。原生未匹配品种仍可查看。
+- 分批导入以任务租约校验、暂存、完整性计数和最终原子发布实现，最多每批 500 条。后台 REST 同步也改为分批发布，旧快照保持可用。目录按 500 条分页保存在 SQLite，避免单条值超过 2MiB；大响应按 500 条读取并流式返回，支持全部属性 / CSV 导出。运行中旧任务被新导入取代时，不得覆盖新快照或标记新任务失败。
+- 初次生产验收发现旧 ContractRoom 活跃实例仍按旧代码响应未知路径，未真正发布新目录；已使用 v8 rename 迁移到 ContractStoreRoom，保留 SQLite 命名空间及旧合约，再重新导入。暂存与发布响应增加 accepted 计数校验，不能仅凭 HTTP 200 认定导入成功。迁移后逐源真实读取与全字段核验通过。
+- LEX 初次订阅到未就绪冗余实例时没有报价，现有故障切换切到主实例后接通，未更改密码或增加资源。LEX 已读到外部配置为 4 槽 / interval=0；Vantage / XM / easyMarkets 为 1 槽 / 2.5 秒。页面如实显示每 tick 或上游 2.5 秒，未将 WebSocket 推送说成无间隔逐笔。
+- 最终 45 秒新推送（不含 snapshot）：黄金 Exness 73 / HonorPro 79 / Vantage 48 / XM 23 / LEX 473 / easyMarkets 34；USDJPY 34 / 49 / 13 / 23 / 198 / 53；USDCAD 6 / 12 / 6 / 4 / 83 / 52。六源连接与身份核验、原生代码和 bid / ask / UTC time 一致，最后样本新鲜。短时采样不保证永久零丢包。
+- 26 个 Node 测试、TypeScript 和实际 workerd / SQLite 集成通过。覆盖四新账户真实协议隔离、超过 2MiB 的 4000 合约目录、未完成快照不可见、大导出不漏行、导入替换进行中同步、身份拒绝和旧历史保留。修复相同比价 ID 增加来源时页面主源可选项不刷新的问题。前端脚本语法检查通过。
+- Chrome 看到六源已连接、12439 合约与 315 组、黄金六源 Bid/Ask/偏离与图例；合约页看到总数、四个新增筛选选项，并筛选 LEX、搜索 XAUUSD、打开详情检查真实每手 100 / digits 3 / swap -87.54 与 21.57 / 周三 3 倍 / 时段及保证金未提供说明。截图 expanded-sources-comparison.png、expanded-sources-lex-contract.png 已视觉检查。
+- 证据 evidence/expanded-sources-live.json、各来源 *-catalog-import.json、deployment-latest.json。凭据、全量采集规格与私密连接文件只在 .private，权限 0600；没有交易调用。

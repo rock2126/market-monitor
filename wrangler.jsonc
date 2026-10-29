@@ -27,7 +27,7 @@
       },
       {
         "name": "CONTRACTS",
-        "class_name": "ContractRoom"
+        "class_name": "ContractStoreRoom"
       },
       {
         "name": "METAAPI",
@@ -86,6 +86,10 @@
     {
       "tag": "v7",
       "renamed_classes": [{"from":"MetaApiStreamRoom","to":"MetaApiLiveRoom"}]
+    },
+    {
+      "tag": "v8",
+      "renamed_classes": [{"from":"ContractRoom","to":"ContractStoreRoom"}]
     }
   ],
   "vars": {

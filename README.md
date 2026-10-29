@@ -1,6 +1,6 @@
 # Market Monitor · 多源比价与合约属性总览
 
-当前为初版，未完成真实行情源与业务主表联调，不能作为两张原型的完整验收结果。
+当前生产已接入 Exness、HonorPro、Vantage、XM、LEX、easyMarkets。生产接入和验收范围见 AUDIT.md；来源未提供的合约字段保持空值，不补造数据。
 
 独立工程，不依赖父目录的 Java 服务或前端。按两张原型实现：
 
@@ -149,3 +149,22 @@ node scripts/setup-metaapi.mjs --source lex --provision-only
 此模式复用相同登录及服务器的现有 MT5 账户，保存独立私密连接文件，不改监控站点的账户注册表。新账户沿用 cloud-g2 / high reliability / 1 槽 / 2.5 秒默认配置；不自动升级实时行情资源。服务器认证、服务器不存在、资源不足分别报告固定错误，不打印上游私密响应。异步检测返回 pending 时，保留原事务 ID，用相同命令继续。
 
 easyMarkets 同样支持 `node scripts/setup-metaapi.mjs --source easymarkets --provision-only`。账户文件可以使用 MT5 投资者只读密码；实际只读权限以终端返回的 investorMode / tradeAllowed 核验，不通过交易请求试验。
+
+
+## 新来源加入监控（2026-10-29）
+
+生产 https://market-monitor.chenwei1996.com 的多源比价与合约属性均启用六个账户：Exness 355、HonorPro 63、Vantage 1415、XM 207、LEX 10254、easyMarkets 145，共 12439 个原生合约及 315 个比价组。TOP1 因 E_AUTH 尚未创建成功。所有目录条目可单独查看；跨源匹配需满足代码或核验别名、币种、到期和变体规则，同一账户出现歧义时保留原生条目。
+
+新增账户连接信息已纳入私密 METAAPI_ACCOUNTS_JSON，SOURCES 中 metaApi=true 的来源在两页自动生成状态面板。行情使用源端 WebSocket；LEX 已观察到外部配置为 4 槽 / interval=0，Vantage / XM / easyMarkets 仍为 1 槽 / 2.5 秒。没有自动增加收费资源。
+
+首次大目录可用只读流式快照导入，无需等待逐品种 REST 请求：
+
+```bash
+node --experimental-strip-types scripts/capture-metaapi-catalog.mjs lex
+node scripts/import-metaapi-catalog.mjs lex
+node --experimental-strip-types scripts/verify-expanded-sources.mjs
+```
+
+前两条同样支持 vantage / xm / easymarkets。采集器先核验终端身份，只保存合约规格，不保存资金、持仓或历史交易。导入使用管理令牌，分批暂存、完整后统一发布；失败时保留已有可用目录。SQLite 目录分页保存，大批属性响应分段输出；后续后台同步仍支持完整 / 筛选任务与进度。生产存储类通过 v8 rename 迁移保留旧数据，不能删除已有 migration。
+
+验收 evidence/expanded-sources-live.json：四家全部 12021 个新增合约的标准化字段及 raw 规格与真实快照一致；黄金、USDJPY、USDCAD 六源新推送通过。315 组并未逐组全量核验当前报价时效。截图 evidence/expanded-sources-comparison.png、expanded-sources-lex-contract.png。

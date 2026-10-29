@@ -5,8 +5,8 @@ import {MetaApiStreamRoom,MetaApiLiveRoom} from './providers/metaapi-stream-room
 import {instrumentUniverse,watchInstrument,watchComparison} from './instruments';
 import type {Env} from './env';
 export {MetaApiRoom,MetaApiControlRoom,MetaApiCatalogRoom,MetaApiSymbolRoom,MetaApiStreamRoom,MetaApiLiveRoom};
-import { ContractRoom, validateContracts } from './contracts';
-export { ContractRoom };
+import { ContractRoom, ContractStoreRoom, validateContracts } from './contracts';
+export { ContractRoom, ContractStoreRoom };
 import { DurableObject } from 'cloudflare:workers';
 import { parseTick, type Tick } from './model';
 export class QuoteRoom extends DurableObject<Env> {

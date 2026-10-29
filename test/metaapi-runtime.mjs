@@ -13,7 +13,7 @@ let priceTime=Date.now(),failSpec=false,holdSpec=false,blockedSpecStarted=false,
 async function runtime({configured=true,wrongIdentity=false,undeployed=false,multiAccount=false,missingHonor=false,streaming=false,streamHelloDelay=20,newBrokers=false}={}){
  const requests=[],streamPeers=[],streamRequests=[];
  const mf=new Miniflare({...convertV4MiniflareOptions({name:'monitor-test',modules:true,modulesRoot:directory,scriptPath:path.join(directory,'worker.js'),compatibilityDate:'2026-10-01',
-  durableObjects:Object.fromEntries(['QuoteRoom','ContractRoom','MetaApiControlRoom','MetaApiCatalogRoom','MetaApiSymbolRoom','MetaApiLiveRoom'].map((className,i)=>[['QUOTES','CONTRACTS','METAAPI','METAAPI_CATALOG','METAAPI_SYMBOLS','METAAPI_STREAM'][i],{className,useSQLite:true}])),
+  durableObjects:Object.fromEntries(['QuoteRoom','ContractStoreRoom','MetaApiControlRoom','MetaApiCatalogRoom','MetaApiSymbolRoom','MetaApiLiveRoom'].map((className,i)=>[['QUOTES','CONTRACTS','METAAPI','METAAPI_CATALOG','METAAPI_SYMBOLS','METAAPI_STREAM'][i],{className,useSQLite:true}])),
   bindings:{METAAPI_STREAMING:String(streaming),INGEST_TOKEN:'runtime-test-admin',SOURCES:JSON.stringify([{id:'exness',name:'Exness MT5',contractSync:true},...((multiAccount||missingHonor)?[{id:'honorpro',name:'HonorPro MT5',contractSync:true}]:[]),...(newBrokers?['vantage','xm','lex','easymarkets'].map(id=>({id,name:id,contractSync:true})):[])]),SYMBOLS:'EURUSD,BTCUSD',METAAPI_POLL_MS:'1000',
    ...(configured?{...((multiAccount||newBrokers)?{METAAPI_ACCOUNTS_JSON:JSON.stringify({...multiAccount?{honorpro:{accountId:'fixture-honor',region:'london',apiDomain:'agiliumtrade.ai',login:'67890',server:'HonorPro-Fixture'}}:{},...newBrokers?Object.fromEntries(['vantage','xm','lex','easymarkets'].map(source=>[source,{accountId:'fixture-'+source,region:'london',apiDomain:'agiliumtrade.ai',login:'source-'+source,server:source+'-Fixture'}])):{}})}:{}),METAAPI_TOKEN:'fixture-token',METAAPI_ACCOUNT_ID:'fixture-account',METAAPI_REGION:'london',METAAPI_DOMAIN:'agiliumtrade.ai',METAAPI_EXPECTED_LOGIN:'12345',METAAPI_EXPECTED_SERVER:'Fixture-MT5'}:{})},
   serviceBindings:{ASSETS:()=>new Response('test asset')},
@@ -174,11 +174,11 @@ try{
  assert.deepEqual(native.swapRates,[0,1,1,3,1,1,0]);assert.deepEqual(native.tradeSessions,{MONDAY:[]});
  // Verify an already-persisted row without the new fields hydrates from raw.
  const legacyContract=Object.fromEntries(Object.entries(native).filter(([k])=>!['calculationMode','swapCalculationType','swapRates','quoteSessions','tradeSessions','swapRollover3Days','initialMargin','maintenanceMargin'].includes(k)));
- const legacyContractsStore=await good.mf.unsafeGetDurableObjectStorage('monitor-test','ContractRoom',{name:'all'});
+ const legacyContractsStore=await good.mf.unsafeGetDurableObjectStorage('monitor-test','ContractStoreRoom',{name:'all'});
  await legacyContractsStore.exec('UPDATE contracts SET payload=? WHERE source=? AND symbol=?',JSON.stringify(legacyContract),'exness','EURUSDm');
  const hydrated=(await good.call('/api/contracts?source=exness&q=EURUSDm')).data.rows[0];
  assert.equal(hydrated.calculationMode,'SYMBOL_CALC_MODE_FOREX');assert.deepEqual(hydrated.swapRates,[0,1,1,3,1,1,0]);assert.equal(hydrated.initialMargin,0);
- const catalogStorage=await good.mf.unsafeGetDurableObjectStorage('monitor-test','ContractRoom',{name:'all'});
+ const catalogStorage=await good.mf.unsafeGetDurableObjectStorage('monitor-test','ContractStoreRoom',{name:'all'});
  await catalogStorage.exec('UPDATE catalogs SET payload=? WHERE source=?',JSON.stringify({specifications:[]}), 'exness');
  const catalogNs=await good.mf.getDurableObjectNamespace('CONTRACTS');
  const migratedCatalog=await(await catalogNs.get(catalogNs.idFromName('all')).fetch('https://contracts/catalog?source=exness')).json();
@@ -251,10 +251,22 @@ try{
  assert.equal(expanded.instruments.filter(i=>i.source==='lex').length,4000);
  const exported=(await added.call('/api/contracts?source=lex&limit=20000')).data;assert.equal(exported.rows.length,4000);assert.equal(exported.total,4000);assert.equal(new Set(exported.rows.map(r=>r.symbol)).size,4000);
  assert.equal(expanded.comparisons.find(g=>g.code==='EURUSD').members.length,5);
- const newStore=await added.mf.unsafeGetDurableObjectStorage('monitor-test','ContractRoom',{name:'all'});
+ const newStore=await added.mf.unsafeGetDurableObjectStorage('monitor-test','ContractStoreRoom',{name:'all'});
  assert.ok((await newStore.exec('SELECT count(*) as n FROM catalog_pages WHERE source=?','lex'))[0].n>1);
  await added.call('/api/watch',{symbol:'EURUSD'});
  await until(()=>added.call('/api/snapshot?symbol=EURUSD'),r=>['vantage','xm','lex','easymarkets'].every(source=>r.data.ticks.some(t=>t.source===source&&t.original.transport==='MetaApi WebSocket')));
+ // A replacement import can finish while an older REST sync is in flight.
+ holdSpec=true;blockedSpecStarted=false;
+ await added.call('/api/contracts/sync',{sources:['lex'],symbols:[]});
+ await until(async()=>blockedSpecStarted,r=>r);
+ const replacementRoute='/api/providers/metaapi/import?source=lex';
+ const replacement=(await added.call(replacementRoute,{operation:'begin',total:1})).data;
+ await added.call(replacementRoute,{operation:'batch',id:replacement.id,offset:0,specifications:[common]});
+ assert.equal((await added.call(replacementRoute,{operation:'complete',id:replacement.id})).data.accepted,1);
+ holdSpec=false;releaseSpec();
+ await new Promise(resolve=>setTimeout(resolve,200));
+ assert.equal((await added.call('/api/contracts?source=lex')).data.total,1);
+ assert.ok(!(await added.call('/api/providers/metaapi/status?source=lex')).data.syncError);
  for(const source of ['vantage','xm','lex','easymarkets']){
   assert.equal((await added.call('/api/providers/metaapi/status?source='+source)).data.configured,true);
   await added.call('/api/providers/metaapi/stop?source='+source,{});
