@@ -8,7 +8,7 @@ import path from 'node:path';
 const directory=await mkdtemp(path.join(tmpdir(),'monitor-portal-test-'));
 execFileSync(process.execPath,['node_modules/wrangler/bin/wrangler.js','deploy','--dry-run','--outdir',directory],{stdio:'pipe'});
 let mismatch=false,disabled=false,billingFailed=false;const requests=[];
-const mf=new Miniflare({...convertV4MiniflareOptions({name:'portal-test',modules:true,modulesRoot:directory,scriptPath:path.join(directory,'worker.js'),compatibilityDate:'2026-10-01',
+const runtimeOptions={...convertV4MiniflareOptions({name:'portal-test',modules:true,modulesRoot:directory,scriptPath:path.join(directory,'worker.js'),compatibilityDate:'2026-10-01',
  durableObjects:{CONTRACTS:{className:'ContractStoreRoom',useSQLite:true}},
  bindings:{PORTAL_ACCESS_TOKEN:'fixture-portal-secret',INGEST_TOKEN:'fixture-admin',METAAPI_TOKEN:'fixture-upstream-secret',METAAPI_ACCOUNT_ID:'fixture-account',METAAPI_REGION:'london',METAAPI_DOMAIN:'agiliumtrade.ai',METAAPI_EXPECTED_LOGIN:'123',METAAPI_EXPECTED_SERVER:'Fixture',SOURCES:JSON.stringify([{id:'exness',name:'Exness MT5',metaApi:true},{id:'lexapp',name:'Lex App ws'}]),SYMBOLS:'XAUUSD'},
  serviceBindings:{ASSETS:()=>new Response('fixture')},
@@ -30,7 +30,8 @@ const mf=new Miniflare({...convertV4MiniflareOptions({name:'portal-test',modules
   if(u.pathname.endsWith('/bills/fixture-bill'))return Response.json({_id:'fixture-bill',cost:2,details:[]});
   throw Error('Unexpected upstream fixture route');
  }
-}),unsafeInspectDurableObjects:true});
+}),unsafeInspectDurableObjects:true};
+const mf=new Miniflare(runtimeOptions);
 let cookie='';
 async function call(route,{method='GET',body,auth=true,headers={}}={}){
  const r=await mf.dispatchFetch('https://monitor.test/api/portal'+route,{method,headers:{...auth?{Cookie:cookie}:{},...method==='POST'?{Origin:'https://monitor.test','Content-Type':'application/json'}:{},...headers},...body===undefined?{}:{body:JSON.stringify(body)}});
@@ -45,6 +46,7 @@ try{
  assert.equal((await call('/sources')).data.sources.length,1,'App source is not an MT5 trading account');
  const store=await mf.getDurableObjectNamespace('CONTRACTS'),stub=store.get(store.idFromName('all'));
  await stub.fetch('https://contracts/replace',{method:'POST',body:JSON.stringify({source:'exness',contracts:[{source:'exness',symbol:'XAUUSDm',name:'Gold',digits:3,point:.001}]})});
+ const symbols=await call('/symbols?source=exness&q=XAU');assert.equal(symbols.data.total,1);assert.equal(symbols.data.rows[0].symbol,'XAUUSDm');assert.ok(!('raw' in symbols.data.rows[0]));
  const accounts=await call('/accounts');assert.equal(accounts.status,200);assert.equal(accounts.data.accounts[0].ok,true,JSON.stringify(accounts.data));assert.equal(accounts.data.accounts[0].data.information.currency,'JPY');assert.ok(!JSON.stringify(accounts.data).includes('password'));assert.ok(!JSON.stringify(accounts.data).includes('accessToken'));
  assert.equal((await call('/accounts?source=lexapp')).status,400);
  const count=requests.length;assert.equal((await call('/metrics?source=other')).status,400);assert.equal(requests.length,count);
@@ -64,5 +66,7 @@ try{
  assert.equal((await call('/accounts',{headers:{'Sec-Fetch-Site':'cross-site'}})).status,403);
  const logout=await call('/session',{method:'DELETE'});assert.match(logout.r.headers.get('set-cookie'),/Max-Age=0/);
  assert.equal((await call('/accounts',{auth:false})).status,401);
- console.log('PASS: protected portal sessions, CSRF, identity, read-only allowlist, currency, native history cursors, broker trade time, partial billing, secret/payment-data redaction');
+ await mf.setOptions({...runtimeOptions,workers:runtimeOptions.workers.map(worker=>({...worker,config:{...worker.config,env:{...worker.config.env,PORTAL_PUBLIC_READ:{type:'text',value:'true'}}}}))});
+ assert.equal((await call('/accounts',{auth:false})).status,200,'Explicit public-read mode must open data without a passphrase');assert.equal((await call('/session',{auth:false})).data.publicRead,true);
+ console.log('PASS: public read mode and protected portal sessions, CSRF, identity, read-only allowlist, currency, native history cursors, broker trade time, partial billing, secret/payment-data redaction');
 }finally{await mf.dispose();await rm(directory,{recursive:true,force:true});}

@@ -1,0 +1,90 @@
+{
+  "checkedAt": "2026-10-29T07:43:22.379Z",
+  "url": "https://market-monitor.chenwei1996.com",
+  "access": {
+    "publicRead": true,
+    "requestedByUser": true,
+    "alertMutationsProtected": true
+  },
+  "sources": [
+    "exness",
+    "honorpro",
+    "lex",
+    "vantage",
+    "xm",
+    "easymarkets"
+  ],
+  "accounts": [
+    {
+      "source": "exness",
+      "ok": true,
+      "identityVerified": true,
+      "numericFieldsValid": true,
+      "metastatsApiEnabled": false
+    },
+    {
+      "source": "honorpro",
+      "ok": true,
+      "identityVerified": true,
+      "numericFieldsValid": true,
+      "metastatsApiEnabled": false
+    },
+    {
+      "source": "lex",
+      "ok": true,
+      "identityVerified": true,
+      "numericFieldsValid": true,
+      "metastatsApiEnabled": false
+    },
+    {
+      "source": "vantage",
+      "ok": true,
+      "identityVerified": true,
+      "numericFieldsValid": true,
+      "metastatsApiEnabled": false
+    },
+    {
+      "source": "xm",
+      "ok": true,
+      "identityVerified": true,
+      "numericFieldsValid": true,
+      "metastatsApiEnabled": false
+    },
+    {
+      "source": "easymarkets",
+      "ok": true,
+      "identityVerified": true,
+      "numericFieldsValid": true,
+      "metastatsApiEnabled": false
+    }
+  ],
+  "history": {
+    "candles": 30,
+    "symbolValidated": true,
+    "utcTimes": true,
+    "nextPageAvailable": true,
+    "nextPageNoOverlap": true,
+    "ticks": 0,
+    "tickEmptyIsUpstreamEmpty": true
+  },
+  "statistics": {
+    "status": 502,
+    "available": false,
+    "code": "FEATURE_DISABLED"
+  },
+  "billing": {
+    "balance": {
+      "ok": true
+    },
+    "statuses": {
+      "ok": true
+    },
+    "pending": {
+      "ok": true
+    },
+    "bills": {
+      "ok": true
+    }
+  },
+  "verified": true
+}

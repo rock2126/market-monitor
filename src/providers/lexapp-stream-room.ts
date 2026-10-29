@@ -5,7 +5,7 @@ import type {Tick} from '../model';
 import {comparisonIdentity} from './comparison-model';
 import {LexAppClient} from './lexapp-client';
 import {appSpecification,appTick} from './lexapp-model';
-interface Target {symbol:string;nativeSymbol:string;instrumentId:string;row:Contract;until:number;lastTime?:number;lastReceivedAt?:number;lastEventId?:string;sourceStale?:boolean;epoch?:number;sequence?:number;error?:string}
+interface Target {symbol:string;nativeSymbol:string;instrumentId:string;row:Contract;until:number;lastTime?:number;lastReceivedAt?:number;lastEventId?:string;sourceStale?:boolean;marketStatus?:string;epoch?:number;sequence?:number;error?:string}
 interface State {enabled:boolean;phase:string;message:string;reconnects:number;quoteCount:number;rejected:number;lastQuoteAt?:number;lastReceivedAt?:number;lastPacketAt?:number;connectedAt?:number;retryAt?:number;failures:number}
 export class LexAppStreamRoom extends DurableObject<Env>{
  private state:State={enabled:false,phase:'idle',message:'选择品种后接收 App TICKER 推送',reconnects:0,quoteCount:0,rejected:0,failures:0};
@@ -30,6 +30,7 @@ export class LexAppStreamRoom extends DurableObject<Env>{
  }
  async fetch(request:Request){
   const url=new URL(request.url);
+  if(url.pathname==='/health')return Response.json({...this.status(),targets:this.active().map(t=>({symbol:t.symbol,lastQuoteAt:t.lastTime,lastReceivedAt:t.lastReceivedAt,sourceStale:t.sourceStale,marketStatus:t.marketStatus}))});
   if(url.pathname==='/status')return Response.json(this.status(this.targets.get(url.searchParams.get('symbol')??'')),{headers:{'Cache-Control':'no-store'}});
   if(url.pathname==='/stop'&&request.method==='POST'){this.state.enabled=false;this.state.phase='stopped';this.state.message='App 实时订阅已停止';this.disconnect();await this.ctx.storage.deleteAlarm();await this.store();return Response.json({ok:true});}
   if(url.pathname!=='/watch'||request.method!=='POST')return new Response('Not found',{status:404});
@@ -106,7 +107,7 @@ export class LexAppStreamRoom extends DurableObject<Env>{
      if(t.epoch!=null&&(message.sourceEpoch<t.epoch||message.sourceEpoch===t.epoch&&message.sourceSequence<=(t.sequence??-1)))continue;
      t.epoch=message.sourceEpoch;t.sequence=message.sourceSequence;
     }
-    t.lastTime=tick.time;t.lastReceivedAt=received;t.lastEventId=tick.eventId;t.sourceStale=message.stale||message.marketStatus==='STALE';t.error=undefined;
+    t.lastTime=tick.time;t.lastReceivedAt=received;t.lastEventId=tick.eventId;t.sourceStale=message.stale||message.marketStatus==='STALE';t.marketStatus=message.marketStatus;t.error=undefined;
     let queue=this.queues.get(t.symbol);if(!queue){queue={ticks:[],running:false};this.queues.set(t.symbol,queue);}
     if(queue.ticks.length>=5000){this.state.rejected++;t.error='App 报价写入积压，等待恢复';continue;}
     queue.ticks.push(tick);this.publish(t.symbol,queue);

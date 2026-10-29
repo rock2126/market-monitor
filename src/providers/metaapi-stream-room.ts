@@ -32,6 +32,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
   const url=new URL(request.url),source=url.searchParams.get('source')??this.source;
   if(!METAAPI_SOURCES.includes(source as typeof METAAPI_SOURCES[number])||this.state.source&&this.state.source!==source)return new Response('Invalid provider',{status:409});
   this.state.source=source;
+  if(url.pathname==='/health')return Response.json({...this.publicState(),targets:this.active().map(t=>({symbol:t.symbol,lastQuoteAt:t.lastQuoteAt,lastReceivedAt:t.lastReceivedAt}))});
   if(url.pathname==='/status'){
    const target=url.searchParams.get('symbol');
    if(target){const t=this.targets.get(target);return Response.json({...this.publicState(),symbol:target,nativeSymbol:t?.nativeSymbol,lastQuoteAt:t?.lastQuoteAt,lastReceivedAt:t?.lastReceivedAt,

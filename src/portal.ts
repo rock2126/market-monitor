@@ -10,6 +10,7 @@ async function key(secret:string){return crypto.subtle.importKey('raw',encoder.e
 async function signature(secret:string,message:string){const bytes=new Uint8Array(await crypto.subtle.sign('HMAC',await key(secret),encoder.encode(message)));return btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 async function equal(a:string,b:string){const [x,y]=await Promise.all([a,b].map(s=>crypto.subtle.digest('SHA-256',encoder.encode(s))));return new Uint8Array(x).every((v,i)=>v===new Uint8Array(y)[i]);}
 async function authorized(request:Request,env:Env){
+ if(env.PORTAL_PUBLIC_READ==='true')return true;
  if(!env.PORTAL_ACCESS_TOKEN)return false;
  if(request.headers.get('Authorization')?.startsWith('Bearer '))return equal(request.headers.get('Authorization')!.slice(7),env.PORTAL_ACCESS_TOKEN);
  const token=request.headers.get('cookie')?.split(';').map(s=>s.trim()).find(s=>s.startsWith(sessionName+'='))?.slice(sessionName.length+1);
@@ -38,7 +39,7 @@ export async function portal(request:Request,env:Env):Promise<Response>{
  if(request.headers.get('Sec-Fetch-Site')==='cross-site')return reply({error:'不允许跨站访问'},403);
  if(request.method==='POST'&&request.headers.get('Origin')!==url.origin)return reply({error:'请求来源无效'},403);
  if(path==='/session'){
-  if(request.method==='GET')return reply({authenticated:await authorized(request,env),configured:Boolean(env.PORTAL_ACCESS_TOKEN)});
+  if(request.method==='GET')return reply({authenticated:await authorized(request,env),configured:Boolean(env.PORTAL_ACCESS_TOKEN),publicRead:env.PORTAL_PUBLIC_READ==='true'});
   if(request.method==='DELETE')return reply({ok:true},200,{'Set-Cookie':cookie('',0)});
   if(request.method!=='POST')return reply({error:'Method not allowed'},405);
   if(!env.PORTAL_ACCESS_TOKEN)return reply({error:'尚未配置访问口令'},503);
@@ -49,6 +50,9 @@ export async function portal(request:Request,env:Env):Promise<Response>{
  }
  if(!await authorized(request,env))return reply({error:'请先登录账户工作台',code:'LOGIN_REQUIRED'},401);
  if(request.method!=='GET')return reply({error:'仅支持查询'},405);
+ if(path==='/alerts'){
+  const r=await env.ALERTS.get(env.ALERTS.idFromName('monitor')).fetch('https://alerts/status');return new Response(r.body,{status:r.status,headers:{...headers,'Content-Type':'application/json'}});
+ }
  const configured=(JSON.parse(env.SOURCES) as {id:string;name:string}[]).filter(s=>METAAPI_SOURCES.includes(s.id as any)&&providerSettings(env,s.id).METAAPI_ACCOUNT_ID);
  if(path==='/sources')return reply({sources:configured});
  try{
@@ -60,7 +64,7 @@ export async function portal(request:Request,env:Env):Promise<Response>{
    })})));return reply({accounts,checkedAt:new Date().toISOString()});
   }
   if(path==='/symbols'){
-   const response=await env.CONTRACTS.get(env.CONTRACTS.idFromName('all')).fetch('https://contracts/?'+new URLSearchParams({source:source!,q:(q.get('q')??'').slice(0,100),limit:'200',offset:'0'}));
+   const response=await env.CONTRACTS.get(env.CONTRACTS.idFromName('all')).fetch('https://contracts/?'+new URLSearchParams({source:source!,allowed:JSON.stringify([source]),q:(q.get('q')??'').slice(0,100),limit:'200',offset:'0'}));
    const data=await response.json() as any;return reply({total:data.total,rows:data.rows.map((r:any)=>pick(r,['symbol','name','digits','point']))});
   }
   if(path==='/metrics'||path==='/trades'||path==='/open-trades'){

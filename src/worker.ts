@@ -7,6 +7,8 @@ import {LexAppCatalogRoom} from './providers/lexapp-catalog-room';
 import {instrumentUniverse,watchInstrument,watchComparison} from './instruments';
 import type {Env} from './env';
 import {portal} from './portal';
+import {LarkAlertRoom} from './lark-alerts';
+export {LarkAlertRoom};
 export {MetaApiRoom,MetaApiControlRoom,MetaApiCatalogRoom,MetaApiSymbolRoom,MetaApiStreamRoom,MetaApiLiveRoom};
 export {LexAppStreamRoom,LexAppCatalogRoom};
 import { ContractRoom, ContractStoreRoom, validateContracts } from './contracts';
@@ -66,9 +68,16 @@ export class QuoteRoom extends DurableObject<Env> {
   webSocketClose(ws: WebSocket) { ws.close(1000, "Connection closed"); }
 }
 export default {
+  async scheduled(_event:ScheduledController,env:Env,ctx:ExecutionContext){
+    if(env.LARK_ALERTS_ENABLED==='true')ctx.waitUntil(env.ALERTS.get(env.ALERTS.idFromName('monitor')).fetch('https://alerts/check',{method:'POST'}).then(r=>{if(!r.ok)throw Error('Alert check failed');}));
+  },
   async fetch(request: Request, env: Env, ctx:ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if(url.pathname.startsWith('/api/portal/'))return portal(request,env);
+    if(url.pathname==='/api/alerts/test'&&request.method==='POST'){
+      if(!env.INGEST_TOKEN||request.headers.get('Authorization')!==`Bearer ${env.INGEST_TOKEN}`)return Response.json({error:'Unauthorized'},{status:401});
+      return env.ALERTS.get(env.ALERTS.idFromName('monitor')).fetch('https://alerts/test',{method:'POST'});
+    }
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     const sources = JSON.parse(env.SOURCES) as {id:string;name:string;contractSync?:boolean}[];
     const symbols = env.SYMBOLS.split(',').map(s => s.trim());
