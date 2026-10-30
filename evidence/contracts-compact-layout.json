@@ -1,0 +1,133 @@
+{
+  "checkedAt": "2026-10-30T09:44:53.240Z",
+  "url": "https://market-monitor.chenwei1996.com/contracts",
+  "deploymentVersion": "512ebed5-1e30-432c-9d16-a5f73ecc48c1",
+  "responsiveChecks": [
+    {
+      "columnCount": 6,
+      "containerWidth": 1148,
+      "fullName": "Brent Oil (BRT) January Expires 24/11/2026 12:00 GMT",
+      "pageWidth": 1440,
+      "rowHeights": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "tableWidth": 1148,
+      "viewport": 1440
+    },
+    {
+      "columnCount": 6,
+      "containerWidth": 732,
+      "fullName": "Brent Oil (BRT) January Expires 24/11/2026 12:00 GMT",
+      "pageWidth": 1024,
+      "rowHeights": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "tableWidth": 732,
+      "viewport": 1024
+    },
+    {
+      "columnCount": 6,
+      "containerWidth": 592,
+      "fullName": "Brent Oil (BRT) January Expires 24/11/2026 12:00 GMT",
+      "pageWidth": 768,
+      "rowHeights": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "tableWidth": 720,
+      "viewport": 768
+    },
+    {
+      "columnCount": 6,
+      "containerWidth": 214,
+      "fullName": "Brent Oil (BRT) January Expires 24/11/2026 12:00 GMT",
+      "pageWidth": 390,
+      "rowHeights": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "tableWidth": 720,
+      "viewport": 390
+    }
+  ],
+  "live": {
+    "columnCount": 6,
+    "pageWidth": 1440,
+    "rowHeights": [
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64
+    ],
+    "symbols": [
+      "BRTUSD",
+      "CTNUSD",
+      "DAXEUR",
+      "DOWUSD",
+      "FTSGBP",
+      "NDQUSD",
+      "NGSUSD",
+      "NKIUSD",
+      "OILUSD",
+      "SPIUSD",
+      "USXUSD"
+    ],
+    "tableWidth": 1148,
+    "viewport": 1440
+  },
+  "detail": {
+    "fieldCount": 23,
+    "specificationTables": 3,
+    "verified": true
+  },
+  "export": {
+    "columns": 22,
+    "rows": 11,
+    "verified": true
+  }
+}

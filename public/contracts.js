@@ -4,8 +4,11 @@ import {formatAttribute,specificationTables} from './contract-spec.js';
 const $=id=>document.getElementById(id),esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fields=[['source','来源'],['symbol','品种代码'],['name','名称'],['category','类别'],['contractSize','合约大小'],['currencyBase','基础货币'],['currencyProfit','盈利货币'],['currencyMargin','保证金货币'],['digits','报价小数位'],['volumeRange','单笔手数'],['volumeStep','手数差值'],['stopsLevel','挂单距离'],['swapLong','隔夜利息多'],['swapShort','隔夜利息空'],['calculationMode','计算模式'],['swapCalculationType','库存费类型'],['swapRates','按星期库存费率（倍率）'],['quoteSessions','报价时段'],['tradeSessions','交易时段'],['swapRollover3Days','三倍库存费日'],['initialMargin','初始保证金（固定金额／手）'],['maintenanceMargin','维持保证金（固定金额／手）']];
 let sources=[],rows=[],page=0,total=0,version=0,token='',timer,lastRows='',loadController,loading=false;
-$('head').innerHTML=fields.map(([,label])=>`<th>${label}</th>`).join('');
+$('head').innerHTML=['来源','品种 / 名称','类别','合约大小','单笔手数','详情'].map(label=>`<th scope="col">${label}</th>`).join('');
 const val=(r,k)=>k==='volumeRange'?(r.volumeMin==null||r.volumeMax==null?null:`${r.volumeMin}～${r.volumeMax}`):formatAttribute(r,k);
+function renderRows(){
+ $('contracts').innerHTML=rows.length?rows.map((r,i)=>`<tr data-index="${i}"><td><span class="contract-source" title="${esc(r.source)}">${esc(sources.find(s=>s.id===r.source)?.name??r.source)}</span></td><td><button class="contract-symbol" aria-label="查看 ${esc(r.symbol)} 的完整合约属性" title="${esc(r.symbol)}">${esc(r.symbol)}</button><span class="contract-name" title="${esc(r.name)}">${esc(r.name)}</span></td><td><span class="contract-category" title="${esc(r.category)}">${esc(r.category)}</span></td><td>${esc(val(r,'contractSize'))}</td><td>${esc(val(r,'volumeRange'))}</td><td><button class="contract-detail" aria-label="查看 ${esc(r.source)} ${esc(r.symbol)} 的完整属性">查看</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty-cell">暂无合约属性 · 请同步品种目录</td></tr>';
+}
 
 function query(limit=100,offset=page*100){return new URLSearchParams({source:$('source').value,q:$('search').value,limit,offset});}
 async function json(url,options){const r=await fetch(url,options),data=await r.json();if(!r.ok)throw new Error(data.error||`HTTP ${r.status}`);return data;}
@@ -19,7 +22,7 @@ async function load(feedback=true){
   const data=await json('/api/contracts?'+query(),{signal:loadController.signal});if(current!==version)return;
   rows=data.rows;total=data.total;const signature=JSON.stringify(rows),unchanged=signature===lastRows;lastRows=signature;
   $('total').textContent=`共 ${total} 条`;
-  if(!unchanged)$('contracts').innerHTML=rows.length?rows.map((r,i)=>`<tr data-index="${i}">${fields.map(([k])=>`<td>${esc(val(r,k))}</td>`).join('')}</tr>`).join(''):'<tr><td colspan="23" class="empty-cell">暂无合约属性 · 请同步品种目录</td></tr>';
+  if(!unchanged)renderRows();
   $('page').textContent=`${page+1} / ${Math.max(1,Math.ceil(total/100))}`;$('prev').disabled=page===0;$('next').disabled=(page+1)*100>=total;
   $('status').textContent=`最近读取 ${new Date().toLocaleTimeString('zh-CN')}`;$('error').hidden=true;
  }catch(e){if(current===version&&e.name!=='AbortError')error(e);}
@@ -48,7 +51,7 @@ setInterval(loadJobs,3000);
 $('sync-all').onclick=()=>sync(true);$('sync-filter').onclick=()=>sync(false);
 try{
  await Promise.all([
-  json('/api/config?view=summary').then(config=>{sources=config.sources;initProviderStatuses(sources);$('source').innerHTML+=sources.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');}),
+  json('/api/config?view=summary').then(config=>{sources=config.sources;initProviderStatuses(sources);$('source').innerHTML+=sources.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');renderRows();}),
   load()
  ]);
  setInterval(()=>load(false),15000);
