@@ -3,7 +3,7 @@ const report=JSON.parse(await readFile('evidence/history-matrix.json','utf8'));
 if(!report.finishedAt||report.results.length!==132)throw Error('Matrix verification is not complete');
 const ticks=JSON.parse(await readFile('evidence/history-tick-recheck.json','utf8'));
 const direct=JSON.parse(await readFile('evidence/history-upstream-diagnostics.json','utf8'));
-const names={exness:'Exness',honorpro:'HonorPro',lex:'LEX',vantage:'Vantage',xm:'XM',easymarkets:'easyMarkets'};
+const names={exness:'Exness',honorpro:'HonorPro',lex:'LEX',vantage:'Vantage',easymarkets:'easyMarkets'};
 const seconds=ms=>(ms/1000).toFixed(2)+'s';
 const cell=r=>r.outcome==='error'?`失败 ${seconds(r.ms)} (${r.code})`:r.outcome==='invalid'?`数据异常 ${seconds(r.ms)}`:`${seconds(r.ms)} / ${r.count}条`;
 const lines=[

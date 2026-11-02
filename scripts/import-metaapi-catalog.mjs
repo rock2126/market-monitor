@@ -1,7 +1,7 @@
 // Import a verified streaming snapshot in bounded, atomically published batches.
 import {readFile,writeFile} from 'node:fs/promises';
 const source=process.argv[2],base=new URL(process.argv[3]??'https://market-monitor.chenwei1996.com');
-if(!['vantage','xm','lex','easymarkets'].includes(source))throw Error('Unsupported source');
+if(!['vantage','lex','easymarkets'].includes(source))throw Error('Unsupported source');
 const secrets=JSON.parse(await readFile('.private/cloudflare-secrets.json','utf8'));
 const specifications=JSON.parse(await readFile(`.private/metaapi-specifications-${source}.json`,'utf8'));
 async function api(body){

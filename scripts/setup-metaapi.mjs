@@ -9,7 +9,7 @@ await mkdir(privateDir,{recursive:true,mode:0o700});
 await chmod(privateDir,0o700);
 async function optionalJson(name){try{return JSON.parse(await readFile(path.join(privateDir,name),'utf8'));}catch(error){if(error.code==='ENOENT')return {};throw error;}}
 const source=process.argv.includes('--source')?process.argv[process.argv.indexOf('--source')+1]:'exness';
-const labels={exness:'Exness',honorpro:'HonorPro',vantage:'Vantage',xm:'XM',top1:'TOP1',lex:'LEX',easymarkets:'easyMarkets'};
+const labels={exness:'Exness',honorpro:'HonorPro',vantage:'Vantage',top1:'TOP1',lex:'LEX',easymarkets:'easyMarkets'};
 if(!Object.hasOwn(labels,source))throw Error('Unsupported MT5 source');
 const provisionOnly=process.argv.includes('--provision-only');
 if(!['exness','honorpro'].includes(source)&&!provisionOnly)throw Error('Use --provision-only to add a new broker without changing the deployed monitor configuration');

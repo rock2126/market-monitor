@@ -5,7 +5,7 @@ import {MetaApiClient} from '../src/providers/metaapi-client.ts';
 import {streamUrl,streamRequest,decodeStreamEvent} from '../src/providers/metaapi-stream-protocol.ts';
 import {normalizeMetaApiContract} from '../src/providers/metaapi-model.ts';
 const source=process.argv[2];
-if(!['vantage','xm','lex','easymarkets'].includes(source))throw Error('Unsupported source');
+if(!['vantage','lex','easymarkets'].includes(source))throw Error('Unsupported source');
 const token=JSON.parse(await readFile('.private/metaapi.json','utf8')).token;
 const c=JSON.parse(await readFile(`.private/metaapi-account-${source}.json`,'utf8'));
 const client=new MetaApiClient(token,c.accountId,c.region,c.apiDomain);

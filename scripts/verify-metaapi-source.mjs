@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {MetaApiClient} from '../src/providers/metaapi-client.ts';
 const source=process.argv[2],base=new URL(process.argv[3]??'https://market-monitor.chenwei1996.com');
-if(!['exness','honorpro','vantage','xm','lex','easymarkets'].includes(source))throw Error('Usage: node scripts/verify-metaapi-source.mjs SOURCE [URL]');
+if(!['exness','honorpro','vantage','lex','easymarkets'].includes(source))throw Error('Usage: node scripts/verify-metaapi-source.mjs SOURCE [URL]');
 const values=JSON.parse(await readFile(new URL('../.private/metaapi-secrets.json',import.meta.url),'utf8'));
 const account=JSON.parse(values.METAAPI_ACCOUNTS_JSON)[source];
 if(!account?.accountId)throw Error('Missing source account configuration');

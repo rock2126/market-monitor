@@ -4,7 +4,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import WebSocket from 'ws';
 import {normalizeMetaApiContract} from '../src/providers/metaapi-model.ts';
 const base=new URL(process.argv[2]??'https://market-monitor.chenwei1996.com');
-const added=['vantage','xm','lex','easymarkets'],all=['exness','honorpro',...added];
+const added=['vantage','lex','easymarkets'],all=['exness','honorpro',...added];
 async function get(route){const r=await fetch(new URL(route,base),{signal:AbortSignal.timeout(120000)});assert.ok(r.ok,`Monitor HTTP ${r.status}`);return r.json();}
 let config;const readyDeadline=Date.now()+45000;
 do{config=await get('/api/config');if(added.every(source=>config.instruments.some(i=>i.source===source)))break;await new Promise(resolve=>setTimeout(resolve,3000));}while(Date.now()<readyDeadline);

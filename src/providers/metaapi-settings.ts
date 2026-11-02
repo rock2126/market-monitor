@@ -1,5 +1,5 @@
 import type {Env} from '../env';
-export const METAAPI_SOURCES=['exness','honorpro','vantage','xm','lex','easymarkets'] as const;
+export const METAAPI_SOURCES=['exness','honorpro','vantage','lex','easymarkets'] as const;
 // Separate the streaming runtime from long-lived legacy polling instances.
 // Contract catalogs and quote room names are unchanged.
 export function providerObjectName(env:Env,source:string){return env.METAAPI_STREAMING==='true'?'stream-v5:'+source:source;}
