@@ -14,20 +14,20 @@ export class LexAppClient {
   if(body.code!==0||!body.data)throw Error('Lex App service unavailable');return body.data;
  }
  async instruments():Promise<AppInstrument[]>{
-  const first=await this.request('/api/cfd/v1/market/instruments?size=50&pageNo=1');
+  const first=await this.request('/api/v1/market/instruments?size=50&pageNo=1');
   if(!Number.isInteger(first.total)||first.total<1||first.total>2500||!Array.isArray(first.items))throw Error('Invalid Lex App catalog');
   const items:AppInstrument[]=first.items.map(appInstrument);
   for(let page=2;page<=Math.ceil(first.total/50);page++){
-   const next=await this.request('/api/cfd/v1/market/instruments?size=50&pageNo='+page);
+   const next=await this.request('/api/v1/market/instruments?size=50&pageNo='+page);
    if(next.total!==first.total||!Array.isArray(next.items))throw Error('Lex App catalog changed during sync');
    items.push(...next.items.map(appInstrument));
   }
   if(items.length!==first.total||new Set(items.map(i=>i.symbol)).size!==items.length||new Set(items.map(i=>i.instrumentId)).size!==items.length)throw Error('Incomplete or ambiguous Lex App catalog');
   return items;
  }
- detail(instrumentId:string){return this.request('/api/cfd/v1/market/instruments/'+encodeURIComponent(instrumentId)+'?timezone=Etc%2FUTC');}
+ detail(instrumentId:string){return this.request('/api/v1/market/instruments/'+encodeURIComponent(instrumentId)+'?timezone=Etc%2FUTC');}
  async ticketUrl(){
-  const t=await this.request('/api/cfd/v1/market/ws-ticket','POST');
+  const t=await this.request('/api/v1/market/ws-ticket','POST');
   if(typeof t.ticket!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(t.ticket)||t.websocketPath!=='/ws/cfd/v1/market'||!Number.isSafeInteger(t.expiresAtMsc)||t.expiresAtMsc<=Date.now())throw Error('Invalid Lex App ticket');
   const url=new URL(t.websocketPath,this.ws);url.searchParams.set('ticket',t.ticket);return url;
  }
