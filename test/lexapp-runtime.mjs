@@ -18,7 +18,7 @@ const mf=new Miniflare({...convertV4MiniflareOptions({name:'lexapp-test',modules
   const url=new URL(request.url);requests.push({host:url.hostname,path:url.pathname,method:request.method});
   assert.ok(!request.headers.has('Authorization'),'Public market requires no account credentials');
   if(url.hostname==='app.fixture.test'){
-   if(url.pathname==='/api/v1/market/instruments')return Response.json({code:0,data:{total:3,items,pageNo:1}});
+   if(url.pathname==='/api/front/market/instruments')return Response.json({code:0,data:{total:3,items,pageNo:1}});
    const item=items.find(i=>url.pathname.endsWith('/instruments/'+i.instrumentId));
    if(item){if(failDetail){failDetail=false;return new Response('private upstream details',{status:503});}return Response.json({code:0,data:detail(item)});}
    if(url.pathname.endsWith('/ws-ticket')){assert.equal(request.method,'POST');const ticket=String(++nextTicket).padStart(43,'a');tickets.add(ticket);return Response.json({code:0,data:{ticket,websocketPath:'/ws/cfd/v1/market',expiresAtMsc:Date.now()+30000}});}
