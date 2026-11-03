@@ -28,7 +28,7 @@ export class LexAppClient {
  detail(instrumentId:string){return this.request('/api/front/market/instruments/'+encodeURIComponent(instrumentId)+'?timezone=Etc%2FUTC');}
  async ticketUrl(){
   const t=await this.request('/api/front/market/ws-ticket','POST');
-  if(typeof t.ticket!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(t.ticket)||t.websocketPath!=='/ws/cfd/v1/market'||!Number.isSafeInteger(t.expiresAtMsc)||t.expiresAtMsc<=Date.now())throw Error('Invalid Lex App ticket');
+  if(typeof t.ticket!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(t.ticket)||t.websocketPath!=='/ws/v1/market'||!Number.isSafeInteger(t.expiresAtMsc)||t.expiresAtMsc<=Date.now())throw Error('Invalid Lex App ticket');
   const url=new URL(t.websocketPath,this.ws);url.searchParams.set('ticket',t.ticket);return url;
  }
 }

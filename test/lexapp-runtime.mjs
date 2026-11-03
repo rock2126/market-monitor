@@ -21,9 +21,9 @@ const mf=new Miniflare({...convertV4MiniflareOptions({name:'lexapp-test',modules
    if(url.pathname==='/api/front/market/instruments')return Response.json({code:0,data:{total:3,items,pageNo:1}});
    const item=items.find(i=>url.pathname.endsWith('/instruments/'+i.instrumentId));
    if(item){if(failDetail){failDetail=false;return new Response('private upstream details',{status:503});}return Response.json({code:0,data:detail(item)});}
-   if(url.pathname.endsWith('/ws-ticket')){assert.equal(request.method,'POST');const ticket=String(++nextTicket).padStart(43,'a');tickets.add(ticket);return Response.json({code:0,data:{ticket,websocketPath:'/ws/cfd/v1/market',expiresAtMsc:Date.now()+30000}});}
+   if(url.pathname.endsWith('/ws-ticket')){assert.equal(request.method,'POST');const ticket=String(++nextTicket).padStart(43,'a');tickets.add(ticket);return Response.json({code:0,data:{ticket,websocketPath:'/ws/v1/market',expiresAtMsc:Date.now()+30000}});}
   }
-  if(url.hostname==='ws.fixture.test'&&url.pathname==='/ws/cfd/v1/market'){
+  if(url.hostname==='ws.fixture.test'&&url.pathname==='/ws/v1/market'){
    assert.ok(tickets.delete(url.searchParams.get('ticket')),'Reconnect must acquire a fresh single-use ticket');
    const pair=new WebSocketPair(),peer=pair[1];peer.accept();peers.push(peer);
    peer.addEventListener('message',event=>{

@@ -172,7 +172,7 @@ node --experimental-strip-types scripts/verify-expanded-sources.mjs
 
 ## Lex App ws 与菜单加载优化（2026-10-29）
 
-新增独立来源 `lexapp` / **Lex App ws**，来源顺序紧跟 LEX MT5。接入地址来自 `trade-app/.env.test`，是 App 测试环境：`https://trade-app.trade777.online` 与 `wss://trader-market-wss.trade777.online/ws/cfd/v1/market`，并非凭空推断的生产地址。公开行情无需交易账户凭据；仅调用品种目录、公开详情、一次性 ws-ticket 和 TICKER 订阅，不调用账户或交易接口。
+新增独立来源 `lexapp` / **Lex App ws**，来源顺序紧跟 LEX MT5。接入地址来自 `trade-app/.env.test`，是 App 测试环境：`https://trade-app.trade777.online` 与 `wss://trader-market-wss.trade777.online/ws/v1/market`，并非凭空推断的生产地址。公开行情无需交易账户凭据；仅调用品种目录、公开详情、一次性 ws-ticket 和 TICKER 订阅，不调用账户或交易接口。
 
 159 个 App 合约全部发布，158 个纳入跨源组，另 1 个保留单源。合计 12598 原生合约、428 比价组。按真实 instrumentId 订阅，连接复用、PING、租约续订、断线重取 Ticket；报价直接推送到现有浏览器流，不用 REST 定时取价。源端 TICKER 是约 250ms 合并的显示行情，不能称为每个原生 tick 无损流；源端 `stale` / `marketStatus=STALE` 如实保留并排除偏离计算，不能改时间戳伪装为新鲜报价。当前实际消息没有 epoch/sequence，存在时才校验。
 
