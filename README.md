@@ -1,6 +1,6 @@
 # Market Monitor · 多源比价与合约属性总览
 
-当前启用 HonorPro、LEX MT5、Lex App ws、Vantage；Exness 和 easyMarkets 已从活动来源、监控与账户工作台移除。历史验收记录见 AUDIT.md，不代表当前来源。来源未提供的合约字段保持空值，不补造数据。
+当前启用 HonorPro、Lex App ws、Vantage；LEX MT5、Exness 和 easyMarkets 已从运行代码、活动来源、监控与账户工作台移除。历史验收记录见 AUDIT.md，不代表当前来源。来源未提供的合约字段保持空值，不补造数据。
 
 独立工程，不依赖父目录的 Java 服务或前端。按两张原型实现：
 
@@ -141,9 +141,7 @@ npx wrangler deploy --dry-run
 
 ```bash
 node scripts/setup-metaapi.mjs --source vantage --provision-only
-node scripts/setup-metaapi.mjs --source xm --provision-only
 node scripts/setup-metaapi.mjs --source top1 --provision-only
-node scripts/setup-metaapi.mjs --source lex --provision-only
 ```
 
 此模式复用相同登录及服务器的现有 MT5 账户，保存独立私密连接文件，不改监控站点的账户注册表。新账户沿用 cloud-g2 / high reliability / 1 槽 / 2.5 秒默认配置；不自动升级实时行情资源。服务器认证、服务器不存在、资源不足分别报告固定错误，不打印上游私密响应。异步检测返回 pending 时，保留原事务 ID，用相同命令继续。
@@ -160,19 +158,19 @@ node scripts/setup-metaapi.mjs --source lex --provision-only
 首次大目录可用只读流式快照导入，无需等待逐品种 REST 请求：
 
 ```bash
-node --experimental-strip-types scripts/capture-metaapi-catalog.mjs lex
-node scripts/import-metaapi-catalog.mjs lex
-node --experimental-strip-types scripts/verify-expanded-sources.mjs
+node --experimental-strip-types scripts/capture-metaapi-catalog.mjs vantage
+node scripts/import-metaapi-catalog.mjs vantage
+node --experimental-strip-types scripts/verify-metaapi-source.mjs vantage
 ```
 
-前两条当前同样支持 vantage。采集器先核验终端身份，只保存合约规格，不保存资金、持仓或历史交易。导入使用管理令牌，分批暂存、完整后统一发布；失败时保留已有可用目录。SQLite 目录分页保存，大批属性响应分段输出；后续后台同步仍支持完整 / 筛选任务与进度。生产存储类通过 v8 rename 迁移保留旧数据，不能删除已有 migration。
+当前目录快照脚本仅支持 Vantage。采集器先核验终端身份，只保存合约规格，不保存资金、持仓或历史交易。导入使用管理令牌，分批暂存、完整后统一发布；失败时保留已有可用目录。SQLite 目录分页保存，大批属性响应分段输出；后续后台同步仍支持完整 / 筛选任务与进度。生产存储类通过 v8 rename 迁移保留旧数据，不能删除已有 migration。
 
 验收 evidence/expanded-sources-live.json：四家全部 12021 个新增合约的标准化字段及 raw 规格与真实快照一致；黄金、USDJPY、USDCAD 六源新推送通过。315 组并未逐组全量核验当前报价时效。截图 evidence/expanded-sources-comparison.png、expanded-sources-lex-contract.png。
 
 
 ## Lex App ws 与菜单加载优化（2026-10-29）
 
-新增独立来源 `lexapp` / **Lex App ws**，来源顺序紧跟 LEX MT5。最初接入的是 App 测试环境；当前 Worker 配置按 `trade-app/apps/web/.env.prod` 使用生产 API `https://trader-app.lexmarkets.com` 和行情 WSS `wss://trader-market-wss.lexmarkets.com/ws/v1/market`。仅调用品种目录、公开详情、一次性 ws-ticket 和 TICKER 订阅，不调用账户或交易接口。生产匿名访问仍需线上验证。
+新增独立来源 `lexapp` / **Lex App ws**，当前作为独立行情源保留。最初接入的是 App 测试环境；当前 Worker 配置按 `trade-app/apps/web/.env.prod` 使用生产 API `https://trader-app.lexmarkets.com` 和行情 WSS `wss://trader-market-wss.lexmarkets.com/ws/v1/market`。仅调用品种目录、公开详情、一次性 ws-ticket 和 TICKER 订阅，不调用账户或交易接口。生产匿名访问仍需线上验证。
 
 159 个 App 合约全部发布，158 个纳入跨源组，另 1 个保留单源。合计 12598 原生合约、428 比价组。按真实 instrumentId 订阅，连接复用、PING、租约续订、断线重取 Ticket；报价直接推送到现有浏览器流，不用 REST 定时取价。源端 TICKER 是约 250ms 合并的显示行情，不能称为每个原生 tick 无损流；源端 `stale` / `marketStatus=STALE` 如实保留并排除偏离计算，不能改时间戳伪装为新鲜报价。当前实际消息没有 epoch/sequence，存在时才校验。
 

@@ -15,7 +15,7 @@ test('all matching FX contracts share an identity without confusing currencies, 
 });
 test('active brokers match verified cash aliases while futures, grams and 24-hour stocks stay separate',()=>{
  const gold={...fx,symbol:'XAUUSDm',baseCurrency:'XAU',profitCurrency:'USD',path:'Forex'};
- const groups=buildComparisons({exness:[gold],vantage:[{...gold,symbol:'XAUUSD',path:'Gold'}],lex:[{...gold,symbol:'XAUUSD',path:'Commodity\\Metals'}]});
+ const groups=buildComparisons({exness:[gold],vantage:[{...gold,symbol:'XAUUSD',path:'Gold'}],lexapp:[{...gold,symbol:'XAUUSD',path:'Commodity\\Metals'}]});
  assert.equal(groups.find(g=>g.id==='XAUUSD')?.members.length,3);
  assert.ok(!groups.some(g=>g.members.some(m=>m.nativeSymbol==='GAUUSD_')));
  const cash={...fx,symbol:'USTECm',baseCurrency:'USD',profitCurrency:'USD',path:'Indices'};
@@ -24,7 +24,7 @@ test('active brokers match verified cash aliases while futures, grams and 24-hou
  const stock={...cash,symbol:'AAPLm',path:'Stocks'};
  const stocks=buildComparisons({exness:[stock],vantage:[{...stock,symbol:'AAPL'},{...stock,symbol:'AAPL.24H'}]});
  assert.equal(stocks.length,1);assert.equal(stocks[0].members.length,2);
- for(const source of ['vantage','lex'])assert.equal(comparisonIdentity({...fx,symbol:'EURUSD',baseCurrency:'EUR',profitCurrency:'USD'},source)?.code,'EURUSD');
+ for(const source of ['vantage','lexapp'])assert.equal(comparisonIdentity({...fx,symbol:'EURUSD',baseCurrency:'EUR',profitCurrency:'USD'},source)?.code,'EURUSD');
 });
 test('known CFD aliases compare unit prices and preserve differing accounting bases and lot sizes',()=>{
  for(const [ex,hon,path,base,quote] of [

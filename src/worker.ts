@@ -1,4 +1,4 @@
-import {METAAPI_SOURCES,providerObjectName,providerUrl} from './providers/metaapi-settings';
+import {METAAPI_SOURCES,providerObjectName,providerCatalogName,providerUrl} from './providers/metaapi-settings';
 import {MetaApiRoom,MetaApiControlRoom,MetaApiCatalogRoom} from './providers/metaapi-room';
 import {MetaApiSymbolRoom} from './providers/metaapi-symbol-room';
 import {MetaApiStreamRoom,MetaApiLiveRoom} from './providers/metaapi-stream-room';
@@ -17,8 +17,9 @@ import { DurableObject } from 'cloudflare:workers';
 import { parseTick, type Tick } from './model';
 export class QuoteRoom extends DurableObject<Env> {
   private ticks: Tick[] = [];
+  private activeSources?:Set<string>;
   private visibleTicks(){
-    const enabled=new Set((JSON.parse(this.env.SOURCES) as {id:string}[]).map(s=>s.id));
+    const enabled=this.activeSources??new Set((JSON.parse(this.env.SOURCES) as {id:string}[]).map(s=>s.id));
     return this.ticks.filter(t=>enabled.has(t.source));
   }
   constructor(ctx: DurableObjectState, env: Env) {
@@ -39,10 +40,18 @@ export class QuoteRoom extends DurableObject<Env> {
     this.ticks.sort((a,b)=>a.received-b.received);
   }
   async fetch(request: Request): Promise<Response> {
+    // A running object can retain an older environment after a source is retired.
+    // The public Worker supplies its current allowlist on every snapshot/stream.
+    const allowed=new URL(request.url).searchParams.get('allowed');
+    if(allowed!==null){
+      let sources:unknown;try{sources=JSON.parse(allowed);}catch{return new Response('Invalid source filter',{status:400});}
+      if(!Array.isArray(sources)||!sources.every(s=>typeof s==='string'))return new Response('Invalid source filter',{status:400});
+      this.activeSources=new Set(sources);
+    }
     if (request.method === 'POST') {
       const incoming = await request.json() as Tick[];
       const accepted: Tick[] = [];
-      const enabled=new Set((JSON.parse(this.env.SOURCES) as {id:string}[]).map(s=>s.id));
+      const enabled=this.activeSources??new Set((JSON.parse(this.env.SOURCES) as {id:string}[]).map(s=>s.id));
       for (const tick of incoming) {
         if(!enabled.has(tick.source))continue;
         const last = this.ticks.filter(t => t.source === tick.source).at(-1);
@@ -53,7 +62,7 @@ export class QuoteRoom extends DurableObject<Env> {
       }
       // Keep independent per-source histories, so a fast feed cannot evict a slow feed.
       const kept: Tick[] = [];
-      for (const {id} of JSON.parse(this.env.SOURCES)) kept.push(...this.ticks.filter(t => t.source === id).slice(-500));
+      for (const id of enabled) kept.push(...this.ticks.filter(t => t.source === id).slice(-500));
       this.ticks = kept.sort((a,b) => a.received-b.received);
       this.ctx.storage.transactionSync(()=>{
         // One bounded history row per source avoids scanning 500 old rows on every tick.
@@ -120,7 +129,7 @@ export default {
       if(!env.INGEST_TOKEN||request.headers.get('Authorization')!==`Bearer ${env.INGEST_TOKEN}`)return Response.json({error:'Unauthorized'},{status:401,headers});
       if(action==='import'&&request.method==='POST'){
         const body=await request.text();if(body.length>2_000_000)return new Response('Payload too large',{status:413});
-        try{return await env.METAAPI_CATALOG.get(env.METAAPI_CATALOG.idFromName(source)).fetch(providerUrl('/import',source),{method:'POST',body});}
+        try{return await env.METAAPI_CATALOG.get(env.METAAPI_CATALOG.idFromName(providerCatalogName(env,source))).fetch(providerUrl('/import',source),{method:'POST',body});}
         catch{return Response.json({error:'合约目录导入失败，请重试'},{status:502,headers});}
       }
       if(!['start','stop'].includes(action??'')||request.method!=='POST')return Response.json({error:'Not found'},{status:404,headers});
@@ -218,7 +227,8 @@ export default {
         if(comparison)ctx.waitUntil(watchComparison(env,comparison).then(()=>undefined));
         else if(instrument)ctx.waitUntil(watchInstrument(env,instrument).then(()=>undefined));
       }
-      const response = await env.QUOTES.get(env.QUOTES.idFromName(symbol)).fetch(request);
+      const roomUrl=new URL(request.url);roomUrl.searchParams.set('allowed',JSON.stringify(sources.map(s=>s.id)));
+      const response = await env.QUOTES.get(env.QUOTES.idFromName(symbol)).fetch(new Request(roomUrl,request));
       if (response.status === 101) return response;
       return new Response(response.body,{status:response.status,headers:{...Object.fromEntries(response.headers),...headers}});
     }

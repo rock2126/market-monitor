@@ -12,8 +12,8 @@ test('Lex App specifications keep app identity, decimal originals, UTC sessions 
  assert.deepEqual(row.swapRates,[0,1,1,3,1,1,0]);assert.deepEqual(row.tradeSessions,{MONDAY:[{from:'00:00',to:'24:00'}],SUNDAY:[]});assert.equal(row.quoteSessions,null);
  assert.equal((row.raw as any).point,'0.001');assert.equal(row.sessionTimezone,'Etc/UTC');
  const html=specificationTables(row);assert.match(html,/Etc\/UTC/);assert.match(html,/市价买入<\/td><td>2/);
- const lex={symbol:'XAUUSD',digits:3,baseCurrency:'XAU',profitCurrency:'USD',path:'Commodity\\Metals',contractSize:100};
- const groups=buildComparisons({lex:[lex],lexapp:[appSpecification(row)]});assert.equal(groups[0].id,'XAUUSD');assert.equal(groups[0].members.length,2);
+ const vantage={symbol:'XAUUSD',digits:3,baseCurrency:'XAU',profitCurrency:'USD',path:'Commodity\\Metals',contractSize:100};
+ const groups=buildComparisons({vantage:[vantage],lexapp:[appSpecification(row)]});assert.equal(groups[0].id,'XAUUSD');assert.equal(groups[0].members.length,2);
  assert.throws(()=>appContract(item,{...detail,instrumentId:'another'}));
  assert.throws(()=>appContract(item,{...detail,point:'0.01'}));assert.throws(()=>appInstrument({...item,instrumentId:'../account'}));
 });
@@ -22,7 +22,7 @@ test('Lex App source-stale quotes stay visible but never contribute to deviation
  const raw={type:'TICKER',instrumentId:item.instrumentId,bid:'4000.123',ask:'4000.456',point:'0.001000000',digits:3,sourceTimeMsc:now-10,publishedTimeMsc:now-5,stale:true,marketStatus:'STALE',priceBasis:'BID',flags:['BID']};
  const tick=appTick(raw,row,'XAUUSD',now);
  assert.equal(tick.time,raw.sourceTimeMsc);assert.equal(tick.received,now);assert.equal(tick.original?.bid,raw.bid);assert.equal(tick.source,'lexapp');
- assert.equal(quoteState(tick,now),'stale');assert.deepEqual(compareQuotes(tick,{...tick,original:{},source:'lex'},now),{bid:null,mid:null});
+ assert.equal(quoteState(tick,now),'stale');assert.deepEqual(compareQuotes(tick,{...tick,original:{},source:'vantage'},now),{bid:null,mid:null});
  const live=appTick({...raw,stale:false,marketStatus:'OPEN'},row,'XAUUSD',now);assert.equal(quoteState(live,now),'live');assert.notEqual(live.eventId,tick.eventId);
  for(const bad of [{instrumentId:'wrong'},{digits:2},{point:'0.1'},{bid:'NaN'},{ask:'1'},{sourceTimeMsc:now+100000},{sourceTimeMsc:now-86400001}])assert.throws(()=>appTick({...raw,...bad},row,'XAUUSD',now));
 });

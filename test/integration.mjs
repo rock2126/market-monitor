@@ -45,8 +45,8 @@ await call('/api/ingest',[{...tick,eventId:'one-'+constantTime,time:constantTime
 const repeated=(await call('/api/snapshot?symbol=BTCUSDT')).data.ticks.filter(t=>t.time===constantTime&&t.eventId);
 assert.equal(repeated.length,2);assert.equal(repeated[0].changedAt,repeated[1].changedAt);
 // A full source snapshot deletes delisted contracts, retaining other sources.
-await call('/api/contracts/ingest',{source:'lex',contracts:[{symbol:'AAPL'}]});
+await call('/api/contracts/ingest',{source:'vantage',contracts:[{symbol:'AAPL'}]});
 await call('/api/contracts/ingest',{source:'bybit',contracts:rows.slice(0,1)});
-assert.equal((await call('/api/contracts?source=bybit')).data.total,1);assert.equal((await call('/api/contracts?source=lex')).data.total,1);
+assert.equal((await call('/api/contracts?source=bybit')).data.total,1);assert.equal((await call('/api/contracts?source=vantage')).data.total,1);
 await new Promise(resolve=>setTimeout(resolve,100));assert.ok(messages.some(m=>m.type==='ticks'&&m.ticks.some(t=>t.time===tick.time)));
 ws.close();console.log('PASS: authorization, validation, WebSocket, deduplication, contract filters, snapshots, lease ownership, progress, failure, superseding and stable-price timer');

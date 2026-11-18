@@ -15,12 +15,12 @@ test('a saved native selection and either broker suffix open the same comparison
  for(const query of ['USDJPY.s','USDJPYm']){elements['symbol-search'].value=query;elements['symbol-search'].oninput();assert.equal(elements['symbol-loading'].hidden,false);await new Promise(resolve=>setTimeout(resolve,150));assert.match(elements.symbol.innerHTML,/跨源比价.*USDJPY/);assert.ok(!elements.symbol.innerHTML.includes('UNIQUE.s'));}
  elements.symbol.value=single.id;elements.symbol.onchange();assert.equal(selected.at(-1).comparison,false);assert.equal(selected.at(-1).instrument.source,'honorpro');
  elements.symbol.value=group.id;elements.symbol.onchange();
- refreshed={...initial,comparisons:[{...group,members:[ex,hon,{...ex,id:'lex:USDJPY',nativeSymbol:'USDJPY',source:'lex'}]}]};
+ refreshed={...initial,comparisons:[{...group,members:[ex,hon,{...ex,id:'vantage:USDJPY',nativeSymbol:'USDJPY',source:'vantage'}]}]};
  await intervals.at(-1)!();
  assert.equal(selected.at(-1).instrument.members.length,3,'New comparison members must refresh source availability even when the selected id stays the same');
- const large=Array.from({length:12598},(_,i)=>({...ex,id:'lex:CODE'+i,nativeSymbol:'CODE'+i,name:'Contract '+i,source:'lex'}));
+ const large=Array.from({length:12598},(_,i)=>({...ex,id:'vantage:CODE'+i,nativeSymbol:'CODE'+i,name:'Contract '+i,source:'vantage'}));
  storage.set('symbol',large.at(-1)!.id);elements['symbol-search'].value='';
- context.initPicker({sources:[{id:'lex',name:'LEX'}],symbols:large.map(i=>i.id),instruments:large,comparisons:[]},()=>{});
+ context.initPicker({sources:[{id:'vantage',name:'Vantage'}],symbols:large.map(i=>i.id),instruments:large,comparisons:[]},()=>{});
  assert.equal(elements.symbol.value,large.at(-1)!.id,'Saved contracts beyond the initial menu remain selected');
  assert.ok((elements.symbol.innerHTML.match(/<option /g)??[]).length<=202,'Large catalog must not create thousands of native options');
  elements['symbol-search'].value='CODE12597';elements['symbol-search'].oninput();await new Promise(resolve=>setTimeout(resolve,150));

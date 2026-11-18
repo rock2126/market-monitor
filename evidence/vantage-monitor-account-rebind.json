@@ -1,0 +1,418 @@
+{
+  "checkedAt": "2026-11-18T10:20:52.896Z",
+  "url": "https://market-monitor.chenwei1996.com",
+  "deploymentVersion": "a02871d2-ba3b-4ba6-be8d-92a9b3a549f7",
+  "cause": "Retired MetaApi account binding and retained collector state",
+  "identityVerified": true,
+  "provider": {
+    "status": 200,
+    "phase": "connected",
+    "message": "源端实时推送已连接",
+    "connected": true,
+    "brokerConnected": true,
+    "identityVerified": true,
+    "upstreamIntervalMs": 0,
+    "perTickEnabled": true,
+    "quoteCount": 547,
+    "lastQuoteAt": 1794997253365,
+    "lastReceivedAt": 1794997253526,
+    "catalogCount": 0,
+    "activeSymbols": 2
+  },
+  "webSocket": {
+    "freshSamples": [
+      {
+        "time": 1794997248862,
+        "bid": 3770.18,
+        "ask": 3770.39,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997249020,
+        "ageMs": 7756
+      },
+      {
+        "time": 1794997248939,
+        "bid": 3770.15,
+        "ask": 3770.36,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997249101,
+        "ageMs": 7679
+      },
+      {
+        "time": 1794997249073,
+        "bid": 3770.14,
+        "ask": 3770.36,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997249252,
+        "ageMs": 7545
+      },
+      {
+        "time": 1794997249194,
+        "bid": 3770.15,
+        "ask": 3770.36,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997249376,
+        "ageMs": 7424
+      },
+      {
+        "time": 1794997249255,
+        "bid": 3770.17,
+        "ask": 3770.38,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997249412,
+        "ageMs": 7363
+      },
+      {
+        "time": 1794997249318,
+        "bid": 3770.2,
+        "ask": 3770.41,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997249478,
+        "ageMs": 7300
+      },
+      {
+        "time": 1794997249399,
+        "bid": 3770.16,
+        "ask": 3770.37,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997249569,
+        "ageMs": 7219
+      },
+      {
+        "time": 1794997249601,
+        "bid": 3770.15,
+        "ask": 3770.37,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997249764,
+        "ageMs": 7017
+      },
+      {
+        "time": 1794997249677,
+        "bid": 3770.16,
+        "ask": 3770.38,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997249842,
+        "ageMs": 6941
+      },
+      {
+        "time": 1794997249766,
+        "bid": 3770.17,
+        "ask": 3770.39,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997249930,
+        "ageMs": 6852
+      },
+      {
+        "time": 1794997249944,
+        "bid": 3770.18,
+        "ask": 3770.4,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997250108,
+        "ageMs": 6674
+      },
+      {
+        "time": 1794997249997,
+        "bid": 3770.17,
+        "ask": 3770.38,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997250163,
+        "ageMs": 6621
+      },
+      {
+        "time": 1794997250268,
+        "bid": 3770.16,
+        "ask": 3770.37,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997250436,
+        "ageMs": 6350
+      },
+      {
+        "time": 1794997250399,
+        "bid": 3770.14,
+        "ask": 3770.36,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997250571,
+        "ageMs": 6219
+      },
+      {
+        "time": 1794997250470,
+        "bid": 3770.12,
+        "ask": 3770.34,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997250634,
+        "ageMs": 6148
+      },
+      {
+        "time": 1794997250567,
+        "bid": 3770.09,
+        "ask": 3770.31,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997250731,
+        "ageMs": 6051
+      },
+      {
+        "time": 1794997250697,
+        "bid": 3770.1,
+        "ask": 3770.32,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997250867,
+        "ageMs": 5921
+      },
+      {
+        "time": 1794997250798,
+        "bid": 3770.11,
+        "ask": 3770.32,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997250969,
+        "ageMs": 5820
+      },
+      {
+        "time": 1794997250862,
+        "bid": 3770.11,
+        "ask": 3770.33,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997251043,
+        "ageMs": 5756
+      },
+      {
+        "time": 1794997251054,
+        "bid": 3770.1,
+        "ask": 3770.32,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997251221,
+        "ageMs": 5564
+      },
+      {
+        "time": 1794997251298,
+        "bid": 3770.11,
+        "ask": 3770.33,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997251458,
+        "ageMs": 5320
+      },
+      {
+        "time": 1794997251531,
+        "bid": 3770.12,
+        "ask": 3770.33,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997251714,
+        "ageMs": 5087
+      },
+      {
+        "time": 1794997251623,
+        "bid": 3770.15,
+        "ask": 3770.36,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997251788,
+        "ageMs": 4995
+      },
+      {
+        "time": 1794997251763,
+        "bid": 3770.13,
+        "ask": 3770.35,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997251926,
+        "ageMs": 4855
+      },
+      {
+        "time": 1794997251885,
+        "bid": 3770.11,
+        "ask": 3770.32,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997252044,
+        "ageMs": 4733
+      },
+      {
+        "time": 1794997252023,
+        "bid": 3770.11,
+        "ask": 3770.33,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997252188,
+        "ageMs": 4595
+      },
+      {
+        "time": 1794997252091,
+        "bid": 3770.12,
+        "ask": 3770.34,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997252271,
+        "ageMs": 4527
+      },
+      {
+        "time": 1794997252159,
+        "bid": 3770.14,
+        "ask": 3770.35,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997252323,
+        "ageMs": 4459
+      },
+      {
+        "time": 1794997252277,
+        "bid": 3770.14,
+        "ask": 3770.36,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997252438,
+        "ageMs": 4341
+      },
+      {
+        "time": 1794997252465,
+        "bid": 3770.15,
+        "ask": 3770.36,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997252630,
+        "ageMs": 4153
+      },
+      {
+        "time": 1794997252541,
+        "bid": 3770.14,
+        "ask": 3770.36,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997252705,
+        "ageMs": 4077
+      },
+      {
+        "time": 1794997252635,
+        "bid": 3770.14,
+        "ask": 3770.35,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997252800,
+        "ageMs": 3983
+      },
+      {
+        "time": 1794997252772,
+        "bid": 3770.14,
+        "ask": 3770.36,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997252957,
+        "ageMs": 3846
+      },
+      {
+        "time": 1794997252822,
+        "bid": 3770.12,
+        "ask": 3770.34,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997252988,
+        "ageMs": 3796
+      },
+      {
+        "time": 1794997252882,
+        "bid": 3770.02,
+        "ask": 3770.23,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997253070,
+        "ageMs": 3736
+      },
+      {
+        "time": 1794997252944,
+        "bid": 3770.08,
+        "ask": 3770.3,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997253105,
+        "ageMs": 3674
+      },
+      {
+        "time": 1794997253003,
+        "bid": 3770.09,
+        "ask": 3770.3,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997253166,
+        "ageMs": 3615
+      },
+      {
+        "time": 1794997253075,
+        "bid": 3770.11,
+        "ask": 3770.33,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997253250,
+        "ageMs": 3543
+      },
+      {
+        "time": 1794997253158,
+        "bid": 3770.1,
+        "ask": 3770.32,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997253320,
+        "ageMs": 3460
+      },
+      {
+        "time": 1794997253245,
+        "bid": 3770.04,
+        "ask": 3770.26,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997253436,
+        "ageMs": 3373
+      },
+      {
+        "time": 1794997253365,
+        "bid": 3770.05,
+        "ask": 3770.27,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997253526,
+        "ageMs": 3253
+      },
+      {
+        "time": 1794997253898,
+        "bid": 3770.05,
+        "ask": 3770.26,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997254520,
+        "ageMs": 2720
+      }
+    ],
+    "verified": true
+  },
+  "livePush": {
+    "checkedAt": "2026-11-18T10:22:10.046Z",
+    "messages": 5,
+    "samples": [
+      {
+        "time": 1794997328797,
+        "bid": 3769.16,
+        "ask": 3769.38,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997329254,
+        "ageMs": 1248
+      },
+      {
+        "time": 1794997328957,
+        "bid": 3769.17,
+        "ask": 3769.38,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997329319,
+        "ageMs": 1089
+      },
+      {
+        "time": 1794997329125,
+        "bid": 3769.16,
+        "ask": 3769.38,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997329327,
+        "ageMs": 921
+      },
+      {
+        "time": 1794997329194,
+        "bid": 3769.2,
+        "ask": 3769.42,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997329376,
+        "ageMs": 852
+      },
+      {
+        "time": 1794997329255,
+        "bid": 3769.26,
+        "ask": 3769.48,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997329459,
+        "ageMs": 791
+      },
+      {
+        "time": 1794997329319,
+        "bid": 3769.32,
+        "ask": 3769.53,
+        "nativeSymbol": "XAUUSD",
+        "received": 1794997329480,
+        "ageMs": 727
+      }
+    ],
+    "verified": true
+  }
+}

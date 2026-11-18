@@ -10,7 +10,6 @@ const aliases:Record<string,string>={US100:'USTEC',ESX50:'STOXX50',NATGAS:'XNGUS
 // Cash and expiring contracts deliberately use different names.
 const brokerAliases:Record<string,Record<string,string>>={
  vantage:{NAS100:'USTEC',DJ30:'US30',SP500:'US500',GER40:'DE40',FRA40:'FR40',EU50:'STOXX50',ES35:'ESP35',SPI200:'AUS200',UKOUSD:'UKOIL',USOUSD:'USOIL',AMAZON:'AMZN'},
- lex:{FRA40:'FR40'},
  lexapp:{FRA40:'FR40'}
 };
 const legacy=new Set(['BTCUSD','ETHUSD','XAUUSD','EURUSD']);

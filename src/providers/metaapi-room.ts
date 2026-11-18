@@ -1,4 +1,4 @@
-import {activeMetaApiSource,providerSettings,providerObjectName,providerUrl,providerSetupRequired} from './metaapi-settings';
+import {activeMetaApiSource,providerSettings,providerObjectName,providerCatalogName,providerUrl,providerSetupRequired} from './metaapi-settings';
 import {DurableObject} from 'cloudflare:workers';
 import type {Env} from '../env';
 import {parseTick} from '../model';
@@ -29,7 +29,7 @@ export class MetaApiRoom extends DurableObject<Env>{
  private ready(){return Boolean(this.settings.METAAPI_TOKEN&&this.settings.METAAPI_ACCOUNT_ID&&this.settings.METAAPI_REGION&&this.settings.METAAPI_DOMAIN&&this.settings.METAAPI_EXPECTED_LOGIN&&this.settings.METAAPI_EXPECTED_SERVER);}
  private store(){return this.ctx.storage.put('state',this.state);}
  private contracts(){return this.env.CONTRACTS.get(this.env.CONTRACTS.idFromName('all'));}
- private catalog(){return this.env.METAAPI_CATALOG.get(this.env.METAAPI_CATALOG.idFromName(this.source));}
+ private catalog(){return this.env.METAAPI_CATALOG.get(this.env.METAAPI_CATALOG.idFromName(providerCatalogName(this.env,this.source)));}
  private async jobCall(path:string,data?:unknown){
   const r=await this.contracts().fetch('https://contracts'+path,data?{method:'POST',body:JSON.stringify(data)}:undefined);
   if(!r.ok)throw new Error(`同步任务 ${path}: HTTP ${r.status}`);

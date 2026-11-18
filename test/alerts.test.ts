@@ -16,9 +16,9 @@ test('quote anomalies require two fresh peers; idle, stopped, closed and common 
  const now=1000000,base={enabled:true,activeSymbols:1,connected:true,lastPacketAt:now};
  const healthy=(source:string)=>({...base,source,name:source,targets:[{symbol:'XAUUSD',lastQuoteAt:now}]});
  const stale={...healthy('lexapp'),targets:[{symbol:'XAUUSD',lastQuoteAt:now,sourceStale:true}]};
- let rows=observations([stale,healthy('exness'),healthy('lex')],now);assert.equal(rows.find(r=>r.key==='lexapp:quote:XAUUSD')?.bad,true);
+ let rows=observations([stale,healthy('exness'),healthy('vantage')],now);assert.equal(rows.find(r=>r.key==='lexapp:quote:XAUUSD')?.bad,true);
  rows=observations([stale,healthy('exness')],now);assert.equal(rows.find(r=>r.key==='lexapp:quote:XAUUSD')?.bad,null);
- rows=observations([{...stale,enabled:false},healthy('exness'),healthy('lex')],now);assert.equal(rows.find(r=>r.key==='lexapp:quote:XAUUSD')?.bad,null);assert.equal(rows.find(r=>r.key==='lexapp:connection')?.bad,null);
- rows=observations([{...stale,targets:[{symbol:'XAUUSD',lastQuoteAt:0,marketStatus:'CLOSED'}]},healthy('exness'),healthy('lex')],now);assert.equal(rows.find(r=>r.key==='lexapp:quote:XAUUSD')?.bad,null);
+ rows=observations([{...stale,enabled:false},healthy('exness'),healthy('vantage')],now);assert.equal(rows.find(r=>r.key==='lexapp:quote:XAUUSD')?.bad,null);assert.equal(rows.find(r=>r.key==='lexapp:connection')?.bad,null);
+ rows=observations([{...stale,targets:[{symbol:'XAUUSD',lastQuoteAt:0,marketStatus:'CLOSED'}]},healthy('exness'),healthy('vantage')],now);assert.equal(rows.find(r=>r.key==='lexapp:quote:XAUUSD')?.bad,null);
  rows=observations([{...healthy('exness'),connected:false,activeSymbols:0}],now);assert.equal(rows.find(r=>r.key==='exness:connection')?.bad,null);
 });

@@ -1,21 +1,37 @@
 import type {Env} from '../env';
-export const METAAPI_SOURCES=['honorpro','vantage','lex'] as const;
+export const METAAPI_SOURCES=['honorpro','vantage'] as const;
 export function activeMetaApiSource(env:Env,source:string){
  return METAAPI_SOURCES.includes(source as typeof METAAPI_SOURCES[number])&&
   (JSON.parse(env.SOURCES) as {id:string}[]).some(item=>item.id===source);
 }
-// Separate the streaming runtime from long-lived legacy polling instances.
-// Contract catalogs and quote room names are unchanged.
-export function providerObjectName(env:Env,source:string){return env.METAAPI_STREAMING==='true'?'stream-v5:'+source:source;}
+// An explicit account replacement starts fresh collectors and sockets. Existing
+// sources keep their object names; published contracts and quote histories stay.
+function replacementSuffix(env:Env,source:string){
+ try{
+  const account=JSON.parse(env.METAAPI_ACCOUNT_OVERRIDES_JSON??'{}')?.[source],id=account?.accountId;
+  if(typeof id==='string'&&/^[a-zA-Z0-9-]+$/.test(id))return ':account:'+id;
+  if(account?.setupRequired==='server-profile'&&typeof account.login==='string'&&/^\d+$/.test(account.login)&&typeof account.server==='string'&&account.server.length>0&&account.server.length<=128)return ':setup:'+account.login+':'+encodeURIComponent(account.server);
+  return '';
+ }catch{return '';}
+}
+export function providerObjectName(env:Env,source:string){return (env.METAAPI_STREAMING==='true'?'stream-v5:'+source:source)+replacementSuffix(env,source);}
+export function providerCatalogName(env:Env,source:string){return source+replacementSuffix(env,source);}
+type AccountSettings={accountId?:string;region?:string;apiDomain?:string;login?:string;server?:string;setupRequired?:string};
+function accountSettings(env:Env,source:string):AccountSettings|undefined {
+ if(!METAAPI_SOURCES.includes(source as typeof METAAPI_SOURCES[number]))return undefined;
+ // Replace one account without rewriting other sources' deployed secret registry.
+ const overrides=JSON.parse(env.METAAPI_ACCOUNT_OVERRIDES_JSON??'{}');
+ if(Object.hasOwn(overrides,source))return overrides[source];
+ return JSON.parse(env.METAAPI_ACCOUNTS_JSON??'{}')?.[source];
+}
 export function providerSettings(env:Env,source:string):Env {
- let registry:Record<string,{accountId?:string;region?:string;apiDomain?:string;login?:string;server?:string}>={};
- try{registry=JSON.parse(env.METAAPI_ACCOUNTS_JSON??'{}');}catch{return {...env,METAAPI_ACCOUNT_ID:undefined};}
- const account=registry?.[source];
+ let account:AccountSettings|undefined;
+ try{account=accountSettings(env,source);}catch{return {...env,METAAPI_ACCOUNT_ID:undefined};}
  return {...env,METAAPI_ACCOUNT_ID:account?.accountId,METAAPI_REGION:account?.region,METAAPI_DOMAIN:account?.apiDomain,
   METAAPI_EXPECTED_LOGIN:account?.login,METAAPI_EXPECTED_SERVER:account?.server};
 }
 export function providerUrl(path:string,source:string){return 'https://metaapi'+path+'?'+new URLSearchParams({source});}
 
 export function providerSetupRequired(env:Env,source:string){
- try{return JSON.parse(env.METAAPI_ACCOUNTS_JSON??'{}')?.[source]?.setupRequired==='server-profile'?'server-profile':undefined;}catch{return undefined;}
+ try{return accountSettings(env,source)?.setupRequired==='server-profile'?'server-profile':undefined;}catch{return undefined;}
 }

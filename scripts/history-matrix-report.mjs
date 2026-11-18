@@ -3,7 +3,7 @@ const report=JSON.parse(await readFile('evidence/history-matrix.json','utf8'));
 if(!report.finishedAt||report.results.length!==132)throw Error('Matrix verification is not complete');
 const ticks=JSON.parse(await readFile('evidence/history-tick-recheck.json','utf8'));
 const direct=JSON.parse(await readFile('evidence/history-upstream-diagnostics.json','utf8'));
-const names={exness:'Exness',honorpro:'HonorPro',lex:'LEX',vantage:'Vantage',easymarkets:'easyMarkets'};
+const names=Object.fromEntries(report.sources.map(source=>[source.id,source.name??source.id]));
 const seconds=ms=>(ms/1000).toFixed(2)+'s';
 const cell=r=>r.outcome==='error'?`失败 ${seconds(r.ms)} (${r.code})`:r.outcome==='invalid'?`数据异常 ${seconds(r.ms)}`:`${seconds(r.ms)} / ${r.count}条`;
 const lines=[
@@ -31,7 +31,7 @@ const lines=[
  '',
  '## 异常和慢项再次查询',
  '',
- '重查超过 10 秒的慢项；同一来源、同一错误码先重查一个代表项，确认持续失败后不重复施压其他相同错误项。LEX 的 9 个长周期均已完成首轮查询，重查代表为 2 小时线。',
+ '重查超过 10 秒的慢项；同一来源、同一错误码先重查一个代表项，确认持续失败后不重复施压其他相同错误项。全部周期的首轮结果与代表项重查结果分别记录。',
  '',
  '| 来源 | 周期 | 首轮 | 再次查询 |',
  '| --- | --- | --- | --- |',

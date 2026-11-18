@@ -5,7 +5,7 @@ import {buildComparisons,type ComparisonInstrument} from './providers/comparison
 let cached:{key:string;until:number;instruments:ExnessInstrument[];comparisons:ComparisonInstrument[]}|undefined;
 let pending:{key:string;promise:Promise<void>}|undefined;
 export async function instrumentUniverse(env:Env){
- const key='comparisons-v2:'+(env.METAAPI_ACCOUNTS_JSON??env.METAAPI_ACCOUNT_ID??'')+env.SOURCES;
+ const key='comparisons-v2:'+(env.METAAPI_ACCOUNTS_JSON??env.METAAPI_ACCOUNT_ID??'')+(env.METAAPI_ACCOUNT_OVERRIDES_JSON??'')+env.SOURCES;
  if(!cached||cached.key!==key||Date.now()>cached.until){
   if(!pending||pending.key!==key){
    const promise=(async()=>{
