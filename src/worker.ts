@@ -17,6 +17,10 @@ import { DurableObject } from 'cloudflare:workers';
 import { parseTick, type Tick } from './model';
 export class QuoteRoom extends DurableObject<Env> {
   private ticks: Tick[] = [];
+  private visibleTicks(){
+    const enabled=new Set((JSON.parse(this.env.SOURCES) as {id:string}[]).map(s=>s.id));
+    return this.ticks.filter(t=>enabled.has(t.source));
+  }
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS ticks (id INTEGER PRIMARY KEY AUTOINCREMENT, source TEXT NOT NULL, payload TEXT NOT NULL)');
@@ -62,10 +66,10 @@ export class QuoteRoom extends DurableObject<Env> {
     if (request.headers.get('Upgrade')?.toLowerCase() === 'websocket') {
       const pair = new WebSocketPair();
       this.ctx.acceptWebSocket(pair[1]);
-      pair[1].send(JSON.stringify({type:'snapshot',ticks:this.ticks,serverTime:Date.now()}));
+      pair[1].send(JSON.stringify({type:'snapshot',ticks:this.visibleTicks(),serverTime:Date.now()}));
       return new Response(null, {status:101,webSocket:pair[0]});
     }
-    return Response.json({ticks:this.ticks,serverTime:Date.now()});
+    return Response.json({ticks:this.visibleTicks(),serverTime:Date.now()});
   }
   webSocketClose(ws: WebSocket) { ws.close(1000, "Connection closed"); }
 }
