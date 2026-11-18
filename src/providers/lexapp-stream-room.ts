@@ -32,6 +32,12 @@ export class LexAppStreamRoom extends DurableObject<Env>{
   const url=new URL(request.url);
   if(url.pathname==='/health')return Response.json({...this.status(),targets:this.active().map(t=>({symbol:t.symbol,lastQuoteAt:t.lastTime,lastReceivedAt:t.lastReceivedAt,sourceStale:t.sourceStale,marketStatus:t.marketStatus}))});
   if(url.pathname==='/status')return Response.json(this.status(this.targets.get(url.searchParams.get('symbol')??'')),{headers:{'Cache-Control':'no-store'}});
+  if(url.pathname==='/reset'&&request.method==='POST'){
+   const symbols=[...this.targets.keys()],clearedTargets=this.targets.size;
+   this.disconnect();this.targets.clear();this.queues.clear();
+   this.state={enabled:false,phase:'stopped',message:'旧 App 订阅已清除，等待新合约目录',reconnects:0,quoteCount:0,rejected:0,failures:0};
+   await this.ctx.storage.deleteAlarm();await this.store();return Response.json({ok:true,symbols,clearedTargets});
+  }
   if(url.pathname==='/stop'&&request.method==='POST'){this.state.enabled=false;this.state.phase='stopped';this.state.message='App 实时订阅已停止';this.disconnect();await this.ctx.storage.deleteAlarm();await this.store();return Response.json({ok:true});}
   if(url.pathname!=='/watch'||request.method!=='POST')return new Response('Not found',{status:404});
   const catalog=await(await this.env.LEXAPP_CATALOG.get(this.env.LEXAPP_CATALOG.idFromName('lexapp')).fetch('https://catalog/status')).json() as {enabled:boolean};
@@ -40,11 +46,18 @@ export class LexAppStreamRoom extends DurableObject<Env>{
   if(typeof symbol!=='string'||symbol.length>128||typeof nativeSymbol!=='string'||nativeSymbol.length>100)return new Response('Invalid symbol',{status:400});
   let target=this.targets.get(symbol);
   if(target&&target.nativeSymbol!==nativeSymbol)return new Response('Mapping changed',{status:409});
+  const response=await this.env.CONTRACTS.get(this.env.CONTRACTS.idFromName('all')).fetch('https://contracts/lookup?'+new URLSearchParams({source:'lexapp',symbol:nativeSymbol}));
+  if(!response.ok){
+   if(target){this.targets.delete(symbol);this.queues.delete(symbol);this.subscribe();await this.store();}
+   return Response.json({phase:'connecting',message:'等待 App 合约目录同步'});
+  }
+  const row=await response.json() as Contract,raw=row.raw as Record<string,unknown>;
+  if(typeof raw?.instrumentId!=='string'||(comparison?comparisonIdentity(appSpecification(row),'lexapp')?.id!==symbol:symbol!=='lexapp:'+nativeSymbol))return new Response('Invalid App mapping',{status:409});
+  if(target&&target.instrumentId!==raw.instrumentId){
+   this.targets.delete(symbol);this.queues.delete(symbol);target=undefined;
+  }
+  if(target)target.row=row;
   if(!target){
-   const response=await this.env.CONTRACTS.get(this.env.CONTRACTS.idFromName('all')).fetch('https://contracts/lookup?'+new URLSearchParams({source:'lexapp',symbol:nativeSymbol}));
-   if(!response.ok)return Response.json({phase:'connecting',message:'等待 App 合约目录同步'});
-   const row=await response.json() as Contract,raw=row.raw as Record<string,unknown>;
-   if(typeof raw?.instrumentId!=='string'||(comparison?comparisonIdentity(appSpecification(row),'lexapp')?.id!==symbol:symbol!=='lexapp:'+nativeSymbol))return new Response('Invalid App mapping',{status:409});
    if(new Set(this.active().map(t=>t.instrumentId)).size>=200&&!this.active().some(t=>t.instrumentId===raw.instrumentId))return new Response('App subscription limit reached',{status:429});
    target={symbol,nativeSymbol,instrumentId:raw.instrumentId,row,until:Date.now()+90000};this.targets.set(symbol,target);
   }
@@ -115,14 +128,15 @@ export class LexAppStreamRoom extends DurableObject<Env>{
   }
  }
  private publish(symbol:string,queue:{ticks:Tick[];running:boolean}){
-  if(queue.running||!this.state.enabled)return;queue.running=true;
+  if(queue.running||!this.state.enabled||this.queues.get(symbol)!==queue)return;queue.running=true;
   this.ctx.waitUntil((async()=>{
-   try{while(queue.ticks.length&&this.state.enabled){
+   try{while(queue.ticks.length&&this.state.enabled&&this.queues.get(symbol)===queue){
     const batch=queue.ticks.splice(0,200);
     try{const response=await this.env.QUOTES.get(this.env.QUOTES.idFromName(symbol)).fetch('https://room/',{method:'POST',body:JSON.stringify(batch)});
+     if(this.queues.get(symbol)!==queue)return;
      if(!response.ok)throw Error('Quote write failed');const last=batch.at(-1)!;this.state.quoteCount+=batch.length;this.state.lastQuoteAt=Math.max(this.state.lastQuoteAt??0,last.time);this.state.lastReceivedAt=Math.max(this.state.lastReceivedAt??0,last.received);
-    }catch{queue.ticks.unshift(...batch);break;}
-   }}finally{queue.running=false;if(!queue.ticks.length)this.queues.delete(symbol);}
+    }catch{if(this.queues.get(symbol)===queue)queue.ticks.unshift(...batch);break;}
+   }}finally{queue.running=false;if(!queue.ticks.length&&this.queues.get(symbol)===queue)this.queues.delete(symbol);}
   })());
  }
  async alarm(){

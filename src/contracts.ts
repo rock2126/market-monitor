@@ -42,6 +42,15 @@ export class ContractRoom extends DurableObject<unknown> {
  }
  async fetch(request:Request):Promise<Response>{
   const url=new URL(request.url),sql=this.ctx.storage.sql;
+  if(url.pathname==='/clear-source'&&request.method==='POST'){
+   const {source}=await request.json() as {source:string};
+   if(typeof source!=='string'||!/^[a-z0-9_-]{1,64}$/.test(source))return Response.json({error:'Invalid source'},{status:400});
+   const removed=[...sql.exec<{n:number}>('SELECT count(*) AS n FROM contracts WHERE source=?',source)][0].n;
+   this.ctx.storage.transactionSync(()=>{
+    for(const table of ['contracts','contract_staging','catalog_pages','catalogs','jobs'])sql.exec(`DELETE FROM ${table} WHERE source=?`,source);
+   });
+   return Response.json({removed});
+  }
   if(url.pathname==='/catalog'){
    const source=url.searchParams.get('source')??'';
    let cached=[...sql.exec<{payload:string}>('SELECT payload FROM catalogs WHERE source=?',source)][0];

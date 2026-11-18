@@ -135,6 +135,10 @@ npx wrangler deploy --dry-run
 
 集成测试会写入 tick / 合约 / 同步任务，只能针对独立本地测试实例，不要指向生产。
 
+### 当前来源与账户替换
+
+2026-11-18 已移除 LEX MT5 的运行入口、专用别名、账户创建及目录脚本支持，并清理本地登录配置。独立的 Lex App ws 保留。`METAAPI_ACCOUNT_OVERRIDES_JSON` 用于替换单个活动账户；替换后采集和目录实例按账户隔离。只有 HonorPro、Vantage 可解析 MT5 账户，即使旧注册表仍含已移除记录也不能恢复该来源。当前来源名单会随快照和 WebSocket 请求传入行情存储，避免已有实例返回移除来源的旧报价。历史验收文档与证据保留当时结果。
+
 ### 仅添加 MetaApi 交易账户
 
 将已授权的登录配置放入 `.private/<来源>.json`（login / server / password），执行：

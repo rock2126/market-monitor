@@ -1,0 +1,96 @@
+{
+  "checkedAt": "2026-11-18T10:56:56.411Z",
+  "url": "https://market-monitor.chenwei1996.com",
+  "deploymentVersion": "e8ccbf24-b10f-4c28-a738-e27c28d00566",
+  "metaApiMatchingAccounts": 0,
+  "localLexCredentialsRemoved": true,
+  "endpoints": [
+    {
+      "path": "/api/config?view=summary",
+      "status": 200,
+      "ms": 677,
+      "sources": [
+        "honorpro",
+        "lexapp",
+        "vantage"
+      ],
+      "removedSourceAbsent": true
+    },
+    {
+      "path": "/api/portal/sources",
+      "status": 200,
+      "ms": 733,
+      "sources": [
+        "honorpro",
+        "vantage"
+      ]
+    },
+    {
+      "path": "/api/providers/metaapi/status?source=lex",
+      "status": 404,
+      "ms": 810
+    },
+    {
+      "path": "/api/providers/metaapi/status?source=vantage",
+      "status": 200,
+      "ms": 1030,
+      "connected": false,
+      "phase": "idle",
+      "perTickEnabled": true
+    },
+    {
+      "path": "/api/portal/accounts?source=lex",
+      "status": 400,
+      "ms": 1559
+    },
+    {
+      "path": "/api/contracts?source=lex",
+      "status": 200,
+      "ms": 43498,
+      "total": 0
+    },
+    {
+      "path": "/api/config",
+      "status": 200,
+      "ms": 44149,
+      "sources": [
+        "honorpro",
+        "lexapp",
+        "vantage"
+      ],
+      "instruments": 1638,
+      "comparisons": 65,
+      "removedSourceAbsent": true
+    },
+    {
+      "path": "/api/snapshot?symbol=XAUUSD",
+      "status": 200,
+      "ms": 44945,
+      "total": 1500,
+      "removedSourceAbsent": true,
+      "vantageAgeMs": 75468
+    }
+  ],
+  "webSocket": {
+    "removedSourceAbsent": true,
+    "newVantageSamples": [
+      {
+        "time": 1794999418345,
+        "bid": 3769.79,
+        "ask": 3770.01
+      },
+      {
+        "time": 1794999418430,
+        "bid": 3769.79,
+        "ask": 3770
+      },
+      {
+        "time": 1794999418492,
+        "bid": 3769.78,
+        "ask": 3770
+      }
+    ],
+    "verified": true
+  },
+  "verified": true
+}

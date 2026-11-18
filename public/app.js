@@ -79,7 +79,7 @@ function connect(selection){
  const token=++generation;if(socket)socket.close();ticks=[];offset=0;view=null;hover=null;render();$('connection').textContent='连接中';$('connection').className='connection';
  const url=new URL('/api/stream',location.href);url.protocol=location.protocol==='https:'?'wss:':'ws:';url.searchParams.set('symbol',$('symbol').value);socket=new WebSocket(url);
  socket.onopen=()=>{if(token!==generation)return;$('connection').textContent='● 实时连接';$('connection').className='connection live';};
- socket.onmessage=e=>{if(token!==generation)return;try{const data=JSON.parse(e.data);if(data.type==='snapshot')ticks=data.ticks;else{ticks.push(...data.ticks);ticks=sources.flatMap(s=>ticks.filter(t=>t.source===s.id).slice(-500)).sort((a,b)=>a.received-b.received);}offset=data.serverTime-Date.now();scheduleRender();}catch{showError('行情数据解析失败');}};
+ socket.onmessage=e=>{if(token!==generation)return;try{const data=JSON.parse(e.data);if(data.type==='snapshot')ticks=data.ticks;else{ticks.push(...data.ticks);ticks=sources.flatMap(s=>ticks.filter(t=>t.source===s.id).slice(-500)).sort((a,b)=>a.received-b.received);}if(data.resetSource){view=null;hover=null;renderList();}offset=data.serverTime-Date.now();scheduleRender();}catch{showError('行情数据解析失败');}};
  socket.onclose=()=>{if(token!==generation)return;$('connection').textContent='连接断开 · 重连中';$('connection').className='connection';setTimeout(()=>{if(token===generation)connect();},2500);};socket.onerror=()=>socket.close();
 }
 function showError(message){$('error').hidden=false;$('error').textContent=message;}

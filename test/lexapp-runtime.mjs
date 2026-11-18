@@ -12,7 +12,7 @@ const detail=item=>({...item,baseCurrency:item.symbol.slice(0,3),quoteCurrency:i
 const requests=[],tickets=new Set(),peers=[],subscriptions=[];let nextTicket=0,failDetail=true;
 const mf=new Miniflare({...convertV4MiniflareOptions({name:'lexapp-test',modules:true,modulesRoot:directory,scriptPath:path.join(directory,'worker.js'),compatibilityDate:'2026-10-01',
  durableObjects:Object.fromEntries(['QUOTES','CONTRACTS','LEXAPP_CATALOG','LEXAPP_STREAM'].map((name,i)=>[name,{className:['QuoteRoom','ContractStoreRoom','LexAppCatalogRoom','LexAppStreamRoom'][i],useSQLite:true}])),
- bindings:{SOURCES:JSON.stringify([{id:'lexapp',name:'Lex App ws',contractSync:true}]),SYMBOLS:'XAUUSD,EURUSD',INGEST_TOKEN:'fixture-admin',LEXAPP_API_URL:'https://app.fixture.test',LEXAPP_WS_URL:'https://ws.fixture.test'},
+ bindings:{SOURCES:JSON.stringify([{id:'lexapp',name:'Lex App ws',contractSync:true},{id:'vantage',name:'Vantage MT5'}]),SYMBOLS:'XAUUSD,EURUSD',INGEST_TOKEN:'fixture-admin',LEXAPP_API_URL:'https://app.fixture.test',LEXAPP_WS_URL:'https://ws.fixture.test'},
  serviceBindings:{ASSETS:()=>new Response('fixture')},
  outboundService:async request=>{
   const url=new URL(request.url);requests.push({host:url.hostname,path:url.pathname,method:request.method});
@@ -44,6 +44,7 @@ async function call(route,body,auth=true){const r=await mf.dispatchFetch('https:
 async function until(read,predicate,timeout=30000){const deadline=Date.now()+timeout;let result;do{result=await read();if(predicate(result))return result;await new Promise(resolve=>setTimeout(resolve,100));}while(Date.now()<deadline);throw Error('Fixture state timeout '+JSON.stringify(result));}
 try{
  assert.equal((await call('/api/providers/lexapp/start',{},false)).status,401);
+ assert.equal((await call('/api/providers/lexapp/reset',{},false)).status,401);
  const summary=await call('/api/config?view=summary');assert.equal(summary.status,200);assert.equal(summary.data.sources[0].id,'lexapp');
  assert.ok(!('instruments' in summary.data)&&!('symbols' in summary.data),'Attribute page config must not load the full instrument universe');
  assert.ok(JSON.stringify(summary.data).length<2000);
@@ -69,7 +70,35 @@ try{
  peer.close(1000,'reconnect fixture');
  await until(async()=>peers.length,n=>n>=2);assert.equal(nextTicket,2);
  const status=(await call('/api/providers/lexapp/status')).data;assert.equal(status.connected,true);assert.equal(status.upstreamMerged,true);assert.ok(!JSON.stringify(status).includes('private upstream'));
+
+ // A changed instrument ID must replace the cached subscription on lease renewal.
+ const oldId=items[2].instrumentId;items[2]={...items[2],instrumentId:'replacement-gold'};
+ const replaced=catalog.data.rows.map(row=>row.symbol==='XAUUSD'?{...row,raw:{...row.raw,instrumentId:items[2].instrumentId}}:row);
+ await call('/api/contracts/ingest',{source:'lexapp',contracts:replaced});
+ await call('/api/watch',{symbol:'lexapp:XAUUSD'});
+ await until(()=>call('/api/snapshot?symbol=lexapp%3AXAUUSD'),r=>r.data.ticks.some(t=>t.original.instrumentId==='replacement-gold'));
+ assert.ok(subscriptions.some(s=>s.action==='UNSUBSCRIBE'&&s.instrumentIds.includes(oldId)));
+ assert.ok(subscriptions.some(s=>s.action==='SUBSCRIBE'&&s.instrumentIds.includes('replacement-gold')));
+
+ // Reset removes old IDs, errors, jobs and source quotes; other sources survive.
+ await call('/api/ingest',[{source:'vantage',symbol:'lexapp:XAUUSD',bid:99,ask:100,point:.001,time:Date.now()}]);
+ peers.at(-1).send(JSON.stringify({type:'ERROR',code:'INVALID_SUBSCRIPTION',instrumentId:'replacement-gold'}));
+ await until(()=>call('/api/providers/lexapp/status'),r=>Object.values(r.data.symbolErrors).some(e=>e.includes('INVALID_SUBSCRIPTION')));
+ const reset=await call('/api/providers/lexapp/reset',{});assert.equal(reset.status,200);assert.equal(reset.data.enabled,false);assert.ok(reset.data.clearedTargets>0);assert.ok(reset.data.clearedTicks>0);
+ const clean=(await call('/api/providers/lexapp/status')).data;assert.equal(clean.enabled,false);assert.equal(clean.connected,false);assert.equal(clean.activeSymbols,0);assert.deepEqual(clean.symbolErrors,{});assert.equal(clean.catalogCount,0);assert.equal(clean.syncError,undefined);
+ assert.equal((await call('/api/contracts?source=lexapp')).data.total,0);
+ assert.ok(!(await call('/api/contracts/jobs')).data.jobs.some(j=>j.source==='lexapp'));
+ const quotes=await mf.getDurableObjectNamespace('QUOTES'),room=quotes.get(quotes.idFromName('lexapp:XAUUSD'));
+ assert.deepEqual((await(await room.fetch('https://room/')).json()).ticks.map(t=>t.source),['vantage']);
+ await room.fetch('https://room/',{method:'POST',body:JSON.stringify([sample])});
+ assert.deepEqual((await(await room.fetch('https://room/')).json()).ticks.map(t=>t.source),['vantage'],'Late pre-reset deliveries must not restore deleted App quotes');
+ const catalogStorage=await mf.unsafeGetDurableObjectStorage('lexapp-test','LexAppCatalogRoom',{name:'lexapp'});
+ for(const table of ['app_queue','app_staging'])assert.equal((await catalogStorage.exec('SELECT count(*) AS n FROM '+table))[0].n,0);
+ await call('/api/providers/lexapp/start',{});
+ const rebuilt=await until(()=>call('/api/contracts?source=lexapp'),r=>r.data.total===3);assert.equal(rebuilt.data.rows.find(r=>r.symbol==='XAUUSD').raw.instrumentId,'replacement-gold');
+ await call('/api/watch',{symbol:'lexapp:XAUUSD'});
+ await until(()=>call('/api/snapshot?symbol=lexapp%3AXAUUSD'),r=>r.data.ticks.some(t=>t.source==='lexapp'&&t.original.instrumentId==='replacement-gold'));
  await call('/api/providers/lexapp/stop',{});const requestCount=requests.length;
  await call('/api/config');await new Promise(resolve=>setTimeout(resolve,1500));assert.equal(requests.length,requestCount);assert.equal((await call('/api/providers/lexapp/status')).data.enabled,false);
- console.log('PASS: Lex App catalog retry/atomic publish, public tickets, native mapping, push-only quotes, stale flags, duplicate/time rejection, fresh-ticket reconnect and stop isolation');
+ console.log('PASS: Lex App atomic catalog, public tickets, native mapping, push quotes, stale/cursor rejection, reconnect, instrument-ID replacement, protected reset, queue/job/quote cleanup, late-delivery rejection, source isolation and fresh rebuild');
 }finally{await mf.dispose();await rm(directory,{recursive:true,force:true});}

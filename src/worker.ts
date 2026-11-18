@@ -4,7 +4,7 @@ import {MetaApiSymbolRoom} from './providers/metaapi-symbol-room';
 import {MetaApiStreamRoom,MetaApiLiveRoom} from './providers/metaapi-stream-room';
 import {LexAppStreamRoom} from './providers/lexapp-stream-room';
 import {LexAppCatalogRoom} from './providers/lexapp-catalog-room';
-import {instrumentUniverse,watchInstrument,watchComparison} from './instruments';
+import {instrumentUniverse,watchInstrument,watchComparison,invalidateInstrumentUniverse} from './instruments';
 import type {Env} from './env';
 import {portal} from './portal';
 import {LarkAlertRoom} from './lark-alerts';
@@ -18,6 +18,7 @@ import { parseTick, type Tick } from './model';
 export class QuoteRoom extends DurableObject<Env> {
   private ticks: Tick[] = [];
   private activeSources?:Set<string>;
+  private sourceResets=new Map<string,number>();
   private visibleTicks(){
     const enabled=this.activeSources??new Set((JSON.parse(this.env.SOURCES) as {id:string}[]).map(s=>s.id));
     return this.ticks.filter(t=>enabled.has(t.source));
@@ -26,6 +27,8 @@ export class QuoteRoom extends DurableObject<Env> {
     super(ctx, env);
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS ticks (id INTEGER PRIMARY KEY AUTOINCREMENT, source TEXT NOT NULL, payload TEXT NOT NULL)');
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS histories (source TEXT PRIMARY KEY, payload TEXT NOT NULL)');
+    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS source_resets (source TEXT PRIMARY KEY, received_after INTEGER NOT NULL)');
+    this.sourceResets=new Map([...ctx.storage.sql.exec<{source:string;received_after:number}>('SELECT source,received_after FROM source_resets')].map(r=>[r.source,r.received_after]));
     const enabled=new Set((JSON.parse(env.SOURCES) as {id:string}[]).map(s=>s.id));
     const histories=[...ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM histories')];
     if(histories.length)this.ticks=histories.flatMap(row=>JSON.parse(row.payload) as Tick[]).filter(t=>enabled.has(t.source));
@@ -40,6 +43,20 @@ export class QuoteRoom extends DurableObject<Env> {
     this.ticks.sort((a,b)=>a.received-b.received);
   }
   async fetch(request: Request): Promise<Response> {
+    if(new URL(request.url).pathname==='/clear-source'&&request.method==='POST'){
+      const {source}=await request.json() as {source:string};
+      if(typeof source!=='string'||!/^[a-z0-9_-]{1,64}$/.test(source))return new Response('Invalid source',{status:400});
+      const removed=this.ticks.filter(t=>t.source===source).length,cutoff=Date.now();
+      this.sourceResets.set(source,cutoff);this.ticks=this.ticks.filter(t=>t.source!==source);
+      this.ctx.storage.transactionSync(()=>{
+        this.ctx.storage.sql.exec('DELETE FROM histories WHERE source=?',source);
+        this.ctx.storage.sql.exec('DELETE FROM ticks WHERE source=?',source);
+        this.ctx.storage.sql.exec('INSERT OR REPLACE INTO source_resets VALUES(?,?)',source,cutoff);
+      });
+      const snapshot=JSON.stringify({type:'snapshot',ticks:this.visibleTicks(),resetSource:source,serverTime:Date.now()});
+      for(const ws of this.ctx.getWebSockets()){try{ws.send(snapshot);}catch{ws.close(1011);}}
+      return Response.json({removed});
+    }
     // A running object can retain an older environment after a source is retired.
     // The public Worker supplies its current allowlist on every snapshot/stream.
     const allowed=new URL(request.url).searchParams.get('allowed');
@@ -54,6 +71,7 @@ export class QuoteRoom extends DurableObject<Env> {
       const enabled=this.activeSources??new Set((JSON.parse(this.env.SOURCES) as {id:string}[]).map(s=>s.id));
       for (const tick of incoming) {
         if(!enabled.has(tick.source))continue;
+        if(tick.received<=(this.sourceResets.get(tick.source)??-Infinity))continue;
         const last = this.ticks.filter(t => t.source === tick.source).at(-1);
         if (last && tick.time < last.time) continue;
         if (this.ticks.some(t=>t.source===tick.source && (tick.eventId ? t.eventId===tick.eventId : t.time===tick.time && t.bid===tick.bid && t.ask===tick.ask))) continue;
@@ -118,6 +136,23 @@ export default {
         return Response.json({...s,configured:c.configured,enabled:c.enabled,catalogCount:c.catalogCount,lastContractAt:c.lastContractAt,contractSync:{phase:c.phase,message:c.message},syncError:c.phase==='error'?c.message:undefined},{headers});
       }
       if(!env.INGEST_TOKEN||request.headers.get('Authorization')!==`Bearer ${env.INGEST_TOKEN}`)return Response.json({error:'Unauthorized'},{status:401,headers});
+      if(action==='reset'&&request.method==='POST'){
+        const text=await request.text();if(text.length>700000)return new Response('Payload too large',{status:413});
+        let requested:unknown=[];try{requested=text?JSON.parse(text).symbols??[]:[];}catch{return Response.json({error:'Invalid reset request'},{status:400});}
+        if(!Array.isArray(requested)||requested.length>5000||!requested.every(s=>typeof s==='string'&&s.length>0&&s.length<=128))return Response.json({error:'Invalid reset symbols'},{status:400});
+        const universe=await instrumentUniverse(env);
+        const catalogReset=await catalog.fetch('https://catalog/reset',{method:'POST'});if(!catalogReset.ok)return catalogReset;
+        const streamReset=await stream.fetch('https://app/reset',{method:'POST'});if(!streamReset.ok)return streamReset;
+        const reset=await streamReset.json() as {symbols:string[];clearedTargets:number};
+        const symbols=[...new Set([...requested as string[],...reset.symbols,...universe.instruments.filter(i=>i.source==='lexapp').map(i=>i.id),...universe.comparisons.filter(c=>c.members.some(m=>m.source==='lexapp')).map(c=>c.id)])];
+        const cleared=await env.CONTRACTS.get(env.CONTRACTS.idFromName('all')).fetch('https://contracts/clear-source',{method:'POST',body:JSON.stringify({source:'lexapp'})});if(!cleared.ok)return cleared;
+        invalidateInstrumentUniverse();let clearedTicks=0;
+        for(let i=0;i<symbols.length;i+=8){
+          const results=await Promise.all(symbols.slice(i,i+8).map(async symbol=>{const r=await env.QUOTES.get(env.QUOTES.idFromName(symbol)).fetch('https://room/clear-source',{method:'POST',body:JSON.stringify({source:'lexapp'})});if(!r.ok)throw Error('App quote cleanup failed');return r.json() as Promise<{removed:number}>;}));
+          clearedTicks+=results.reduce((n,r)=>n+r.removed,0);
+        }
+        return Response.json({ok:true,enabled:false,clearedTargets:reset.clearedTargets,clearedQuoteRooms:symbols.length,clearedTicks,...await cleared.json() as {removed:number}},{headers});
+      }
       if(!['start','stop'].includes(action??'')||request.method!=='POST')return new Response('Not found',{status:404});
       await catalog.fetch('https://catalog/'+action,{method:'POST'});if(action==='stop')await stream.fetch('https://app/stop',{method:'POST'});
       return Response.json({enabled:action==='start'});
