@@ -92,3 +92,5 @@ export class LexAppCatalogRoom extends DurableObject<Env>{
   }finally{await this.store();if(generation===this.generation&&this.state.enabled)await this.ctx.storage.setAlarm(Date.now()+delay);}
  }
 }
+// Rename preserves the namespace while retiring old in-flight runtime code.
+export class LexAppCatalogControlRoom extends LexAppCatalogRoom {}

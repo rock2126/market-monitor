@@ -148,3 +148,4 @@ export class ContractRoom extends DurableObject<unknown> {
 }
 // Rename the deployed class while retaining its SQLite namespace and existing data.
 export class ContractStoreRoom extends ContractRoom {}
+export class MarketContractStoreRoom extends ContractStoreRoom {}

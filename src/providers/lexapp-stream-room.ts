@@ -151,3 +151,4 @@ export class LexAppStreamRoom extends DurableObject<Env>{
   }finally{await this.store();if(this.state.enabled)await this.ctx.storage.setAlarm(Date.now()+5000);}
  }
 }
+export class LexAppLiveRoom extends LexAppStreamRoom {}

@@ -24,11 +24,11 @@
     "bindings": [
       {
         "name": "QUOTES",
-        "class_name": "QuoteRoom"
+        "class_name": "MarketQuoteRoom"
       },
       {
         "name": "CONTRACTS",
-        "class_name": "ContractStoreRoom"
+        "class_name": "MarketContractStoreRoom"
       },
       {
         "name": "METAAPI",
@@ -46,8 +46,8 @@
         "name": "METAAPI_STREAM",
         "class_name": "MetaApiLiveRoom"
       },
-      {"name":"LEXAPP_STREAM","class_name":"LexAppStreamRoom"},
-      {"name":"LEXAPP_CATALOG","class_name":"LexAppCatalogRoom"}
+      {"name":"LEXAPP_STREAM","class_name":"LexAppLiveRoom"},
+      {"name":"LEXAPP_CATALOG","class_name":"LexAppCatalogControlRoom"}
       ,{"name":"ALERTS","class_name":"LarkAlertRoom"}
     ]
   },
@@ -96,7 +96,8 @@
       "renamed_classes": [{"from":"ContractRoom","to":"ContractStoreRoom"}]
     },
     {"tag":"v9","new_sqlite_classes":["LexAppStreamRoom","LexAppCatalogRoom"]},
-    {"tag":"v10","new_sqlite_classes":["LarkAlertRoom"]}
+    {"tag":"v10","new_sqlite_classes":["LarkAlertRoom"]},
+    {"tag":"v11","renamed_classes":[{"from":"QuoteRoom","to":"MarketQuoteRoom"},{"from":"ContractStoreRoom","to":"MarketContractStoreRoom"},{"from":"LexAppStreamRoom","to":"LexAppLiveRoom"},{"from":"LexAppCatalogRoom","to":"LexAppCatalogControlRoom"}]}
   ],
   "vars": {
     "PORTAL_PUBLIC_READ": "true",

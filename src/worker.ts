@@ -2,17 +2,17 @@ import {METAAPI_SOURCES,providerObjectName,providerCatalogName,providerUrl} from
 import {MetaApiRoom,MetaApiControlRoom,MetaApiCatalogRoom} from './providers/metaapi-room';
 import {MetaApiSymbolRoom} from './providers/metaapi-symbol-room';
 import {MetaApiStreamRoom,MetaApiLiveRoom} from './providers/metaapi-stream-room';
-import {LexAppStreamRoom} from './providers/lexapp-stream-room';
-import {LexAppCatalogRoom} from './providers/lexapp-catalog-room';
+import {LexAppStreamRoom,LexAppLiveRoom} from './providers/lexapp-stream-room';
+import {LexAppCatalogRoom,LexAppCatalogControlRoom} from './providers/lexapp-catalog-room';
 import {instrumentUniverse,watchInstrument,watchComparison,invalidateInstrumentUniverse} from './instruments';
 import type {Env} from './env';
 import {portal} from './portal';
 import {LarkAlertRoom} from './lark-alerts';
 export {LarkAlertRoom};
 export {MetaApiRoom,MetaApiControlRoom,MetaApiCatalogRoom,MetaApiSymbolRoom,MetaApiStreamRoom,MetaApiLiveRoom};
-export {LexAppStreamRoom,LexAppCatalogRoom};
-import { ContractRoom, ContractStoreRoom, validateContracts } from './contracts';
-export { ContractRoom, ContractStoreRoom };
+export {LexAppStreamRoom,LexAppLiveRoom,LexAppCatalogRoom,LexAppCatalogControlRoom};
+import { ContractRoom, ContractStoreRoom, MarketContractStoreRoom, validateContracts } from './contracts';
+export { ContractRoom, ContractStoreRoom, MarketContractStoreRoom };
 import { DurableObject } from 'cloudflare:workers';
 import { parseTick, type Tick } from './model';
 export class QuoteRoom extends DurableObject<Env> {
@@ -100,6 +100,7 @@ export class QuoteRoom extends DurableObject<Env> {
   }
   webSocketClose(ws: WebSocket) { ws.close(1000, "Connection closed"); }
 }
+export class MarketQuoteRoom extends QuoteRoom {}
 export default {
   async scheduled(_event:ScheduledController,env:Env,ctx:ExecutionContext){
     if(env.LARK_ALERTS_ENABLED==='true')ctx.waitUntil(env.ALERTS.get(env.ALERTS.idFromName('monitor')).fetch('https://alerts/check',{method:'POST'}).then(r=>{if(!r.ok)throw Error('Alert check failed');}));
