@@ -7,7 +7,7 @@ import {appSpecification} from '../src/providers/lexapp-model.ts';
 import {comparisonIdentity} from '../src/providers/comparison-model.ts';
 import {quoteState} from '../public/quote-math.js';
 const base=new URL(process.argv[2]??'https://market-monitor.chenwei1996.com');
-const api=new LexAppClient({LEXAPP_API_URL:'https://trade-app.trade777.online',LEXAPP_WS_URL:'https://trader-market-wss.trade777.online'});
+const api=new LexAppClient({LEXAPP_API_URL:'https://trader-app.lexmarkets.com',LEXAPP_WS_URL:'https://trader-market-wss.lexmarkets.com'});
 const report={checkedAt:new Date().toISOString(),url:base.origin,source:'lexapp',verified:false};
 async function get(route){const r=await fetch(new URL(route,base),{signal:AbortSignal.timeout(30000)});assert.ok(r.ok,'Monitor HTTP '+r.status);return r.json();}
 async function until(read,predicate,timeout=180000){const deadline=Date.now()+timeout;let result;do{result=await read();if(predicate(result))return result;await new Promise(resolve=>setTimeout(resolve,3000));}while(Date.now()<deadline);throw Error('App catalog not ready');}

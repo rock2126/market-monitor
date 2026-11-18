@@ -8,13 +8,13 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),priva
 await mkdir(privateDir,{recursive:true,mode:0o700});
 await chmod(privateDir,0o700);
 async function optionalJson(name){try{return JSON.parse(await readFile(path.join(privateDir,name),'utf8'));}catch(error){if(error.code==='ENOENT')return {};throw error;}}
-const source=process.argv.includes('--source')?process.argv[process.argv.indexOf('--source')+1]:'exness';
-const labels={exness:'Exness',honorpro:'HonorPro',vantage:'Vantage',top1:'TOP1',lex:'LEX',easymarkets:'easyMarkets'};
+const source=process.argv.includes('--source')?process.argv[process.argv.indexOf('--source')+1]:'honorpro';
+const labels={honorpro:'HonorPro',vantage:'Vantage',top1:'TOP1',lex:'LEX'};
 if(!Object.hasOwn(labels,source))throw Error('Unsupported MT5 source');
 const provisionOnly=process.argv.includes('--provision-only');
-if(!['exness','honorpro'].includes(source)&&!provisionOnly)throw Error('Use --provision-only to add a new broker without changing the deployed monitor configuration');
+if(source!=='honorpro'&&!provisionOnly)throw Error('Use --provision-only to add a new broker without changing the deployed monitor configuration');
 const label=labels[source];
-const suffix=source==='exness'?'':'-'+source;
+const suffix='-'+source;
 const meta=await optionalJson('metaapi.json'),credentials=await optionalJson(source+'.json');
 const token=process.env.METAAPI_TOKEN??meta.token;
 if(!token)throw Error('Missing METAAPI_TOKEN. Store {"token":"..."} in .private/metaapi.json or set the environment variable.');
@@ -36,7 +36,7 @@ const listing=await api('/users/current/accounts');
 const accounts=Array.isArray(listing)?listing:listing.items;
 if(!Array.isArray(accounts))throw Error('Unexpected MetaApi account list');
 const matches=accounts.filter(a=>String(a.login)===String(credentials.login)&&a.server===credentials.server&&(a.platform==='mt5'||a.version===5)&&(!credentials.provisioningProfileId||a.provisioningProfileId===credentials.provisioningProfileId));
-const requested=process.env.METAAPI_ACCOUNT_ID??(source==='exness'?meta.accountId:undefined);
+const requested=process.env.METAAPI_ACCOUNT_ID;
 let account=requested?matches.find(a=>a._id===requested):matches.length===1?matches[0]:null;
 if(requested&&!account)throw Error('Requested MetaApi account does not match the authorized MT5 account');
 if(matches.length>1&&!requested)throw Error('Multiple matching MetaApi accounts: set accountId in .private/metaapi.json');
@@ -65,7 +65,7 @@ if(!account){
  if(process.argv.includes('--retry-detection')&&transaction.status!=='pending'||!transaction.id||transaction.profileId!==(provisioningProfileId??null)){transaction={id:randomUUID().replaceAll('-',''),profileId:provisioningProfileId??null};await writeFile(path.join(privateDir,'metaapi-provisioning'+suffix+'.json'),JSON.stringify(transaction),{mode:0o600});}
  let created;try{created=await api('/users/current/accounts',{name:'Market Monitor - '+label,login:String(credentials.login),password:credentials.password,server:credentials.server,
   platform:'mt5',...(provisioningProfileId?{provisioningProfileId}:{}),type:'cloud-g2',magic:20261028,reliability:'high',resourceSlots:1,quoteStreamingIntervalInSeconds:2.5,
-  riskManagementApiEnabled:false,metastatsApiEnabled:false,...(credentials.brokerKeywords?{keywords:credentials.brokerKeywords}:source==='honorpro'?{keywords:['Honor Pro Ltd.']}:source==='exness'?{keywords:['Exness Technologies Ltd']}:{}),tags:['market-monitor',source]},transaction.id);transaction.status='complete';}catch(error){transaction.status=error.code==='METAAPI_PENDING'||['TimeoutError','AbortError','TypeError'].includes(error.name)?'pending':'failed';throw error;}finally{await writeFile(path.join(privateDir,'metaapi-provisioning'+suffix+'.json'),JSON.stringify(transaction),{mode:0o600});}
+  riskManagementApiEnabled:false,metastatsApiEnabled:false,...(credentials.brokerKeywords?{keywords:credentials.brokerKeywords}:source==='honorpro'?{keywords:['Honor Pro Ltd.']}:{}),tags:['market-monitor',source]},transaction.id);transaction.status='complete';}catch(error){transaction.status=error.code==='METAAPI_PENDING'||['TimeoutError','AbortError','TypeError'].includes(error.name)?'pending':'failed';throw error;}finally{await writeFile(path.join(privateDir,'metaapi-provisioning'+suffix+'.json'),JSON.stringify(transaction),{mode:0o600});}
  if(!created?.id)throw Error('MetaApi did not return an account ID');
  account=await api(`/users/current/accounts/${encodeURIComponent(created.id)}`);
 }
@@ -77,11 +77,10 @@ await writeFile(path.join(privateDir,'metaapi-account'+suffix+'.json'),JSON.stri
 if(!provisionOnly){
 const values=await optionalJson('metaapi-secrets.json');
 const registry=JSON.parse(values.METAAPI_ACCOUNTS_JSON??'{}');
-const legacy=await optionalJson('metaapi-account.json');
-if(legacy.accountId)registry.exness=legacy;
+delete registry.exness;delete registry.easymarkets;
 registry[source]=result;
 Object.assign(values,{METAAPI_TOKEN:token,METAAPI_ACCOUNTS_JSON:JSON.stringify(registry)});
-if(source==='exness')Object.assign(values,{METAAPI_ACCOUNT_ID:result.accountId,METAAPI_REGION:result.region,METAAPI_DOMAIN:result.apiDomain,METAAPI_EXPECTED_LOGIN:result.login,METAAPI_EXPECTED_SERVER:result.server});
+for(const key of ['METAAPI_ACCOUNT_ID','METAAPI_REGION','METAAPI_DOMAIN','METAAPI_EXPECTED_LOGIN','METAAPI_EXPECTED_SERVER'])delete values[key];
 await writeFile(path.join(privateDir,'metaapi-secrets.json'),JSON.stringify(values,null,2)+'\n',{mode:0o600});
 await chmod(path.join(privateDir,'metaapi-secrets.json'),0o600);
 const varsPath=path.join(root,'.dev.vars');let existing='';try{existing=await readFile(varsPath,'utf8');}catch(error){if(error.code!=='ENOENT')throw error;}

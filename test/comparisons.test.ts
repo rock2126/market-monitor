@@ -13,18 +13,18 @@ test('all matching FX contracts share an identity without confusing currencies, 
  assert.equal(buildComparisons({exness:[fx],honorpro:[{...honor,path:'Forex_Indicator'}]}).length,0);
  assert.equal(buildComparisons({exness:[fx],honorpro:[honor,{...honor,symbol:'USDJPY'}]}).length,0);
 });
-test('new brokers match verified cash aliases while futures, grams, 24-hour stocks and currencies stay separate',()=>{
+test('active brokers match verified cash aliases while futures, grams and 24-hour stocks stay separate',()=>{
  const gold={...fx,symbol:'XAUUSDm',baseCurrency:'XAU',profitCurrency:'USD',path:'Forex'};
- const groups=buildComparisons({exness:[gold],vantage:[{...gold,symbol:'XAUUSD',path:'Gold'}],lex:[{...gold,symbol:'XAUUSD',path:'Commodity\\Metals'}],easymarkets:[{...gold,symbol:'XAUUSD',path:'Metals'}]});
- assert.equal(groups.find(g=>g.id==='XAUUSD')?.members.length,4);
+ const groups=buildComparisons({exness:[gold],vantage:[{...gold,symbol:'XAUUSD',path:'Gold'}],lex:[{...gold,symbol:'XAUUSD',path:'Commodity\\Metals'}]});
+ assert.equal(groups.find(g=>g.id==='XAUUSD')?.members.length,3);
  assert.ok(!groups.some(g=>g.members.some(m=>m.nativeSymbol==='GAUUSD_')));
  const cash={...fx,symbol:'USTECm',baseCurrency:'USD',profitCurrency:'USD',path:'Indices'};
- const indices=buildComparisons({exness:[cash],vantage:[{...cash,symbol:'NAS100'},{...cash,symbol:'NAS100ft'}],easymarkets:[{...cash,symbol:'NDQUSDc'},{...cash,symbol:'NDQUSD'}]});
- assert.equal(indices.length,1);assert.equal(indices[0].members.length,3);
+ const indices=buildComparisons({exness:[cash],vantage:[{...cash,symbol:'NAS100'},{...cash,symbol:'NAS100ft'}]});
+ assert.equal(indices.length,1);assert.equal(indices[0].members.length,2);
  const stock={...cash,symbol:'AAPLm',path:'Stocks'};
- const stocks=buildComparisons({exness:[stock],vantage:[{...stock,symbol:'AAPL'},{...stock,symbol:'AAPL.24H'}],easymarkets:[{...stock,symbol:'APLUSD',path:'Shares'}]});
- assert.equal(stocks.length,1);assert.equal(stocks[0].members.length,3);
- for(const source of ['vantage','lex','easymarkets'])assert.equal(comparisonIdentity({...fx,symbol:'EURUSD',baseCurrency:'EUR',profitCurrency:'USD'},source)?.code,'EURUSD');
+ const stocks=buildComparisons({exness:[stock],vantage:[{...stock,symbol:'AAPL'},{...stock,symbol:'AAPL.24H'}]});
+ assert.equal(stocks.length,1);assert.equal(stocks[0].members.length,2);
+ for(const source of ['vantage','lex'])assert.equal(comparisonIdentity({...fx,symbol:'EURUSD',baseCurrency:'EUR',profitCurrency:'USD'},source)?.code,'EURUSD');
 });
 test('known CFD aliases compare unit prices and preserve differing accounting bases and lot sizes',()=>{
  for(const [ex,hon,path,base,quote] of [

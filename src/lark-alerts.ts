@@ -28,6 +28,8 @@ export class LarkAlertRoom extends DurableObject<Env>{
  private saveEvent(event:AlertEvent){this.ctx.storage.sql.exec('INSERT OR REPLACE INTO alert_events VALUES(?,?,?)',event.id,event.at,JSON.stringify(event));}
  private async check(){
   const now=Date.now(),sources=(JSON.parse(this.env.SOURCES) as {id:string;name:string}[]).filter(s=>METAAPI_SOURCES.includes(s.id as any)||s.id==='lexapp');
+  const enabled=new Set(sources.map(s=>s.id));
+  this.ctx.storage.sql.exec("DELETE FROM alert_events WHERE json_extract(payload,'$.deliveredAt') IS NULL AND json_extract(payload,'$.source') NOT IN (SELECT value FROM json_each(?))",JSON.stringify([...enabled,'monitor']));
   const health=await Promise.all(sources.map(async s=>{
    try{
     if(s.id==='lexapp'){
@@ -45,20 +47,21 @@ export class LarkAlertRoom extends DurableObject<Env>{
    for(const observation of observationsNow){const stored=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM incidents WHERE key=?',observation.key)][0];const {incident,event}=transition(stored?JSON.parse(stored.payload):undefined,observation,now);this.ctx.storage.sql.exec('INSERT OR REPLACE INTO incidents VALUES(?,?)',incident.key,JSON.stringify(incident));if(event)this.saveEvent(event);}
    // An expired watch lease is no longer monitored. Do not send a false
    // recovery notice or retain candidate anomalies for an inactive instrument.
-   for(const stored of this.ctx.storage.sql.exec<{key:string,payload:string}>('SELECT key,payload FROM incidents'))if(!seen.has(stored.key)){const incident=JSON.parse(stored.payload) as Incident;if(!incident.active)this.ctx.storage.sql.exec('DELETE FROM incidents WHERE key=?',stored.key);}
+   for(const stored of this.ctx.storage.sql.exec<{key:string,payload:string}>('SELECT key,payload FROM incidents'))if(!seen.has(stored.key)){const incident=JSON.parse(stored.payload) as Incident;if(!enabled.has(incident.source)||!incident.active)this.ctx.storage.sql.exec('DELETE FROM incidents WHERE key=?',stored.key);}
   });
   await this.ctx.storage.put({lastCheckAt:now,lastCheckError:null});await this.deliver();
  }
  private async deliver(){
   if(this.env.LARK_ALERTS_ENABLED!=='true'||!this.configured())return;
-  const pending=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM alert_events ORDER BY at')].map(r=>JSON.parse(r.payload) as AlertEvent).filter(e=>!e.deliveredAt);
+  const enabled=new Set((JSON.parse(this.env.SOURCES) as {id:string}[]).map(s=>s.id));
+  const pending=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM alert_events ORDER BY at')].map(r=>JSON.parse(r.payload) as AlertEvent).filter(e=>!e.deliveredAt&&(e.source==='monitor'||enabled.has(e.source)));
   for(const event of pending.slice(0,10)){
    if(event.nextAt>Date.now())continue;
    try{const body=await larkMessage(event,this.env.LARK_SIGNING_SECRET);const r=await fetch(webhookUrl(this.env.LARK_WEBHOOK_URL!),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(10000),redirect:'manual'});if(!r.ok){await r.body?.cancel();throw Error('Lark HTTP '+r.status);}const response=await r.json() as {code?:number;StatusCode?:number};if((response.code??response.StatusCode)!==0)throw Error('Lark rejected message');event.deliveredAt=Date.now();event.error=undefined;}
    catch{event.attempts++;event.error='Lark 消息未确认送达，等待重试';event.nextAt=Date.now()+Math.min(900000,10000*2**Math.min(event.attempts,7));}
    this.saveEvent(event);
   }
-  const remaining=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM alert_events')].map(r=>JSON.parse(r.payload) as AlertEvent).filter(e=>!e.deliveredAt);
+  const remaining=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM alert_events')].map(r=>JSON.parse(r.payload) as AlertEvent).filter(e=>!e.deliveredAt&&(e.source==='monitor'||enabled.has(e.source)));
   if(remaining.length)await this.ctx.storage.setAlarm(Math.max(Date.now()+1000,Math.min(...remaining.map(e=>e.nextAt))));else await this.ctx.storage.deleteAlarm();
   this.ctx.storage.sql.exec("DELETE FROM alert_events WHERE id IN (SELECT id FROM alert_events WHERE json_extract(payload,'$.deliveredAt') IS NOT NULL ORDER BY at DESC LIMIT -1 OFFSET 200)");
  }

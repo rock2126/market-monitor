@@ -1,0 +1,58 @@
+// Isolated workerd regression for retired sources; no upstream credentials or calls.
+import assert from 'node:assert/strict';
+import {Miniflare,Response,convertV4MiniflareOptions} from 'miniflare';
+import {execFileSync} from 'node:child_process';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+
+const directory=await mkdtemp(path.join(tmpdir(),'monitor-retired-'));
+try{
+ execFileSync(process.execPath,['node_modules/wrangler/bin/wrangler.js','deploy','--dry-run','--outdir',directory],{stdio:'pipe'});
+ const mf=new Miniflare({...convertV4MiniflareOptions({name:'monitor-retired',modules:true,modulesRoot:directory,scriptPath:path.join(directory,'worker.js'),compatibilityDate:'2026-10-01',
+  durableObjects:Object.fromEntries(['QuoteRoom','ContractStoreRoom','MetaApiControlRoom','MetaApiCatalogRoom','MetaApiSymbolRoom','MetaApiLiveRoom'].map((className,i)=>[['QUOTES','CONTRACTS','METAAPI','METAAPI_CATALOG','METAAPI_SYMBOLS','METAAPI_STREAM'][i],{className,useSQLite:true}])),
+  bindings:{SOURCES:JSON.stringify([{id:'honorpro',name:'HonorPro MT5',contractSync:true,metaApi:true},{id:'vantage',name:'Vantage MT5',contractSync:true,metaApi:true}]),SYMBOLS:'XAUUSD',METAAPI_STREAMING:'false',METAAPI_POLL_MS:'1000',PORTAL_PUBLIC_READ:'true',INGEST_TOKEN:'fixture-admin',METAAPI_TOKEN:'fixture-token',METAAPI_ACCOUNTS_JSON:JSON.stringify({exness:{accountId:'retired'},easymarkets:{accountId:'retired'},honorpro:{accountId:'active',region:'london',apiDomain:'agiliumtrade.ai',login:'123',server:'Fixture'}})},
+  serviceBindings:{ASSETS:()=>new Response('fixture')},outboundService:request=>{
+   const url=new URL(request.url);assert.ok(url.pathname.includes('/accounts/active'),'Retired source called upstream');
+   if(url.pathname.endsWith('/accounts/active'))return Response.json({login:'123',server:'Fixture',state:'DEPLOYED',connectionStatus:'CONNECTED'});
+   if(url.pathname.endsWith('/account-information'))return Response.json({login:'123',server:'Fixture'});
+   if(url.pathname.endsWith('/symbols'))return Response.json(['XAUUSD.s']);
+   if(url.pathname.endsWith('/specification'))return Response.json({symbol:'XAUUSD.s',digits:2,baseCurrency:'USD',profitCurrency:'USD',path:'Metals'});
+   if(url.pathname.endsWith('/current-price'))return Response.json({symbol:'XAUUSD.s',bid:100,ask:101,time:new Date().toISOString()});
+   throw Error('Unexpected fixture request');
+  }
+ }),unsafeInspectDurableObjects:true});
+ try{
+  const call=async(route,body)=>{const response=await mf.dispatchFetch('http://monitor.test'+route,{method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer fixture-admin'},...(body===undefined?{}:{body:JSON.stringify(body)})});return {status:response.status,data:await response.json()};};
+  const contracts=await mf.getDurableObjectNamespace('CONTRACTS'),store=contracts.get(contracts.idFromName('all'));
+  for(const source of ['exness','easymarkets','honorpro'])await store.fetch('https://contracts/replace',{method:'POST',body:JSON.stringify({source,contracts:[{symbol:'XAUUSD',name:'Gold',digits:2,baseCurrency:'XAU',profitCurrency:'USD'}]})});
+  const config=await call('/api/config');assert.equal(config.status,200);
+  assert.deepEqual(config.data.sources.map(s=>s.id),['honorpro','vantage']);
+  assert.equal(config.data.defaults.primary,'honorpro');
+  assert.ok(config.data.instruments.every(i=>i.source!=='exness'&&i.source!=='easymarkets'));
+  assert.ok(config.data.comparisons.every(i=>i.members.every(m=>m.source!=='exness'&&m.source!=='easymarkets')));
+  for(const source of ['exness','easymarkets']){
+   assert.equal((await call('/api/providers/metaapi/status?source='+source)).status,404);
+   assert.equal((await call('/api/providers/metaapi/start?source='+source,{})).status,404);
+   assert.equal((await call('/api/contracts?source='+source)).data.total,0);
+   assert.equal((await call('/api/contracts/ingest',{source,contracts:[]})).status,400);
+   assert.equal((await call('/api/contracts/sync',{sources:[source],symbols:[]})).status,400);
+  }
+  assert.deepEqual((await call('/api/portal/sources')).data.sources.map(s=>s.id),['honorpro']);
+  const quotes=await mf.getDurableObjectNamespace('QUOTES');
+  const tick=source=>({source,symbol:'XAUUSD',time:Date.now(),received:Date.now(),bid:1,ask:2,point:.01});
+  const history=await mf.unsafeGetDurableObjectStorage('monitor-retired','QuoteRoom',{name:'legacy-fixture'});
+  for(const source of ['exness','easymarkets','honorpro'])await history.exec('INSERT OR REPLACE INTO histories VALUES(?,?)',source,JSON.stringify([tick(source)]));
+  await mf.unsafeEvictDurableObject('monitor-retired','QuoteRoom',{name:'legacy-fixture'});
+  const historyRoom=quotes.get(quotes.idFromName('legacy-fixture'));
+  assert.deepEqual((await(await historyRoom.fetch('https://room/')).json()).ticks.map(t=>t.source),['honorpro']);
+  const room=quotes.get(quotes.idFromName('XAUUSD'));
+  await room.fetch('https://room/',{method:'POST',body:JSON.stringify([tick('exness'),tick('easymarkets'),tick('honorpro')])});
+  assert.ok((await call('/api/snapshot?symbol=XAUUSD')).data.ticks.every(t=>t.source==='honorpro'));
+  const deadline=Date.now()+10000;let active;
+  do{active=await call('/api/providers/metaapi/status?source=honorpro');if(active.data.phase==='connected')break;await new Promise(resolve=>setTimeout(resolve,100));}while(Date.now()<deadline);
+  assert.equal(active.data.phase,'connected','Active provider must still connect');
+  assert.equal((await call('/api/contracts?source=honorpro')).data.total,1);
+  console.log('PASS: active MetaApi provider connects; retired sources hidden, blocked, and stored or incoming quotes filtered');
+ }finally{await mf.dispose();}
+}finally{await rm(directory,{recursive:true,force:true});}

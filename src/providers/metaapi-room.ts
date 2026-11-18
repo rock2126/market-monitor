@@ -1,4 +1,4 @@
-import {providerSettings,providerObjectName,providerUrl,METAAPI_SOURCES,providerSetupRequired} from './metaapi-settings';
+import {activeMetaApiSource,providerSettings,providerObjectName,providerUrl,providerSetupRequired} from './metaapi-settings';
 import {DurableObject} from 'cloudflare:workers';
 import type {Env} from '../env';
 import {parseTick} from '../model';
@@ -39,7 +39,7 @@ export class MetaApiRoom extends DurableObject<Env>{
  private quoteSpecifications(){return this.quoteCache??=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM specifications WHERE symbol IN (SELECT value FROM json_each(?))',JSON.stringify(Object.values(metaApiMappings(this.source)).flatMap(m=>m.candidates)))].map(r=>JSON.parse(r.payload) as MetaApiSpecification);}
  async fetch(request:Request):Promise<Response>{
   const url=new URL(request.url),path=url.pathname,source=url.searchParams.get('source')??this.source;
-  if(!METAAPI_SOURCES.includes(source as typeof METAAPI_SOURCES[number]))return new Response('Invalid provider',{status:400});
+  if(!activeMetaApiSource(this.env,source))return new Response('Invalid provider',{status:400});
   if(this.state.source&&this.state.source!==source)return new Response('Provider identity changed',{status:409});
   if(!this.state.source){this.state.source=source;await this.store();}
   if(path==='/import'&&request.method==='POST'&&this.catalogOnly){
@@ -111,6 +111,10 @@ export class MetaApiRoom extends DurableObject<Env>{
   return new Response('Not found',{status:404});
  }
  async alarm(){
+  if(!activeMetaApiSource(this.env,this.source)){
+   this.state.enabled=false;this.state.phase='stopped';this.state.message='来源已移除';
+   await this.ctx.storage.deleteAlarm();await this.store();return;
+  }
   if(!this.state.enabled||!this.ready())return;
   const interval=!this.catalogOnly&&this.env.METAAPI_STREAMING==='true'?30000:Math.min(30000,Math.max(1000,Number(this.env.METAAPI_POLL_MS)||2500));
   let delay=interval;

@@ -72,7 +72,7 @@ function connect(selection){
   const available=selection.instrument?(selection.comparison?selection.instrument.members.map(m=>m.source):[selection.instrument.source]):null;
   selectedSources=available?new Set(available):null;
   for(const option of $('primary').options)option.disabled=Boolean(selectedSources&&!selectedSources.has(option.value));
-  if(available&&!available.includes(primary)){primary=available.includes('exness')?'exness':available[0];$('primary').value=primary;localStorage.setItem('primary',primary);}
+  if(available&&!available.includes(primary)){primary=available[0];$('primary').value=primary;localStorage.setItem('primary',primary);}
   // A source filter from the previous instrument must not hide the new instrument's ticks.
   $('filter').value='';paused=false;$('pause').textContent='暂停列表';hidden.clear();
  }

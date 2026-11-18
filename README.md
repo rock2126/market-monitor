@@ -1,6 +1,6 @@
 # Market Monitor · 多源比价与合约属性总览
 
-当前生产已接入 Exness、HonorPro、Vantage、XM、LEX、easyMarkets。生产接入和验收范围见 AUDIT.md；来源未提供的合约字段保持空值，不补造数据。
+当前启用 HonorPro、LEX MT5、Lex App ws、Vantage；Exness 和 easyMarkets 已从活动来源、监控与账户工作台移除。历史验收记录见 AUDIT.md，不代表当前来源。来源未提供的合约字段保持空值，不补造数据。
 
 独立工程，不依赖父目录的 Java 服务或前端。按两张原型实现：
 
@@ -36,7 +36,7 @@ npm run deploy
 首次部署自动创建两个 SQLite Durable Object 命名空间，无外部数据库依赖。静态资源、API、WebSocket 同域。
 部署后将采集配置的 `workerUrl` 改为部署返回的 HTTPS 地址，采集环境变量 `INGEST_TOKEN` 与 Worker secret 一致。MT5 密码只在采集主机环境变量中设置，不上传到 Cloudflare。
 
-目前未执行线上部署，未预置真实 MT5 登录信息。`.dev.vars` 如存在，仅为本地集成测试令牌，生产环境需重新设置。只读页面默认可访问；内部使用可在域名前配置 Cloudflare Access。若采集端经过 Access，需自行补充服务认证头，不能只使用本项目 Bearer token。
+`.dev.vars` 如存在，仅为本地集成测试令牌，生产环境需独立设置。只读页面默认可访问；内部使用可在域名前配置 Cloudflare Access。若采集端经过 Access，需自行补充服务认证头，不能只使用本项目 Bearer token。
 
 ## 接入结构
 
@@ -148,10 +148,10 @@ node scripts/setup-metaapi.mjs --source lex --provision-only
 
 此模式复用相同登录及服务器的现有 MT5 账户，保存独立私密连接文件，不改监控站点的账户注册表。新账户沿用 cloud-g2 / high reliability / 1 槽 / 2.5 秒默认配置；不自动升级实时行情资源。服务器认证、服务器不存在、资源不足分别报告固定错误，不打印上游私密响应。异步检测返回 pending 时，保留原事务 ID，用相同命令继续。
 
-easyMarkets 同样支持 `node scripts/setup-metaapi.mjs --source easymarkets --provision-only`。账户文件可以使用 MT5 投资者只读密码；实际只读权限以终端返回的 investorMode / tradeAllowed 核验，不通过交易请求试验。
+账户文件可以使用 MT5 投资者只读密码；实际只读权限以终端返回的 investorMode / tradeAllowed 核验，不通过交易请求试验。
 
 
-## 新来源加入监控（2026-10-29）
+## 历史验收记录：新来源加入监控（2026-10-29）
 
 生产 https://market-monitor.chenwei1996.com 的多源比价与合约属性均启用六个账户：Exness 355、HonorPro 63、Vantage 1415、XM 207、LEX 10254、easyMarkets 145，共 12439 个原生合约及 315 个比价组。TOP1 因 E_AUTH 尚未创建成功。所有目录条目可单独查看；跨源匹配需满足代码或核验别名、币种、到期和变体规则，同一账户出现歧义时保留原生条目。
 
@@ -165,14 +165,14 @@ node scripts/import-metaapi-catalog.mjs lex
 node --experimental-strip-types scripts/verify-expanded-sources.mjs
 ```
 
-前两条同样支持 vantage / xm / easymarkets。采集器先核验终端身份，只保存合约规格，不保存资金、持仓或历史交易。导入使用管理令牌，分批暂存、完整后统一发布；失败时保留已有可用目录。SQLite 目录分页保存，大批属性响应分段输出；后续后台同步仍支持完整 / 筛选任务与进度。生产存储类通过 v8 rename 迁移保留旧数据，不能删除已有 migration。
+前两条当前同样支持 vantage。采集器先核验终端身份，只保存合约规格，不保存资金、持仓或历史交易。导入使用管理令牌，分批暂存、完整后统一发布；失败时保留已有可用目录。SQLite 目录分页保存，大批属性响应分段输出；后续后台同步仍支持完整 / 筛选任务与进度。生产存储类通过 v8 rename 迁移保留旧数据，不能删除已有 migration。
 
 验收 evidence/expanded-sources-live.json：四家全部 12021 个新增合约的标准化字段及 raw 规格与真实快照一致；黄金、USDJPY、USDCAD 六源新推送通过。315 组并未逐组全量核验当前报价时效。截图 evidence/expanded-sources-comparison.png、expanded-sources-lex-contract.png。
 
 
 ## Lex App ws 与菜单加载优化（2026-10-29）
 
-新增独立来源 `lexapp` / **Lex App ws**，来源顺序紧跟 LEX MT5。接入地址来自 `trade-app/.env.test`，是 App 测试环境：`https://trade-app.trade777.online` 与 `wss://trader-market-wss.trade777.online/ws/v1/market`，并非凭空推断的生产地址。公开行情无需交易账户凭据；仅调用品种目录、公开详情、一次性 ws-ticket 和 TICKER 订阅，不调用账户或交易接口。
+新增独立来源 `lexapp` / **Lex App ws**，来源顺序紧跟 LEX MT5。最初接入的是 App 测试环境；当前 Worker 配置按 `trade-app/apps/web/.env.prod` 使用生产 API `https://trader-app.lexmarkets.com` 和行情 WSS `wss://trader-market-wss.lexmarkets.com/ws/v1/market`。仅调用品种目录、公开详情、一次性 ws-ticket 和 TICKER 订阅，不调用账户或交易接口。生产匿名访问仍需线上验证。
 
 159 个 App 合约全部发布，158 个纳入跨源组，另 1 个保留单源。合计 12598 原生合约、428 比价组。按真实 instrumentId 订阅，连接复用、PING、租约续订、断线重取 Ticket；报价直接推送到现有浏览器流，不用 REST 定时取价。源端 TICKER 是约 250ms 合并的显示行情，不能称为每个原生 tick 无损流；源端 `stale` / `marketStatus=STALE` 如实保留并排除偏离计算，不能改时间戳伪装为新鲜报价。当前实际消息没有 epoch/sequence，存在时才校验。
 

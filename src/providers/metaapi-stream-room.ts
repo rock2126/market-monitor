@@ -2,7 +2,7 @@ import {DurableObject} from 'cloudflare:workers';
 import type {Env} from '../env';
 import {parseTick} from '../model';
 import {MetaApiClient} from './metaapi-client';
-import {providerSettings,providerObjectName,providerUrl,METAAPI_SOURCES} from './metaapi-settings';
+import {activeMetaApiSource,providerSettings,providerObjectName,providerUrl} from './metaapi-settings';
 import {comparisonIdentity} from './comparison-model';
 import {exnessInstrumentCatalog,normalizeMetaApiPrice,type MetaApiSpecification} from './metaapi-model';
 import {streamUrl,streamRequest,decodeStreamEvent} from './metaapi-stream-protocol';
@@ -30,7 +30,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
   symbolErrors:Object.fromEntries(this.active().filter(t=>t.error).map(t=>[t.symbol,t.error]))};}
  async fetch(request:Request):Promise<Response>{
   const url=new URL(request.url),source=url.searchParams.get('source')??this.source;
-  if(!METAAPI_SOURCES.includes(source as typeof METAAPI_SOURCES[number])||this.state.source&&this.state.source!==source)return new Response('Invalid provider',{status:409});
+  if(!activeMetaApiSource(this.env,source)||this.state.source&&this.state.source!==source)return new Response('Invalid provider',{status:409});
   this.state.source=source;
   if(url.pathname==='/health')return Response.json({...this.publicState(),targets:this.active().map(t=>({symbol:t.symbol,lastQuoteAt:t.lastQuoteAt,lastReceivedAt:t.lastReceivedAt}))});
   if(url.pathname==='/status'){
@@ -117,7 +117,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
   await this.store();
  }
  private async handle(frame:string,received:number,generation:number){
-  if(generation!==this.generation||!this.state.enabled)return;
+  if(generation!==this.generation||!this.state.enabled||!activeMetaApiSource(this.env,this.source))return;
   this.state.lastPacketAt=received;
   if(frame.startsWith('0')){const hello=JSON.parse(frame.slice(1));this.pingInterval=Math.min(30000,Math.max(1000,Number(hello.pingInterval)||30000));this.lastPing=Date.now();return;}
   if(frame==='40'){this.request({type:'subscribe'});return;}
@@ -179,10 +179,10 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
   }
  }
  private publish(t:Target,queue:{ticks:ReturnType<typeof parseTick>[];running:boolean;retryAt:number}){
-  if(queue.running||queue.retryAt>Date.now()||!this.state.enabled)return;
+  if(queue.running||queue.retryAt>Date.now()||!this.state.enabled||!activeMetaApiSource(this.env,this.source))return;
   queue.running=true;
   this.ctx.waitUntil((async()=>{
-   try{while(this.state.enabled&&queue.ticks.length){
+   try{while(this.state.enabled&&activeMetaApiSource(this.env,this.source)&&queue.ticks.length){
     // Drain what has arrived while the preceding storage commit was in flight.
     // No polling timer or fixed batching delay is introduced.
     const batch=queue.ticks.splice(0,1000);
@@ -196,6 +196,10 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
  }
  private authenticated(){this.ready=true;this.state.brokerConnected=true;this.state.phase='connected';this.state.message='源端实时推送已连接';for(const t of this.active())this.subscribe(t.nativeSymbol);}
  async alarm(){
+  if(!activeMetaApiSource(this.env,this.source)){
+   this.state.enabled=false;this.state.phase='stopped';this.state.message='来源已移除';
+   this.disconnect();this.deliveries.clear();await this.ctx.storage.deleteAlarm();await this.store();return;
+  }
   if(!this.state.enabled)return;
   try{
    for(const [t,queue] of this.deliveries)this.publish(t,queue);

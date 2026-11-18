@@ -16,7 +16,7 @@ execFileSync(process.execPath,['node_modules/wrangler/bin/wrangler.js','deploy',
 let fail=true;const sent=[];
 const mf=new Miniflare({...convertV4MiniflareOptions({name:'alerts-fixture',modules:true,modulesRoot:directory,scriptPath:path.join(directory,'dist/worker.js'),compatibilityDate:'2026-10-01',
  durableObjects:{ALERTS:{className:'LarkAlertRoom',useSQLite:true},METAAPI:{className:'HealthFixture',useSQLite:true},METAAPI_STREAM:{className:'HealthFixture',useSQLite:true}},
- bindings:{SOURCES:JSON.stringify([{id:'exness',name:'Exness'}]),METAAPI_STREAMING:'true',LARK_WEBHOOK_URL:'https://open.larksuite.com/open-apis/bot/v2/hook/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',LARK_SIGNING_SECRET:'fixture-signing-secret',LARK_ALERTS_ENABLED:'true'},
+ bindings:{SOURCES:JSON.stringify([{id:'honorpro',name:'HonorPro'}]),METAAPI_STREAMING:'true',LARK_WEBHOOK_URL:'https://open.larksuite.com/open-apis/bot/v2/hook/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',LARK_SIGNING_SECRET:'fixture-signing-secret',LARK_ALERTS_ENABLED:'true'},
  outboundService:async request=>{assert.equal(request.method,'POST');const u=new URL(request.url);assert.equal(u.hostname,'open.larksuite.com');const body=await request.json();assert.equal(body.sign,createHmac('sha256',body.timestamp+'\nfixture-signing-secret').update('').digest('base64'));assert.equal(body.msg_type,'text');sent.push(body);return Response.json(fail?{code:9499,msg:'private webhook failure'}:{code:0});}
 }),unsafeInspectDurableObjects:true});
 try{
@@ -29,11 +29,11 @@ try{
  let event=state.events[0];event.nextAt=Date.now()-1;await storage.exec('UPDATE alert_events SET payload=? WHERE id=?',JSON.stringify(event),event.id);fail=false;
  await room.fetch('https://alerts/check',{method:'POST'});state=await status();assert.equal(state.pending,0);assert.ok(state.events[0].deliveredAt);assert.equal(sent.length,2);
  // Persist candidate start time to exercise incident notifications without sleeps.
- const row=(await storage.exec('SELECT payload FROM incidents WHERE key=?','exness:connection'))[0];const incident=JSON.parse(row.payload);incident.firstBadAt=Date.now()-130000;await storage.exec('UPDATE incidents SET payload=? WHERE key=?',JSON.stringify(incident),incident.key);
+ const row=(await storage.exec('SELECT payload FROM incidents WHERE key=?','honorpro:connection'))[0];const incident=JSON.parse(row.payload);incident.firstBadAt=Date.now()-130000;await storage.exec('UPDATE incidents SET payload=? WHERE key=?',JSON.stringify(incident),incident.key);
  await room.fetch('https://alerts/check',{method:'POST'});state=await status();assert.equal(state.incidents.length,1);const alerts=state.events.filter(e=>e.kind==='alert');assert.equal(alerts.length,1);assert.ok(alerts[0].deliveredAt);assert.equal(sent.length,3);
  await room.fetch('https://alerts/check',{method:'POST'});assert.equal(sent.length,3,'Persistent incident must not notify every cron');
- const healthNs=await mf.getDurableObjectNamespace('METAAPI_STREAM');await healthNs.get(healthNs.idFromName('stream-v5:exness')).fetch('https://health/set',{method:'POST',body:JSON.stringify({enabled:true,activeSymbols:1,connected:true,lastPacketAt:Date.now(),targets:[]})});
- await room.fetch('https://alerts/check',{method:'POST'});let active=JSON.parse((await storage.exec('SELECT payload FROM incidents WHERE key=?','exness:connection'))[0].payload);active.healthyAt=Date.now()-61000;await storage.exec('UPDATE incidents SET payload=? WHERE key=?',JSON.stringify(active),active.key);
+ const healthNs=await mf.getDurableObjectNamespace('METAAPI_STREAM');await healthNs.get(healthNs.idFromName('stream-v5:honorpro')).fetch('https://health/set',{method:'POST',body:JSON.stringify({enabled:true,activeSymbols:1,connected:true,lastPacketAt:Date.now(),targets:[]})});
+ await room.fetch('https://alerts/check',{method:'POST'});let active=JSON.parse((await storage.exec('SELECT payload FROM incidents WHERE key=?','honorpro:connection'))[0].payload);active.healthyAt=Date.now()-61000;await storage.exec('UPDATE incidents SET payload=? WHERE key=?',JSON.stringify(active),active.key);
  await room.fetch('https://alerts/check',{method:'POST'});state=await status();assert.equal(state.incidents.length,0);assert.equal(state.events.filter(e=>e.kind==='recovery').length,1);assert.equal(sent.length,4);
  console.log('PASS: durable alert lifecycle, Lark signature, business-error retries, send confirmation, deduplication and recovery; fixtures only');
 }finally{await mf.dispose();await rm(directory,{recursive:true,force:true});}

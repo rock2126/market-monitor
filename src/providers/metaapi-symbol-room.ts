@@ -1,4 +1,4 @@
-import {providerSettings,providerObjectName,providerUrl,METAAPI_SOURCES} from './metaapi-settings';
+import {activeMetaApiSource,providerSettings,providerObjectName,providerUrl} from './metaapi-settings';
 import {DurableObject} from 'cloudflare:workers';
 import type {Env} from '../env';
 import {parseTick} from '../model';
@@ -23,7 +23,7 @@ export class MetaApiSymbolRoom extends DurableObject<Env>{
   if(path==='/status')return Response.json(this.publicState(),{headers:{'Cache-Control':'no-store'}});
   if(path!=='/watch'||request.method!=='POST')return new Response('Not found',{status:404});
   const {symbol,nativeSymbol,source='exness',comparison=false}=await request.json() as {symbol:string;nativeSymbol:string;source?:string;comparison?:boolean};
-  if(!METAAPI_SOURCES.includes(source as typeof METAAPI_SOURCES[number])||this.state.source&&this.state.source!==source)return new Response('Invalid provider identity',{status:409});
+  if(!activeMetaApiSource(this.env,source)||this.state.source&&this.state.source!==source)return new Response('Invalid provider identity',{status:409});
   this.state.source=source;
   if(typeof symbol!=='string'||typeof nativeSymbol!=='string'||!symbol||symbol.length>128||nativeSymbol.length>128)return Response.json({error:'Invalid symbol'},{status:400});
   if(this.state.symbol&&(this.state.symbol!==symbol||this.state.nativeSymbol!==nativeSymbol||Boolean(this.state.comparison)!==comparison))return Response.json({error:'Instrument identity changed'},{status:409});
@@ -35,6 +35,10 @@ export class MetaApiSymbolRoom extends DurableObject<Env>{
   return Response.json(this.publicState());
  }
  async alarm(){
+  if(!activeMetaApiSource(this.env,this.source)){
+   this.state.phase='stopped';this.state.message='来源已移除';
+   await this.ctx.storage.deleteAlarm();await this.store();return;
+  }
   if(this.env.METAAPI_STREAMING==='true')return;
   if(!this.state.symbol||!this.state.nativeSymbol||Date.now()>this.state.requestedUntil){this.state.phase='idle';await this.store();return;}
   const interval=Math.min(30000,Math.max(1000,Number(this.env.METAAPI_POLL_MS)||2500));let delay=interval;

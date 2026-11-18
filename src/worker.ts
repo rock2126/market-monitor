@@ -38,7 +38,9 @@ export class QuoteRoom extends DurableObject<Env> {
     if (request.method === 'POST') {
       const incoming = await request.json() as Tick[];
       const accepted: Tick[] = [];
+      const enabled=new Set((JSON.parse(this.env.SOURCES) as {id:string}[]).map(s=>s.id));
       for (const tick of incoming) {
+        if(!enabled.has(tick.source))continue;
         const last = this.ticks.filter(t => t.source === tick.source).at(-1);
         if (last && tick.time < last.time) continue;
         if (this.ticks.some(t=>t.source===tick.source && (tick.eventId ? t.eventId===tick.eventId : t.time===tick.time && t.bid===tick.bid && t.ask===tick.ask))) continue;
@@ -108,7 +110,7 @@ export default {
       return Response.json({enabled:action==='start'});
     }
     if(url.pathname.startsWith('/api/providers/metaapi/')){
-      const action=url.pathname.split('/').at(-1),source=url.searchParams.get('source')??'exness';
+      const action=url.pathname.split('/').at(-1),source=url.searchParams.get('source')??METAAPI_SOURCES.find(id=>sources.some(s=>s.id===id))??'';
       if(!METAAPI_SOURCES.includes(source as typeof METAAPI_SOURCES[number])||!sources.some(s=>s.id===source))return Response.json({error:'Unknown provider'},{status:404,headers});
       if(action==='status'&&request.method==='GET')return env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/status',source));
       if(!env.INGEST_TOKEN||request.headers.get('Authorization')!==`Bearer ${env.INGEST_TOKEN}`)return Response.json({error:'Unauthorized'},{status:401,headers});
@@ -181,7 +183,7 @@ export default {
       const universe=url.searchParams.get('view')==='summary'?{}:await instrumentUniverse(env);
       if(sources.some(s=>s.id==='lexapp'))ctx.waitUntil(env.LEXAPP_CATALOG.get(env.LEXAPP_CATALOG.idFromName('lexapp')).fetch('https://catalog/ensure',{method:'POST'}).then(()=>undefined));
       if(env.METAAPI_TOKEN)for(const source of METAAPI_SOURCES.filter(id=>sources.some(s=>s.id===id)))ctx.waitUntil(env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/ensure',source),{method:'POST'}).then(()=>undefined));
-      return Response.json({sources,...universe,defaults:{symbol:env.METAAPI_TOKEN&&symbols.includes('XAUUSD')?'XAUUSD':symbols[0],primary:env.METAAPI_TOKEN&&sources.some(s=>s.id==='exness')?'exness':sources[0]?.id},rules:{staleAfterMs:10000,futureToleranceMs:2000,deviationDirection:'reference-minus-primary',latency:'worker-received-minus-source-time',stagnation:'last-bid-or-ask-change',conversion:'explicit-mapping-only'}}, {headers});
+      return Response.json({sources,...universe,defaults:{symbol:env.METAAPI_TOKEN&&symbols.includes('XAUUSD')?'XAUUSD':symbols[0],primary:sources[0]?.id},rules:{staleAfterMs:10000,futureToleranceMs:2000,deviationDirection:'reference-minus-primary',latency:'worker-received-minus-source-time',stagnation:'last-bid-or-ask-change',conversion:'explicit-mapping-only'}}, {headers});
     }
     if (url.pathname === '/api/ingest' && request.method === 'POST') {
       if (!env.INGEST_TOKEN) return Response.json({error:'Ingestion is not configured'}, {status:503});

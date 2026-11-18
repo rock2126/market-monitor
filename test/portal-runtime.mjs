@@ -10,7 +10,7 @@ execFileSync(process.execPath,['node_modules/wrangler/bin/wrangler.js','deploy',
 let mismatch=false,disabled=false,billingFailed=false;const requests=[];
 const runtimeOptions={...convertV4MiniflareOptions({name:'portal-test',modules:true,modulesRoot:directory,scriptPath:path.join(directory,'worker.js'),compatibilityDate:'2026-10-01',
  durableObjects:{CONTRACTS:{className:'ContractStoreRoom',useSQLite:true}},
- bindings:{PORTAL_ACCESS_TOKEN:'fixture-portal-secret',INGEST_TOKEN:'fixture-admin',METAAPI_TOKEN:'fixture-upstream-secret',METAAPI_ACCOUNT_ID:'fixture-account',METAAPI_REGION:'london',METAAPI_DOMAIN:'agiliumtrade.ai',METAAPI_EXPECTED_LOGIN:'123',METAAPI_EXPECTED_SERVER:'Fixture',SOURCES:JSON.stringify([{id:'exness',name:'Exness MT5',metaApi:true},{id:'lexapp',name:'Lex App ws'}]),SYMBOLS:'XAUUSD'},
+ bindings:{PORTAL_ACCESS_TOKEN:'fixture-portal-secret',INGEST_TOKEN:'fixture-admin',METAAPI_TOKEN:'fixture-upstream-secret',METAAPI_ACCOUNTS_JSON:JSON.stringify({honorpro:{accountId:'fixture-account',region:'london',apiDomain:'agiliumtrade.ai',login:'123',server:'Fixture'}}),SOURCES:JSON.stringify([{id:'honorpro',name:'HonorPro MT5',metaApi:true},{id:'lexapp',name:'Lex App ws'}]),SYMBOLS:'XAUUSD'},
  serviceBindings:{ASSETS:()=>new Response('fixture')},
  outboundService:async request=>{
   const u=new URL(request.url);requests.push({url:u,method:request.method});
@@ -44,22 +44,24 @@ try{
  const login=await call('/session',{method:'POST',body:{token:'fixture-portal-secret'}});assert.equal(login.status,200);assert.match(login.r.headers.get('set-cookie'),/HttpOnly; Secure; SameSite=Strict/);cookie=login.r.headers.get('set-cookie').split(';')[0];
  assert.equal((await call('/session')).data.authenticated,true);
  assert.equal((await call('/sources')).data.sources.length,1,'App source is not an MT5 trading account');
+ assert.equal((await call('/symbols?source=exness')).status,400);
+ assert.equal((await call('/metrics?source=easymarkets')).status,400);
  const store=await mf.getDurableObjectNamespace('CONTRACTS'),stub=store.get(store.idFromName('all'));
- await stub.fetch('https://contracts/replace',{method:'POST',body:JSON.stringify({source:'exness',contracts:[{source:'exness',symbol:'XAUUSDm',name:'Gold',digits:3,point:.001}]})});
- const symbols=await call('/symbols?source=exness&q=XAU');assert.equal(symbols.data.total,1);assert.equal(symbols.data.rows[0].symbol,'XAUUSDm');assert.ok(!('raw' in symbols.data.rows[0]));
+ await stub.fetch('https://contracts/replace',{method:'POST',body:JSON.stringify({source:'honorpro',contracts:[{source:'honorpro',symbol:'XAUUSDm',name:'Gold',digits:3,point:.001}]})});
+ const symbols=await call('/symbols?source=honorpro&q=XAU');assert.equal(symbols.data.total,1);assert.equal(symbols.data.rows[0].symbol,'XAUUSDm');assert.ok(!('raw' in symbols.data.rows[0]));
  const accounts=await call('/accounts');assert.equal(accounts.status,200);assert.equal(accounts.data.accounts[0].ok,true,JSON.stringify(accounts.data));assert.equal(accounts.data.accounts[0].data.information.currency,'JPY');assert.ok(!JSON.stringify(accounts.data).includes('password'));assert.ok(!JSON.stringify(accounts.data).includes('accessToken'));
  assert.equal((await call('/accounts?source=lexapp')).status,400);
  const count=requests.length;assert.equal((await call('/metrics?source=other')).status,400);assert.equal(requests.length,count);
- assert.equal((await call('/metrics?source=exness',{method:'POST',body:{}})).status,405);
- const metrics=await call('/metrics?source=exness&includeOpen=true');assert.equal(metrics.data.currency,'JPY');assert.equal(metrics.data.metrics.trades,2);assert.equal(requests.at(-1).url.searchParams.get('includeOpenPositions'),'true');
- disabled=true;const denied=await call('/metrics?source=exness');assert.equal(denied.data.code,'FEATURE_DISABLED');assert.ok(!JSON.stringify(denied.data).includes('secret upstream'));disabled=false;
- mismatch=true;const before=requests.length;const wrong=await call('/metrics?source=exness');assert.equal(wrong.status,409);assert.equal(requests.length,before+1,'Identity failure must prevent financial reads');mismatch=false;
- assert.equal((await call('/history?source=exness&symbol=unknown')).status,400);
- assert.equal((await call('/history?source=exness&symbol=XAUUSDm&startTime=2026-01-01%2000:00')).status,400);
- const ticks=await call('/history?source=exness&symbol=XAUUSDm&kind=ticks&limit=3&startTime=2026-01-01T00%3A00%3A00.000Z&offset=2');assert.equal(ticks.status,200);assert.equal(ticks.data.next.offset,5);assert.equal(ticks.data.rows[0].time,'2026-01-01T00:00:00.000Z');assert.ok(requests.at(-1).url.hostname.startsWith('mt-market-data-client-api-v1.london.'));
- const candles=await call('/history?source=exness&symbol=XAUUSDm&kind=candles&limit=2');assert.equal(candles.data.next.startTime,'2025-12-31T23:59:59.999Z');
- assert.equal((await call('/history?source=exness&symbol=XAUUSDm&kind=candles&limit=1001')).status,400);
- const trade=await call('/trades?source=exness&start=2026-01-01%2000:00:00.000&end=2026-01-02%2000:00:00.000');assert.equal(trade.status,200);assert.ok(decodeURIComponent(requests.at(-1).url.pathname).includes('2026-01-01 00:00:00.000'));
+ assert.equal((await call('/metrics?source=honorpro',{method:'POST',body:{}})).status,405);
+ const metrics=await call('/metrics?source=honorpro&includeOpen=true');assert.equal(metrics.data.currency,'JPY');assert.equal(metrics.data.metrics.trades,2);assert.equal(requests.at(-1).url.searchParams.get('includeOpenPositions'),'true');
+ disabled=true;const denied=await call('/metrics?source=honorpro');assert.equal(denied.data.code,'FEATURE_DISABLED');assert.ok(!JSON.stringify(denied.data).includes('secret upstream'));disabled=false;
+ mismatch=true;const before=requests.length;const wrong=await call('/metrics?source=honorpro');assert.equal(wrong.status,409);assert.equal(requests.length,before+1,'Identity failure must prevent financial reads');mismatch=false;
+ assert.equal((await call('/history?source=honorpro&symbol=unknown')).status,400);
+ assert.equal((await call('/history?source=honorpro&symbol=XAUUSDm&startTime=2026-01-01%2000:00')).status,400);
+ const ticks=await call('/history?source=honorpro&symbol=XAUUSDm&kind=ticks&limit=3&startTime=2026-01-01T00%3A00%3A00.000Z&offset=2');assert.equal(ticks.status,200);assert.equal(ticks.data.next.offset,5);assert.equal(ticks.data.rows[0].time,'2026-01-01T00:00:00.000Z');assert.ok(requests.at(-1).url.hostname.startsWith('mt-market-data-client-api-v1.london.'));
+ const candles=await call('/history?source=honorpro&symbol=XAUUSDm&kind=candles&limit=2');assert.equal(candles.data.next.startTime,'2025-12-31T23:59:59.999Z');
+ assert.equal((await call('/history?source=honorpro&symbol=XAUUSDm&kind=candles&limit=1001')).status,400);
+ const trade=await call('/trades?source=honorpro&start=2026-01-01%2000:00:00.000&end=2026-01-02%2000:00:00.000');assert.equal(trade.status,200);assert.ok(decodeURIComponent(requests.at(-1).url.pathname).includes('2026-01-01 00:00:00.000'));
  const bills=await call('/billing');assert.equal(bills.data.balance.data.amount,3);assert.equal(bills.data.pending.upstreamStatus,404);assert.equal(bills.data.bills.data.count,1);assert.ok(!JSON.stringify(bills.data).includes('paymentMethods'));assert.ok(!JSON.stringify(bills.data).includes('userIds'));assert.ok(!JSON.stringify(bills.data).includes('private'));
  billingFailed=true;const partial=await call('/billing');assert.equal(partial.data.balance.ok,true);assert.equal(partial.data.bills.ok,false);assert.equal(partial.data.bills.upstreamStatus,503);
  const tampered=cookie.slice(0,-1)+'x';assert.equal((await call('/accounts',{headers:{Cookie:tampered}})).status,401);
