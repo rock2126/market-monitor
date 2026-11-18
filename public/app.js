@@ -4,7 +4,7 @@ import { formatPrice, asOfTick, DEFAULT_RULES, quoteState, compareQuotes, quoteM
 import {initInstrumentPicker} from './instrument-picker.js';
 const $ = id => document.getElementById(id);
 const palette = ['#c4a94c','#58b9ec','#9a8af2','#38c6ad','#df91bc','#f0b75b','#a2d96c','#5598f4','#b59476'];
-let sources=[], ticks=[], primary=localStorage.getItem('primary')||'', mode='bid', socket, generation=0, paused=false, offset=0, hover=null;
+let sources=[], ticks=[], primary='', mode='bid', socket, generation=0, paused=false, offset=0, hover=null;
 const n=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false}):'—';
 const time=t=>new Date(t).toLocaleTimeString('zh-CN',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit',fractionalSecondDigits:3});
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -72,7 +72,7 @@ function connect(selection){
   const available=selection.instrument?(selection.comparison?selection.instrument.members.map(m=>m.source):[selection.instrument.source]):null;
   selectedSources=available?new Set(available):null;
   for(const option of $('primary').options)option.disabled=Boolean(selectedSources&&!selectedSources.has(option.value));
-  if(available&&!available.includes(primary)){primary=available[0];$('primary').value=primary;localStorage.setItem('primary',primary);}
+  if(available&&!available.includes(primary)){primary=available[0];$('primary').value=primary;}
   // A source filter from the previous instrument must not hide the new instrument's ticks.
   $('filter').value='';paused=false;$('pause').textContent='暂停列表';hidden.clear();
  }
@@ -83,7 +83,7 @@ function connect(selection){
  socket.onclose=()=>{if(token!==generation)return;$('connection').textContent='连接断开 · 重连中';$('connection').className='connection';setTimeout(()=>{if(token===generation)connect();},2500);};socket.onerror=()=>socket.close();
 }
 function showError(message){$('error').hidden=false;$('error').textContent=message;}
-$('symbol').onchange=()=>{localStorage.setItem('symbol',$('symbol').value);connect();};$('primary').onchange=()=>{primary=$('primary').value;localStorage.setItem('primary',primary);render();};
+$('symbol').onchange=()=>{localStorage.setItem('symbol',$('symbol').value);connect();};$('primary').onchange=()=>{primary=$('primary').value;render();};
 for(const m of ['bid','mid'])$(m).onclick=()=>{mode=m;$('bid').classList.toggle('active',m==='bid');$('mid').classList.toggle('active',m==='mid');draw();};
 $('filter').onchange=$('list-window').onchange=()=>{if(!paused)renderList();};$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'继续列表':'暂停列表';if(!paused)renderList();};
 $('export').onclick=()=>{const rows=[['source','symbol','time_utc','received_utc','bid','ask','mid','spread_points'],...selectedTicks().map(t=>[t.source,t.symbol,new Date(t.time).toISOString(),new Date(t.received).toISOString(),t.bid,t.ask,mid(t),(t.ask-t.bid)/t.point])];const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download=`ticks-${$('symbol').value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
