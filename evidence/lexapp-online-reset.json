@@ -1,0 +1,311 @@
+{
+  "at": "2026-11-18T11:17:30.250Z",
+  "deploymentVersion": "265d0739-a9c9-4cf4-8bbf-33831a24b9f6",
+  "status": 200,
+  "cache": null,
+  "reset": {
+    "ok": true,
+    "enabled": false,
+    "clearedTargets": 0,
+    "clearedQuoteRooms": 237,
+    "clearedTicks": 845,
+    "removed": 46
+  },
+  "clean": {
+    "enabled": false,
+    "activeSymbols": 0,
+    "catalogCount": 0,
+    "symbolErrors": {}
+  },
+  "catalogStates": [
+    {
+      "at": "2026-11-18T11:18:11.439Z",
+      "catalogCount": 0,
+      "sync": {
+        "phase": "connecting",
+        "message": "正在同步 App 合约 0 / 46"
+      }
+    },
+    {
+      "at": "2026-11-18T11:18:17.242Z",
+      "catalogCount": 0,
+      "sync": {
+        "phase": "connecting",
+        "message": "正在同步 App 合约 24 / 46"
+      }
+    },
+    {
+      "at": "2026-11-18T11:18:23.218Z",
+      "catalogCount": 46,
+      "sync": {
+        "phase": "connected",
+        "message": "App 合约目录已同步"
+      }
+    }
+  ],
+  "freshCatalog": {
+    "total": 46,
+    "identities": [
+      {
+        "symbol": "AUDCAD",
+        "instrumentId": "01M74TG77YNP44Y8GC52GCESRW"
+      },
+      {
+        "symbol": "AUDCHF",
+        "instrumentId": "01M74TG79YESY9EBHZKQZ36YCA"
+      },
+      {
+        "symbol": "AUDJPY",
+        "instrumentId": "01M74TG7BJFH88E1Z0FD6GQBHC"
+      },
+      {
+        "symbol": "AUDNZD",
+        "instrumentId": "01M74TG7D51F6PWGA1R81VN5ZZ"
+      },
+      {
+        "symbol": "AUDUSD",
+        "instrumentId": "01M74TG7F6H9G8B0J64PP2QZQH"
+      },
+      {
+        "symbol": "BCHUSD",
+        "instrumentId": "01M74TG7GS0HS9PCQ69X5MNR01"
+      },
+      {
+        "symbol": "BTCUSD",
+        "instrumentId": "01M74TG7JE4DRGB381VMRTRK1Z"
+      },
+      {
+        "symbol": "CADCHF",
+        "instrumentId": "01M74TG7M68685GC68TDR61QQK"
+      },
+      {
+        "symbol": "CADJPY",
+        "instrumentId": "01M74TG7NVVQMWB66M8HAV3CZ6"
+      },
+      {
+        "symbol": "CHFJPY",
+        "instrumentId": "01M74TG7QMHQ627FS49CZ7REVM"
+      },
+      {
+        "symbol": "ETHUSD",
+        "instrumentId": "01M74TG7YFY4E05FE1H07H9SBK"
+      },
+      {
+        "symbol": "EURAUD",
+        "instrumentId": "01M74TG8035VW225ZX1CV0ZTKG"
+      },
+      {
+        "symbol": "EURCAD",
+        "instrumentId": "01M74TG81RVXQS7V6820N0ZQQJ"
+      },
+      {
+        "symbol": "EURCHF",
+        "instrumentId": "01M74TG83F10JSRW6Y7SB6GSQE"
+      },
+      {
+        "symbol": "EURJPY",
+        "instrumentId": "01M74TG853PYNV4N4Z7HC7W3QY"
+      },
+      {
+        "symbol": "EURNZD",
+        "instrumentId": "01M74TG86S2R7WMDQXN59SNJ6D"
+      },
+      {
+        "symbol": "EURUSD",
+        "instrumentId": "01M74TG89ZBV424SGVY0NNMRKT"
+      },
+      {
+        "symbol": "GBPAUD",
+        "instrumentId": "01M74TG8DA42SWV8JDS6YY32CA"
+      },
+      {
+        "symbol": "GBPCAD",
+        "instrumentId": "01M74TG8ETFX584JANTW7VD49M"
+      },
+      {
+        "symbol": "GBPCHF",
+        "instrumentId": "01M74TG8GEMV6Z8S7WN6CY336S"
+      },
+      {
+        "symbol": "GBPNOK",
+        "instrumentId": "01M74TG8KTRGKP2E0J902S53Z1"
+      },
+      {
+        "symbol": "GBPNZD",
+        "instrumentId": "01M74TG8NCSQ7JYTD78XCN15AS"
+      },
+      {
+        "symbol": "GBPUSD",
+        "instrumentId": "01M74TG8Q25R1FPD86X1NJ49SJ"
+      },
+      {
+        "symbol": "LTCUSD",
+        "instrumentId": "01M74TG8TATNQ4233Z43V7FRSV"
+      },
+      {
+        "symbol": "NZDCAD",
+        "instrumentId": "01M74TG8XPQMTFP788M0CJHNNZ"
+      },
+      {
+        "symbol": "NZDCHF",
+        "instrumentId": "01M74TG8Z9K1FVG0626WQYCPGA"
+      },
+      {
+        "symbol": "NZDJPY",
+        "instrumentId": "01M74TG90WT0T5VG3E12DSZ64J"
+      },
+      {
+        "symbol": "NZDUSD",
+        "instrumentId": "01M74TG92E8XGF4NANGH47GQ6A"
+      },
+      {
+        "symbol": "UK100",
+        "instrumentId": "01M74TG946FCPVE913PJYJ2SS6"
+      },
+      {
+        "symbol": "UKOIL",
+        "instrumentId": "01M74TG95TNTBRK5QF23ZEFYEJ"
+      },
+      {
+        "symbol": "US30",
+        "instrumentId": "01M74TG994F9FF9DFW16T2V41Z"
+      },
+      {
+        "symbol": "US500",
+        "instrumentId": "01M74TG9ASVZPFKH9PCZGSQ0C5"
+      },
+      {
+        "symbol": "USDCAD",
+        "instrumentId": "01M74TG9CCEFV7V4HFKFH6MSZS"
+      },
+      {
+        "symbol": "USDCHF",
+        "instrumentId": "01M74TG9E0A891JK2GBW2BS54E"
+      },
+      {
+        "symbol": "USDCZK",
+        "instrumentId": "01M74TG9FHTCF4BP7HHNVB42Y7"
+      },
+      {
+        "symbol": "USDJPY",
+        "instrumentId": "01M74TG9H1YAC2ZXNYEBWV5CPF"
+      },
+      {
+        "symbol": "USDSEK",
+        "instrumentId": "01M74TG9MCM30S8BTNG19FG0FB"
+      },
+      {
+        "symbol": "USDSGD",
+        "instrumentId": "01M74TG9NZDA3GT3N2K5V4Q53Q"
+      },
+      {
+        "symbol": "USOIL",
+        "instrumentId": "01M74TG9QM38GJTWGTNKVGTFEY"
+      },
+      {
+        "symbol": "XAGUSD",
+        "instrumentId": "01M74TG9S9NGXZGH5R4FS597C1"
+      },
+      {
+        "symbol": "XAUCHF",
+        "instrumentId": "01M74TG9TWW7706MRT33R01D6N"
+      },
+      {
+        "symbol": "XAUEUR",
+        "instrumentId": "01M74TG9WH62YJJ7ZAZ6XJPKD4"
+      },
+      {
+        "symbol": "XAUGBP",
+        "instrumentId": "01M74TG9Y5DJNSM6N15B4PYGM4"
+      },
+      {
+        "symbol": "XAUUSD",
+        "instrumentId": "01M74TG9ZSW0FK5H7Q8K9WP8NP"
+      },
+      {
+        "symbol": "XPDUSD",
+        "instrumentId": "01M74TGA314YR2BY0N47N9Y44X"
+      },
+      {
+        "symbol": "XPTUSD",
+        "instrumentId": "01M74TGA4N258H3PH8AXFYACYA"
+      }
+    ]
+  },
+  "newSelectable": 46,
+  "oldGbpJpyRemoved": true,
+  "probes": [
+    {
+      "symbol": "XAUUSD",
+      "id": "XAUUSD",
+      "instrumentId": "01M74TG9ZSW0FK5H7Q8K9WP8NP"
+    },
+    {
+      "symbol": "EURUSD",
+      "id": "EURUSD",
+      "instrumentId": "01M74TG89ZBV424SGVY0NNMRKT"
+    },
+    {
+      "symbol": "USDJPY",
+      "id": "compare:%5B%22forex%22%2C%22USDJPY%22%2C%22JPY%22%2Cnull%2Cnull%5D",
+      "instrumentId": "01M74TG9H1YAC2ZXNYEBWV5CPF"
+    }
+  ],
+  "finalState": {
+    "connected": true,
+    "phase": "connected",
+    "catalogCount": 46,
+    "activeSymbols": 3,
+    "quoteCount": 132,
+    "rejected": 0,
+    "symbolErrors": {}
+  },
+  "pushSamples": [
+    {
+      "symbol": "XAUUSD",
+      "instrumentId": "01M74TG9ZSW0FK5H7Q8K9WP8NP",
+      "count": 7,
+      "last": {
+        "symbol": "XAUUSD",
+        "nativeSymbol": "XAUUSD",
+        "instrumentId": "01M74TG9ZSW0FK5H7Q8K9WP8NP",
+        "time": 1795000776340,
+        "bid": 3763.66,
+        "ask": 3763.94,
+        "stale": false,
+        "ageMs": 591
+      }
+    },
+    {
+      "symbol": "EURUSD",
+      "instrumentId": "01M74TG89ZBV424SGVY0NNMRKT",
+      "count": 3,
+      "last": {
+        "symbol": "EURUSD",
+        "nativeSymbol": "EURUSD",
+        "instrumentId": "01M74TG89ZBV424SGVY0NNMRKT",
+        "time": 1795000775600,
+        "bid": 1.09677,
+        "ask": 1.09703,
+        "stale": false,
+        "ageMs": 726
+      }
+    },
+    {
+      "symbol": "USDJPY",
+      "instrumentId": "01M74TG9H1YAC2ZXNYEBWV5CPF",
+      "count": 4,
+      "last": {
+        "symbol": "compare:%5B%22forex%22%2C%22USDJPY%22%2C%22JPY%22%2Cnull%2Cnull%5D",
+        "nativeSymbol": "USDJPY",
+        "instrumentId": "01M74TG9H1YAC2ZXNYEBWV5CPF",
+        "time": 1795000776242,
+        "bid": 159.318,
+        "ask": 159.344,
+        "stale": false,
+        "ageMs": 577
+      }
+    }
+  ],
+  "verified": true
+}

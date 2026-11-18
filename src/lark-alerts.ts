@@ -1,3 +1,4 @@
+import {LEXAPP_OBJECT_NAME} from './providers/lexapp-settings';
 import {DurableObject} from 'cloudflare:workers';
 import type {Env} from './env';
 import {METAAPI_SOURCES,providerObjectName,providerUrl} from './providers/metaapi-settings';
@@ -33,7 +34,7 @@ export class LarkAlertRoom extends DurableObject<Env>{
   const health=await Promise.all(sources.map(async s=>{
    try{
     if(s.id==='lexapp'){
-     const [stream,catalog]=await Promise.all([this.env.LEXAPP_STREAM.get(this.env.LEXAPP_STREAM.idFromName('lexapp')).fetch('https://app/health').then(r=>{if(!r.ok)throw Error('Health read failed');return r.json();}),this.env.LEXAPP_CATALOG.get(this.env.LEXAPP_CATALOG.idFromName('lexapp')).fetch('https://catalog/status').then(r=>{if(!r.ok)throw Error('Health read failed');return r.json();})]) as [any,any];
+     const [stream,catalog]=await Promise.all([this.env.LEXAPP_STREAM.get(this.env.LEXAPP_STREAM.idFromName(LEXAPP_OBJECT_NAME)).fetch('https://app/health').then(r=>{if(!r.ok)throw Error('Health read failed');return r.json();}),this.env.LEXAPP_CATALOG.get(this.env.LEXAPP_CATALOG.idFromName(LEXAPP_OBJECT_NAME)).fetch('https://catalog/status').then(r=>{if(!r.ok)throw Error('Health read failed');return r.json();})]) as [any,any];
      if(typeof stream.connected!=='boolean'||!Array.isArray(stream.targets))throw Error('Invalid health response');
      return {...stream,source:s.id,name:s.name,enabled:catalog.enabled,syncError:catalog.phase==='error'?'App 合约同步失败':undefined};
     }

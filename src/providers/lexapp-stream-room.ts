@@ -1,3 +1,4 @@
+import {LEXAPP_OBJECT_NAME} from './lexapp-settings';
 import {DurableObject} from 'cloudflare:workers';
 import type {Env} from '../env';
 import type {Contract} from '../contracts';
@@ -40,7 +41,7 @@ export class LexAppStreamRoom extends DurableObject<Env>{
   }
   if(url.pathname==='/stop'&&request.method==='POST'){this.state.enabled=false;this.state.phase='stopped';this.state.message='App 实时订阅已停止';this.disconnect();await this.ctx.storage.deleteAlarm();await this.store();return Response.json({ok:true});}
   if(url.pathname!=='/watch'||request.method!=='POST')return new Response('Not found',{status:404});
-  const catalog=await(await this.env.LEXAPP_CATALOG.get(this.env.LEXAPP_CATALOG.idFromName('lexapp')).fetch('https://catalog/status')).json() as {enabled:boolean};
+  const catalog=await(await this.env.LEXAPP_CATALOG.get(this.env.LEXAPP_CATALOG.idFromName(LEXAPP_OBJECT_NAME)).fetch('https://catalog/status')).json() as {enabled:boolean};
   if(!catalog.enabled)return Response.json({phase:'stopped',message:'App 来源已停止'});
   const {symbol,nativeSymbol,comparison=false}=await request.json() as {symbol:string;nativeSymbol:string;comparison?:boolean};
   if(typeof symbol!=='string'||symbol.length>128||typeof nativeSymbol!=='string'||nativeSymbol.length>100)return new Response('Invalid symbol',{status:400});

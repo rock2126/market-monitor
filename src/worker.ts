@@ -1,3 +1,4 @@
+import {LEXAPP_OBJECT_NAME} from './providers/lexapp-settings';
 import {METAAPI_SOURCES,providerObjectName,providerCatalogName,providerUrl} from './providers/metaapi-settings';
 import {MetaApiRoom,MetaApiControlRoom,MetaApiCatalogRoom} from './providers/metaapi-room';
 import {MetaApiSymbolRoom} from './providers/metaapi-symbol-room';
@@ -131,7 +132,7 @@ export default {
     }
     if(url.pathname.startsWith('/api/providers/lexapp/')){
       if(!sources.some(s=>s.id==='lexapp'))return Response.json({error:'Unknown provider'},{status:404,headers});
-      const action=url.pathname.split('/').at(-1),catalog=env.LEXAPP_CATALOG.get(env.LEXAPP_CATALOG.idFromName('lexapp')),stream=env.LEXAPP_STREAM.get(env.LEXAPP_STREAM.idFromName('lexapp'));
+      const action=url.pathname.split('/').at(-1),catalog=env.LEXAPP_CATALOG.get(env.LEXAPP_CATALOG.idFromName(LEXAPP_OBJECT_NAME)),stream=env.LEXAPP_STREAM.get(env.LEXAPP_STREAM.idFromName(LEXAPP_OBJECT_NAME));
       if(action==='status'&&request.method==='GET'){
         const [c,s]=await Promise.all([catalog.fetch('https://catalog/status').then(r=>r.json()),stream.fetch('https://app/status').then(r=>r.json())]) as [Record<string,unknown>,Record<string,unknown>];
         return Response.json({...s,configured:c.configured,enabled:c.enabled,catalogCount:c.catalogCount,lastContractAt:c.lastContractAt,contractSync:{phase:c.phase,message:c.message},syncError:c.phase==='error'?c.message:undefined},{headers});
@@ -142,17 +143,18 @@ export default {
         let requested:unknown=[];try{requested=text?JSON.parse(text).symbols??[]:[];}catch{return Response.json({error:'Invalid reset request'},{status:400});}
         if(!Array.isArray(requested)||requested.length>5000||!requested.every(s=>typeof s==='string'&&s.length>0&&s.length<=128))return Response.json({error:'Invalid reset symbols'},{status:400});
         const universe=await instrumentUniverse(env);
-        const catalogReset=await catalog.fetch('https://catalog/reset',{method:'POST'});if(!catalogReset.ok)return catalogReset;
-        const streamReset=await stream.fetch('https://app/reset',{method:'POST'});if(!streamReset.ok)return streamReset;
+        const catalogReset=await catalog.fetch('https://catalog/reset',{method:'POST'});if(!catalogReset.ok)return Response.json({error:'App catalog reset failed',stage:'catalog',upstreamStatus:catalogReset.status},{status:502,headers});
+        const streamReset=await stream.fetch('https://app/reset',{method:'POST'});if(!streamReset.ok)return Response.json({error:'App subscription reset failed',stage:'stream',upstreamStatus:streamReset.status},{status:502,headers});
         const reset=await streamReset.json() as {symbols:string[];clearedTargets:number};
         const symbols=[...new Set([...requested as string[],...reset.symbols,...universe.instruments.filter(i=>i.source==='lexapp').map(i=>i.id),...universe.comparisons.filter(c=>c.members.some(m=>m.source==='lexapp')).map(c=>c.id)])];
-        const cleared=await env.CONTRACTS.get(env.CONTRACTS.idFromName('all')).fetch('https://contracts/clear-source',{method:'POST',body:JSON.stringify({source:'lexapp'})});if(!cleared.ok)return cleared;
+        const cleared=await env.CONTRACTS.get(env.CONTRACTS.idFromName('all')).fetch('https://contracts/clear-source',{method:'POST',body:JSON.stringify({source:'lexapp'})});if(!cleared.ok)return Response.json({error:'App contract cleanup failed',stage:'contracts',upstreamStatus:cleared.status},{status:502,headers});
+        const clearedContracts=await cleared.json() as {removed:number};if(!Number.isInteger(clearedContracts.removed))return Response.json({error:'App contract cleanup was not acknowledged',stage:'contracts'},{status:502,headers});
         invalidateInstrumentUniverse();let clearedTicks=0;
         for(let i=0;i<symbols.length;i+=8){
           const results=await Promise.all(symbols.slice(i,i+8).map(async symbol=>{const r=await env.QUOTES.get(env.QUOTES.idFromName(symbol)).fetch('https://room/clear-source',{method:'POST',body:JSON.stringify({source:'lexapp'})});if(!r.ok)throw Error('App quote cleanup failed');return r.json() as Promise<{removed:number}>;}));
           clearedTicks+=results.reduce((n,r)=>n+r.removed,0);
         }
-        return Response.json({ok:true,enabled:false,clearedTargets:reset.clearedTargets,clearedQuoteRooms:symbols.length,clearedTicks,...await cleared.json() as {removed:number}},{headers});
+        return Response.json({ok:true,enabled:false,clearedTargets:reset.clearedTargets,clearedQuoteRooms:symbols.length,clearedTicks,...clearedContracts},{headers});
       }
       if(!['start','stop'].includes(action??'')||request.method!=='POST')return new Response('Not found',{status:404});
       await catalog.fetch('https://catalog/'+action,{method:'POST'});if(action==='stop')await stream.fetch('https://app/stop',{method:'POST'});
@@ -217,7 +219,7 @@ export default {
           if(!data.sources.every((id:string)=>sources.some(s=>s.id===id&&s.contractSync)))throw new Error('source does not support contract sync');
           if(!Array.isArray(data.symbols)||data.symbols.length>20000||!data.symbols.every((s:unknown)=>typeof s==='string'&&s.length<=128))throw new Error('invalid symbols');
           path='/sync';
-          if(data.sources.includes('lexapp'))ctx.waitUntil(env.LEXAPP_CATALOG.get(env.LEXAPP_CATALOG.idFromName('lexapp')).fetch('https://catalog/ensure',{method:'POST'}).then(()=>undefined));
+          if(data.sources.includes('lexapp'))ctx.waitUntil(env.LEXAPP_CATALOG.get(env.LEXAPP_CATALOG.idFromName(LEXAPP_OBJECT_NAME)).fetch('https://catalog/ensure',{method:'POST'}).then(()=>undefined));
           for(const source of METAAPI_SOURCES.filter(id=>data.sources.includes(id)))ctx.waitUntil(env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/ensure',source),{method:'POST'}).then(()=>undefined));
         } else if(['/api/contracts/ack','/api/contracts/claim','/api/contracts/progress'].includes(url.pathname)) {
           if(typeof data.source!=='string'||typeof data.id!=='string')throw new Error('invalid job identity');
@@ -230,7 +232,7 @@ export default {
       // Attribute navigation only needs the source list; avoid transferring the
       // entire 12k-instrument comparison/search index before loading its rows.
       const universe=url.searchParams.get('view')==='summary'?{}:await instrumentUniverse(env);
-      if(sources.some(s=>s.id==='lexapp'))ctx.waitUntil(env.LEXAPP_CATALOG.get(env.LEXAPP_CATALOG.idFromName('lexapp')).fetch('https://catalog/ensure',{method:'POST'}).then(()=>undefined));
+      if(sources.some(s=>s.id==='lexapp'))ctx.waitUntil(env.LEXAPP_CATALOG.get(env.LEXAPP_CATALOG.idFromName(LEXAPP_OBJECT_NAME)).fetch('https://catalog/ensure',{method:'POST'}).then(()=>undefined));
       if(env.METAAPI_TOKEN)for(const source of METAAPI_SOURCES.filter(id=>sources.some(s=>s.id===id)))ctx.waitUntil(env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/ensure',source),{method:'POST'}).then(()=>undefined));
       return Response.json({sources,...universe,defaults:{symbol:env.METAAPI_TOKEN&&symbols.includes('XAUUSD')?'XAUUSD':symbols[0],primary:sources.some(s=>s.id==='honorpro')?'honorpro':sources[0]?.id},rules:{staleAfterMs:10000,futureToleranceMs:2000,deviationDirection:'reference-minus-primary',latency:'worker-received-minus-source-time',stagnation:'last-bid-or-ask-change',conversion:'explicit-mapping-only'}}, {headers});
     }

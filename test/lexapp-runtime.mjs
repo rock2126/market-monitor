@@ -92,7 +92,7 @@ try{
  assert.deepEqual((await(await room.fetch('https://room/')).json()).ticks.map(t=>t.source),['vantage']);
  await room.fetch('https://room/',{method:'POST',body:JSON.stringify([sample])});
  assert.deepEqual((await(await room.fetch('https://room/')).json()).ticks.map(t=>t.source),['vantage'],'Late pre-reset deliveries must not restore deleted App quotes');
- const catalogStorage=await mf.unsafeGetDurableObjectStorage('lexapp-test','LexAppCatalogRoom',{name:'lexapp'});
+ const catalogStorage=await mf.unsafeGetDurableObjectStorage('lexapp-test','LexAppCatalogRoom',{name:'lexapp-instruments-v2'});
  for(const table of ['app_queue','app_staging'])assert.equal((await catalogStorage.exec('SELECT count(*) AS n FROM '+table))[0].n,0);
  await call('/api/providers/lexapp/start',{});
  const rebuilt=await until(()=>call('/api/contracts?source=lexapp'),r=>r.data.total===3);assert.equal(rebuilt.data.rows.find(r=>r.symbol==='XAUUSD').raw.instrumentId,'replacement-gold');

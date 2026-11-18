@@ -1,3 +1,4 @@
+import {LEXAPP_OBJECT_NAME} from './providers/lexapp-settings';
 import {METAAPI_SOURCES,providerObjectName,providerUrl} from './providers/metaapi-settings';
 import type {Env} from './env';
 import {exnessInstrumentCatalog,type ExnessInstrument,type MetaApiSpecification,EXNESS_INSTRUMENTS} from './providers/metaapi-model';
@@ -66,8 +67,8 @@ export async function watchInstrument(env:Env,instrument:ExnessInstrument,renew=
  return response.json();
 }
 async function watchApp(env:Env,symbol:string,nativeSymbol:string,renew:boolean,comparison=false){
- if(renew)await env.LEXAPP_CATALOG.get(env.LEXAPP_CATALOG.idFromName('lexapp')).fetch('https://catalog/ensure',{method:'POST'});
- const room=env.LEXAPP_STREAM.get(env.LEXAPP_STREAM.idFromName('lexapp'));
+ if(renew)await env.LEXAPP_CATALOG.get(env.LEXAPP_CATALOG.idFromName(LEXAPP_OBJECT_NAME)).fetch('https://catalog/ensure',{method:'POST'});
+ const room=env.LEXAPP_STREAM.get(env.LEXAPP_STREAM.idFromName(LEXAPP_OBJECT_NAME));
  const response=await room.fetch('https://app'+(renew?'/watch':'/status')+'?'+new URLSearchParams({symbol}),renew?{method:'POST',body:JSON.stringify({symbol,nativeSymbol,comparison})}:undefined);
  if(!response.ok)throw Error('App 行情订阅失败');return response.json() as Promise<Record<string,unknown>>;
 }
