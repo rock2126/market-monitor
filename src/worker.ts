@@ -98,6 +98,11 @@ export class QuoteRoom extends DurableObject<Env> {
       pair[1].send(JSON.stringify({type:'snapshot',ticks:this.visibleTicks(),serverTime:Date.now()}));
       return new Response(null, {status:101,webSocket:pair[0]});
     }
+    if(new URL(request.url).pathname==='/latest'){
+      const latest=new Map<string,Tick>();
+      for(const tick of this.visibleTicks())latest.set(tick.source,tick);
+      return Response.json({ticks:[...latest.values()]});
+    }
     return Response.json({ticks:this.visibleTicks(),serverTime:Date.now()});
   }
   webSocketClose(ws: WebSocket) { ws.close(1000, "Connection closed"); }
@@ -281,7 +286,7 @@ export default {
         return Response.json({accepted:ticks.length},{headers});
       } catch (e) { return Response.json({error:e instanceof Error ? e.message : 'Invalid request'}, {status:400,headers}); }
     }
-    if (['/api/stream','/api/snapshot'].includes(url.pathname) && request.method === 'GET') {
+    if (['/api/stream','/api/snapshot','/api/events'].includes(url.pathname) && request.method === 'GET') {
       const universe=await instrumentUniverse(env);
       const symbol = url.searchParams.get('symbol') ?? symbols[0];
       if (!universe.symbols.includes(symbol)) return Response.json({error:'Unknown symbol'},{status:400});
@@ -292,7 +297,29 @@ export default {
         else if(instrument)ctx.waitUntil(watchInstrument(env,instrument).then(()=>undefined));
       }
       const roomUrl=new URL(request.url);roomUrl.searchParams.set('allowed',JSON.stringify(sources.map(s=>s.id)));
-      const response = await env.QUOTES.get(env.QUOTES.idFromName(symbol)).fetch(new Request(roomUrl,request));
+      const room=env.QUOTES.get(env.QUOTES.idFromName(symbol));
+      if(url.pathname==='/api/events'){
+        const upstream=await room.fetch(roomUrl.toString(),{headers:{Upgrade:'websocket'}});
+        const ws=upstream.webSocket;
+        if(!ws)return new Response('Quote stream unavailable',{status:503});
+        const encoder=new TextEncoder();
+        const body=new ReadableStream<Uint8Array>({
+          start(controller){
+            let closed=false;
+            const finish=()=>{if(!closed){closed=true;try{controller.close();}catch{/* client left */}}};
+            ws.addEventListener('message',event=>{
+              if(closed||typeof event.data!=='string')return;
+              try{controller.enqueue(encoder.encode('data: '+event.data+'\n\n'));}
+              catch{finish();ws.close(1000);}
+            });
+            ws.addEventListener('close',finish);ws.addEventListener('error',finish);
+            ws.accept();
+          },
+          cancel(){ws.close(1000);}
+        });
+        return new Response(body,{headers:{'Content-Type':'text/event-stream','Cache-Control':'no-store, no-transform'}});
+      }
+      const response = await room.fetch(new Request(roomUrl,request));
       if (response.status === 101) return response;
       return new Response(response.body,{status:response.status,headers:{...Object.fromEntries(response.headers),...headers}});
     }

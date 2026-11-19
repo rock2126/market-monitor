@@ -10,12 +10,17 @@ const time=t=>new Date(t).toLocaleTimeString('zh-CN',{hour12:false,hour:'2-digit
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mid=t=>(t.bid+t.ask)/2;
 let rules=DEFAULT_RULES, hidden=new Set(), view=null, bounds=null, dragging=null, selectedSources=null;
-let pendingFrame=0,lastRender=0;
+let pendingFrame=0,lastRender=0,connectedSymbol='',lastIncrement=null;
 const tickRows=new Map();
 function scheduleRender(){if(!pendingFrame)pendingFrame=setTimeout(()=>requestAnimationFrame(()=>{pendingFrame=0;lastRender=performance.now();render();}),Math.max(0,100-(performance.now()-lastRender)));}
 function latest(){return new Map(sources.map(s=>[s.id,ticks.filter(t=>t.source===s.id).at(-1)]));}
 function render(refreshHistory=true){
  const last=latest(), base=last.get(primary), now=Date.now()+offset;
+ if(socket?.readyState===WebSocket.OPEN){
+  const fresh=lastIncrement&&quoteState(lastIncrement,now,rules)==='live';
+  $('connection').textContent=fresh?'● 实时 Tick':ticks.length?'已连接 · 当前显示快照／最近报价，等待新 Tick':'已连接 · 等待首笔 Tick';
+  $('connection').className=fresh?'connection live':'connection';
+ }
  $('quotes').innerHTML=sources.map(s=>{
  const t=last.get(s.id),state=quoteState(t,now,rules),deviation=compareQuotes(t,base,now,rules),metrics=quoteMetrics(t,now);
  const label={missing:selectedSources&&!selectedSources.has(s.id)?'该品种未映射':'等待报价',stale:'报价过期','clock-skew':'时钟偏差',live:''}[state];
@@ -67,7 +72,7 @@ function draw(){
  for(const {s,t,original,yy} of labels){c.strokeStyle=s.color;c.beginPath();c.moveTo(w-p.r,original);c.lineTo(w-p.r+8,yy);c.stroke();c.fillStyle=s.color;c.fillRect(w-p.r+8,yy-8,p.r-10,16);c.fillStyle='#213143';c.font='10px ui-monospace,monospace';c.fillText(`${s.id} ${formatPrice(value(t),t.point)}`,w-p.r+12,yy+3,p.r-18);}
  if(hover!==null&&hover>=p.l&&hover<=w-p.r){const at=xmin+(hover-p.l)/(w-p.l-p.r)*(xmax-xmin);c.strokeStyle='#bdc5d1';c.setLineDash([3,3]);c.beginPath();c.moveTo(hover,p.t);c.lineTo(hover,h-p.b);c.stroke();c.setLineDash([]);const tooltip=$('tooltip');tooltip.innerHTML=`<b>${time(at)}</b>`+series.map(s=>{const tick=asOfTick(s.data,at);return `<div style="color:${s.color}">${escape(s.id)} &nbsp; ${tick?formatPrice(value(tick),tick.point):'—'}${tick?` <small>(${time(tick.time)})</small>`:''}</div>`}).join('');tooltip.style.display='block';tooltip.style.left=`${Math.max(0,Math.min(w-270,hover+16))}px`;}else $('tooltip').style.display='none';
 }
-function connect(selection){
+function connect(selection,useEvents=false){
  if(selection){
   const available=selection.instrument?(selection.comparison?selection.instrument.members.map(m=>m.source):[selection.instrument.source]):null;
   selectedSources=available?new Set(available):null;
@@ -76,12 +81,35 @@ function connect(selection){
   // A source filter from the previous instrument must not hide the new instrument's ticks.
   $('filter').value='';paused=false;$('pause').textContent='暂停列表';hidden.clear();
  }
- const token=++generation;if(socket)socket.close();ticks=[];offset=0;view=null;hover=null;render();$('connection').textContent='连接中';$('connection').className='connection';
- const url=new URL('/api/stream',location.href);url.protocol=location.protocol==='https:'?'wss:':'ws:';url.searchParams.set('symbol',$('symbol').value);socket=new WebSocket(url);
- socket.onopen=()=>{if(token!==generation)return;$('connection').textContent='● 实时连接';$('connection').className='connection live';};
- socket.onmessage=e=>{if(token!==generation)return;try{const data=JSON.parse(e.data);if(data.type==='snapshot')ticks=data.ticks;else{ticks.push(...data.ticks);ticks=sources.flatMap(s=>ticks.filter(t=>t.source===s.id).slice(-500)).sort((a,b)=>a.received-b.received);}if(data.resetSource){view=null;hover=null;renderList();}offset=data.serverTime-Date.now();scheduleRender();}catch{showError('行情数据解析失败');}};
- socket.onclose=()=>{if(token!==generation)return;$('connection').textContent='连接断开 · 重连中';$('connection').className='connection';setTimeout(()=>{if(token===generation)connect();},2500);};socket.onerror=()=>socket.close();
+ const token=++generation;if(socket)socket.close();
+ if(connectedSymbol!==$('symbol').value){ticks=[];view=null;hover=null;connectedSymbol=$('symbol').value;}
+ lastIncrement=null;offset=0;render();$('connection').textContent='连接中';$('connection').className='connection';
+ const url=new URL(useEvents?'/api/events':'/api/stream',location.href);
+ if(!useEvents)url.protocol=location.protocol==='https:'?'wss:':'ws:';
+ url.searchParams.set('symbol',connectedSymbol);
+ const channel=useEvents?new EventSource(url):new WebSocket(url);
+ socket=channel;
+ // A proxy may stall the WebSocket upgrade or the first frame.
+ const handshake=setTimeout(()=>{if(token===generation&&!useEvents)connect(undefined,true);},8000);
+ socket.onopen=()=>{if(token===generation)render(false);};
+ socket.onmessage=e=>{if(token!==generation)return;clearTimeout(handshake);try{const data=JSON.parse(e.data);if(data.type==='snapshot')ticks=data.ticks;else{for(const tick of data.ticks)if(quoteState(tick,data.serverTime,rules)==='live')lastIncrement=tick; ticks.push(...data.ticks);ticks=sources.flatMap(s=>ticks.filter(t=>t.source===s.id).slice(-500)).sort((a,b)=>a.received-b.received);}if(data.resetSource){view=null;hover=null;renderList();}offset=data.serverTime-Date.now();scheduleRender();}catch{showError('行情数据解析失败');}};
+ const reconnect=()=>{
+  clearTimeout(handshake);
+  if(token!==generation)return;
+  $('connection').textContent='连接断开 · 重连中';$('connection').className='connection';
+  setTimeout(()=>{if(token===generation)connect(undefined,!useEvents);},2000);
+ };
+ if(useEvents)channel.onerror=()=>{channel.close();reconnect();};
+ else{channel.onclose=reconnect;channel.onerror=()=>channel.close();}
+
 }
+// Background tabs can outlive the upstream watch lease even while their socket stays open.
+function resumeStream(){
+ if(!connectedSymbol||document.hidden)return;
+ if(socket?.readyState!==WebSocket.CONNECTING)connect();
+}
+window.addEventListener('online',resumeStream);
+document.addEventListener('visibilitychange',resumeStream);
 function showError(message){$('error').hidden=false;$('error').textContent=message;}
 $('symbol').onchange=()=>{localStorage.setItem('symbol',$('symbol').value);connect();};$('primary').onchange=()=>{primary=$('primary').value;render();};
 for(const m of ['bid','mid'])$(m).onclick=()=>{mode=m;$('bid').classList.toggle('active',m==='bid');$('mid').classList.toggle('active',m==='mid');draw();};

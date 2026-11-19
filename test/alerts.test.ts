@@ -24,3 +24,38 @@ test('only Lex deviation and stagnation alert, with fresh peers and exact thresh
  assert.equal(observations([{source:'honorpro',name:'MT5',targets:[{symbol:'XAUUSD'}]}],now,[app,peer]).length,0);
  assert.ok(!rows.some(r=>/connection|catalog|heartbeat/.test(r.key)));
 });
+
+const reference={source:'vantage',symbol:'BTCUSD',bid:60000,ask:60000,time:100000,received:100000};
+const lex={...reference,source:'lexapp'};
+function deviation(own:typeof lex,peer=reference,extra={}){
+ const health=[{source:'lexapp',name:'Lex App ws',targets:[{symbol:'BTCUSD'}]}];
+ return observations(health,100000,[{...own,...extra},peer]).find(o=>o.key.includes('deviation:'))!;
+}
+test('strict decimal threshold is symmetric for BTC, FX and exponent-form quotes',()=>{
+ for(const [price,expected] of [[59940,false],[60060,false],[59940.01,false],[60059.99,false],[59939.99,true],[60060.01,true]] as const){
+  assert.equal(deviation({...lex,bid:price,ask:price}).bad,expected);
+ }
+ for(const factor of [1,1e-7]){
+  assert.equal(deviation({...lex,bid:0.999*factor,ask:1.001*factor},{...reference,bid:0.999*factor,ask:1.001*factor}).bad,false);
+ }
+ assert.equal(deviation({...lex,bid:9.99e-8,ask:9.99e-8},{...reference,bid:1e-7,ask:1e-7}).bad,false);
+});
+test('both fresh source times must align, and stale or future quotes cannot confirm recovery',()=>{
+ const open=deviation({...lex,bid:60061,ask:60063});
+ const opened=transition(undefined,open,100000);
+ assert.equal(opened.event?.evidence?.lex.mid,60062);
+ assert.ok(opened.event!.evidence!.signedBps>10);
+ const aligned=deviation({...lex,time:99000});
+ assert.equal(aligned.evidence?.skewMs,1000);
+ let state=transition(opened.incident,aligned,101000).incident;
+ const badInputs=[deviation({...lex,time:98999}),deviation(lex,{...reference,received:89999}),deviation({...lex,time:102001}),
+  deviation(lex,reference,{original:{marketStatus:'STALE'}})];
+ for(const obs of badInputs){
+  assert.equal(obs.bad,null);assert.equal(obs.evidence,undefined);
+  state=transition(state,obs,106000,5000).incident;assert.equal(state.healthyAt,undefined);assert.equal(state.active,true);
+ }
+ const start=transition(state,aligned,107000,5000);
+ assert.equal(start.event,undefined);
+ const end=transition(start.incident,aligned,112000,5000);
+ assert.equal(end.event?.kind,'recovery');assert.deepEqual(end.event?.evidence,aligned.evidence);
+});
