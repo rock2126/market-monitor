@@ -42,3 +42,10 @@ test('known CFD aliases compare unit prices and preserve differing accounting ba
  assert.notEqual(comparisonIdentity(regular,'honorpro')?.id,comparisonIdentity({...regular,symbol:'XAUEUR.s',profitCurrency:'EUR'},'honorpro')?.id);
  assert.equal(comparisonIdentity({...regular,baseCurrency:'WRONG'},'honorpro'),null);
 });
+test('HonorPro -f symbols participate in cross-source comparisons',()=>{
+ const vantage={symbol:'XAUUSD',digits:2,baseCurrency:'USD',profitCurrency:'USD',contractSize:100,path:'Gold'};
+ const honor={...vantage,symbol:'XAUUSD-f',path:'Fixed\\Metals'};
+ const groups=buildComparisons({vantage:[vantage],honorpro:[honor]});
+ assert.equal(groups.length,1);assert.equal(groups[0].id,'XAUUSD');
+ assert.deepEqual(groups[0].members.map(m=>m.nativeSymbol).sort(),['XAUUSD','XAUUSD-f']);
+});

@@ -17,7 +17,10 @@ const legacy=new Set(['BTCUSD','ETHUSD','XAUUSD','EURUSD']);
 // Strip only the suffix used by each configured broker. Session variants, expiry
 // and quote currencies are part of identity; lot size is not a price multiplier.
 export function comparisonIdentity(spec:MetaApiSpecification,source:string){
- let root=source==='honorpro'?spec.symbol.replace(/\.s$/,''):source==='exness'?spec.symbol.replace(/m$/,''):spec.symbol;
+ // HonorPro uses both the legacy `.s` suffix and the newer `-f` suffix.
+ // Strip only those broker suffixes; expiry/session markers remain part of
+ // the instrument identity.
+ let root=source==='honorpro'?spec.symbol.replace(/(?:\.s|-f)$/i,''):source==='exness'?spec.symbol.replace(/m$/,''):spec.symbol;
  root=root.toUpperCase();
  root=brokerAliases[source]?.[root]??root;
  const extended=/24_?7$/.test(root);if(extended)root=root.replace(/24_?7$/,'');
