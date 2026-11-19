@@ -42,12 +42,23 @@ export class MetaApiRoom extends DurableObject<Env>{
  private specifications(){return this.catalogOnly?[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM specifications')].map(r=>JSON.parse(r.payload) as MetaApiSpecification):this.quoteSpecifications();}
  private quoteSpecifications(){return this.quoteCache??=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM specifications WHERE symbol IN (SELECT value FROM json_each(?))',JSON.stringify(Object.values(metaApiMappings(this.source)).flatMap(m=>m.candidates)))].map(r=>JSON.parse(r.payload) as MetaApiSpecification);}
  private detailLoads=new Map<string,Promise<Awaited<ReturnType<MetaRpcClient['contractDetails']>>>>();
- private async details(symbol:string){
+ private marginLoads=new Map<string,ReturnType<MetaRpcClient['oneLotMargin']>>();
+ private async marginEstimate(symbol:string){
+  let calculation=this.marginLoads.get(symbol);
+  if(!calculation){
+   calculation=new MetaRpcClient(this.env,this.source).oneLotMargin(symbol).finally(()=>this.marginLoads.delete(symbol));
+   this.marginLoads.set(symbol,calculation);
+  }
+  try{return Response.json(await calculation);}
+  catch{return Response.json({error:'无法读取已连接的账户或品种报价，请稍后重新试算'},{status:502});}
+ }
+ private async details(symbol:string,estimateMargin:boolean){
   if(!symbol||symbol.length>128)return Response.json({error:'请选择有效品种'},{status:400});
   // Catalog rooms are isolated by terminal id. Only query a published native symbol.
   const row=await this.contracts().fetch('https://contracts/lookup?'+new URLSearchParams({source:this.source,symbol}));
   if(!row.ok)return row;
   const contract=await row.json() as {updatedAt:number};
+  if(estimateMargin)return this.marginEstimate(symbol);
   type Detail=Awaited<ReturnType<MetaRpcClient['contractDetails']>>;
   const key='detail:'+symbol,revision=contract.updatedAt;
   const cached=await this.ctx.storage.get<{revision:number;expires:number;data:Detail}>(key);
@@ -68,7 +79,7 @@ export class MetaApiRoom extends DurableObject<Env>{
   if(!activeMetaApiSource(this.env,source))return new Response('Invalid provider',{status:400});
   if(this.state.source&&this.state.source!==source)return new Response('Provider identity changed',{status:409});
   if(!this.state.source){this.state.source=source;await this.store();}
-  if(path==='/contract-detail'&&request.method==='GET'&&this.catalogOnly&&this.rpc)return this.details(url.searchParams.get('symbol')??'');
+  if((path==='/contract-detail'||path==='/contract-margin')&&request.method==='GET'&&this.catalogOnly&&this.rpc)return this.details(url.searchParams.get('symbol')??'',path==='/contract-margin');
   if(path==='/import'&&request.method==='POST'&&this.catalogOnly){
    if(!this.ready())return Response.json({error:'Provider is not configured'},{status:503});
    const data=await request.json() as {operation:string;total?:number;id?:string;offset?:number;specifications?:MetaApiSpecification[]};

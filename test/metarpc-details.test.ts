@@ -20,3 +20,26 @@ test('MetaRPC detail preserves split sessions, full-day endpoints, closed days a
  assert.equal(data.warnings.length,1);
  assert.equal(data['maintenanceMarginSellRate' as keyof typeof data],0);
 });
+
+test('one-lot estimates use ask and bid from one tick and preserve the account currency and valid zero amounts',async()=>{
+ const env={SOURCES:'[{"id":"fixture","provider":"metarpc"}]',METARPC_API_KEY:'test',METARPC_TERMINALS:'{"fixture":{"id":"t","server":"s","login":"1"}}'} as Env;
+ const client=new MetaRpcClient(env,'fixture');
+ client.accountInformation=async()=>({accountCurrency:'UST',utcTimezoneServerTimeShiftMinutes:120});
+ const calls:Record<string,string>[]=[];
+ client.call=async(path,params={})=>{
+  if(path==='/SymbolInfoTick')return {ask:101,bid:99,timeMsc:Date.UTC(2026,10,19,12)};
+  assert.equal(path,'/OrderCalcMargin');
+  calls.push(params);
+  if(params.orderType==='ORDER_TYPE_TF_SELL')throw Error('unavailable');
+  return {margin:0};
+ };
+ const estimate=await client.oneLotMargin('GOLD.s');
+ assert.deepEqual(calls,[
+  {symbol:'GOLD.s',orderType:'ORDER_TYPE_TF_BUY',volume:'1',openPrice:'101'},
+  {symbol:'GOLD.s',orderType:'ORDER_TYPE_TF_SELL',volume:'1',openPrice:'99'}
+ ]);
+ assert.equal(estimate.currency,'UST');
+ assert.equal(estimate.quoteTime,'2026-11-19T10:00:00.000Z');
+ assert.equal(estimate.buy.amount,0);
+ assert.equal(estimate.sell.amount,null);
+});

@@ -88,6 +88,24 @@ export class MetaRpcClient {
  }
  async specification(native:string){const rows=await this.page(1,100,native),s=rows.find(r=>r.symbol===native);if(!s)throw Error('MetaRPC 合约缺失');return s;}
  async price(native:string){const [p,a]=await Promise.all([this.call('/SymbolInfoTick',{symbol:native}),this.accountInformation()]);return {...p,symbol:native,time:new Date(Number(p.timeMsc)-Number(a.utcTimezoneServerTimeShiftMinutes)*60000).toISOString()};}
+ async oneLotMargin(symbol:string){
+  const [account,tick]=await Promise.all([this.accountInformation(),this.call('/SymbolInfoTick',{symbol})]);
+  const currency=account.accountCurrency;
+  if(typeof currency!=='string'||!currency.trim())throw Error('账户币种缺失');
+  const offset=account.utcTimezoneServerTimeShiftMinutes;
+  const quoteTime=Number.isFinite(offset)&&Number.isFinite(tick.timeMsc)&&tick.timeMsc>0
+   ? new Date(tick.timeMsc-offset*60000).toISOString():null;
+  const calculate=async(orderType:string,price:number)=>{
+   if(!Number.isFinite(price)||price<=0)return {price:null,amount:null,error:'缺少有效报价'};
+   try{
+    const data=await this.call('/OrderCalcMargin',{symbol,orderType,volume:'1',openPrice:String(price)});
+    if(Number.isFinite(data.margin)&&data.margin>=0)return {price,amount:data.margin,error:null};
+   }catch{/* Keep the other direction available when the terminal rejects one calculation. */}
+   return {price,amount:null,error:'终端未返回有效金额'};
+  };
+  const [buy,sell]=await Promise.all([calculate('ORDER_TYPE_TF_BUY',tick.ask),calculate('ORDER_TYPE_TF_SELL',tick.bid)]);
+  return {symbol,volume:1,currency,quoteTime,calculatedAt:new Date().toISOString(),buy,sell};
+ }
  async candles(symbol:string,timeframe:string,start:string|undefined,limit:number){
   const identity=await this.accountInformation();
   const shift=Number(identity.utcTimezoneServerTimeShiftMinutes)*60;

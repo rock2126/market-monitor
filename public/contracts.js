@@ -38,6 +38,29 @@ $('contracts').onclick=async e=>{
  detailController?.abort();
  const controller=new AbortController();detailController=controller;
  const remote=sources.some(s=>s.id===r.source&&s.provider==='metarpc');
+ const section=$('margin-estimate'),refresh=$('refresh-margin'),result=$('margin-result');
+ section.hidden=!remote;
+ if(remote){
+  const loadMargin=async()=>{
+   refresh.disabled=true;
+   result.textContent='正在按券商最近报价试算…';
+   try{
+    const estimate=await json('/api/contracts/margin?'+new URLSearchParams({source:r.source,symbol:r.symbol}),{signal:controller.signal});
+    if(controller.signal.aborted)return;
+    const time=value=>new Date(value).toLocaleString('zh-CN',{hour12:false});
+    const age=estimate.quoteTime?Date.parse(estimate.calculatedAt)-Date.parse(estimate.quoteTime):NaN;
+    const timing=age>10000?'（报价距试算超过 10 秒）':age< -2000?'（源端时钟超前）':'';
+    const lines=[['买入','Ask',estimate.buy],['卖出','Bid',estimate.sell]].map(([label,side,entry])=>
+     '<tr><td>'+label+' 1 手</td><td>'+side+' '+esc(entry.price)+'</td><td>'+esc(entry.amount==null?entry.error:entry.amount+' '+estimate.currency)+'</td></tr>');
+    result.innerHTML='<table><thead><tr><th>方向与手数</th><th>开仓参考价</th><th>预估保证金</th></tr></thead><tbody>'+lines.join('')+'</tbody></table>'+
+     '<p>报价时间 '+esc(estimate.quoteTime?time(estimate.quoteTime):'未提供')+timing+' · 试算时间 '+esc(time(estimate.calculatedAt))+'</p>'+
+     '<p>MT5 按该账户和合约规则独立估算一笔新开仓，结果以账户币种计。已有持仓和挂单不计入。</p>';
+   }catch(e){if(!controller.signal.aborted)result.textContent=e.message;}
+   finally{if(!controller.signal.aborted)refresh.disabled=false;}
+  };
+  refresh.onclick=loadMargin;
+  void loadMargin();
+ }
  const tables=$('specification-tables');
  tables.innerHTML=specificationTables(r);
  $('raw').textContent=JSON.stringify(r.raw??r,null,2);$('detail').showModal();
