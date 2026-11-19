@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {metaApiMappings,exnessInstrumentCatalog,metaApiConnectionState,normalizeMetaApiContract,normalizeMetaApiPrice,resolveMetaApiSymbols} from '../src/providers/metaapi-model.ts';
-import {deploymentFailure} from '../scripts/metaapi-provisioning.mjs';
+import {deploymentFailure,provisioningRetry} from '../scripts/metaapi-provisioning.mjs';
 import {MetaApiClient,MetaApiError,METAAPI_PROVISIONING_URL} from '../src/providers/metaapi-client.ts';
 import {parseTick} from '../src/model.ts';
 // Protocol fixtures, not captured account data.
@@ -19,6 +19,16 @@ test('undeployed hosted terminals have an actionable state and deployment failur
  for(const [detail,code] of [['E_AUTH','METAAPI_BROKER_AUTH_FAILED'],['E_SRV_NOT_FOUND','METAAPI_SERVER_NOT_FOUND'],['E_RESOURCE_SLOTS','METAAPI_RESOURCE_SLOTS_REQUIRED']]){
   for(const details of [detail,{code:detail}]){const failure=deploymentFailure(400,JSON.stringify({message:'private login/password',details}));assert.equal(failure.code,code);assert.ok(!failure.message.includes('private login/password'));}
  }
+});
+test('broker validation cooldown and pending creation preserve the upstream retry window without private details',()=>{
+ const now=Date.parse('2026-11-19T07:00:00Z'),retryAt='2026-11-19T08:21:36.476Z';
+ const body=JSON.stringify({message:'Validation for trading account private-login has been rejected too many times recently',metadata:{recommendedRetryTime:retryAt}});
+ const failure=deploymentFailure(429,body);assert.equal(failure.code,'METAAPI_VALIDATION_COOLDOWN');assert.ok(!failure.message.includes('private-login'));
+ assert.deepEqual(provisioningRetry(429,body,now),{kind:'validation-cooldown',retryAt});
+ assert.deepEqual(provisioningRetry(202,body,now),{kind:'pending',retryAt});
+ assert.equal(provisioningRetry(429,JSON.stringify({message:'Validation has been rejected too many times',metadata:{recommendedRetryTime:'invalid'}}),now).retryAt,'2026-11-19T08:00:00.000Z');
+ assert.equal(provisioningRetry(202,'invalid-json',now).retryAt,'2026-11-19T07:01:00.000Z');
+ assert.equal(provisioningRetry(204,body,now),undefined);
 });
 test('MetaApi specifications preserve lots, swaps and raw fields; point follows digits, not tickSize',()=>{
  const contract=normalizeMetaApiContract(spec);

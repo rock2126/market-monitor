@@ -3,7 +3,7 @@ import {readFile,writeFile,mkdir,rename,chmod} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
-import {deploymentFailure} from './metaapi-provisioning.mjs';
+import {deploymentFailure,provisioningRetry} from './metaapi-provisioning.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),privateDir=path.join(root,'.private');
 await mkdir(privateDir,{recursive:true,mode:0o700});
 await chmod(privateDir,0o700);
@@ -20,6 +20,11 @@ const token=process.env.METAAPI_TOKEN??meta.token;
 if(!token)throw Error('Missing METAAPI_TOKEN. Store {"token":"..."} in .private/metaapi.json or set the environment variable.');
 if(/[\r\n\0]/.test(token))throw Error('Invalid token format');
 if(!credentials.login||!credentials.server||!credentials.password)throw Error('Missing local MT5 credentials');
+const retryFile='metaapi-retry'+suffix+'.json',savedRetry=await optionalJson(retryFile);
+if(savedRetry.login===String(credentials.login)&&savedRetry.server===credentials.server&&Date.parse(savedRetry.retryAt)>Date.now()){
+ const when=new Date(savedRetry.retryAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
+ throw Error('MetaApi 尚处于重试等待期，请在 '+when+'（北京时间）后继续；未发送新的校验请求。');
+}
 const accountName=credentials.name??'Market Monitor - '+label;
 if(typeof accountName!=='string'||!accountName.trim()||accountName.length>100||/[\r\n\0]/.test(accountName))throw Error('Invalid MetaApi account name');
 const resourceSlots=Number(process.env.METAAPI_RESOURCE_SLOTS??1),quoteStreamingIntervalInSeconds=Number(process.env.METAAPI_QUOTE_INTERVAL??2.5);
@@ -28,7 +33,13 @@ if(!Number.isFinite(quoteStreamingIntervalInSeconds)||quoteStreamingIntervalInSe
 const provisioning='https://mt-provisioning-api-v1.agiliumtrade.agiliumtrade.ai';
 async function api(endpoint,body,transactionId){
  const r=await fetch(provisioning+endpoint,{method:body===undefined?'GET':body instanceof FormData?'PUT':'POST',headers:{'auth-token':token,...(body instanceof FormData?{}:{'Content-Type':'application/json'}),...(transactionId?{'transaction-id':transactionId}:{})},...(body!==undefined?{body:body instanceof FormData?body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(transactionId?120000:30000)});
- if(r.status===202){await r.body?.cancel();const error=Error('MetaApi 正在处理该事务，请稍后使用相同命令继续；事务 ID 已保留。');error.code='METAAPI_PENDING';throw error;}
+ if([202,429].includes(r.status)){
+  const raw=await r.text(),retry=provisioningRetry(r.status,raw);
+  await writeFile(path.join(privateDir,retryFile),JSON.stringify({login:String(credentials.login),server:credentials.server,...retry}),{mode:0o600});
+  if(r.status===429)await writeFile(path.join(privateDir,'metaapi-error'+suffix+'.json'),raw,{mode:0o600});
+  const failure=deploymentFailure(r.status,raw),error=Error(r.status===202?'MetaApi 正在处理该事务；事务 ID 和上游重试时间已保留，请等待后继续。':failure.message);
+  error.code=r.status===202?'METAAPI_PENDING':failure.code;throw error;
+ }
  if(!r.ok){
   const raw=await r.text();
   await writeFile(path.join(privateDir,'metaapi-error'+suffix+'.json'),raw,{mode:0o600});
