@@ -1,3 +1,4 @@
+import {MetaRpcClient,usesMetaRpc,rpcTerminal} from './metarpc';
 import {activeMetaApiSource,providerSettings,providerObjectName,providerCatalogName,providerUrl,providerSetupRequired,visibleMetaApiStreamState} from './metaapi-settings';
 import {DurableObject} from 'cloudflare:workers';
 import type {Env} from '../env';
@@ -26,7 +27,10 @@ export class MetaApiRoom extends DurableObject<Env>{
  }
  private get source(){return this.state.source??'exness';}
  private get settings(){return providerSettings(this.env,this.source);}
- private ready(){return Boolean(this.settings.METAAPI_TOKEN&&this.settings.METAAPI_ACCOUNT_ID&&this.settings.METAAPI_REGION&&this.settings.METAAPI_DOMAIN&&this.settings.METAAPI_EXPECTED_LOGIN&&this.settings.METAAPI_EXPECTED_SERVER);}
+ private get rpc(){return usesMetaRpc(this.env,this.source);}
+ private get terminal(){return rpcTerminal(this.env,this.source);}
+ private client(){return this.rpc?new MetaRpcClient(this.env,this.source):new MetaApiClient(this.settings.METAAPI_TOKEN!,this.settings.METAAPI_ACCOUNT_ID!,this.settings.METAAPI_REGION!,this.settings.METAAPI_DOMAIN!);}
+ private ready(){if(this.rpc)return Boolean(this.env.METARPC_API_KEY&&this.terminal?.id);return Boolean(this.settings.METAAPI_TOKEN&&this.settings.METAAPI_ACCOUNT_ID&&this.settings.METAAPI_REGION&&this.settings.METAAPI_DOMAIN&&this.settings.METAAPI_EXPECTED_LOGIN&&this.settings.METAAPI_EXPECTED_SERVER);}
  private store(){return this.ctx.storage.put('state',this.state);}
  private contracts(){return this.env.CONTRACTS.get(this.env.CONTRACTS.idFromName('all'));}
  private catalog(){return this.env.METAAPI_CATALOG.get(this.env.METAAPI_CATALOG.idFromName(providerCatalogName(this.env,this.source)));}
@@ -47,9 +51,9 @@ export class MetaApiRoom extends DurableObject<Env>{
    const data=await request.json() as {operation:string;total?:number;id?:string;offset?:number;specifications?:MetaApiSpecification[]};
    if(data.operation==='begin'){
     if(!Number.isInteger(data.total)||data.total!<1||data.total!>20000)return Response.json({error:'Invalid catalog size'},{status:400});
-    const client=new MetaApiClient(this.settings.METAAPI_TOKEN!,this.settings.METAAPI_ACCOUNT_ID!,this.settings.METAAPI_REGION!,this.settings.METAAPI_DOMAIN!);
+    const client=this.client();
     const identity=await client.accountInformation();
-    if(String(identity.login)!==this.settings.METAAPI_EXPECTED_LOGIN||identity.server!==this.settings.METAAPI_EXPECTED_SERVER)return Response.json({error:'Terminal identity mismatch'},{status:409});
+    if(String(identity.login)!==(this.terminal?.login??this.settings.METAAPI_EXPECTED_LOGIN)||identity.server!==(this.terminal?.server??this.settings.METAAPI_EXPECTED_SERVER))return Response.json({error:'Terminal identity mismatch'},{status:409});
     const {id}=await this.jobCall('/sync',{sources:[this.source],symbols:[]}) as unknown as {id:string};
     const {job}=await this.jobCall('/claim',{source:this.source,id}) as unknown as {job:{lease:string}};
     this.ctx.storage.sql.exec('DELETE FROM import_specifications');
@@ -78,14 +82,14 @@ export class MetaApiRoom extends DurableObject<Env>{
    if(!committed.ok)return committed;
    if((await committed.json() as {accepted?:number}).accepted!==pending.total)throw new Error('合约发布未确认');
    this.ctx.storage.transactionSync(()=>{this.ctx.storage.sql.exec('DELETE FROM specifications');this.ctx.storage.sql.exec('INSERT INTO specifications SELECT symbol,payload FROM import_specifications');this.ctx.storage.sql.exec('DELETE FROM import_specifications');this.ctx.storage.sql.exec('DELETE FROM staging');this.ctx.storage.sql.exec('DELETE FROM sync_queue');});
-   this.state.accountKey=this.settings.METAAPI_ACCOUNT_ID!;this.state.lastContractAt=Date.now();this.state.catalogCount=count;this.state.syncError=undefined;this.quoteCache=undefined;
+   this.state.accountKey=this.terminal?.id??this.settings.METAAPI_ACCOUNT_ID!;this.state.lastContractAt=Date.now();this.state.catalogCount=count;this.state.syncError=undefined;this.quoteCache=undefined;
    await this.ctx.storage.delete('sync');await this.ctx.storage.delete('import');await this.store();return Response.json({accepted:count});
   }
   if(path==='/status'){const {accountKey,...publicState}=this.state;
    if(this.catalogOnly&&this.state.catalogCount===undefined){this.state.catalogCount=[...this.ctx.storage.sql.exec<{n:number}>('SELECT count(*) as n FROM specifications')][0].n;await this.store();}
    const catalog=this.catalogOnly?null:await(await this.catalog().fetch(providerUrl('/status',this.source))).json() as State|null;
    const stream=!this.catalogOnly&&this.env.METAAPI_STREAMING==='true'?await(await this.env.METAAPI_STREAM.get(this.env.METAAPI_STREAM.idFromName(providerObjectName(this.env,this.source))).fetch('https://stream/status?'+new URLSearchParams({source:this.source}))).json() as Record<string,unknown>:null;
-   return Response.json({source:this.source,transport:'MetaApi REST',configured:this.ready(),setupRequired:this.ready()?undefined:providerSetupRequired(this.env,this.source),...publicState,
+   return Response.json({source:this.source,transport:this.rpc?'MetaRPC':'MetaApi REST',configured:this.ready(),setupRequired:this.ready()?undefined:providerSetupRequired(this.env,this.source),...publicState,
    mappingCandidates:Object.fromEntries(Object.entries(metaApiMappings(this.source)).map(([key,value])=>[key,value.candidates])),
    catalogCount:this.catalogOnly?this.state.catalogCount:catalog?.catalogCount??0,
    ...(!this.catalogOnly?{lastContractAt:catalog?.lastContractAt,syncError:catalog?.syncError,contractSync:{enabled:catalog?.enabled,phase:catalog?.phase,message:catalog?.message}}:{}),
@@ -124,8 +128,8 @@ export class MetaApiRoom extends DurableObject<Env>{
   const interval=!this.catalogOnly&&this.env.METAAPI_STREAMING==='true'?30000:Math.min(30000,Math.max(1000,Number(this.env.METAAPI_POLL_MS)||2500));
   let delay=interval;
   try{
-   const client=new MetaApiClient(this.settings.METAAPI_TOKEN!,this.settings.METAAPI_ACCOUNT_ID!,this.settings.METAAPI_REGION!,this.settings.METAAPI_DOMAIN!);
-   const accountKey=this.settings.METAAPI_ACCOUNT_ID!;
+   const client=this.client();
+   const accountKey=this.terminal?.id??this.settings.METAAPI_ACCOUNT_ID!;
    if(this.state.accountKey!==accountKey){
     this.ctx.storage.sql.exec('DELETE FROM specifications');this.ctx.storage.sql.exec('DELETE FROM staging');this.ctx.storage.sql.exec('DELETE FROM sync_queue');
     await this.ctx.storage.delete('sync');this.state.accountKey=accountKey;this.state.checkedIdentityAt=undefined;this.state.lastContractAt=undefined;this.state.lastSpecAt=undefined;
@@ -133,20 +137,20 @@ export class MetaApiRoom extends DurableObject<Env>{
    }
    if(!this.state.checkedIdentityAt||Date.now()-this.state.checkedIdentityAt>60000){
     const account=await client.account();
-    if(String(account.login)!==this.settings.METAAPI_EXPECTED_LOGIN||account.server!==this.settings.METAAPI_EXPECTED_SERVER)throw new Error('MetaApi 托管账户身份不匹配');
+    if(String(account.login)!==(this.terminal?.login??this.settings.METAAPI_EXPECTED_LOGIN)||account.server!==(this.terminal?.server??this.settings.METAAPI_EXPECTED_SERVER))throw new Error('MetaApi 托管账户身份不匹配');
     if(account.state!=='DEPLOYED'||account.connectionStatus!=='CONNECTED'){
      Object.assign(this.state,metaApiConnectionState(account));
      delay=account.state==='UNDEPLOYED'?30000:5000;return;
     }
     const identity=await client.accountInformation();
-    if(String(identity.login)!==this.settings.METAAPI_EXPECTED_LOGIN||identity.server!==this.settings.METAAPI_EXPECTED_SERVER)throw new Error('MetaApi 终端账户身份不匹配');
+    if(String(identity.login)!==(this.terminal?.login??this.settings.METAAPI_EXPECTED_LOGIN)||identity.server!==(this.terminal?.server??this.settings.METAAPI_EXPECTED_SERVER))throw new Error('MetaApi 终端账户身份不匹配');
     this.state.checkedIdentityAt=Date.now();
    }
    if(this.catalogOnly){
     const pending=await this.ctx.storage.get<CatalogImport>('import');
     if(pending&&Date.now()-pending.updatedAt<600000)return;
     if(pending){await this.ctx.storage.delete('import');await this.jobCall('/progress',{source:this.source,id:pending.id,lease:pending.lease,error:'目录导入中断，请重新同步'});}
-    await this.syncChunk(client);this.state.phase=this.state.syncError?'partial':'connected';this.state.message=this.state.syncError??'合约同步后台运行中';return;
+    await this.syncChunk(client);if(this.rpc)delay=(await this.ctx.storage.get('sync'))?1000:30000;this.state.phase=this.state.syncError?'partial':'connected';this.state.message=this.state.syncError??'合约同步后台运行中';return;
    }
    // Independent object/alarm: slow catalog requests cannot delay the next quote poll.
    if(!this.state.catalogEnsureAt||Date.now()-this.state.catalogEnsureAt>60000){
@@ -155,7 +159,7 @@ export class MetaApiRoom extends DurableObject<Env>{
    if(!this.state.enabled)return;
    let specs=this.specifications();
    // Quote collection can start before a complete contract catalog is synchronized.
-   if(Object.keys(metaApiMappings(this.source)).length&&(!specs.length||!this.state.lastSpecAt||Date.now()-this.state.lastSpecAt>3600000)){
+   if(!this.rpc&&Object.keys(metaApiMappings(this.source)).length&&(!specs.length||!this.state.lastSpecAt||Date.now()-this.state.lastSpecAt>3600000)){
     const natives=await client.symbols();
     for(const mapping of Object.values(metaApiMappings(this.source))){
      for(const native of mapping.candidates){
@@ -206,7 +210,7 @@ export class MetaApiRoom extends DurableObject<Env>{
    await this.store();if(this.state.enabled)await this.ctx.storage.setAlarm(Date.now()+delay);
   }
  }
- private async syncChunk(client:MetaApiClient){
+ private async syncChunk(client:MetaApiClient|MetaRpcClient){
   let jobs=(await this.jobCall('/jobs')).jobs;
   let job=jobs.find(j=>j.source===this.source);
   let sync=await this.ctx.storage.get<Sync>('sync');
@@ -232,6 +236,16 @@ export class MetaApiRoom extends DurableObject<Env>{
     });
     sync.initialized=true;await this.ctx.storage.put('sync',sync);
    }
+   if(client instanceof MetaRpcClient && sync.full && sync.completed<sync.total){
+    const size=100;
+    const rows=await client.page(1+Math.floor(sync.completed/size),size);
+    if(!rows.length||rows.length!==Math.min(size,sync.total-sync.completed))throw Error('MetaRPC 合约分页数量不一致');
+    const expected=new Set([...this.ctx.storage.sql.exec<{symbol:string}>('SELECT symbol FROM sync_queue')].map(r=>r.symbol));
+    if(rows.some(row=>!expected.has(row.symbol)))throw Error('MetaRPC 品种目录已变化');
+    if((await this.ctx.storage.get<Sync>('sync'))?.id!==sync.id)return;
+    this.ctx.storage.transactionSync(()=>{for(const row of rows)this.ctx.storage.sql.exec('INSERT OR REPLACE INTO staging VALUES(?,?)',row.symbol,JSON.stringify(row));});
+    sync.completed+=rows.length;await this.ctx.storage.put('sync',sync);
+   }else{
    const queue=[...this.ctx.storage.sql.exec<{symbol:string}>('SELECT symbol FROM sync_queue WHERE position>=? ORDER BY position LIMIT 8',sync.completed)];
    for(let offset=0;offset<queue.length;offset+=4){
     await this.jobCall('/progress',{source:this.source,id:sync.id,lease:sync.lease,completed:sync.completed,total:sync.total});
@@ -248,6 +262,7 @@ export class MetaApiRoom extends DurableObject<Env>{
      this.ctx.storage.sql.exec('INSERT OR REPLACE INTO staging VALUES(?,?)',spec.symbol,JSON.stringify(spec));
      sync.completed++;await this.ctx.storage.put('sync',sync);
     }
+   }
    }
    await this.jobCall('/progress',{source:this.source,id:sync.id,lease:sync.lease,completed:sync.completed,total:sync.total});
    if(sync.completed<sync.total)return;

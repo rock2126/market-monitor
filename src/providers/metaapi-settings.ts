@@ -1,5 +1,6 @@
+import {rpcTerminal,usesMetaRpc} from './metarpc.ts';
 import type {Env} from '../env';
-export const METAAPI_SOURCES=['honorpro','vantage'] as const;
+export const METAAPI_SOURCES=['honorpro','vantage','bybit'] as const;
 export function activeMetaApiSource(env:Env,source:string){
  return METAAPI_SOURCES.includes(source as typeof METAAPI_SOURCES[number])&&
   (JSON.parse(env.SOURCES) as {id:string}[]).some(item=>item.id===source);
@@ -7,6 +8,7 @@ export function activeMetaApiSource(env:Env,source:string){
 // An explicit account replacement starts fresh collectors and sockets. Existing
 // sources keep their object names; published contracts and quote histories stay.
 function replacementSuffix(env:Env,source:string){
+ if(usesMetaRpc(env,source))return ':metarpc-v2:'+(rpcTerminal(env,source)?.id??'pending');
  try{
   const account=JSON.parse(env.METAAPI_ACCOUNT_OVERRIDES_JSON??'{}')?.[source],id=account?.accountId;
   if(typeof id==='string'&&/^[a-zA-Z0-9-]+$/.test(id))return ':account:'+id;

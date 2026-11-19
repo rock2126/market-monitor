@@ -1,3 +1,4 @@
+import {MetaRpcClient,rpcTerminal,usesMetaRpc} from './providers/metarpc';
 import type {Env} from './env';
 import {METAAPI_SOURCES,providerSettings} from './providers/metaapi-settings';
 import {PortalClient,PortalUpstreamError} from './providers/portal-client';
@@ -53,11 +54,11 @@ export async function portal(request:Request,env:Env):Promise<Response>{
  if(path==='/alerts'){
   const r=await env.ALERTS.get(env.ALERTS.idFromName('monitor')).fetch('https://alerts/status');return new Response(r.body,{status:r.status,headers:{...headers,'Content-Type':'application/json'}});
  }
- const configured=(JSON.parse(env.SOURCES) as {id:string;name:string}[]).filter(s=>METAAPI_SOURCES.includes(s.id as any)&&providerSettings(env,s.id).METAAPI_ACCOUNT_ID);
+ const configured=(JSON.parse(env.SOURCES) as {id:string;name:string}[]).filter(s=>METAAPI_SOURCES.includes(s.id as any)&&(usesMetaRpc(env,s.id)?rpcTerminal(env,s.id)?.id:providerSettings(env,s.id).METAAPI_ACCOUNT_ID));
  if(path==='/sources')return reply({sources:configured});
  try{
   const source=q.get('source')??configured[0]?.id;if(!configured.some(s=>s.id===source))return reply({error:'请选择已配置的 MT5 来源'},400);
-  const client=new PortalClient(env,source!);
+  const legacyClient=()=>new PortalClient(env,source!);
   if(path==='/accounts'){
    const selected=q.get('source'),accounts=await Promise.all(configured.filter(s=>!selected||s.id===selected).map(async s=>({source:s.id,name:s.name,...await settled(async()=>{
     const c=new PortalClient(env,s.id);const [info,provision]=await Promise.all([c.identity(),c.account()]);return {information:pick(info,accountFields),hosting:pick(provision,['state','connectionStatus','region','type','version','reliability','resourceSlots','quoteStreamingIntervalInSeconds','metastatsApiEnabled','historicalDataApiEnabled']),checkedAt:new Date().toISOString()};
@@ -68,7 +69,7 @@ export async function portal(request:Request,env:Env):Promise<Response>{
    const data=await response.json() as any;return reply({total:data.total,rows:data.rows.map((r:any)=>pick(r,['symbol','name','digits','point']))});
   }
   if(path==='/metrics'||path==='/trades'||path==='/open-trades'){
-   const identity=await client.identity();
+   const client=legacyClient(),identity=await client.identity();
    if(path==='/metrics'){const data=await client.metrics(q.get('includeOpen')==='true');if(!data?.metrics||typeof data.metrics!=='object')throw new PortalUpstreamError(502,'metrics','INVALID_RESPONSE');return reply({source,currency:identity.currency,metrics:data.metrics,checkedAt:new Date().toISOString(),scope:'all-history',timeZone:'broker'});}
    if(path==='/open-trades'){const data=await client.openTrades();return reply({source,rows:data.openTrades??[],timeZone:'broker',checkedAt:new Date().toISOString()});}
    const start=q.get('start')??'',end=q.get('end')??'',format=/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}$/;
@@ -80,12 +81,16 @@ export async function portal(request:Request,env:Env):Promise<Response>{
    const symbol=q.get('symbol')??'',kind=q.get('kind')??'candles',timeframe=q.get('timeframe')??'1m',start=utc(q.get('startTime')),limit=integer(q.get('limit'),100,1000),offset=integer(q.get('offset'),0,1000000);
    if(!symbol||symbol.length>128||!['ticks','candles'].includes(kind)||!timeframes.has(timeframe)||!limit)throw Error('INVALID_QUERY');
    const lookup=await env.CONTRACTS.get(env.CONTRACTS.idFromName('all')).fetch('https://contracts/lookup?'+new URLSearchParams({source:source!,symbol}));if(!lookup.ok)return reply({error:'该来源的合约目录中没有此原生代码'},400);
-   await client.identity();const data=await client.history(symbol,kind,timeframe,start,offset,limit);if(!Array.isArray(data)||data.some(r=>r.symbol!==symbol||!Number.isFinite(Date.parse(r.time))))throw new PortalUpstreamError(502,'history','INVALID_RESPONSE');
+   let data:any[];
+   if(usesMetaRpc(env,source!)){
+    if(kind==='ticks')return reply({error:'MetaRPC 未提供历史逐笔 Tick 回补接口，可查询历史 K 线'},422);
+    data=await new MetaRpcClient(env,source!).candles(symbol,timeframe,start,limit);
+   }else{const client=legacyClient();await client.identity();data=await client.history(symbol,kind,timeframe,start,offset,limit);}if(!Array.isArray(data)||data.some(r=>r.symbol!==symbol||!Number.isFinite(Date.parse(r.time))))throw new PortalUpstreamError(502,'history','INVALID_RESPONSE');
    const rows=data.map(r=>pick(r,kind==='ticks'?['symbol','time','brokerTime','bid','ask','last','volume','side']:['symbol','time','brokerTime','timeframe','open','high','low','close','tickVolume','spread','volume','endTime','state']));
    let next=null;if(rows.length===limit){const times=rows.map(r=>r.time as string);if(kind==='candles')next={startTime:new Date(Math.min(...times.map(t=>Date.parse(t)))-1).toISOString()};else{const last=times.reduce((a,b)=>Date.parse(a)>Date.parse(b)?a:b);next={startTime:last,offset:(start&&Date.parse(start)===Date.parse(last)?offset:0)+times.filter(t=>Date.parse(t)===Date.parse(last)).length};}}
    return reply({source,symbol,kind,timeframe,rows,next,limit,timeZone:'UTC',direction:kind==='ticks'?'forward':'backward',checkedAt:new Date().toISOString()});
   }
-  if(path==='/billing'){
+  if(path==='/billing'){const client=legacyClient();
    const offset=integer(q.get('offset'),0,1000000),limit=integer(q.get('limit'),20,100);if(!limit)throw Error('INVALID_QUERY');
    const [balance,statuses,pending,bills]=await Promise.all([
     settled(async()=>pick(await client.billing('/balance'),['amount','trialAmount','advanceAmount','availableAdvanceAmount','bonusBalanceAmount','frozenBonusBalanceAmount','totalAvailableAmount'])),
@@ -94,7 +99,7 @@ export async function portal(request:Request,env:Env):Promise<Response>{
     settled(async()=>{const data=await client.billing(`/bills?offset=${offset}&limit=${limit}`);const rows=data.bills??data.items;if(!Array.isArray(rows)||!Number.isFinite(data.count))throw new PortalUpstreamError(502,'billing','INVALID_RESPONSE');return {count:data.count,rows:rows.map(bill)};})
    ]);return reply({balance,statuses,pending,bills,offset,limit,currency:'USD',checkedAt:new Date().toISOString()});
   }
-  if(path==='/bill'){const id=q.get('id')??'';if(!/^[a-zA-Z0-9-]{1,100}$/.test(id))throw Error('INVALID_QUERY');return reply({bill:bill(await client.billing('/bills/'+id)),currency:'USD',checkedAt:new Date().toISOString()});}
+  if(path==='/bill'){const client=legacyClient();const id=q.get('id')??'';if(!/^[a-zA-Z0-9-]{1,100}$/.test(id))throw Error('INVALID_QUERY');return reply({bill:bill(await client.billing('/bills/'+id)),currency:'USD',checkedAt:new Date().toISOString()});}
   return reply({error:'Not found'},404);
  }catch(e){const {status,...data}=failure(e);return reply(data,status);}
 }

@@ -47,6 +47,10 @@ async function trades(offset=0,open=false){const source=$('portal-source').value
  const fields=['symbol','type','volume','profit','openTime','closeTime','openPrice','closePrice','positionId'];$('result').innerHTML=section(open?'当前持仓 · 券商时间':'历史交易 · 券商时间 · 本页记录',table(d.rows,fields));dataActions(d.rows,d.hasMore?()=>trades(offset+100):null);
  });}
 async function symbols(){
+ const rpc=sources.find(s=>s.id===$('portal-source').value)?.provider==='metarpc';
+ const option=$('history-kind').querySelector('option[value="ticks"]');
+ if(option){option.disabled=rpc;option.textContent=rpc?'历史 Tick（MetaRPC 暂不提供）':'历史 Tick';if(rpc&&$('history-kind').value==='ticks'){$('history-kind').value='candles';$('history-kind').onchange();}}
+
  const current=++symbolVersion;symbolController?.abort();symbolController=new AbortController();const previous=$('history-symbol').value;$('history-symbol').disabled=true;
  try{const d=await api('/symbols?'+new URLSearchParams({source:$('portal-source').value,q:$('history-search').value}),{signal:symbolController.signal});if(current!==symbolVersion)return;
  $('history-symbol').innerHTML=d.rows.map(r=>`<option value="${esc(r.symbol)}">${esc(r.symbol)} · ${esc(r.name)}</option>`).join('');const preferred=d.rows.find(r=>r.symbol===previous)??d.rows.find(r=>/^XAUUSD/.test(r.symbol));if(preferred)$('history-symbol').value=preferred.symbol;

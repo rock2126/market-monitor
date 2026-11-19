@@ -1,7 +1,7 @@
 export function initProviderStatuses(sources){
  const container=document.getElementById('provider-statuses');
- const panels=sources.filter(s=>s.metaApi||s.id==='lexapp').map(source=>{
-  const panel=document.createElement('section');panel.className='provider-status';panel.dataset.metaapiSource=source.id;panel.setAttribute('role','status');
+ const panels=sources.filter(s=>s.metaApi||s.provider==='metarpc'||s.id==='lexapp').map(source=>{
+  const panel=document.createElement('section');panel.className='provider-status';panel.dataset.metaapiSource=source.id;panel.dataset.provider=source.provider??'metaapi';panel.setAttribute('role','status');
   const title=document.createElement('b');title.textContent=source.name;
   const label=document.createElement('span');label.dataset.providerLabel='';label.textContent='读取连接状态…';
   const detail=document.createElement('span');detail.dataset.providerDetail='';
@@ -11,13 +11,13 @@ const labels={idle:'待订阅',unconfigured:'等待配置','awaiting-account':'�
 async function refresh(panel){
  try{
   const isApp=panel.dataset.metaapiSource==='lexapp';
-  const response=await fetch(isApp?'/api/providers/lexapp/status':'/api/providers/metaapi/status?source='+encodeURIComponent(panel.dataset.metaapiSource),{cache:'no-store'});
+  const response=await fetch(isApp?'/api/providers/lexapp/status':'/api/providers/'+panel.dataset.provider+'/status?source='+encodeURIComponent(panel.dataset.metaapiSource),{cache:'no-store'});
   if(!response.ok)throw new Error('无法读取连接状态');
   const state=await response.json();
   const phase=state.configured?state.phase:state.setupRequired==='account-provisioning'?'awaiting-account':state.setupRequired==='server-profile'?'awaiting-profile':'unconfigured';
   panel.dataset.phase=phase;
   panel.querySelector('[data-provider-label]').textContent=isApp&&phase==='connected'?'推送已连接':labels[phase]||phase;
-  const details=[state.configured?state.message:state.setupRequired==='account-provisioning'?'MetaApi 正在校验并创建交易账户，尚未返回账户 ID':state.setupRequired==='server-profile'?'MetaApi 自动识别未成功，等待 servers.dat 服务器文件':'等待配置 MetaApi Token 与托管账户'];
+  const details=[panel.dataset.provider==='metarpc'?'MetaRPC · '+state.message:state.configured?state.message:state.setupRequired==='account-provisioning'?'MetaApi 正在校验并创建交易账户，尚未返回账户 ID':state.setupRequired==='server-profile'?'MetaApi 自动识别未成功，等待 servers.dat 服务器文件':'等待配置 MetaApi Token 与托管账户'];
   if(state.catalogCount)details.push(`可选择 ${state.catalogCount} 个品种`);
   if(state.lastQuoteAt)details.push(`最近源端报价 ${new Date(state.lastQuoteAt).toLocaleString('zh-CN')}`);
   if(state.streaming&&state.lastReceivedAt)details.push(`最近接收 ${new Date(state.lastReceivedAt).toLocaleTimeString('zh-CN')}`);

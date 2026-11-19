@@ -1,3 +1,4 @@
+import {MetaRpcClient,usesMetaRpc} from './metarpc';
 import {DurableObject} from 'cloudflare:workers';
 import type {Env} from '../env';
 import {parseTick} from '../model';
@@ -22,10 +23,12 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
  });}
  private get source(){return this.state.source??'exness';}
  private get settings(){return providerSettings(this.env,this.source);}
+ private get rpc(){return usesMetaRpc(this.env,this.source);}
+ private rpcOffset=0;
  private get instance(){return this.state.instanceIndex??1;}
  private store(){return this.ctx.storage.put({state:this.state,targets:[...this.targets]});}
  private active(){return [...this.targets.values()].filter(t=>t.permanent||t.until>Date.now());}
- private publicState(){return {...this.state,implementation:'stream-v5',instanceIndex:this.instance,transport:'MetaApi WebSocket',streaming:true,connected:this.ready&&this.ws?.readyState===1,
+ private publicState(){return {...this.state,implementation:'stream-v5',instanceIndex:this.instance,transport:this.rpc?'MetaRPC WebSocket':'MetaApi WebSocket',streaming:true,connected:this.ready&&this.ws?.readyState===1,
   activeSymbols:new Set(this.active().map(t=>t.nativeSymbol)).size,requestedIntervalMs:0,perTickEnabled:this.state.upstreamIntervalMs===0&&!this.state.downgraded,
   symbolErrors:Object.fromEntries(this.active().filter(t=>t.error).map(t=>[t.symbol,t.error]))};}
  async fetch(request:Request):Promise<Response>{
@@ -57,6 +60,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
   let t=this.targets.get(symbol);
   if(t&&t.nativeSymbol!==nativeSymbol)return new Response('Native instrument changed',{status:409});
   if(!t){
+   if(this.rpc){const names=new Set(this.active().map(t=>t.nativeSymbol));if(!names.has(nativeSymbol)&&names.size>=50)return Response.json({phase:'error',message:'MetaRPC 单终端最多同时订阅 50 个品种'},{status:429});}
    const r=await this.env.CONTRACTS.get(this.env.CONTRACTS.idFromName('all')).fetch('https://contracts/lookup?'+new URLSearchParams({source,symbol:nativeSymbol}));
    if(!r.ok)return Response.json({phase:'unavailable',message:'等待真实合约规格同步',streaming:true});
    const {raw:spec}=await r.json() as {raw:MetaApiSpecification};
@@ -64,7 +68,8 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
    t={symbol,nativeSymbol,comparison,permanent,until:Date.now()+90000,spec};this.targets.set(symbol,t);
   }else {t.until=Date.now()+90000;t.permanent||=permanent;}
   this.state.enabled=true;await this.store();
-  if(this.ready)this.subscribe(nativeSymbol);
+  if(this.rpc&&this.ready&&!this.subscribed.has(nativeSymbol))this.disconnect();
+  if(this.ready&&!this.rpc)this.subscribe(nativeSymbol);
   else this.ctx.waitUntil(this.connectStream());
   if(await this.ctx.storage.getAlarm()===null)await this.ctx.storage.setAlarm(Date.now()+1000);
   return Response.json({...this.publicState(),symbol,nativeSymbol,phase:t.error?'error':this.ready?'live':'connecting',message:t.error??'已订阅源端实时推送'});
@@ -92,6 +97,29 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
   this.disconnect();const generation=this.generation;
   this.state.phase='connecting';this.state.message='正在连接 MetaApi 实时行情';
   try{
+   if(this.rpc){
+    const client=new MetaRpcClient(this.env,this.source),info=await client.accountInformation();
+    this.rpcOffset=Number(info.utcTimezoneServerTimeShiftMinutes);
+    if(!Number.isFinite(this.rpcOffset))throw Error('Missing broker clock offset');
+    const names=[...new Set(this.active().map(t=>t.nativeSymbol))];
+    const socket=await client.socket(names);socket.accept();
+    if(generation!==this.generation||!this.state.enabled){socket.close();return;}
+    this.ws=socket;this.subscribed=new Set(names);this.ready=true;
+    Object.assign(this.state,{phase:'connected',identityVerified:true,brokerConnected:true,message:'MetaRPC 实时推送已连接',connectedAt:Date.now(),lastPacketAt:Date.now(),reconnects:this.state.reconnects+1});
+    socket.addEventListener('message',event=>{
+     if(generation!==this.generation)return;
+     this.state.lastPacketAt=Date.now();
+     try{
+      const packet=JSON.parse(typeof event.data==='string'?event.data:new TextDecoder().decode(event.data));
+      const tick=packet?.data?.symbolTick;
+      if(!tick||!this.subscribed.has(tick.symbol))return;
+      const time=Number(tick.timeMsc)-this.rpcOffset*60000;
+      this.acceptPrices([{...tick,brokerTime:tick.time,time:new Date(time).toISOString()}],[],this.state.lastPacketAt);
+     }catch{this.state.message='MetaRPC 行情消息格式无效';}
+    });
+    const closed=()=>{if(generation===this.generation){this.disconnect();this.state.phase='connecting';this.state.message='等待 MetaRPC 推送重连';this.ctx.waitUntil(this.store().then(()=>this.ctx.storage.setAlarm(Date.now()+1500)));}};
+    socket.addEventListener('close',closed);socket.addEventListener('error',closed);await this.store();return;
+   }
    const settings=this.settings;
    const client=new MetaApiClient(settings.METAAPI_TOKEN!,settings.METAAPI_ACCOUNT_ID!,settings.METAAPI_REGION!,settings.METAAPI_DOMAIN!);
    const account=await client.account();
@@ -119,7 +147,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
    });
    const closed=()=>{if(generation!==this.generation)return;this.failover();this.state.phase='connecting';this.state.message='实时连接中断，正在切换备用连接';this.ctx.waitUntil(this.store().then(()=>this.ctx.storage.setAlarm(Date.now()+1000)));};
    socket.addEventListener('close',closed);socket.addEventListener('error',closed);
-  }catch(error){this.failover();this.state.phase='error';this.state.message=error instanceof Error&&error.message.includes('身份')?error.message:'MetaApi 实时连接暂时不可用，自动重试';}
+  }catch(error){this.failover();this.state.phase='error';this.state.message=error instanceof Error&&error.message.includes('身份')?error.message:(this.rpc?'MetaRPC':'MetaApi')+' 实时连接暂时不可用，自动重试';}
   await this.store();
  }
  private async handle(frame:string,received:number,generation:number){
@@ -162,7 +190,9 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
   // Matching account prices also prove the subscription is active; upstream
   // subscribe acknowledgements can time out while valid quotes keep arriving.
   if(!this.ready)this.authenticated();
-  const prices=[...(data.prices??[]),...(data.ticks??[])];
+  this.acceptPrices([...(data.prices??[]),...(data.ticks??[])],data.ticks??[],received);
+ }
+ private acceptPrices(prices:Record<string,any>[],ticks:Record<string,any>[],received:number){
   for(const t of this.active()){
    const batch:ReturnType<typeof parseTick>[]=[],seen=new Set<string>();
    for(const price of prices.filter(price=>price.symbol===t.nativeSymbol)){
@@ -171,7 +201,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
      const tick=normalizeMetaApiPrice(price,t.spec,nativeId,received,this.source);tick.symbol=t.symbol;
      if(t.lastEventId===tick.eventId||tick.time<(t.lastQuoteAt??0)||seen.has(tick.eventId!))continue;
      seen.add(tick.eventId!);
-     tick.original={...tick.original,transport:'MetaApi WebSocket',streamEvent:(data.ticks??[]).includes(price)?'ticks':'quotes'};
+     tick.original={...tick.original,transport:this.rpc?'MetaRPC WebSocket':'MetaApi WebSocket',streamEvent:this.rpc||ticks.includes(price)?'ticks':'quotes'};
      if(received-tick.time>86400000){t.error='仅有历史报价，等待源端实时推送';continue;}
      const checked=parseTick({...tick,latencyMs:undefined},[this.source],[t.symbol],received);
      batch.push(checked);
@@ -211,6 +241,12 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
    for(const [t,queue] of this.deliveries)this.publish(t,queue);
    for(const [key,t] of this.targets)if(!t.permanent&&t.until<Date.now())this.targets.delete(key);
    if(!this.active().length){this.disconnect();this.state.phase='idle';this.state.message='无活动行情订阅';return;}
+   if(this.rpc){
+    const active=new Set(this.active().map(t=>t.nativeSymbol));
+    if(this.ready&&(active.size!==this.subscribed.size||[...active].some(s=>!this.subscribed.has(s))||Date.now()-(this.state.lastPacketAt??0)>90000||Date.now()-(this.state.connectedAt??0)>3600000))this.disconnect();
+    if(!this.ready)await this.connectStream();
+    return;
+   }
    if(this.ws?.readyState===1&&(Date.now()-(this.state.lastPacketAt??0)>60000||!this.ready&&Date.now()-(this.state.connectedAt??0)>60000||this.ready&&Date.now()-Math.max(this.state.lastReceivedAt??0,this.state.connectedAt??0)>30000))this.failover();
    if(!this.ws||this.ws.readyState!==1)await this.connectStream();
    if(this.ws?.readyState===1){

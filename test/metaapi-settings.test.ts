@@ -9,7 +9,7 @@ const honor={...old,accountId:'honor-account',server:'Honor-Fixture'};
 const env={METAAPI_TOKEN:'fixture-token',METAAPI_ACCOUNTS_JSON:JSON.stringify({vantage:old,honorpro:honor})} as Env;
 
 test('retired MT5 sources cannot resolve old registry entries or account overrides',()=>{
- assert.deepEqual(METAAPI_SOURCES,['honorpro','vantage']);
+ assert.deepEqual(METAAPI_SOURCES,['honorpro','vantage','bybit']);
  for(const source of ['lex','exness','easymarkets']){
   const configured={...env,SOURCES:JSON.stringify([{id:source}]),METAAPI_ACCOUNTS_JSON:JSON.stringify({[source]:old}),METAAPI_ACCOUNT_OVERRIDES_JSON:JSON.stringify({[source]:replacement})};
   assert.equal(activeMetaApiSource(configured,source),false);

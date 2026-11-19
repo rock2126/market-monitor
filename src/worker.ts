@@ -160,7 +160,7 @@ export default {
       await catalog.fetch('https://catalog/'+action,{method:'POST'});if(action==='stop')await stream.fetch('https://app/stop',{method:'POST'});
       return Response.json({enabled:action==='start'});
     }
-    if(url.pathname.startsWith('/api/providers/metaapi/')){
+    if((url.pathname.startsWith('/api/providers/metaapi/')||url.pathname.startsWith('/api/providers/metarpc/'))){
       const action=url.pathname.split('/').at(-1),source=url.searchParams.get('source')??METAAPI_SOURCES.find(id=>sources.some(s=>s.id===id))??'';
       if(!METAAPI_SOURCES.includes(source as typeof METAAPI_SOURCES[number])||!sources.some(s=>s.id===source))return Response.json({error:'Unknown provider'},{status:404,headers});
       if(action==='status'&&request.method==='GET')return env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/status',source));
@@ -250,8 +250,8 @@ export default {
       // entire 12k-instrument comparison/search index before loading its rows.
       const universe=url.searchParams.get('view')==='summary'?{}:await instrumentUniverse(env);
       if(sources.some(s=>s.id==='lexapp'))ctx.waitUntil(env.LEXAPP_CATALOG.get(env.LEXAPP_CATALOG.idFromName(LEXAPP_OBJECT_NAME)).fetch('https://catalog/ensure',{method:'POST'}).then(()=>undefined));
-      if(env.METAAPI_TOKEN)for(const source of METAAPI_SOURCES.filter(id=>sources.some(s=>s.id===id)))ctx.waitUntil(env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/ensure',source),{method:'POST'}).then(()=>undefined));
-      return Response.json({sources,...universe,defaults:{symbol:env.METAAPI_TOKEN&&symbols.includes('XAUUSD')?'XAUUSD':symbols[0],primary:sources.some(s=>s.id==='honorpro')?'honorpro':sources[0]?.id},rules:{staleAfterMs:10000,futureToleranceMs:2000,deviationDirection:'reference-minus-primary',latency:'worker-received-minus-source-time',stagnation:'last-bid-or-ask-change',conversion:'explicit-mapping-only'}}, {headers});
+      if(env.METAAPI_TOKEN||env.METARPC_API_KEY)for(const source of METAAPI_SOURCES.filter(id=>sources.some(s=>s.id===id)))ctx.waitUntil(env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/ensure',source),{method:'POST'}).then(()=>undefined));
+      return Response.json({sources,...universe,defaults:{symbol:(env.METAAPI_TOKEN||env.METARPC_API_KEY)&&symbols.includes('XAUUSD')?'XAUUSD':symbols[0],primary:sources.some(s=>s.id==='honorpro')?'honorpro':sources[0]?.id},rules:{staleAfterMs:10000,futureToleranceMs:2000,deviationDirection:'reference-minus-primary',latency:'worker-received-minus-source-time',stagnation:'last-bid-or-ask-change',conversion:'explicit-mapping-only'}}, {headers});
     }
     if (url.pathname === '/api/ingest' && request.method === 'POST') {
       if (!env.INGEST_TOKEN) return Response.json({error:'Ingestion is not configured'}, {status:503});
@@ -278,7 +278,7 @@ export default {
       if (!universe.symbols.includes(symbol)) return Response.json({error:'Unknown symbol'},{status:400});
       const instrument=universe.instruments.find(s=>s.id===symbol);
       const comparison=universe.comparisons.find(s=>s.id===symbol);
-      if(env.METAAPI_TOKEN){
+      if(env.METAAPI_TOKEN||env.METARPC_API_KEY){
         if(comparison)ctx.waitUntil(watchComparison(env,comparison).then(()=>undefined));
         else if(instrument)ctx.waitUntil(watchInstrument(env,instrument).then(()=>undefined));
       }

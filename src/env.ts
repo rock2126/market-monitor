@@ -7,6 +7,7 @@ import type {LexAppStreamRoom} from './providers/lexapp-stream-room';
 import type {LexAppCatalogRoom} from './providers/lexapp-catalog-room';
 import type {LarkAlertRoom} from './lark-alerts';
 export interface Env {
+ METARPC_API_KEY?:string;METARPC_TERMINALS?:string;
  QUOTES:DurableObjectNamespace<QuoteRoom>; CONTRACTS:DurableObjectNamespace<ContractRoom>; METAAPI:DurableObjectNamespace<MetaApiRoom>;
  METAAPI_CATALOG:DurableObjectNamespace<MetaApiCatalogRoom>;
  METAAPI_SYMBOLS:DurableObjectNamespace<MetaApiSymbolRoom>;

@@ -1,0 +1,69 @@
+import type {Env} from '../env';
+import type {MetaApiSpecification} from './metaapi-model';
+import {MetaApiError} from './metaapi-client.ts';
+
+export interface RpcTerminal {id:string;login:string;server:string}
+export function usesMetaRpc(env:Env,source:string):boolean {
+ return (JSON.parse(env.SOURCES??'[]') as {id:string;provider?:string}[]).some(s=>s.id===source&&s.provider==='metarpc');
+}
+export function rpcTerminal(env:Env,source:string):RpcTerminal|undefined {
+ if(!usesMetaRpc(env,source))return;
+ return JSON.parse(env.METARPC_TERMINALS??'{}')[source];
+}
+
+export function rpcSpecification(raw:Record<string,any>):MetaApiSpecification {
+ const text=(field:string)=>raw[field]==null?undefined:String(raw[field]).replace(/^BMT5_/,'');
+ return {...raw,symbol:raw.name,description:raw.symDescription,baseCurrency:raw.currencyBase,profitCurrency:raw.currencyProfit,
+  marginCurrency:raw.currencyMargin,contractSize:raw.tradeContractSize,tickSize:raw.tradeTickSize,digits:raw.digits,
+  minVolume:raw.volumeMin,maxVolume:raw.volumeMax,volumeStep:raw.volumeStep,stopsLevel:raw.tradeStopsLevel,freezeLevel:raw.tradeFreezeLevel,
+  priceCalculationMode:text('tradeCalcMode'),executionMode:text('tradeExeMode'),tradeMode:text('tradeMode'),swapMode:text('swapMode'),
+  fillingModes:raw.fillingMode,swapRollover3Days:text('swapRollover3days'),initialMargin:raw.marginInitial,maintenanceMargin:raw.marginMaintenance,
+  swapRates:Object.fromEntries(['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].filter(d=>raw['swap'+d]!=null).map(d=>[d,raw['swap'+d]])),
+  expirationTime:Number(raw.expirationTime)||null};
+}
+export class MetaRpcClient {
+ readonly terminal:RpcTerminal;
+ private env:Env;
+ constructor(env:Env,source:string){
+  this.env=env;
+  const t=rpcTerminal(env,source);if(!t?.id||!env.METARPC_API_KEY)throw Error('MetaRPC 终端未配置');this.terminal=t;
+ }
+ async call(path:string,params:Record<string,string>={}):Promise<any>{
+  const u=new URL(path,'https://mt5.mrpc.pro');u.search=new URLSearchParams(params).toString();
+  const r=await fetch(u,{headers:{APIKey:this.env.METARPC_API_KEY!,id:this.terminal.id},redirect:'manual',signal:AbortSignal.timeout(25000)});
+  if(!r.ok){await r.body?.cancel();throw new MetaApiError(r.status,'MetaRPC '+path);}
+  const j=await r.json() as any;if(!j.data||j.error?.errorCode||j.error?.errorMessage)throw Error('MetaRPC '+path+' 未返回有效数据');return j.data;
+ }
+ async account(){const s=await this.call('/ConnectionStatus');return {login:s.account,server:s.server,state:'DEPLOYED',connectionStatus:s.isConnected?'CONNECTED':'DISCONNECTED_FROM_BROKER'};}
+ async accountInformation(){
+  const [a,s]=await Promise.all([this.call('/AccountSummary'),this.account()]);
+  if(String(a.accountLogin)!==this.terminal.login||s.server!==this.terminal.server||s.connectionStatus!=='CONNECTED')throw Error('MetaRPC 账户身份或券商连接校验失败');
+  return {...a,login:a.accountLogin,server:s.server};
+ }
+ async symbols():Promise<string[]>{const d=await this.call('/SymbolList');return d.Symbols??d.symbols;}
+ async page(page:number,size:number,symbolName?:string):Promise<MetaApiSpecification[]>{
+  const d=await this.call('/SymbolParamsMany',{pageNumber:String(page),itemsPerPage:String(size),...(symbolName?{symbolName}:{})});
+  return (d.symbolInfos??[]).map(rpcSpecification);
+ }
+ async specification(native:string){const rows=await this.page(1,100,native),s=rows.find(r=>r.symbol===native);if(!s)throw Error('MetaRPC 合约缺失');return s;}
+ async price(native:string){const [p,a]=await Promise.all([this.call('/SymbolInfoTick',{symbol:native}),this.accountInformation()]);return {...p,symbol:native,time:new Date(Number(p.timeMsc)-Number(a.utcTimezoneServerTimeShiftMinutes)*60000).toISOString()};}
+ async candles(symbol:string,timeframe:string,start:string|undefined,limit:number){
+  const identity=await this.accountInformation();
+  const shift=Number(identity.utcTimezoneServerTimeShiftMinutes)*60;
+  const minutes:Record<string,number>={'1d':1440,'1w':10080,'1mn':43200};
+  const n=parseInt(timeframe),period=minutes[timeframe]??(timeframe.endsWith('h')?n*60:n);
+  const code:Record<string,number>={'1d':16408,'1w':32769,'1mn':49153};
+  const end=start?Math.floor(Date.parse(start)/1000)+shift:0;
+  const d=await this.call('/PriceHistory',{symbol,timeframe:String(code[timeframe]??(timeframe.endsWith('h')?16384+n:n)),
+   maxBars:String(limit),...(start?{fromTime:String(Math.max(1,end-period*60*(limit+1))),toTime:String(end)}:{})});
+  return (d.bars??[]).filter((bar:any)=>!end||Number(bar.time)<=end).map((bar:any)=>({...bar,symbol,timeframe,
+   brokerTime:new Date(Number(bar.time)*1000).toISOString().slice(0,-1),time:new Date((Number(bar.time)-shift)*1000).toISOString(),volume:bar.realVolume}));
+ }
+ async socket(symbols:string[]){
+  const u=new URL('https://mt5.mrpc.pro/OnSymbolTick');u.searchParams.set('symbolNames',symbols.join(','));
+  const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),15000);
+  try{const r=await fetch(u,{headers:{Upgrade:'websocket',APIKey:this.env.METARPC_API_KEY!,id:this.terminal.id},signal:ac.signal,redirect:'manual'});
+   if(!r.webSocket){await r.body?.cancel();throw Error('MetaRPC 行情连接失败');}return r.webSocket;
+  }finally{clearTimeout(timer);}
+ }
+}
