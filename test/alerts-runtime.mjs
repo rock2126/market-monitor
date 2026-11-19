@@ -28,12 +28,11 @@ try{
  const storage=await mf.unsafeGetDurableObjectStorage('alerts-fixture','LarkAlertRoom',{name:'monitor'});
  let event=state.events[0];event.nextAt=Date.now()-1;await storage.exec('UPDATE alert_events SET payload=? WHERE id=?',JSON.stringify(event),event.id);fail=false;
  await room.fetch('https://alerts/check',{method:'POST'});state=await status();assert.equal(state.pending,0);assert.ok(state.events[0].deliveredAt);assert.equal(sent.length,2);
- // Persist candidate start time to exercise incident notifications without sleeps.
- const row=(await storage.exec('SELECT payload FROM incidents WHERE key=?','honorpro:connection'))[0];const incident=JSON.parse(row.payload);incident.firstBadAt=Date.now()-130000;await storage.exec('UPDATE incidents SET payload=? WHERE key=?',JSON.stringify(incident),incident.key);
- await room.fetch('https://alerts/check',{method:'POST'});state=await status();assert.equal(state.incidents.length,1);const alerts=state.events.filter(e=>e.kind==='alert');assert.equal(alerts.length,1);assert.ok(alerts[0].deliveredAt);assert.equal(sent.length,3);
- await room.fetch('https://alerts/check',{method:'POST'});assert.equal(sent.length,3,'Persistent incident must not notify every cron');
- const healthNs=await mf.getDurableObjectNamespace('METAAPI_STREAM');await healthNs.get(healthNs.idFromName('stream-v5:honorpro')).fetch('https://health/set',{method:'POST',body:JSON.stringify({enabled:true,activeSymbols:1,connected:true,lastPacketAt:Date.now(),targets:[]})});
- await room.fetch('https://alerts/check',{method:'POST'});let active=JSON.parse((await storage.exec('SELECT payload FROM incidents WHERE key=?','honorpro:connection'))[0].payload);active.healthyAt=Date.now()-61000;await storage.exec('UPDATE incidents SET payload=? WHERE key=?',JSON.stringify(active),active.key);
- await room.fetch('https://alerts/check',{method:'POST'});state=await status();assert.equal(state.incidents.length,0);assert.equal(state.events.filter(e=>e.kind==='recovery').length,1);assert.equal(sent.length,4);
+ // Legacy queued messages must never be replayed after rule changes.
+ const old={...event,id:'legacy-old',key:'honorpro:connection',kind:'alert',deliveredAt:undefined,at:Date.now(),nextAt:0};
+ await storage.exec('INSERT INTO alert_events VALUES(?,?,?)',old.id,old.at,JSON.stringify(old));
+ await room.fetch('https://alerts/check',{method:'POST'});state=await status();
+ assert.ok(!state.events.some(e=>e.id==='legacy-old'));assert.equal(sent.length,2);
+ assert.equal(state.rules.deviationBps,10);assert.equal(state.rules.stagnationSeconds,10);assert.equal(state.rules.checkIntervalSeconds,5);
  console.log('PASS: durable alert lifecycle, Lark signature, business-error retries, send confirmation, deduplication and recovery; fixtures only');
 }finally{await mf.dispose();await rm(directory,{recursive:true,force:true});}

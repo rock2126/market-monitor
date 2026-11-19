@@ -2,7 +2,7 @@ import {LEXAPP_OBJECT_NAME} from './providers/lexapp-settings';
 import {DurableObject} from 'cloudflare:workers';
 import type {Env} from './env';
 import {METAAPI_SOURCES,providerObjectName,providerUrl} from './providers/metaapi-settings';
-import {observations,transition,type Incident,type AlertEvent} from './alert-model';
+import {ALERT_RULE_VERSION,observations,transition,type Incident,type AlertEvent} from './alert-model';
 export function webhookUrl(raw:string){const url=new URL(raw);if(url.protocol!=='https:'||!['open.larksuite.com','open.feishu.cn'].includes(url.hostname)||!/^\/open-apis\/bot\/v2\/hook\/[a-fA-F0-9-]{20,80}$/.test(url.pathname)||url.port||url.username||url.password||url.search||url.hash)throw Error('Invalid Lark webhook');return url;}
 export async function larkMessage(event:AlertEvent,secret?:string){
  const time=(at:number)=>new Date(at).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
@@ -17,7 +17,7 @@ export class LarkAlertRoom extends DurableObject<Env>{
  constructor(ctx:DurableObjectState,env:Env){super(ctx,env);ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS incidents (key TEXT PRIMARY KEY,payload TEXT NOT NULL)');ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS alert_events (id TEXT PRIMARY KEY,at INTEGER NOT NULL,payload TEXT NOT NULL)');}
  private configured(){try{return Boolean(this.env.LARK_WEBHOOK_URL&&webhookUrl(this.env.LARK_WEBHOOK_URL));}catch{return false;}}
  async fetch(request:Request){const url=new URL(request.url);
-  if(url.pathname==='/status'){const incidents=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM incidents')].map(r=>JSON.parse(r.payload) as Incident),events=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM alert_events ORDER BY at DESC LIMIT 100')].map(r=>JSON.parse(r.payload));return Response.json({configured:this.configured(),enabled:this.env.LARK_ALERTS_ENABLED==='true',channel:'Lark 群机器人',lastCheckAt:await this.ctx.storage.get('lastCheckAt'),lastCheckError:await this.ctx.storage.get('lastCheckError'),incidents:incidents.filter(i=>i.active),pending:events.filter(e=>!e.deliveredAt).length,events,rules:{checkIntervalSeconds:60,connectionPersistenceSeconds:120,heartbeatAgeSeconds:90,quoteAgeSeconds:60,quotePersistenceSeconds:120,catalogPersistenceSeconds:300,recoveryPersistenceSeconds:60,quoteRequiresFreshPeers:2,scope:'已启动来源与当前活跃订阅；人工停止和闲置来源不触发断连报警'}});}
+  if(url.pathname==='/status'){const incidents=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM incidents')].map(r=>JSON.parse(r.payload) as Incident),events=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM alert_events ORDER BY at DESC LIMIT 100')].map(r=>JSON.parse(r.payload));return Response.json({configured:this.configured(),enabled:this.env.LARK_ALERTS_ENABLED==='true',channel:'Lark 群机器人',lastCheckAt:await this.ctx.storage.get('lastCheckAt'),lastCheckError:await this.ctx.storage.get('lastCheckError'),incidents:incidents.filter(i=>i.active),pending:events.filter(e=>!e.deliveredAt).length,events,rules:{checkIntervalSeconds:5,deviationBps:10,stagnationSeconds:10,recoveryPersistenceSeconds:5,scope:'仅 Lex App ws 活跃品种的跨源中间价偏离与停价；需有新鲜同品种参考报价'}});}
   if(url.pathname==='/test'&&request.method==='POST'){
    if(!this.configured())return Response.json({error:'Lark 机器人尚未配置'},{status:503});
    const recent=await this.ctx.storage.get<number>('lastTestAt');if(recent&&Date.now()-recent<60000)return Response.json({error:'测试消息每分钟最多一次'},{status:429});await this.ctx.storage.put('lastTestAt',Date.now());
@@ -43,16 +43,22 @@ export class LarkAlertRoom extends DurableObject<Env>{
     return {...stream,source:s.id,name:s.name,enabled:control.enabled,syncError:control.syncError};
    }catch{return {source:s.id,name:s.name,unavailable:true};}
   }));
-  const observationsNow=observations(health,now),seen=new Set(observationsNow.map(o=>o.key));
+  const app=health.find(h=>h.source==='lexapp');
+  const quoteRows=await Promise.all((app?.targets??[]).map(async (t:{symbol:string})=>{
+   const r=await this.env.QUOTES.get(this.env.QUOTES.idFromName(t.symbol)).fetch('https://room/');if(!r.ok)throw Error('Quote read failed');
+   return (await r.json() as {ticks:any[]}).ticks;
+  }));
+  const observationsNow=observations(health,now,quoteRows.flat()),seen=new Set(observationsNow.map(o=>o.key));
   this.ctx.storage.transactionSync(()=>{
-   for(const observation of observationsNow){const stored=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM incidents WHERE key=?',observation.key)][0];const {incident,event}=transition(stored?JSON.parse(stored.payload):undefined,observation,now);this.ctx.storage.sql.exec('INSERT OR REPLACE INTO incidents VALUES(?,?)',incident.key,JSON.stringify(incident));if(event)this.saveEvent(event);}
+   for(const observation of observationsNow){const stored=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM incidents WHERE key=?',observation.key)][0];const {incident,event}=transition(stored?JSON.parse(stored.payload):undefined,observation,now,5000);this.ctx.storage.sql.exec('INSERT OR REPLACE INTO incidents VALUES(?,?)',incident.key,JSON.stringify(incident));if(event)this.saveEvent(event);}
    // An expired watch lease is no longer monitored. Do not send a false
    // recovery notice or retain candidate anomalies for an inactive instrument.
-   for(const stored of this.ctx.storage.sql.exec<{key:string,payload:string}>('SELECT key,payload FROM incidents'))if(!seen.has(stored.key)){const incident=JSON.parse(stored.payload) as Incident;if(!enabled.has(incident.source)||!incident.active)this.ctx.storage.sql.exec('DELETE FROM incidents WHERE key=?',stored.key);}
+   for(const stored of this.ctx.storage.sql.exec<{key:string,payload:string}>('SELECT key,payload FROM incidents'))if(!stored.key.startsWith(ALERT_RULE_VERSION)){this.ctx.storage.sql.exec('DELETE FROM incidents WHERE key=?',stored.key);}else if(!seen.has(stored.key)){const incident=JSON.parse(stored.payload) as Incident;this.ctx.storage.sql.exec('DELETE FROM incidents WHERE key=?',stored.key);}
   });
   await this.ctx.storage.put({lastCheckAt:now,lastCheckError:null});await this.deliver();
  }
  private async deliver(){
+  this.ctx.storage.sql.exec("DELETE FROM alert_events WHERE json_extract(payload,'$.deliveredAt') IS NULL AND (json_extract(payload,'$.at') < ? OR (json_extract(payload,'$.key') NOT LIKE ? AND json_extract(payload,'$.key') != 'test'))",Date.now()-60000,ALERT_RULE_VERSION+'%');
   if(this.env.LARK_ALERTS_ENABLED!=='true'||!this.configured())return;
   const enabled=new Set((JSON.parse(this.env.SOURCES) as {id:string}[]).map(s=>s.id));
   const pending=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM alert_events ORDER BY at')].map(r=>JSON.parse(r.payload) as AlertEvent).filter(e=>!e.deliveredAt&&(e.source==='monitor'||enabled.has(e.source)));
@@ -63,8 +69,8 @@ export class LarkAlertRoom extends DurableObject<Env>{
    this.saveEvent(event);
   }
   const remaining=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM alert_events')].map(r=>JSON.parse(r.payload) as AlertEvent).filter(e=>!e.deliveredAt&&(e.source==='monitor'||enabled.has(e.source)));
-  if(remaining.length)await this.ctx.storage.setAlarm(Math.max(Date.now()+1000,Math.min(...remaining.map(e=>e.nextAt))));else await this.ctx.storage.deleteAlarm();
+  if(remaining.length)await this.ctx.storage.setAlarm(Math.max(Date.now()+1000,Math.min(Date.now()+5000,...remaining.map(e=>e.nextAt))));else if(this.env.LARK_ALERTS_ENABLED==='true')await this.ctx.storage.setAlarm(Date.now()+5000);else await this.ctx.storage.deleteAlarm();
   this.ctx.storage.sql.exec("DELETE FROM alert_events WHERE id IN (SELECT id FROM alert_events WHERE json_extract(payload,'$.deliveredAt') IS NOT NULL ORDER BY at DESC LIMIT -1 OFFSET 200)");
  }
- async alarm(){await this.deliver();}
+ async alarm(){if(!this.running)this.running=this.check().finally(()=>{this.running=undefined;});try{await this.running;}finally{if(this.env.LARK_ALERTS_ENABLED==='true')await this.ctx.storage.setAlarm(Date.now()+5000);}}
 }

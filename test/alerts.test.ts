@@ -12,13 +12,15 @@ test('persistent incidents notify once, recover once and reset after uncertain m
  result=transition(result.incident,{...o,bad:false},500000);assert.equal(result.event,undefined);
  result=transition(result.incident,o,510000);result=transition(result.incident,{...o,bad:null},600000);result=transition(result.incident,o,700000);assert.equal(result.event,undefined,'Unobserved periods cannot count toward persistence');
 });
-test('quote anomalies require two fresh peers; idle, stopped, closed and common market closure are excluded',()=>{
- const now=1000000,base={enabled:true,activeSymbols:1,connected:true,lastPacketAt:now};
- const healthy=(source:string)=>({...base,source,name:source,targets:[{symbol:'XAUUSD',lastQuoteAt:now}]});
- const stale={...healthy('lexapp'),targets:[{symbol:'XAUUSD',lastQuoteAt:now,sourceStale:true}]};
- let rows=observations([stale,healthy('exness'),healthy('vantage')],now);assert.equal(rows.find(r=>r.key==='lexapp:quote:XAUUSD')?.bad,true);
- rows=observations([stale,healthy('exness')],now);assert.equal(rows.find(r=>r.key==='lexapp:quote:XAUUSD')?.bad,null);
- rows=observations([{...stale,enabled:false},healthy('exness'),healthy('vantage')],now);assert.equal(rows.find(r=>r.key==='lexapp:quote:XAUUSD')?.bad,null);assert.equal(rows.find(r=>r.key==='lexapp:connection')?.bad,null);
- rows=observations([{...stale,targets:[{symbol:'XAUUSD',lastQuoteAt:0,marketStatus:'CLOSED'}]},healthy('exness'),healthy('vantage')],now);assert.equal(rows.find(r=>r.key==='lexapp:quote:XAUUSD')?.bad,null);
- rows=observations([{...healthy('exness'),connected:false,activeSymbols:0}],now);assert.equal(rows.find(r=>r.key==='exness:connection')?.bad,null);
+test('only Lex deviation and stagnation alert, with fresh peers and exact thresholds',()=>{
+ const now=100000,health=[{source:'lexapp',name:'App',enabled:true,targets:[{symbol:'XAUUSD'}]}];
+ const app={source:'lexapp',symbol:'XAUUSD',bid:100,ask:100,time:now,received:now,changedAt:now-10001};
+ const peer={...app,source:'honorpro',bid:99,ask:99};
+ let rows=observations(health,now,[app,peer]);assert.equal(rows.length,2);assert.ok(rows.every(r=>r.bad===true&&r.delayMs===0));
+ rows=observations(health,now,[{...app,changedAt:now-10000},{...peer,bid:100,ask:100}]);assert.ok(rows.every(r=>r.bad===false));
+ assert.ok(observations(health,now,[app]).every(r=>r.bad===null));
+ assert.ok(observations(health,now,[{...app,original:{marketStatus:'CLOSED'}},peer]).every(r=>r.bad===null));
+ assert.equal(observations([{...health[0],enabled:false}],now,[app,peer]).length,0);
+ assert.equal(observations([{source:'honorpro',name:'MT5',targets:[{symbol:'XAUUSD'}]}],now,[app,peer]).length,0);
+ assert.ok(!rows.some(r=>/connection|catalog|heartbeat/.test(r.key)));
 });
