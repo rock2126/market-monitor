@@ -22,6 +22,9 @@ if(/[\r\n\0]/.test(token))throw Error('Invalid token format');
 if(!credentials.login||!credentials.server||!credentials.password)throw Error('Missing local MT5 credentials');
 const accountName=credentials.name??'Market Monitor - '+label;
 if(typeof accountName!=='string'||!accountName.trim()||accountName.length>100||/[\r\n\0]/.test(accountName))throw Error('Invalid MetaApi account name');
+const resourceSlots=Number(process.env.METAAPI_RESOURCE_SLOTS??1),quoteStreamingIntervalInSeconds=Number(process.env.METAAPI_QUOTE_INTERVAL??2.5);
+if(!Number.isInteger(resourceSlots)||resourceSlots<1||resourceSlots>16)throw Error('Invalid MetaApi resource slot count');
+if(!Number.isFinite(quoteStreamingIntervalInSeconds)||quoteStreamingIntervalInSeconds<0||quoteStreamingIntervalInSeconds>60)throw Error('Invalid MetaApi quote interval');
 const provisioning='https://mt-provisioning-api-v1.agiliumtrade.agiliumtrade.ai';
 async function api(endpoint,body,transactionId){
  const r=await fetch(provisioning+endpoint,{method:body===undefined?'GET':body instanceof FormData?'PUT':'POST',headers:{'auth-token':token,...(body instanceof FormData?{}:{'Content-Type':'application/json'}),...(transactionId?{'transaction-id':transactionId}:{})},...(body!==undefined?{body:body instanceof FormData?body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(transactionId?120000:30000)});
@@ -68,7 +71,7 @@ if(!account){
  if(transaction.status!=='pending'&&!process.argv.includes('--retry-detection')&&!provisioningProfileId&&(previous.details==='E_SERVER_TIMEZONE'||previous.details?.code==='E_SERVER_TIMEZONE'))throw Error('等待 servers.dat 服务器配置；已停止重复的自动检测请求。');
  if(process.argv.includes('--retry-detection')&&transaction.status!=='pending'||!transaction.id||transaction.profileId!==(provisioningProfileId??null)){transaction={id:randomUUID().replaceAll('-',''),profileId:provisioningProfileId??null};await writeFile(path.join(privateDir,'metaapi-provisioning'+suffix+'.json'),JSON.stringify(transaction),{mode:0o600});}
  let created;try{created=await api('/users/current/accounts',{name:accountName,login:String(credentials.login),password:credentials.password,server:credentials.server,
-  platform:'mt5',...(provisioningProfileId?{provisioningProfileId}:{}),type:'cloud-g2',magic:20261028,reliability:'high',resourceSlots:1,quoteStreamingIntervalInSeconds:2.5,
+  platform:'mt5',...(provisioningProfileId?{provisioningProfileId}:{}),type:'cloud-g2',magic:20261028,reliability:'high',resourceSlots,quoteStreamingIntervalInSeconds,
   riskManagementApiEnabled:false,metastatsApiEnabled:false,...(credentials.brokerKeywords?{keywords:credentials.brokerKeywords}:source==='honorpro'?{keywords:['Honor Pro Ltd.']}:{}),tags:['market-monitor',source]},transaction.id);transaction.status='complete';}catch(error){transaction.status=error.code==='METAAPI_PENDING'||['TimeoutError','AbortError','TypeError'].includes(error.name)?'pending':'failed';throw error;}finally{await writeFile(path.join(privateDir,'metaapi-provisioning'+suffix+'.json'),JSON.stringify(transaction),{mode:0o600});}
  if(!created?.id)throw Error('MetaApi did not return an account ID');
  account=await api(`/users/current/accounts/${encodeURIComponent(created.id)}`);
