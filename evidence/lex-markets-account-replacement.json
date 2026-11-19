@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-11-18T11:47:26.138Z",
+  "version": "0d75de83-a852-4ed4-b2f3-3439bc608768",
+  "reset": {
+    "clearedQuoteRooms": 118,
+    "clearedTicks": 4148,
+    "clearedContracts": 63
+  },
+  "catalogs": {
+    "honorpro": 0,
+    "vantage": 1416,
+    "lexapp": 46
+  },
+  "quotes": {
+    "inspected": 43,
+    "removedInstrumentRoomsUnavailable": 75
+  },
+  "honorpro": {
+    "enabled": true,
+    "phase": "error",
+    "message": "MetaApi 实时连接暂时不可用，自动重试",
+    "catalogCount": 0,
+    "connected": false
+  },
+  "vantage": {
+    "enabled": true,
+    "phase": "connected",
+    "message": "源端实时推送已连接",
+    "catalogCount": 1416,
+    "lastQuoteAt": 1795002461593,
+    "connected": true
+  },
+  "lexapp": {
+    "enabled": true,
+    "phase": "connected",
+    "message": "App TICKER 推送已连接（源端合并更新）",
+    "catalogCount": 46,
+    "lastQuoteAt": 1795002471177,
+    "connected": true
+  }
+}

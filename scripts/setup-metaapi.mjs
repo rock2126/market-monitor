@@ -20,6 +20,8 @@ const token=process.env.METAAPI_TOKEN??meta.token;
 if(!token)throw Error('Missing METAAPI_TOKEN. Store {"token":"..."} in .private/metaapi.json or set the environment variable.');
 if(/[\r\n\0]/.test(token))throw Error('Invalid token format');
 if(!credentials.login||!credentials.server||!credentials.password)throw Error('Missing local MT5 credentials');
+const accountName=credentials.name??'Market Monitor - '+label;
+if(typeof accountName!=='string'||!accountName.trim()||accountName.length>100||/[\r\n\0]/.test(accountName))throw Error('Invalid MetaApi account name');
 const provisioning='https://mt-provisioning-api-v1.agiliumtrade.agiliumtrade.ai';
 async function api(endpoint,body,transactionId){
  const r=await fetch(provisioning+endpoint,{method:body===undefined?'GET':body instanceof FormData?'PUT':'POST',headers:{'auth-token':token,...(body instanceof FormData?{}:{'Content-Type':'application/json'}),...(transactionId?{'transaction-id':transactionId}:{})},...(body!==undefined?{body:body instanceof FormData?body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(transactionId?120000:30000)});
@@ -41,7 +43,9 @@ let account=requested?matches.find(a=>a._id===requested):matches.length===1?matc
 if(requested&&!account)throw Error('Requested MetaApi account does not match the authorized MT5 account');
 if(matches.length>1&&!requested)throw Error('Multiple matching MetaApi accounts: set accountId in .private/metaapi.json');
 if(!account){
- let profile=await optionalJson('metaapi-profile'+suffix+'.json');
+ // Cached manual profiles belong to their servers.dat, not to a source label.
+ // A new server using auto-detection must not inherit the old server's profile.
+ let profile=credentials.serversDatPath?await optionalJson('metaapi-profile'+suffix+'.json'):{};
  if(credentials.serversDatPath){
   const serversDat=await readFile(path.resolve(root,credentials.serversDatPath));
   if(!serversDat.length||serversDat.length>20_000_000)throw Error('Invalid servers.dat size');
@@ -63,7 +67,7 @@ if(!account){
  const previous=await optionalJson('metaapi-error'+suffix+'.json');
  if(transaction.status!=='pending'&&!process.argv.includes('--retry-detection')&&!provisioningProfileId&&(previous.details==='E_SERVER_TIMEZONE'||previous.details?.code==='E_SERVER_TIMEZONE'))throw Error('等待 servers.dat 服务器配置；已停止重复的自动检测请求。');
  if(process.argv.includes('--retry-detection')&&transaction.status!=='pending'||!transaction.id||transaction.profileId!==(provisioningProfileId??null)){transaction={id:randomUUID().replaceAll('-',''),profileId:provisioningProfileId??null};await writeFile(path.join(privateDir,'metaapi-provisioning'+suffix+'.json'),JSON.stringify(transaction),{mode:0o600});}
- let created;try{created=await api('/users/current/accounts',{name:'Market Monitor - '+label,login:String(credentials.login),password:credentials.password,server:credentials.server,
+ let created;try{created=await api('/users/current/accounts',{name:accountName,login:String(credentials.login),password:credentials.password,server:credentials.server,
   platform:'mt5',...(provisioningProfileId?{provisioningProfileId}:{}),type:'cloud-g2',magic:20261028,reliability:'high',resourceSlots:1,quoteStreamingIntervalInSeconds:2.5,
   riskManagementApiEnabled:false,metastatsApiEnabled:false,...(credentials.brokerKeywords?{keywords:credentials.brokerKeywords}:source==='honorpro'?{keywords:['Honor Pro Ltd.']}:{}),tags:['market-monitor',source]},transaction.id);transaction.status='complete';}catch(error){transaction.status=error.code==='METAAPI_PENDING'||['TimeoutError','AbortError','TypeError'].includes(error.name)?'pending':'failed';throw error;}finally{await writeFile(path.join(privateDir,'metaapi-provisioning'+suffix+'.json'),JSON.stringify(transaction),{mode:0o600});}
  if(!created?.id)throw Error('MetaApi did not return an account ID');

@@ -92,10 +92,15 @@ export class MetaApiRoom extends DurableObject<Env>{
    symbols:Object.fromEntries(Object.entries(resolveMetaApiSymbols(this.quoteSpecifications(),metaApiMappings(this.source))).map(([k,v])=>[k,v.symbol])),
    ...(stream?{...stream,configured:this.ready(),enabled:this.state.enabled,stoppedByUser:this.state.stoppedByUser,lastControlAt:this.state.lastPollAt}:{}),
    },{headers:{'Cache-Control':'no-store'}});}
-  if(path==='/stop'&&request.method==='POST'){
+  if(['/stop','/reset'].includes(path)&&request.method==='POST'){
    this.state={...this.state,enabled:false,stoppedByUser:true,phase:'stopped',message:'已停止读取'};
-   if(!this.catalogOnly)await this.catalog().fetch(providerUrl('/stop',this.source),{method:'POST'});
-   if(!this.catalogOnly&&this.env.METAAPI_STREAMING==='true')await this.env.METAAPI_STREAM.get(this.env.METAAPI_STREAM.idFromName(providerObjectName(this.env,this.source))).fetch('https://stream/stop?'+new URLSearchParams({source:this.source}),{method:'POST'});
+   if(!this.catalogOnly)await this.catalog().fetch(providerUrl(path,this.source),{method:'POST'});
+   if(!this.catalogOnly&&this.env.METAAPI_STREAMING==='true')await this.env.METAAPI_STREAM.get(this.env.METAAPI_STREAM.idFromName(providerObjectName(this.env,this.source))).fetch('https://stream'+path+'?'+new URLSearchParams({source:this.source}),{method:'POST'});
+   if(path==='/reset'){
+    for(const table of ['specifications','staging','sync_queue','import_specifications'])this.ctx.storage.sql.exec(`DELETE FROM ${table}`);
+    await this.ctx.storage.delete(['sync','import']);this.quoteCache=undefined;
+    this.state={source:this.source,enabled:false,stoppedByUser:true,phase:'stopped',message:'等待新账户真实合约与行情',failures:0,catalogCount:0};
+   }
    await this.ctx.storage.deleteAlarm();await this.store();return Response.json({ok:true});
   }
   if(['/ensure','/start'].includes(path)&&request.method==='POST'){

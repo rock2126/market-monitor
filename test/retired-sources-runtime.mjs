@@ -65,6 +65,22 @@ try{
   do{active=await call('/api/providers/metaapi/status?source=honorpro');if(active.data.phase==='connected')break;await new Promise(resolve=>setTimeout(resolve,100));}while(Date.now()<deadline);
   assert.equal(active.data.phase,'connected','Active provider must still connect');
   assert.equal((await call('/api/contracts?source=honorpro')).data.total,1);
+  const unauthorized=await mf.dispatchFetch('http://monitor.test/api/providers/metaapi/reset?source=honorpro',{method:'POST',body:'{}'});
+  assert.equal(unauthorized.status,401);
+  assert.equal((await call('/api/providers/metaapi/reset?source=lex',{})).status,404);
+  assert.equal((await call('/api/providers/metaapi/reset?source=honorpro',{symbols:[3]})).status,400);
+  await store.fetch('https://contracts/replace',{method:'POST',body:JSON.stringify({source:'vantage',contracts:[{symbol:'EURUSD',name:'Euro',digits:5}]})});
+  const last=Date.now();
+  await room.fetch('https://room/',{method:'POST',body:JSON.stringify([{...tick('honorpro'),time:last,received:last},{...tick('vantage'),time:last,received:last}])});
+  const reset=await call('/api/providers/metaapi/reset?source=honorpro',{});
+  assert.equal(reset.status,200);assert.equal(reset.data.ok,true);assert.ok(reset.data.clearedTicks>0);
+  assert.equal((await call('/api/contracts?source=honorpro')).data.total,0);
+  assert.equal((await call('/api/contracts?source=vantage')).data.total,1,'Replacement cleanup must preserve the other catalog');
+  assert.equal((await call('/api/providers/metaapi/status?source=honorpro')).data.enabled,false);
+  assert.deepEqual((await call('/api/snapshot?symbol=XAUUSD')).data.ticks.map(t=>t.source),['vantage']);
+  await room.fetch('https://room/',{method:'POST',body:JSON.stringify([{...tick('honorpro'),received:last}])});
+  assert.ok((await call('/api/snapshot?symbol=XAUUSD')).data.ticks.every(t=>t.source==='vantage'),'Delayed old-account deliveries must stay cleared');
+  assert.ok(!(await call('/api/config')).data.instruments.some(i=>i.source==='honorpro'));
   console.log('PASS: active MetaApi provider connects; retired sources hidden, blocked, and stored or incoming quotes filtered');
  }finally{await mf.dispose();}
 }finally{await rm(directory,{recursive:true,force:true});}

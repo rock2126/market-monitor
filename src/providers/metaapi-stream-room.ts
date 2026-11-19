@@ -40,8 +40,14 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
     message:t?.error??(t?.lastQuoteAt&&Date.now()-t.lastQuoteAt>10000?'源端报价已过期，等待新推送':this.state.message)});}
    return Response.json(this.publicState());
   }
-  if(url.pathname==='/stop'&&request.method==='POST'){
-   this.state.enabled=false;this.state.phase='stopped';this.state.message='实时订阅已停止';this.disconnect();await this.ctx.storage.deleteAlarm();await this.store();return Response.json({ok:true});
+  if(['/stop','/reset'].includes(url.pathname)&&request.method==='POST'){
+   const symbols=[...this.targets.keys()];
+   this.state.enabled=false;this.state.phase='stopped';this.state.message='实时订阅已停止';this.disconnect();
+   if(url.pathname==='/reset'){
+    this.targets.clear();this.deliveries.clear();
+    this.state={source,enabled:false,phase:'stopped',message:'等待新账户真实行情',quoteCount:0,reconnects:0};
+   }
+   await this.ctx.storage.deleteAlarm();await this.store();return Response.json({ok:true,symbols});
   }
   if(url.pathname!=='/watch'||request.method!=='POST')return new Response('Not found',{status:404});
   const {symbol,nativeSymbol,comparison=false,permanent=false}=await request.json() as {symbol:string;nativeSymbol:string;comparison?:boolean;permanent?:boolean};

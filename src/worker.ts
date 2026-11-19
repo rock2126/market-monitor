@@ -165,6 +165,23 @@ export default {
       if(!METAAPI_SOURCES.includes(source as typeof METAAPI_SOURCES[number])||!sources.some(s=>s.id===source))return Response.json({error:'Unknown provider'},{status:404,headers});
       if(action==='status'&&request.method==='GET')return env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/status',source));
       if(!env.INGEST_TOKEN||request.headers.get('Authorization')!==`Bearer ${env.INGEST_TOKEN}`)return Response.json({error:'Unauthorized'},{status:401,headers});
+      if(action==='reset'&&request.method==='POST'){
+        const text=await request.text();if(text.length>700000)return new Response('Payload too large',{status:413});
+        let requested:unknown=[];try{requested=text?JSON.parse(text).symbols??[]:[];}catch{return Response.json({error:'Invalid reset request'},{status:400});}
+        if(!Array.isArray(requested)||requested.length>5000||!requested.every(s=>typeof s==='string'&&s.length>0&&s.length<=128))return Response.json({error:'Invalid reset symbols'},{status:400});
+        const universe=await instrumentUniverse(env);
+        const resetSymbols=[...new Set([...requested as string[],...symbols,...universe.instruments.filter(i=>i.source===source).map(i=>i.id),...universe.comparisons.filter(c=>c.members.some(m=>m.source===source)).map(c=>c.id)])];
+        const reset=await env.METAAPI.get(env.METAAPI.idFromName(providerObjectName(env,source))).fetch(providerUrl('/reset',source),{method:'POST'});
+        if(!reset.ok)return Response.json({error:'Provider reset failed'},{status:502,headers});
+        const cleared=await env.CONTRACTS.get(env.CONTRACTS.idFromName('all')).fetch('https://contracts/clear-source',{method:'POST',body:JSON.stringify({source})});
+        if(!cleared.ok)return Response.json({error:'Contract cleanup failed'},{status:502,headers});
+        const clearedContracts=await cleared.json() as {removed:number};invalidateInstrumentUniverse();let clearedTicks=0;
+        for(let i=0;i<resetSymbols.length;i+=8){
+          const results=await Promise.all(resetSymbols.slice(i,i+8).map(async symbol=>{const r=await env.QUOTES.get(env.QUOTES.idFromName(symbol)).fetch('https://room/clear-source',{method:'POST',body:JSON.stringify({source})});if(!r.ok)throw Error('Quote cleanup failed');return r.json() as Promise<{removed:number}>;}));
+          clearedTicks+=results.reduce((n,r)=>n+r.removed,0);
+        }
+        return Response.json({ok:true,enabled:false,clearedQuoteRooms:resetSymbols.length,clearedTicks,clearedContracts:clearedContracts.removed},{headers});
+      }
       if(action==='import'&&request.method==='POST'){
         const body=await request.text();if(body.length>2_000_000)return new Response('Payload too large',{status:413});
         try{return await env.METAAPI_CATALOG.get(env.METAAPI_CATALOG.idFromName(providerCatalogName(env,source))).fetch(providerUrl('/import',source),{method:'POST',body});}

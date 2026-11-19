@@ -102,7 +102,7 @@
   "vars": {
     "PORTAL_PUBLIC_READ": "true",
     "LARK_ALERTS_ENABLED": "true",
-    "SOURCES": "[{\"id\":\"honorpro\",\"name\":\"HonorPro MT5\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"lexapp\",\"name\":\"Lex App ws\",\"contractSync\":true,\"provider\":\"lexapp\"},{\"id\":\"vantage\",\"name\":\"Vantage MT5\",\"contractSync\":true,\"metaApi\":true}]",
+    "SOURCES": "[{\"id\":\"honorpro\",\"name\":\"LEX MARKETS MT5\",\"contractSync\":true,\"metaApi\":true},{\"id\":\"lexapp\",\"name\":\"Lex App ws\",\"contractSync\":true,\"provider\":\"lexapp\"},{\"id\":\"vantage\",\"name\":\"Vantage MT5\",\"contractSync\":true,\"metaApi\":true}]",
     "SYMBOLS": "XAUUSD,EURUSD,BTCUSD,ETHUSD",
     "METAAPI_POLL_MS": "2500",
     "METAAPI_STREAMING": "true",
