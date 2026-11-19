@@ -13,7 +13,9 @@ export function swapLabel(value){if(value==null)return '—';return swaps[String
 export function dayLabel(value){if(value==null)return '—';if(value==='NONE')return '无';const index=days.indexOf(value==='THURDAY'?'THURSDAY':value);return dayLabels[index]??String(value);}
 export function executionLabel(value){if(value==null)return '—';return executions[String(value).replace(/^SYMBOL_TRADE_EXECUTION_/,'')]??String(value);}
 export function fillingLabel(value){if(value==null)return '—';return (Array.isArray(value)?value:[value]).map(v=>fillings[String(v).replace(/^(SYMBOL_FILLING_|ORDER_FILLING_)/,'')]??String(v)).join('、');}
-export function swapRate(value,index){return Array.isArray(value)&&Number.isFinite(value[index])?String(value[index]):'—';}
+export function swapRate(value,index){
+ const day=days[index],rate=Array.isArray(value)?value[index]:value?.[day?.[0]+day?.slice(1).toLowerCase()];
+ return Number.isFinite(rate)?String(rate):'—';}
 export function sessionDay(value,index){
  const sessions=value?.[days[index]];
  if(!Array.isArray(sessions))return '—';

@@ -28,11 +28,52 @@ export class MetaRpcClient {
   this.env=env;
   const t=rpcTerminal(env,source);if(!t?.id||!env.METARPC_API_KEY)throw Error('MetaRPC 终端未配置');this.terminal=t;
  }
- async call(path:string,params:Record<string,string>={}):Promise<any>{
+ async call(path:string,params:Record<string,string>={},sessionLookup=false):Promise<any>{
   const u=new URL(path,'https://mt5.mrpc.pro');u.search=new URLSearchParams(params).toString();
   const r=await fetch(u,{headers:{APIKey:this.env.METARPC_API_KEY!,id:this.terminal.id},redirect:'manual',signal:AbortSignal.timeout(25000)});
   if(!r.ok){await r.body?.cancel();throw new MetaApiError(r.status,'MetaRPC '+path);}
-  const j=await r.json() as any;if(!j.data||j.error?.errorCode||j.error?.errorMessage)throw Error('MetaRPC '+path+' 未返回有效数据');return j.data;
+  const j=await r.json() as any;
+  if(sessionLookup && Number(j.error?.mqlErrorIntCode)===4307)return null;
+  if(!j.data||j.error?.errorCode||j.error?.errorMessage)throw Error('MetaRPC '+path+' 未返回有效数据');return j.data;
+ }
+ async contractDetails(symbol:string){
+  await this.accountInformation();
+  const days=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
+  type Session={from:string;to:string};
+  const quoteSessions:Record<string,Session[]>={},tradeSessions:Record<string,Session[]>={};
+  const warnings:string[]=[];
+  const readDay=async(day:string,kind:'Quote'|'Trade',target:Record<string,Session[]>)=>{
+   const periods:Session[]=[];
+   for(let index=0;index<64;index++){
+    const data=await this.call('/SymbolInfoSession'+kind,{symbol,dayOfWeek:day,sessionIndex:String(index)},true);
+    if(data===null){target[day]=periods;return;}
+    const from=Date.parse(data.from),to=Date.parse(data.to);
+    if(!Number.isFinite(from)||!Number.isFinite(to))throw Error('Invalid session boundary');
+    const clock=(n:number)=>new Date(n).toISOString().slice(11,19);
+    const nextDay=Math.floor(to/86400000)>Math.floor(from/86400000);
+    const end=clock(to);
+    periods.push({from:clock(from),to:nextDay?(end==='00:00:00'?'24:00:00':'次日 '+end):end});
+   }
+   throw Error('Session count exceeds limit');
+  };
+  for(let i=0;i<days.length;i+=2){
+   await Promise.all(days.slice(i,i+2).flatMap(day=>[
+    readDay(day,'Quote',quoteSessions).catch(()=>{warnings.push(day+' 报价时段');}),
+    readDay(day,'Trade',tradeSessions).catch(()=>{warnings.push(day+' 交易时段');})
+   ]));
+  }
+  const margin:Record<string,number>={};
+  await Promise.all((['Buy','Sell'] as const).map(async side=>{
+   try{
+    const data=await this.call('/SymbolInfoMarginRate',{symbol,orderType:'ORDER_TYPE_'+side.toUpperCase()});
+    for(const type of ['initial','maintenance']){
+     const rate=data[type+'MarginRate'];
+     if(typeof rate!=='number'||!Number.isFinite(rate)||rate<0)throw Error('Invalid margin rate');
+     margin[type+'Margin'+side+'Rate']=rate;
+    }
+   }catch{warnings.push(side==='Buy'?'买入保证金比例':'卖出保证金比例');}
+  }));
+  return {quoteSessions,tradeSessions,sessionTimezone:'券商服务器时间',...margin,warnings};
  }
  async account(){const s=await this.call('/ConnectionStatus');return {login:s.account,server:s.server,state:'DEPLOYED',connectionStatus:s.isConnected?'CONNECTED':'DISCONNECTED_FROM_BROKER'};}
  async accountInformation(){

@@ -24,3 +24,10 @@ test('weekly schedule preserves multiple sessions, closed days, missing data and
  const escaped=specificationTables({raw:{quoteSessions:{MONDAY:[{from:'<script>',to:'24:00:00'}]}}});
  assert.ok(!escaped.includes('<script>'));assert.ok(escaped.includes('&lt;script&gt;'));
 });
+
+test('MetaRPC weekday keys work for saved contracts, including zero and missing days',()=>{
+ const rates={Sunday:0,Wednesday:3};
+ assert.equal(swapRate(rates,0),'0');
+ assert.equal(swapRate(rates,1),'—');
+ assert.match(formatAttribute({swapRates:rates},'swapRates'),/星期三 3/);
+});

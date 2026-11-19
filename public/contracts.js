@@ -28,13 +28,30 @@ async function load(feedback=true){
  }catch(e){if(current===version&&e.name!=='AbortError')error(e);}
  finally{if(current===version){loading=false;pageLoading('');$('contracts').setAttribute('aria-busy','false');}}
 }
-$('contracts').onclick=e=>{
+let detailController;
+$('detail').addEventListener('close',()=>detailController?.abort());
+$('contracts').onclick=async e=>{
  const tr=e.target.closest('tr[data-index]');if(!tr)return;const r=rows[Number(tr.dataset.index)];
  $('detail-title').textContent=`${r.source} / ${r.symbol}`;
  const detailFields=[...fields.filter(([k])=>!['swapRates','quoteSessions','tradeSessions'].includes(k)),['executionMode','执行模式'],['fillingModes','成交填充模式'],['pipSize','标准点大小（pip）'],['updatedAt','最近同步时间']];
  $('detail-fields').innerHTML=detailFields.map(([k,label])=>`<dt>${label}</dt><dd>${esc(k==='updatedAt'?new Date(r[k]).toLocaleString('zh-CN'):val(r,k))}</dd>`).join('');
- $('specification-tables').innerHTML=specificationTables(r);
+ detailController?.abort();
+ const controller=new AbortController();detailController=controller;
+ const remote=sources.some(s=>s.id===r.source&&s.provider==='metarpc');
+ const tables=$('specification-tables');
+ tables.innerHTML=specificationTables(r);
  $('raw').textContent=JSON.stringify(r.raw??r,null,2);$('detail').showModal();
+ if(!remote)return;
+ tables.setAttribute('aria-busy','true');
+ tables.innerHTML='<p role="status">正在读取券商时段和保证金比例…</p>';
+ try{
+  const extra=await json('/api/contracts/detail?'+new URLSearchParams({source:r.source,symbol:r.symbol}),{signal:controller.signal});
+  if(controller.signal.aborted)return;
+  const warning=extra.warnings?.length?'暂未读到：'+extra.warnings.join('、'):'';
+  tables.innerHTML=(warning?'<p role="status">'+esc(warning)+'</p>':'')+specificationTables({...r,...extra});
+ }catch(e){
+  if(!controller.signal.aborted)tables.innerHTML='<p role="alert">'+esc(e.message)+'</p>'+specificationTables(r);
+ }finally{if(detailController===controller)tables.removeAttribute('aria-busy');}
 };$('close').onclick=()=>$('detail').close();
 $('source').onchange=()=>{page=0;load();};$('search').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{page=0;load();},250);};$('prev').onclick=()=>{page--;load();};$('next').onclick=()=>{page++;load();};
 $('export').onclick=async()=>{try{const result=await json('/api/contracts?'+query(20000,0));if(result.total>20000)throw new Error('导出上限 20000 条，请缩小筛选范围');const data=[fields.map(([,label])=>label),...result.rows.map(r=>fields.map(([k])=>val(r,k)??''))];const csv=data.map(row=>row.map(v=>'"'+String(v).replace(/^[=+@\t\r]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='contracts.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}catch(e){error(e);}};

@@ -1,3 +1,4 @@
+import {usesMetaRpc} from './providers/metarpc';
 import {LEXAPP_OBJECT_NAME} from './providers/lexapp-settings';
 import {METAAPI_SOURCES,providerObjectName,providerCatalogName,providerUrl} from './providers/metaapi-settings';
 import {MetaApiRoom,MetaApiControlRoom,MetaApiCatalogRoom} from './providers/metaapi-room';
@@ -193,6 +194,13 @@ export default {
     }
     if (url.pathname.startsWith('/api/contracts')) {
       const store = env.CONTRACTS.get(env.CONTRACTS.idFromName('all'));
+      if(url.pathname==='/api/contracts/detail'&&request.method==='GET'){
+        const source=url.searchParams.get('source')??'',symbol=url.searchParams.get('symbol')??'';
+        if(!usesMetaRpc(env,source))return Response.json({error:'未知 MetaRPC 来源'},{status:404,headers});
+        const room=env.METAAPI_CATALOG.get(env.METAAPI_CATALOG.idFromName('details-v1:'+providerCatalogName(env,source)));
+        const result=await room.fetch('https://catalog/contract-detail?'+new URLSearchParams({source,symbol}));
+        return new Response(result.body,{status:result.status,headers:{...headers,'Content-Type':'application/json'}});
+      }
       if (url.pathname === '/api/contracts' && request.method === 'GET') {
         const query=new URL('https://contracts/'+url.search);query.searchParams.set('allowed',JSON.stringify(sources.map(s=>s.id)));
         const limit=Math.min(20000,Math.max(1,Number(query.searchParams.get('limit'))||100));
