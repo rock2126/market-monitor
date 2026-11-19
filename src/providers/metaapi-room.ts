@@ -1,4 +1,4 @@
-import {activeMetaApiSource,providerSettings,providerObjectName,providerCatalogName,providerUrl,providerSetupRequired} from './metaapi-settings';
+import {activeMetaApiSource,providerSettings,providerObjectName,providerCatalogName,providerUrl,providerSetupRequired,visibleMetaApiStreamState} from './metaapi-settings';
 import {DurableObject} from 'cloudflare:workers';
 import type {Env} from '../env';
 import {parseTick} from '../model';
@@ -90,7 +90,7 @@ export class MetaApiRoom extends DurableObject<Env>{
    catalogCount:this.catalogOnly?this.state.catalogCount:catalog?.catalogCount??0,
    ...(!this.catalogOnly?{lastContractAt:catalog?.lastContractAt,syncError:catalog?.syncError,contractSync:{enabled:catalog?.enabled,phase:catalog?.phase,message:catalog?.message}}:{}),
    symbols:Object.fromEntries(Object.entries(resolveMetaApiSymbols(this.quoteSpecifications(),metaApiMappings(this.source))).map(([k,v])=>[k,v.symbol])),
-   ...(stream?{...stream,configured:this.ready(),enabled:this.state.enabled,stoppedByUser:this.state.stoppedByUser,lastControlAt:this.state.lastPollAt}:{}),
+   ...(stream?{...visibleMetaApiStreamState(this.state,stream),configured:this.ready(),enabled:this.state.enabled,stoppedByUser:this.state.stoppedByUser,lastControlAt:this.state.lastPollAt}:{}),
    },{headers:{'Cache-Control':'no-store'}});}
   if(['/stop','/reset'].includes(path)&&request.method==='POST'){
    this.state={...this.state,enabled:false,stoppedByUser:true,phase:'stopped',message:'已停止读取'};

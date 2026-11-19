@@ -10,7 +10,10 @@ export function metaApiConnectionState(account:Record<string,unknown>){
  if(account.state==='UNDEPLOYED')return {phase:'awaiting-deployment',message:'MetaApi 托管终端未部署，请在 MetaApi 完成部署'};
  if(account.state==='DEPLOY_FAILED')return {phase:'error',message:'MetaApi 托管终端部署失败，请检查 MetaApi 控制台'};
  if(account.state!=='DEPLOYED')return {phase:'connecting',message:'等待 MetaApi 托管终端部署完成'};
- return {phase:'connecting',message:'托管终端已部署，等待连接券商服务器'};
+ if(account.connectionStatus==='DISCONNECTED_FROM_BROKER')return {phase:'connecting',message:'托管终端已连接 MetaApi，等待连接券商服务器'};
+ if(account.connectionStatus==='DISCONNECTED')return {phase:'connecting',message:'托管终端已部署，尚未连接 MetaApi 行情服务'};
+ if(account.connectionStatus==='CONNECTED')return {phase:'connected',message:'托管终端与券商已连接'};
+ return {phase:'connecting',message:'托管终端已部署，等待确认连接状态'};
 }
 export const EXNESS_INSTRUMENTS:Record<string,InstrumentMapping>={
  BTCUSD:{candidates:['BTCUSD','BTCUSDm','BTCUSDc'],baseCurrency:'BTC',quoteCurrency:'USD'},

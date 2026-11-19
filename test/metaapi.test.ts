@@ -11,6 +11,9 @@ test('undeployed hosted terminals have an actionable state and deployment failur
  assert.equal(metaApiConnectionState({state:'DEPLOY_FAILED'}).phase,'error');
  assert.equal(metaApiConnectionState({state:'DEPLOYING'}).phase,'connecting');
  assert.equal(metaApiConnectionState({state:'DEPLOYED',connectionStatus:'DISCONNECTED'}).phase,'connecting');
+ assert.match(metaApiConnectionState({state:'DEPLOYED',connectionStatus:'DISCONNECTED'}).message,/尚未连接 MetaApi/);
+ assert.match(metaApiConnectionState({state:'DEPLOYED',connectionStatus:'DISCONNECTED_FROM_BROKER'}).message,/等待连接券商/);
+ assert.equal(metaApiConnectionState({state:'DEPLOYED',connectionStatus:'CONNECTED'}).phase,'connected');
  const error=deploymentFailure(403,JSON.stringify({message:'To allow trading account deployment please top up your account. (private-user-reference)'}));
  assert.equal(error.code,'METAAPI_BALANCE_REQUIRED');assert.ok(!error.message.includes('private-user-reference'));
  assert.equal(deploymentFailure(403,'{"message":"private upstream details"}').code,'METAAPI_REQUEST_FAILED');

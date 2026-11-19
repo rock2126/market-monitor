@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import type {Env} from '../src/env.ts';
-import {providerSettings,providerSetupRequired,providerObjectName,providerCatalogName,activeMetaApiSource,METAAPI_SOURCES} from '../src/providers/metaapi-settings.ts';
+import {providerSettings,providerSetupRequired,providerObjectName,providerCatalogName,activeMetaApiSource,METAAPI_SOURCES,visibleMetaApiStreamState} from '../src/providers/metaapi-settings.ts';
 
 const old={accountId:'old-vantage',region:'london',apiDomain:'agiliumtrade.ai',login:'123',server:'Vantage-Fixture',setupRequired:'server-profile'};
 const replacement={accountId:'new-vantage',region:'new-york',apiDomain:'agiliumtrade.ai',login:'456',server:'New-Fixture'};
@@ -61,4 +61,24 @@ test('a replacement awaiting server setup disables the retired account and isola
  assert.equal(providerObjectName(updated,'vantage'),'stream-v5:vantage:setup:80000000:New-Server-Fixture');
  assert.equal(providerCatalogName(updated,'vantage'),'vantage:setup:80000000:New-Server-Fixture');
  assert.equal(providerObjectName(updated,'honorpro'),'stream-v5:honorpro');
+});
+
+test('a pending account creation cannot use the deleted account or its collector state',()=>{
+ const pending={login:'35000000',server:'Vantage-Fixture',setupRequired:'account-provisioning'};
+ const updated={...env,METAAPI_STREAMING:'true',METAAPI_ACCOUNT_OVERRIDES_JSON:JSON.stringify({vantage:pending})};
+ assert.equal(providerSettings(updated,'vantage').METAAPI_ACCOUNT_ID,undefined);
+ assert.equal(providerSetupRequired(updated,'vantage'),'account-provisioning');
+ assert.notEqual(providerObjectName(updated,'vantage'),providerObjectName(env,'vantage'));
+ assert.notEqual(providerCatalogName(updated,'vantage'),providerCatalogName(env,'vantage'));
+ assert.equal(providerSettings(updated,'honorpro').METAAPI_ACCOUNT_ID,honor.accountId);
+});
+
+test('an idle quote socket does not hide an enabled account awaiting broker connection',()=>{
+ const control={enabled:true,phase:'connecting',message:'Waiting for broker connection'};
+ const idle={phase:'idle',message:'Waiting for subscription',connected:false,quoteCount:0};
+ assert.deepEqual(visibleMetaApiStreamState(control,idle),{...idle,phase:control.phase,message:control.message});
+ const live={phase:'live',message:'Receiving ticks',connected:true};
+ assert.deepEqual(visibleMetaApiStreamState(control,live),live);
+ assert.deepEqual(visibleMetaApiStreamState({...control,enabled:false},idle),idle);
+ assert.deepEqual(visibleMetaApiStreamState(control,null),{});
 });

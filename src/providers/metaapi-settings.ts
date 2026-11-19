@@ -10,7 +10,7 @@ function replacementSuffix(env:Env,source:string){
  try{
   const account=JSON.parse(env.METAAPI_ACCOUNT_OVERRIDES_JSON??'{}')?.[source],id=account?.accountId;
   if(typeof id==='string'&&/^[a-zA-Z0-9-]+$/.test(id))return ':account:'+id;
-  if(account?.setupRequired==='server-profile'&&typeof account.login==='string'&&/^\d+$/.test(account.login)&&typeof account.server==='string'&&account.server.length>0&&account.server.length<=128)return ':setup:'+account.login+':'+encodeURIComponent(account.server);
+  if(['server-profile','account-provisioning'].includes(account?.setupRequired)&&typeof account.login==='string'&&/^\d+$/.test(account.login)&&typeof account.server==='string'&&account.server.length>0&&account.server.length<=128)return ':setup:'+account.login+':'+encodeURIComponent(account.server);
   return '';
  }catch{return '';}
 }
@@ -33,5 +33,10 @@ export function providerSettings(env:Env,source:string):Env {
 export function providerUrl(path:string,source:string){return 'https://metaapi'+path+'?'+new URLSearchParams({source});}
 
 export function providerSetupRequired(env:Env,source:string){
- try{return accountSettings(env,source)?.setupRequired==='server-profile'?'server-profile':undefined;}catch{return undefined;}
+ try{const setup=accountSettings(env,source)?.setupRequired;return setup==='server-profile'||setup==='account-provisioning'?setup:undefined;}catch{return undefined;}
+}
+
+export function visibleMetaApiStreamState(control:{enabled:boolean;phase:string;message:string},stream:Record<string,unknown>|null){
+ if(stream&&stream.phase==='idle'&&control.enabled)return {...stream,phase:control.phase,message:control.message};
+ return stream??{};
 }
