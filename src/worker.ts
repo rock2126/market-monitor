@@ -27,6 +27,7 @@ export class QuoteRoom extends DurableObject<Env> {
   }
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
+    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('monitor-ping','{"type":"heartbeat"}'));
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS ticks (id INTEGER PRIMARY KEY AUTOINCREMENT, source TEXT NOT NULL, payload TEXT NOT NULL)');
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS histories (source TEXT PRIMARY KEY, payload TEXT NOT NULL)');
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS source_resets (source TEXT PRIMARY KEY, received_after INTEGER NOT NULL)');
@@ -287,15 +288,19 @@ export default {
       } catch (e) { return Response.json({error:e instanceof Error ? e.message : 'Invalid request'}, {status:400,headers}); }
     }
     if (['/api/stream','/api/snapshot','/api/events'].includes(url.pathname) && request.method === 'GET') {
-      const universe=await instrumentUniverse(env);
       const symbol = url.searchParams.get('symbol') ?? symbols[0];
-      if (!universe.symbols.includes(symbol)) return Response.json({error:'Unknown symbol'},{status:400});
-      const instrument=universe.instruments.find(s=>s.id===symbol);
-      const comparison=universe.comparisons.find(s=>s.id===symbol);
-      if(env.METAAPI_TOKEN||env.METARPC_API_KEY){
-        if(comparison)ctx.waitUntil(watchComparison(env,comparison).then(()=>undefined));
-        else if(instrument)ctx.waitUntil(watchInstrument(env,instrument).then(()=>undefined));
+      const catalog=instrumentUniverse(env);
+      // Configured symbols can reconnect to their quote room while the catalog loads.
+      if(!symbols.includes(symbol)&&!(await catalog).symbols.includes(symbol)){
+        return Response.json({error:'Unknown symbol'},{status:400});
       }
+      ctx.waitUntil(catalog.then(async universe=>{
+        if(!env.METAAPI_TOKEN&&!env.METARPC_API_KEY)return;
+        const comparison=universe.comparisons.find(s=>s.id===symbol);
+        if(comparison){await watchComparison(env,comparison);return;}
+        const instrument=universe.instruments.find(s=>s.id===symbol);
+        if(instrument)await watchInstrument(env,instrument);
+      }));
       const roomUrl=new URL(request.url);roomUrl.searchParams.set('allowed',JSON.stringify(sources.map(s=>s.id)));
       const room=env.QUOTES.get(env.QUOTES.idFromName(symbol));
       if(url.pathname==='/api/events'){
@@ -303,19 +308,26 @@ export default {
         const ws=upstream.webSocket;
         if(!ws)return new Response('Quote stream unavailable',{status:503});
         const encoder=new TextEncoder();
+        let heartbeat:ReturnType<typeof setInterval>;
         const body=new ReadableStream<Uint8Array>({
           start(controller){
             let closed=false;
-            const finish=()=>{if(!closed){closed=true;try{controller.close();}catch{/* client left */}}};
+            const finish=()=>{
+              if(closed)return;
+              closed=true;clearInterval(heartbeat);
+              try{controller.close();}catch{/* client left */}
+            };
             ws.addEventListener('message',event=>{
               if(closed||typeof event.data!=='string')return;
-              try{controller.enqueue(encoder.encode('data: '+event.data+'\n\n'));}
+              const prefix=event.data==='{"type":"heartbeat"}'?'event: heartbeat\n':'';
+              try{controller.enqueue(encoder.encode(prefix+'data: '+event.data+'\n\n'));}
               catch{finish();ws.close(1000);}
             });
             ws.addEventListener('close',finish);ws.addEventListener('error',finish);
             ws.accept();
+            heartbeat=setInterval(()=>{try{ws.send('monitor-ping');}catch{finish();}},10000);
           },
-          cancel(){ws.close(1000);}
+          cancel(){clearInterval(heartbeat);ws.close(1000);}
         });
         return new Response(body,{headers:{'Content-Type':'text/event-stream','Cache-Control':'no-store, no-transform'}});
       }

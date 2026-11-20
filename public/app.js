@@ -1,3 +1,4 @@
+import {monitorQuoteStream} from './quote-stream.js';
 import {pageLoading} from './ui-loading.js';
 import {initProviderStatuses} from './provider-status.js';
 import { formatPrice, asOfTick, DEFAULT_RULES, quoteState, compareQuotes, quoteMetrics } from './quote-math.js';
@@ -11,6 +12,7 @@ const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const mid=t=>(t.bid+t.ask)/2;
 let rules=DEFAULT_RULES, hidden=new Set(), view=null, bounds=null, dragging=null, selectedSources=null;
 let pendingFrame=0,lastRender=0,connectedSymbol='',lastIncrement=null;
+let stopStream;
 const tickRows=new Map();
 function scheduleRender(){if(!pendingFrame)pendingFrame=setTimeout(()=>requestAnimationFrame(()=>{pendingFrame=0;lastRender=performance.now();render();}),Math.max(0,100-(performance.now()-lastRender)));}
 function latest(){return new Map(sources.map(s=>[s.id,ticks.filter(t=>t.source===s.id).at(-1)]));}
@@ -81,7 +83,7 @@ function connect(selection,useEvents=false){
   // A source filter from the previous instrument must not hide the new instrument's ticks.
   $('filter').value='';paused=false;$('pause').textContent='暂停列表';hidden.clear();
  }
- const token=++generation;if(socket)socket.close();
+ const token=++generation;stopStream?.();
  if(connectedSymbol!==$('symbol').value){ticks=[];view=null;hover=null;connectedSymbol=$('symbol').value;}
  lastIncrement=null;offset=0;render();$('connection').textContent='连接中';$('connection').className='connection';
  const url=new URL(useEvents?'/api/events':'/api/stream',location.href);
@@ -89,24 +91,28 @@ function connect(selection,useEvents=false){
  url.searchParams.set('symbol',connectedSymbol);
  const channel=useEvents?new EventSource(url):new WebSocket(url);
  socket=channel;
- // A proxy may stall the WebSocket upgrade or the first frame.
- const handshake=setTimeout(()=>{if(token===generation&&!useEvents)connect(undefined,true);},8000);
- socket.onopen=()=>{if(token===generation)render(false);};
- socket.onmessage=e=>{if(token!==generation)return;clearTimeout(handshake);try{const data=JSON.parse(e.data);if(data.type==='snapshot')ticks=data.ticks;else{for(const tick of data.ticks)if(quoteState(tick,data.serverTime,rules)==='live')lastIncrement=tick; ticks.push(...data.ticks);ticks=sources.flatMap(s=>ticks.filter(t=>t.source===s.id).slice(-500)).sort((a,b)=>a.received-b.received);}if(data.resetSource){view=null;hover=null;renderList();}offset=data.serverTime-Date.now();scheduleRender();}catch{showError('行情数据解析失败');}};
- const reconnect=()=>{
-  clearTimeout(handshake);
+ channel.onopen=()=>{if(token===generation)render(false);};
+ stopStream=monitorQuoteStream(channel,useEvents,data=>{
   if(token!==generation)return;
-  $('connection').textContent='连接断开 · 重连中';$('connection').className='connection';
+  if(data.type==='snapshot')ticks=data.ticks;
+  else{
+   for(const tick of data.ticks)if(quoteState(tick,data.serverTime,rules)==='live')lastIncrement=tick;
+   ticks.push(...data.ticks);
+   ticks=sources.flatMap(s=>ticks.filter(t=>t.source===s.id).slice(-500)).sort((a,b)=>a.received-b.received);
+  }
+  if(data.resetSource){view=null;hover=null;renderList();}
+  offset=data.serverTime-Date.now();scheduleRender();
+ },reason=>{
+  if(token!==generation)return;
+  $('connection').textContent=reason+' · 正在重连';$('connection').className='connection';
   setTimeout(()=>{if(token===generation)connect(undefined,!useEvents);},2000);
- };
- if(useEvents)channel.onerror=()=>{channel.close();reconnect();};
- else{channel.onclose=reconnect;channel.onerror=()=>channel.close();}
+ });
 
 }
 // Background tabs can outlive the upstream watch lease even while their socket stays open.
 function resumeStream(){
  if(!connectedSymbol||document.hidden)return;
- if(socket?.readyState!==WebSocket.CONNECTING)connect();
+ connect();
 }
 window.addEventListener('online',resumeStream);
 document.addEventListener('visibilitychange',resumeStream);
