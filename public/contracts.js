@@ -1,3 +1,4 @@
+import {contractTools} from './metarpc-tools.js';
 import {pageLoading} from './ui-loading.js';
 import {initProviderStatuses} from './provider-status.js';
 import {formatAttribute,specificationTables} from './contract-spec.js';
@@ -39,7 +40,7 @@ $('contracts').onclick=async e=>{
  const controller=new AbortController();detailController=controller;
  const remote=sources.some(s=>s.id===r.source&&s.provider==='metarpc');
  const section=$('margin-estimate'),refresh=$('refresh-margin'),result=$('margin-result');
- section.hidden=!remote;
+ section.hidden=!remote;contractTools(r,remote,controller.signal);
  if(remote){
   const loadMargin=async()=>{
    refresh.disabled=true;

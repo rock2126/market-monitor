@@ -1,3 +1,4 @@
+import {usesMetaRpc} from './providers/metarpc';
 import type {Contract} from './contracts';
 import {instrumentUniverse} from './instruments';
 import {LEXAPP_OBJECT_NAME} from './providers/lexapp-settings';
@@ -25,12 +26,23 @@ export async function larkMessage(event:AlertEvent,secret?:string){
  return body;
 }
 export class LarkAlertRoom extends DurableObject<Env>{
+ private capturing?:Promise<void>;
  private running?:Promise<void>;
  private delivering?:Promise<void>;
  private renewing?:Promise<void>;
- constructor(ctx:DurableObjectState,env:Env){super(ctx,env);ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS symbol_episodes (symbol TEXT PRIMARY KEY,payload TEXT NOT NULL)');ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS incidents (key TEXT PRIMARY KEY,payload TEXT NOT NULL)');ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS alert_events (id TEXT PRIMARY KEY,at INTEGER NOT NULL,payload TEXT NOT NULL)');}
+ constructor(ctx:DurableObjectState,env:Env){super(ctx,env);ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS alert_recordings(id TEXT PRIMARY KEY,symbol TEXT,at INTEGER,ready INTEGER DEFAULT 0,diagnostics TEXT)');ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS symbol_episodes (symbol TEXT PRIMARY KEY,payload TEXT NOT NULL)');ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS incidents (key TEXT PRIMARY KEY,payload TEXT NOT NULL)');ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS alert_events (id TEXT PRIMARY KEY,at INTEGER NOT NULL,payload TEXT NOT NULL)');}
  private configured(){try{return Boolean(this.env.LARK_WEBHOOK_URL&&webhookUrl(this.env.LARK_WEBHOOK_URL));}catch{return false;}}
  async fetch(request:Request){const url=new URL(request.url);
+  if(url.pathname==='/replay'){
+   const id=url.searchParams.get('id')??'',cursor=Number(url.searchParams.get('cursor')??0);
+   if(!Number.isSafeInteger(cursor)||cursor<0)return Response.json({error:'游标无效'},{status:400});
+   const w=this.ctx.storage.sql.exec<{symbol:string;diagnostics:string|null}>('SELECT symbol,diagnostics FROM alert_recordings WHERE id=? AND at>=?',id,Date.now()-7*86400000).toArray()[0];
+   if(!w)return Response.json({error:'该事件没有已保存的回放'},{status:404});
+   const quotes=this.env.QUOTES.get(this.env.QUOTES.idFromName(w.symbol));
+   const response=await quotes.fetch('https://quotes/replay?'+new URLSearchParams({id,cursor:String(cursor)}));
+   if(!response.ok)return response;
+   return Response.json({...await response.json<object>(),diagnostics:JSON.parse(w.diagnostics??'[]')});
+  }
   if(url.pathname==='/status'){const incidents=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM incidents')].map(r=>JSON.parse(r.payload) as Incident),events=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM alert_events ORDER BY at DESC LIMIT 100')].map(r=>JSON.parse(r.payload) as AlertEvent).map(e=>({...e,condition:alertDisplayText(e.condition),items:e.items?.map(alertDisplayText),evidenceLines:alertEvidenceLines(e)}));return Response.json({configured:this.configured(),enabled:this.env.LARK_ALERTS_ENABLED==='true',channel:'Lark 群机器人',symbolEpisodes:[...this.ctx.storage.sql.exec<{symbol:string;payload:string}>('SELECT symbol,payload FROM symbol_episodes ORDER BY symbol')].map(row=>{
    const e=JSON.parse(row.payload) as SymbolEpisode;
    return {symbol:alertDisplayText(row.symbol),since:e.since,quietSince:e.quietSince,conditions:e.conditions.map(alertDisplayText)};
@@ -131,7 +143,30 @@ export class LarkAlertRoom extends DurableObject<Env>{
    }
    this.updateEpisodes(changes,now,watched,backgroundCodes,app?.enabled!==false&&!incomplete,observationsNow);
   });
+  if(!this.capturing){
+   this.capturing=this.captureWindows().finally(()=>{this.capturing=undefined;});
+   this.ctx.waitUntil(this.capturing);
+  }
   await this.ctx.storage.put({lastCheckAt:now,lastCheckError:incomplete?'部分行情读取失败，对应偏离判断暂停':null});await this.deliver();
+ }
+ private async captureWindows(){
+  const sql=this.ctx.storage.sql;
+  for(const job of sql.exec<{id:string;at:number;symbol:string}>('SELECT id,at,symbol FROM alert_recordings WHERE ready=0 AND at>? ORDER BY at LIMIT 8',Date.now()-120000).toArray()){
+   try{
+    const quotes=this.env.QUOTES.get(this.env.QUOTES.idFromName(job.symbol));
+    const r=await quotes.fetch('https://quotes/record',{method:'POST',body:JSON.stringify(job)});
+    if(!r.ok)continue;
+    sql.exec('UPDATE alert_recordings SET ready=1 WHERE id=?',job.id);
+    const sources=(JSON.parse(this.env.SOURCES) as {id:string}[]).filter(s=>usesMetaRpc(this.env,s.id));
+    this.ctx.waitUntil(Promise.all(sources.map(async({id})=>{
+     try{
+      const stream=this.env.METAAPI_STREAM.get(this.env.METAAPI_STREAM.idFromName(providerObjectName(this.env,id)));
+      const response=await stream.fetch(providerUrl('/diagnostics',id)+'&'+new URLSearchParams({comparison:job.symbol}));
+      return await response.json();
+     }catch{return {source:id,errors:['未取得终端诊断']};}
+    })).then(data=>{sql.exec('UPDATE alert_recordings SET diagnostics=? WHERE id=?',JSON.stringify(data),job.id);}));
+   }catch{/* Retry registration at the next check while the pre-event history is available. */}
+  }
  }
  private updateEpisodes(changes:AlertEvent[],now:number,watched:Set<string>,background:Set<string>,complete:boolean,observed:ReturnType<typeof observations>){
   const sql=this.ctx.storage.sql;
@@ -162,6 +197,10 @@ export class LarkAlertRoom extends DurableObject<Env>{
     episode={id:opening?.id??crypto.randomUUID(),since:Math.min(...starts),conditions:[]};
    }
    episode.conditions=[...new Set([...episode.conditions,...ongoing.map(i=>i.condition),...events.map(e=>e.condition)])];
+   if(notifyOpening){
+    sql.exec('DELETE FROM alert_recordings WHERE at<?',now-7*86400000);
+    sql.exec('INSERT OR IGNORE INTO alert_recordings(id,symbol,at) VALUES(?,?,?)',episode.id,symbol,now);
+   }
    for(const event of events){
     event.episodeId=episode.id;
     if(event===notifyOpening)event.items=episode.conditions.filter(c=>c!==event.condition);

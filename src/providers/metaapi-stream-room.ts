@@ -1,5 +1,5 @@
 import type {Contract} from '../contracts';
-import {MetaRpcClient,usesMetaRpc} from './metarpc';
+import {MetaRpcClient,usesMetaRpc,RpcFailure,rpcFailure,connectionFields} from './metarpc';
 import {DurableObject} from 'cloudflare:workers';
 import type {Env} from '../env';
 import {parseTick} from '../model';
@@ -9,7 +9,7 @@ import {comparisonIdentity} from './comparison-model';
 import {exnessInstrumentCatalog,normalizeMetaApiPrice,type MetaApiSpecification} from './metaapi-model';
 import {streamUrl,streamRequest,decodeStreamEvent} from './metaapi-stream-protocol';
 interface Target {symbol:string;nativeSymbol:string;comparison:boolean;until:number;permanent:boolean;spec:MetaApiSpecification;error?:string;lastQuoteAt?:number;lastReceivedAt?:number;lastEventId?:string}
-interface StreamState {source?:string;enabled:boolean;phase:string;message:string;lastPacketAt?:number;lastQuoteAt?:number;lastReceivedAt?:number;connectedAt?:number;quoteCount:number;reconnects:number;brokerConnected?:boolean;identityVerified?:boolean;upstreamIntervalMs?:number;downgraded?:boolean;instanceIndex?:number}
+interface StreamState {backgroundPlanned?:number;rpcError?:{code:string;retryAt:number;at:number};source?:string;enabled:boolean;phase:string;message:string;lastPacketAt?:number;lastQuoteAt?:number;lastReceivedAt?:number;connectedAt?:number;quoteCount:number;reconnects:number;brokerConnected?:boolean;identityVerified?:boolean;upstreamIntervalMs?:number;downgraded?:boolean;instanceIndex?:number}
 // One outbound streaming connection per broker account. Quotes are never polled.
 export class MetaApiStreamRoom extends DurableObject<Env>{
  private state:StreamState={enabled:false,phase:'idle',message:'等待实时行情订阅',quoteCount:0,reconnects:0};
@@ -26,6 +26,43 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
  private get settings(){return providerSettings(this.env,this.source);}
  private get rpc(){return usesMetaRpc(this.env,this.source);}
  private rpcOffset=0;
+ private stateWs?:WebSocket;
+ private nextStateAttempt=0;
+ private stateSample?:ReturnType<typeof connectionFields>&{at:number};
+ private async watchConnection(){
+  if(this.stateWs?.readyState===1||Date.now()<this.nextStateAttempt)return;
+  this.nextStateAttempt=Date.now()+60000;
+  const generation=this.generation,client=new MetaRpcClient(this.env,this.source);
+  try{
+   const ws=await client.stateSocket();ws.accept();
+   if(generation!==this.generation){ws.close();return;}
+   this.stateWs=ws;
+   ws.addEventListener('message',event=>{
+    try{
+     const d=JSON.parse(typeof event.data==='string'?event.data:new TextDecoder().decode(event.data)).data;
+     if(ws===this.stateWs&&d?.id===client.terminal.id)this.stateSample={...connectionFields(d),at:Date.now()};
+    }catch{/* REST snapshot remains available. */}
+   });
+  }catch{/* Retry independently of the quote stream. */}
+ }
+ private rememberFailure(err:RpcFailure){
+  const at=Date.now();this.state.rpcError={code:err.code,at,retryAt:at+(err.retryAfterSeconds??5)*1000};
+ }
+ private async diagnostics(symbol:string,comparison:string){
+  const client=new MetaRpcClient(this.env,this.source);
+  const read=async(path:string,params:Record<string,string>)=>{
+   try{return await client.call(path,params);}
+   catch(e){return {error:e instanceof RpcFailure?e.message:'查询失败'};}
+  };
+  const target=this.targets.get(comparison)??this.active().find(t=>t.nativeSymbol===symbol);
+  const native=symbol||target?.nativeSymbol;
+  const [state,count,sync]=await Promise.all([read('/ConnectState',{}),read('/SymbolsTotal',{mode:'true'}),
+   native?read('/SymbolIsSynchronized',{symbol:native}):Promise.resolve(null)]);
+  return {source:this.source,symbol:native??null,...connectionFields(state),stateEvent:this.stateSample??null,
+   synchronized:sync?.synchronized??null,lastTickReceived:target?.lastReceivedAt??null,planned:this.state.backgroundPlanned??null,
+   active:this.publicState().activeSymbols,marketWatch:count.total??null,defaultLimit:50,streamConnected:this.ready,
+   lastSubscriptionError:this.state.rpcError??null,errors:[state.error,count.error,sync?.error].filter(Boolean),checkedAt:Date.now()};
+ }
  private get instance(){return this.state.instanceIndex??1;}
  private store(){return this.ctx.storage.put({state:this.state,targets:[...this.targets]});}
  private active(){return [...this.targets.values()].filter(t=>t.permanent||t.until>Date.now());}
@@ -36,6 +73,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
   const url=new URL(request.url),source=url.searchParams.get('source')??this.source;
   if(!activeMetaApiSource(this.env,source)||this.state.source&&this.state.source!==source)return new Response('Invalid provider',{status:409});
   this.state.source=source;
+  if(url.pathname==='/diagnostics'&&this.rpc)return Response.json(await this.diagnostics(url.searchParams.get('native')??'',url.searchParams.get('comparison')??''));
   if(url.pathname==='/health')return Response.json({...this.publicState(),targets:this.active().map(t=>({symbol:t.symbol,lastQuoteAt:t.lastQuoteAt,lastReceivedAt:t.lastReceivedAt}))});
   if(url.pathname==='/status'){
    const target=url.searchParams.get('symbol');
@@ -58,10 +96,11 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
    const provider=await this.env.METAAPI.get(this.env.METAAPI.idFromName(providerObjectName(this.env,source))).fetch(providerUrl('/status',source));
    if(!provider.ok||!(await provider.json<{enabled:boolean}>()).enabled)return new Response('Source stopped',{status:409});
    const names=new Set(this.active().map(t=>t.nativeSymbol)),until=Date.now()+300000,phases:Record<string,string>={};
+   this.state.backgroundPlanned=new Set(watches.map(w=>w.symbol)).size;
    for(const {symbol,row} of watches){
     const raw=row?.raw as MetaApiSpecification|undefined;
     if(!row||row.source!==source||!raw||raw.symbol!==row.symbol||comparisonIdentity(raw,source)?.id!==symbol)continue;
-    if(this.rpc&&!names.has(row.symbol)&&names.size>=50)continue;
+    if(this.rpc&&!names.has(row.symbol)&&names.size>=50){phases[symbol]='error';this.rememberFailure(new RpcFailure('TOO_MANY_SYMBOLS_IN_MARKET_WATCH',null,429));continue;}
     names.add(row.symbol);
     // Quote normalization only needs the price identity and trading specification below.
     const {symbol:nativeSymbol,digits,baseCurrency,profitCurrency,path,tradeMode,contractSize,description}=raw;
@@ -102,7 +141,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
   if(await this.ctx.storage.getAlarm()===null)await this.ctx.storage.setAlarm(Date.now()+1000);
   return Response.json({...this.publicState(),symbol,nativeSymbol,phase:t.error?'error':this.ready?'live':'connecting',message:t.error??'已订阅源端实时推送'});
  }
- private disconnect(){this.generation++;this.ready=false;const socket=this.ws;this.ws=undefined;try{socket?.close(1000,'Reconnect');}catch{}this.pending.clear();this.subscribed.clear();this.synchronizedHosts.clear();}
+ private disconnect(){try{this.stateWs?.close();}catch{}this.stateWs=undefined;this.stateSample=undefined;this.generation++;this.ready=false;const socket=this.ws;this.ws=undefined;try{socket?.close(1000,'Reconnect');}catch{}this.pending.clear();this.subscribed.clear();this.synchronizedHosts.clear();}
  private failover(){this.state.instanceIndex=this.instance===1?0:1;this.disconnect();}
  private request(body:Record<string,unknown>){
   if(!this.ws||this.ws.readyState!==1)return;
@@ -119,6 +158,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
   // Lease renewals must not tear down an open socket awaiting authentication.
   if(this.ws?.readyState===1)return;
   if(!this.state.enabled||!this.active().length)return;
+  if(this.rpc&&Date.now()<(this.state.rpcError?.retryAt??0))return;
   this.opening=this.open();try{await this.opening;}finally{this.opening=undefined;}
  }
  private async open(){
@@ -139,6 +179,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
      this.state.lastPacketAt=Date.now();
      try{
       const packet=JSON.parse(typeof event.data==='string'?event.data:new TextDecoder().decode(event.data));
+      if(packet?.error){const failure=rpcFailure(packet,502);this.rememberFailure(failure);this.state.message=failure.message;this.disconnect();this.ctx.waitUntil(this.store());return;}
       const tick=packet?.data?.symbolTick;
       if(!tick||!this.subscribed.has(tick.symbol))return;
       const time=Number(tick.timeMsc)-this.rpcOffset*60000;
@@ -175,7 +216,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
    });
    const closed=()=>{if(generation!==this.generation)return;this.failover();this.state.phase='connecting';this.state.message='实时连接中断，正在切换备用连接';this.ctx.waitUntil(this.store().then(()=>this.ctx.storage.setAlarm(Date.now()+1000)));};
    socket.addEventListener('close',closed);socket.addEventListener('error',closed);
-  }catch(error){this.failover();this.state.phase='error';this.state.message=error instanceof Error&&error.message.includes('身份')?error.message:(this.rpc?'MetaRPC':'MetaApi')+' 实时连接暂时不可用，自动重试';}
+  }catch(error){if(error instanceof RpcFailure)this.rememberFailure(error);this.failover();this.state.phase='error';this.state.message=error instanceof RpcFailure?error.message:error instanceof Error&&error.message.includes('身份')?error.message:(this.rpc?'MetaRPC':'MetaApi')+' 实时连接暂时不可用，自动重试';}
   await this.store();
  }
  private async handle(frame:string,received:number,generation:number){
@@ -273,6 +314,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
     const active=new Set(this.active().map(t=>t.nativeSymbol));
     if(this.ready&&(active.size!==this.subscribed.size||[...active].some(s=>!this.subscribed.has(s))||Date.now()-(this.state.lastPacketAt??0)>90000||Date.now()-(this.state.connectedAt??0)>3600000))this.disconnect();
     if(!this.ready)await this.connectStream();
+    if(this.ready)this.ctx.waitUntil(this.watchConnection());
     return;
    }
    if(this.ws?.readyState===1&&(Date.now()-(this.state.lastPacketAt??0)>60000||!this.ready&&Date.now()-(this.state.connectedAt??0)>60000||this.ready&&Date.now()-Math.max(this.state.lastReceivedAt??0,this.state.connectedAt??0)>30000))this.failover();

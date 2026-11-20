@@ -1,4 +1,5 @@
-import {usesMetaRpc} from './providers/metarpc';
+import {TickReplay} from './tick-replay';
+import {MetaRpcClient,RpcFailure,usesMetaRpc} from './providers/metarpc';
 import {LEXAPP_OBJECT_NAME} from './providers/lexapp-settings';
 import {METAAPI_SOURCES,providerObjectName,providerCatalogName,providerUrl} from './providers/metaapi-settings';
 import {MetaApiRoom,MetaApiControlRoom,MetaApiCatalogRoom} from './providers/metaapi-room';
@@ -18,6 +19,7 @@ export { ContractRoom, ContractStoreRoom, MarketContractStoreRoom };
 import { DurableObject } from 'cloudflare:workers';
 import { parseTick, recordPriceChange, type Tick } from './model';
 export class QuoteRoom extends DurableObject<Env> {
+  private replay:TickReplay;
   private ticks: Tick[] = [];
   private activeSources?:Set<string>;
   private sourceResets=new Map<string,number>();
@@ -27,6 +29,7 @@ export class QuoteRoom extends DurableObject<Env> {
   }
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
+    this.replay=new TickReplay(ctx.storage.sql);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('monitor-ping','{"type":"heartbeat"}'));
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS ticks (id INTEGER PRIMARY KEY AUTOINCREMENT, source TEXT NOT NULL, payload TEXT NOT NULL)');
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS histories (source TEXT PRIMARY KEY, payload TEXT NOT NULL)');
@@ -46,6 +49,13 @@ export class QuoteRoom extends DurableObject<Env> {
     this.ticks.sort((a,b)=>a.received-b.received);
   }
   async fetch(request: Request): Promise<Response> {
+    const replayUrl=new URL(request.url);
+    if(replayUrl.pathname==='/record'&&request.method==='POST'){
+      const {id,at}=await request.json<{id:string;at:number}>();
+      this.ctx.storage.transactionSync(()=>this.replay.start(id,at,this.visibleTicks()));
+      return Response.json({recorded:true});
+    }
+    if(replayUrl.pathname==='/replay')return this.replay.page(replayUrl.searchParams.get('id')??'',Number(replayUrl.searchParams.get('cursor')??0));
     if(new URL(request.url).pathname==='/clear-source'&&request.method==='POST'){
       const {source}=await request.json() as {source:string};
       if(typeof source!=='string'||!/^[a-z0-9_-]{1,64}$/.test(source))return new Response('Invalid source',{status:400});
@@ -86,6 +96,7 @@ export class QuoteRoom extends DurableObject<Env> {
       for (const id of enabled) kept.push(...this.ticks.filter(t => t.source === id).slice(-500));
       this.ticks = kept.sort((a,b) => a.received-b.received);
       this.ctx.storage.transactionSync(()=>{
+        this.replay.append(accepted);
         // One bounded history row per source avoids scanning 500 old rows on every tick.
         for(const source of new Set(accepted.map(t=>t.source)))this.ctx.storage.sql.exec('INSERT OR REPLACE INTO histories VALUES(?,?)',source,JSON.stringify(this.ticks.filter(t=>t.source===source)));
       });
@@ -129,6 +140,25 @@ export default {
     const sources = JSON.parse(env.SOURCES) as {id:string;name:string;contractSync?:boolean}[];
     const symbols = env.SYMBOLS.split(',').map(s => s.trim());
     const headers = {'Cache-Control':'no-store'};
+    if(url.pathname.startsWith('/api/metarpc/')&&request.method==='GET'){
+      const source=url.searchParams.get('source')??'',symbol=url.searchParams.get('symbol')??'',action=url.pathname.slice('/api/metarpc/'.length);
+      if(!usesMetaRpc(env,source)||!['diagnostics','economics','profit','depth'].includes(action))return Response.json({error:'未知来源或操作'},{status:404});
+      if(symbol||action!=='diagnostics'){
+        const lookup=await env.CONTRACTS.get(env.CONTRACTS.idFromName('all')).fetch('https://contracts/lookup?'+new URLSearchParams({source,symbol}));
+        if(!lookup.ok||!symbol)return Response.json({error:'请选择此来源的原生合约'},{status:400});
+      }
+      try{
+        if(action==='diagnostics')return env.METAAPI_STREAM.get(env.METAAPI_STREAM.idFromName(providerObjectName(env,source)))
+          .fetch(providerUrl('/diagnostics',source)+'&'+new URLSearchParams({native:symbol}));
+        const client=new MetaRpcClient(env,source);
+        if(action==='profit'){
+          const side=url.searchParams.get('side')??'',values=['volume','openPrice','closePrice'].map(k=>Number(url.searchParams.get(k)));
+          if(!['buy','sell'].includes(side)||values.some(n=>!Number.isFinite(n)||n<=0))return Response.json({error:'请选择方向并输入有效的正数手数和价格'},{status:400});
+          return Response.json(await client.profit(symbol,side,values[0],values[1],values[2]),{headers});
+        }
+        return Response.json(action==='depth'?await client.depth(symbol):await client.economics(symbol),{headers});
+      }catch(e){return Response.json({error:e instanceof Error?e.message:'查询失败'},{status:e instanceof RpcFailure?e.status:502,headers});}
+    }
     if(url.pathname==='/api/watch'||url.pathname==='/api/quote-status'){
       try{
         const renew=url.pathname==='/api/watch';

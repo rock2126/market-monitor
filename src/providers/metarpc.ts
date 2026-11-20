@@ -1,6 +1,6 @@
+import {MetaApiError} from './metaapi-client.ts';
 import type {Env} from '../env';
 import type {MetaApiSpecification} from './metaapi-model';
-import {MetaApiError} from './metaapi-client.ts';
 
 export interface RpcTerminal {id:string;login:string;server:string}
 export function usesMetaRpc(env:Env,source:string):boolean {
@@ -21,6 +21,26 @@ export function rpcSpecification(raw:Record<string,any>):MetaApiSpecification {
   swapRates:Object.fromEntries(['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].filter(d=>raw['swap'+d]!=null).map(d=>[d,raw['swap'+d]])),
   expirationTime:Number(raw.expirationTime)||null};
 }
+export class RpcFailure extends MetaApiError {
+ readonly code:string;readonly retryAfterSeconds:number|null;
+ constructor(code:string,retryAfterSeconds:number|null,status:number){
+  super(status,code,(retryAfterSeconds??0)*1000);
+  this.message=code+(retryAfterSeconds===null?'':' · 建议 '+retryAfterSeconds+' 秒后重试');
+  this.code=code;this.retryAfterSeconds=retryAfterSeconds;
+ }
+}
+export function rpcFailure(body:any,status:number,retryHeader?:string|null){
+ const err=body?.error??body;
+ const raw=err?.errorCode??err?.code??err?.type;
+ const code=typeof raw==='string'&&/^[A-Z][A-Z_0-9]{2,79}$/.test(raw)?raw:
+  Number.isInteger(err?.mqlErrorIntCode)?'MQL_'+err.mqlErrorIntCode:'METARPC_HTTP_'+status;
+ const wait=err?.retryAfterSeconds??err?.RetryAfterSeconds??body?.retryAfterSeconds??retryHeader;
+ return new RpcFailure(code,wait!=null&&Number.isFinite(Number(wait))?Math.max(0,Number(wait)):null,status<400?502:status);
+}
+export function connectionFields(data:any){
+ return {state:typeof data?.state==='string'&&/^[a-zA-Z_ -]{1,64}$/.test(data.state)?data.state:null,
+  terminalAlive:data?.isAlive??null,apiAlive:data?.apiIsAlive??null,brokerConnected:data?.isConnected??null};
+}
 export class MetaRpcClient {
  readonly terminal:RpcTerminal;
  private env:Env;
@@ -30,11 +50,16 @@ export class MetaRpcClient {
  }
  async call(path:string,params:Record<string,string>={},sessionLookup=false):Promise<any>{
   const u=new URL(path,'https://mt5.mrpc.pro');u.search=new URLSearchParams(params).toString();
-  const r=await fetch(u,{headers:{APIKey:this.env.METARPC_API_KEY!,id:this.terminal.id},redirect:'manual',signal:AbortSignal.timeout(25000)});
-  if(!r.ok){await r.body?.cancel();throw new MetaApiError(r.status,'MetaRPC '+path);}
+  const request=()=>fetch(u,{headers:{APIKey:this.env.METARPC_API_KEY!,id:this.terminal.id},redirect:'manual',signal:AbortSignal.timeout(25000)});
+  let r=await request();
+  // These read-only methods can be repeated when the edge cannot reach the origin.
+  if([521,522,523].includes(r.status)&&['/TickValueWithSize','/OrderCalcProfit','/AccountSummary','/ConnectionStatus','/ConnectState','/SymbolsTotal','/SymbolIsSynchronized','/MarketBookGet'].includes(path)){
+   await r.body?.cancel();r=await request();
+  }
+  if(!r.ok)throw rpcFailure(await r.json().catch(()=>null),r.status,r.headers.get('Retry-After'));
   const j=await r.json() as any;
   if(sessionLookup && Number(j.error?.mqlErrorIntCode)===4307)return null;
-  if(!j.data||j.error?.errorCode||j.error?.errorMessage)throw Error('MetaRPC '+path+' 未返回有效数据');return j.data;
+  if(!j.data||j.error?.errorCode||j.error?.errorMessage)throw rpcFailure(j,r.status);return j.data;
  }
  async contractDetails(symbol:string){
   await this.accountInformation();
@@ -118,11 +143,43 @@ export class MetaRpcClient {
   return (d.bars??[]).filter((bar:any)=>!end||Number(bar.time)<=end).map((bar:any)=>({...bar,symbol,timeframe,
    brokerTime:new Date(Number(bar.time)*1000).toISOString().slice(0,-1),time:new Date((Number(bar.time)-shift)*1000).toISOString(),volume:bar.realVolume}));
  }
+ async economics(symbol:string){
+  const [a,d]=await Promise.all([this.accountInformation(),this.call('/TickValueWithSize',{symbolNames:symbol})]);
+  const row=d.symbolTickSizeInfos?.find((r:any)=>(r.Name??r.name)===symbol);
+  if(!row)throw Error('终端未返回该品种的每跳价值');
+  return {currency:a.accountCurrency,tickSize:row.TradeTickSize??row.tradeTickSize,
+   profitValue:row.TradeTickValueProfit??row.tradeTickValueProfit,lossValue:row.TradeTickValueLoss??row.tradeTickValueLoss};
+ }
+ async profit(symbol:string,side:string,volume:number,openPrice:number,closePrice:number){
+  const a=await this.accountInformation();
+  const result=await this.call('/OrderCalcProfit',{symbol,orderType:side==='buy'?'ORDER_TYPE_TF_BUY':'ORDER_TYPE_TF_SELL',
+   volume:String(volume),openPrice:String(openPrice),closePrice:String(closePrice)});
+  if(!Number.isFinite(result.profit)||!a.accountCurrency)throw Error('终端没有返回有效盈亏或账户币种');
+  return {profit:result.profit,currency:a.accountCurrency};
+ }
+ async depth(symbol:string){
+  const opened=await this.call('/MarketBookAdd',{symbol});
+  if(!opened.openedSuccessfully)return {rows:[],available:false};
+  try{
+   const data=await this.call('/MarketBookGet',{symbol});
+   if(!Array.isArray(data.mqlBookInfos))throw Error('盘口数据无效');
+   return {available:true,rows:data.mqlBookInfos.map((r:any)=>({side:r.type,price:r.price,volume:r.volumeReal||r.volume}))};
+  }finally{
+   const release=await this.call('/MarketBookRelease',{symbol});
+   if(!release.closedSuccessfully)throw Error('终端未确认释放盘口订阅');
+  }
+ }
+ async stateSocket(){
+  return this.upgrade('/OnConnectState',{terminalIds:this.terminal.id});
+ }
  async socket(symbols:string[]){
-  const u=new URL('https://mt5.mrpc.pro/OnSymbolTick');u.searchParams.set('symbolNames',symbols.join(','));
+  return this.upgrade('/OnSymbolTick',{symbolNames:symbols.join(',')});
+ }
+ private async upgrade(path:string,params:Record<string,string>){
+  const u=new URL(path,'https://mt5.mrpc.pro');u.search=new URLSearchParams(params).toString();
   const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),15000);
   try{const r=await fetch(u,{headers:{Upgrade:'websocket',APIKey:this.env.METARPC_API_KEY!,id:this.terminal.id},signal:ac.signal,redirect:'manual'});
-   if(!r.webSocket){await r.body?.cancel();throw Error('MetaRPC 行情连接失败');}return r.webSocket;
+   if(!r.webSocket){throw rpcFailure(await r.json().catch(()=>null),r.status,r.headers.get('Retry-After'));}return r.webSocket;
   }finally{clearTimeout(timer);}
  }
 }

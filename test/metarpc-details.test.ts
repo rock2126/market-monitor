@@ -43,3 +43,21 @@ test('one-lot estimates use ask and bid from one tick and preserve the account c
  assert.equal(estimate.buy.amount,0);
  assert.equal(estimate.sell.amount,null);
 });
+
+test('book subscription is released after a failed read, zero profit and tick values survive',async()=>{
+ const env={SOURCES:'[{"id":"fixture","provider":"metarpc"}]',METARPC_API_KEY:'test',METARPC_TERMINALS:'{"fixture":{"id":"t","server":"s","login":"1"}}'} as Env;
+ const c=new MetaRpcClient(env,'fixture'),calls:string[]=[];
+ c.accountInformation=async()=>({accountCurrency:'UST'});
+ c.call=async(path,p={})=>{
+  calls.push(path);
+  if(path==='/MarketBookGet')throw Error('unavailable');
+  if(path==='/MarketBookRelease')return {closedSuccessfully:true};
+  if(path==='/MarketBookAdd')return {openedSuccessfully:true};
+  if(path==='/OrderCalcProfit'){assert.equal(p.orderType,'ORDER_TYPE_TF_SELL');return {profit:0};}
+  return {symbolTickSizeInfos:[{Name:'A',TradeTickSize:1,TradeTickValueLoss:0,TradeTickValueProfit:2}]};
+ };
+ await assert.rejects(c.depth('A'),/unavailable/);
+ assert.deepEqual(calls,['/MarketBookAdd','/MarketBookGet','/MarketBookRelease']);
+ assert.deepEqual(await c.profit('A','sell',1,2,2),{profit:0,currency:'UST'});
+ assert.deepEqual(await c.economics('A'),{currency:'UST',tickSize:1,profitValue:2,lossValue:0});
+});

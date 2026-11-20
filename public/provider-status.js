@@ -1,3 +1,4 @@
+import {rpcQuery,diagnosticText} from './metarpc-tools.js';
 export function initProviderStatuses(sources){
  const container=document.getElementById('provider-statuses');
  const panels=sources.filter(s=>s.metaApi||s.provider==='metarpc'||s.id==='lexapp').map(source=>{
@@ -5,7 +6,14 @@ export function initProviderStatuses(sources){
   const title=document.createElement('b');title.textContent=source.name;
   const label=document.createElement('span');label.dataset.providerLabel='';label.textContent='读取连接状态…';
   const detail=document.createElement('span');detail.dataset.providerDetail='';
-  panel.append(title,label,detail);container.append(panel);return panel;
+  panel.append(title,label,detail);
+  if(source.provider==='metarpc'){
+   const btn=document.createElement('button'),out=document.createElement('small');btn.textContent='连接与容量';out.setAttribute('role','status');
+   btn.onclick=async()=>{btn.disabled=true;out.textContent='读取中…';
+    try{out.textContent=diagnosticText(await rpcQuery('diagnostics',{source:source.id}));}catch(e){out.textContent=e.message;}finally{btn.disabled=false;}
+   };panel.append(btn,out);
+  }
+  container.append(panel);return panel;
  });
 const labels={idle:'待订阅',unconfigured:'等待配置','awaiting-account':'账户创建中','awaiting-profile':'等待服务器配置','awaiting-deployment':'等待托管部署',connecting:'连接中',connected:'账户已连接',partial:'部分可用',error:'连接异常',stopped:'已停止'};
 async function refresh(panel){

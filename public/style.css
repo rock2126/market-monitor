@@ -17,3 +17,9 @@ nav{display:flex;gap:8px}nav a{color:#939caa;text-decoration:none;font-size:12px
 #margin-estimate table{width:100%;min-width:0}
 #margin-estimate th,#margin-estimate td{text-align:left;padding:8px;white-space:normal}
 #margin-estimate p{font-size:12px;line-height:1.6}
+
+#rpc-tools{margin-block:1rem}
+#rpc-tools form{display:flex;align-items:end;gap:.65rem;flex-wrap:wrap;margin-block:1rem}
+#rpc-tools label{display:grid;gap:.25rem}
+#rpc-tools input{width:8rem}
+#rpc-tools [role=status],.provider-status small{overflow-wrap:anywhere}

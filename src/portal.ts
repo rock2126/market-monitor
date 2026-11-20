@@ -51,6 +51,10 @@ export async function portal(request:Request,env:Env):Promise<Response>{
  }
  if(!await authorized(request,env))return reply({error:'请先登录账户工作台',code:'LOGIN_REQUIRED'},401);
  if(request.method!=='GET')return reply({error:'仅支持查询'},405);
+ if(path==='/alerts/replay'){
+  const room=env.ALERTS.get(env.ALERTS.idFromName('monitor'));
+  const r=await room.fetch('https://alerts/replay?'+q);return new Response(r.body,{status:r.status,headers:{...headers,'Content-Type':'application/json'}});
+ }
  if(path==='/alerts'){
   const r=await env.ALERTS.get(env.ALERTS.idFromName('monitor')).fetch('https://alerts/status');return new Response(r.body,{status:r.status,headers:{...headers,'Content-Type':'application/json'}});
  }

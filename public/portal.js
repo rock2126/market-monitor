@@ -1,3 +1,4 @@
+import {diagnosticText} from './metarpc-tools.js';
 import {pageLoading} from './ui-loading.js';
 const $=id=>document.getElementById(id),esc=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const views={billing:['费用账单','MetaApi 服务余额、计费状态与账单明细'],alerts:['报警中心','Lark 行情异常与恢复通知'],history:['历史行情','按原生品种查询券商历史 K 线与 Tick']};
@@ -71,13 +72,27 @@ async function billing(offset=0){billOffset=offset;reset();return run('正在读
  });}
 async function alerts(){return run('正在读取报警状态…',signal=>api('/alerts',{signal}),d=>{
  const fields=['at','name','kind','condition','delivery'];
- const eventCell=(r,k)=>k==='condition'?esc(r.condition)+'<details><summary>判定记录</summary><small>'+esc(r.eventId)+'</small>'+r.quoteEvidence.split('\n').filter(Boolean).map(line=>'<p>'+esc(line)+'</p>').join('')+'</details>':esc(value(r[k]));
- const rows=d.events.map(e=>({at:new Date(e.at).toLocaleString('zh-CN'),name:e.name,kind:{alert:'异常',recovery:'恢复',test:'通道测试'}[e.kind]??e.kind,condition:e.condition,eventId:e.episodeId??e.id,quoteEvidence:[...(e.items??[]),...(e.evidenceLines??[])].join('\n')||(e.key.includes(':deviation:')?'该历史记录未保存报价快照':''),delivery:e.detailOnly?'已并入该品种事件':e.deliveredAt?'已送达':e.error||'等待发送'}));
+ const eventCell=(r,k)=>k==='condition'?esc(r.condition)+'<details><summary>判定记录</summary><small>'+esc(r.eventId)+'</small>'+(r.replay?'<p><button data-replay="'+esc(r.eventId)+'">查看 Tick 回放与诊断</button></p><div data-replay-result></div>':'')+r.quoteEvidence.split('\n').filter(Boolean).map(line=>'<p>'+esc(line)+'</p>').join('')+'</details>':esc(value(r[k]));
+ const rows=d.events.map(e=>({at:new Date(e.at).toLocaleString('zh-CN'),name:e.name,kind:{alert:'异常',recovery:'恢复',test:'通道测试'}[e.kind]??e.kind,condition:e.condition,eventId:e.episodeId??e.id,replay:!!e.episodeId,quoteEvidence:[...(e.items??[]),...(e.evidenceLines??[])].join('\n')||(e.key.includes(':deviation:')?'该历史记录未保存报价快照':''),delivery:e.detailOnly?'已并入该品种事件':e.deliveredAt?'已送达':e.error||'等待发送'}));
  $('result').innerHTML=`<div class="portal-grid">${metric('通知通道',d.configured?'Lark 已配置':'待配置')}${metric('监控状态',d.enabled?'已启用':'已停用')}${metric('持续异常',d.incidents.length)}${metric('待发送',d.pending)}</div>`+section('后台常驻订阅',d.backgroundWatch?'<details><summary>'+esc(d.backgroundWatch.symbols?.length??0)+' 个常驻品种 · 查看各来源订阅</summary>'+table((d.backgroundWatch.symbols??[]).map(s=>({symbol:s.symbol,'来源':s.members?.map(m=>m.source+' '+({subscribed:'已续订',error:'续订异常',live:'已订阅'}[m.phase]??m.phase)).join('、')??s.error})),['symbol','来源'])+'</details><p>'+esc(d.backgroundWatch.error||'最近续订 '+new Date(d.backgroundWatch.updatedAt).toLocaleString('zh-CN'))+'</p>':'<p>等待后台首次续订</p>')+section('检测规则',`<p>每 5 秒检测 Lex App ws 当前活跃订阅。与同品种参考源的中间价绝对偏离严格超过 10 BPS（0.1%），或 Bid/Ask 连续不变超过 10 秒时开始观察。</p><p>偏离以对应参考源的中间价为基准。两笔有效报价的源端时间差最多 ${esc(d.rules.maxQuoteSkewMs)} 毫秒，超过时暂停偏离和恢复判定。</p><p>停价按监控端收到的 Lex 买卖价计时。超过 10 秒未观察到变价，且至少一个同品种参考源报价有效、最近 10 秒确实变价时判定停价。同价 Tick 不重置计时，首条报价仅用于建立基准。标记过期、闭市、人工停用和无新鲜参考行情时暂停判断；连接、心跳、合约同步不再报警。异常连续确认 ${esc(d.rules.alertPersistenceSeconds)} 秒确认异常，单项连续正常 ${esc(d.rules.recoveryPersistenceSeconds)} 秒确认恢复。</p><p>群通知按品种合并。同一品种首项确认异常时提醒一次，其余参考源偏离、停价和反复波动计入同一事件。全部异常恢复后观察 ${esc(d.rules.symbolQuietSeconds/60)} 分钟，核实行情正常后发送一条恢复通知，并列出本轮持续时间。仅重试最近 60 秒内的当前规则消息，旧规则和历史积压消息不补发。</p>`)+section('进行中的品种事件',table((d.symbolEpisodes??[]).map(e=>({symbol:e.symbol,'状态':e.quietSince?'恢复观察中':'异常','开始时间':new Date(e.since).toLocaleString('zh-CN'),'已经过':Math.max(0,Math.floor(((d.lastCheckAt??Date.now())-e.since)/60000))+' 分钟','涉及项目':e.conditions.join('、')})),['symbol','状态','开始时间','已经过','涉及项目']))+section('当前持续异常',table(d.incidents.map(i=>({name:i.name,condition:i.condition,since:new Date(i.openedAt).toLocaleString('zh-CN')})),['name','condition','since']))+section('通知记录',table(rows,fields,false,eventCell));
  if(d.lastCheckAt)$('checked').textContent='最近检测 '+new Date(d.lastCheckAt).toLocaleString('zh-CN');dataActions(rows,null);
  });}
 function billContent(b){return `<div class="detail-grid">${Object.entries(b).filter(([k])=>k!=='details').map(([k,v])=>`<p>${esc(labels[k]??k)}：<b>${esc(value(v))}</b></p>`).join('')}</div>`+table(b.details??[],['description','type','rate','unit','volume']);}
-$('result').onclick=async event=>{const button=event.target.closest('[data-bill]');if(!button)return;button.disabled=true;try{const d=await api('/bill?'+new URLSearchParams({id:button.dataset.bill}));$('bill-detail').innerHTML=billContent(d.bill);$('bill-dialog').showModal();}catch(e){error(e.message);}finally{button.disabled=false;}};
+$('result').onclick=async event=>{
+ const replay=event.target.closest('[data-replay]');
+ if(replay){
+  const out=replay.closest('details').querySelector('[data-replay-result]');
+  replay.disabled=true;
+  try{
+   const d=await api('/alerts/replay?'+new URLSearchParams({id:replay.dataset.replay,cursor:replay.dataset.cursor??'0'}));
+   const rows=d.rows.map(t=>({'来源':t.source,'距报警（秒）':((t.received-d.at)/1000).toFixed(3),bid:t.bid,ask:t.ask,'源端时间':new Date(t.time).toISOString(),'接收时间':new Date(t.received).toISOString()}));
+   out.innerHTML='<p>报警前后各 30 秒 · 前段取自每源最近 500 条 Tick · '+(d.recording?'采集中':'已完成')+'</p>'+
+    d.diagnostics.map(s=>'<p>'+esc(diagnosticText(s))+'</p>').join('')+table(rows,['来源','距报警（秒）','bid','ask','源端时间','接收时间']);
+   replay.dataset.cursor=d.next??'0';replay.textContent=d.next?'下一页 Tick':'重新读取回放';
+  }catch(e){out.textContent=e.message;}finally{replay.disabled=false;}
+  return;
+ }
+ const button=event.target.closest('[data-bill]');if(!button)return;button.disabled=true;try{const d=await api('/bill?'+new URLSearchParams({id:button.dataset.bill}));$('bill-detail').innerHTML=billContent(d.bill);$('bill-dialog').showModal();}catch(e){error(e.message);}finally{button.disabled=false;}};
 $('bill-close').onclick=()=>$('bill-dialog').close();
 async function activate(){
  view=location.hash.slice(1);if(!views[view])view='history';reset();pageLoading('');document.title='Market Monitor · '+views[view][0];$('title').textContent=views[view][0];$('subtitle').textContent=views[view][1];document.querySelectorAll('[data-view]').forEach(a=>a.classList.toggle('selected',a.dataset.view===view));

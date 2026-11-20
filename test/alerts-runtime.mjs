@@ -9,7 +9,7 @@ import {createHmac} from 'node:crypto';
 const directory=await mkdtemp(path.join(tmpdir(),'monitor-alert-test-'));
 const entry=`export {LarkAlertRoom} from ${JSON.stringify(path.resolve('src/lark-alerts.ts'))};
 import {DurableObject} from 'cloudflare:workers';
-export class HealthFixture extends DurableObject{async fetch(request){const u=new URL(request.url);if(u.pathname==='/set'){await this.ctx.storage.put('health',await request.json());return Response.json({ok:true});}return Response.json(await this.ctx.storage.get('health')??{enabled:true,activeSymbols:1,connected:false,lastPacketAt:Date.now(),targets:[]});}}
+export class HealthFixture extends DurableObject{async fetch(request){const u=new URL(request.url);if(u.pathname==='/record'){await this.ctx.storage.put('capture',await request.json());return Response.json({recorded:true});}if(u.pathname==='/replay'){const c=await this.ctx.storage.get('capture');return c&&c.id===u.searchParams.get('id')?Response.json({at:c.at,rows:[{source:'fixture',bid:1,ask:2}]}):Response.json({},{status:404});}if(u.pathname==='/set'){await this.ctx.storage.put('health',await request.json());return Response.json({ok:true});}return Response.json(await this.ctx.storage.get('health')??{enabled:true,activeSymbols:1,connected:false,lastPacketAt:Date.now(),targets:[]});}}
 export default {fetch(){return new Response('fixture')}};`;
 await writeFile(path.join(directory,'worker.ts'),entry);
 await writeFile(path.join(directory,'wrangler.json'),JSON.stringify({name:'alerts-fixture',main:'worker.ts',compatibility_date:'2026-10-01'}));
@@ -58,6 +58,8 @@ try{
  const opened=state.events.find(e=>e.kind==='alert');
  assert.equal(opened.evidence.lex.bid,59939);assert.equal(opened.evidence.skewMs,250);
  assert.ok(opened.deliveredAt);
+ const replay=await room.fetch('https://alerts/replay?id='+opened.episodeId);
+ assert.equal(replay.status,200);assert.equal((await replay.json()).at,opened.at);
  assert.ok(opened.key.endsWith(symbol));
  assert.equal(opened.condition,'中间价偏离超过 10 BPS：UKOIL / honorpro');
  assert.equal(state.incidents[0].condition,opened.condition);
