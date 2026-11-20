@@ -18,6 +18,8 @@ test('captures both sides of alarm once, survives restart, paginates and expires
  const page=await restarted.page('test',0).json() as any;
  assert.equal(page.rows.length,200);assert.equal(page.rows[0].received,at-20);
  const last=await restarted.page('test',page.next).json() as any;
+ assert.deepEqual(Object.assign({},last.sources[0]),{source:'honorpro',beforeTicks:1,afterTicks:204,lastBefore:at-20,firstAfter:at+1});
+ assert.deepEqual(last.sources,page.sources);
  assert.equal(last.rows.length,5);assert.equal(last.next,null);assert.equal(last.rows.at(-1).received,at+204);
  db.exec('UPDATE replay_windows SET at=1');assert.equal(restarted.page('test',0).status,404);
  db.close();

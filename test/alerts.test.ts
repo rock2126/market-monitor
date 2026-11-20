@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {transition,observations,type Observation} from '../src/alert-model.ts';
+import {alertEvidenceLines,transition,observations,type Observation} from '../src/alert-model.ts';
 test('persistent incidents notify once, recover once and reset after uncertain market status',()=>{
  const o:Observation={key:'example',source:'lexapp',name:'Lex',condition:'test',bad:true,delayMs:30000};
  let result=transition(undefined,o,0);
@@ -74,4 +74,21 @@ test('both fresh source times must align, and stale or future quotes cannot conf
  assert.equal(start.event,undefined);
  const end=transition(start.incident,aligned,112000,5000);
  assert.equal(end.event?.kind,'recovery');assert.deepEqual(end.event?.evidence,aligned.evidence);
+});
+
+test('stagnation evidence retains HonorPro alongside the triggering peer, including absent or unchanged ticks',()=>{
+ const now=100000,health=[{source:'lexapp',name:'Lex',targets:[{symbol:'XPDUSD'}]}];
+ const common={symbol:'XPDUSD',time:now,received:now,bid:11,ask:12,observedMove:true,recentTicks:3};
+ const app={...common,source:'lexapp',observedPriceSince:now-44900};
+ const peer={...common,source:'vantage',observedPriceSince:now-1800};
+ const honor={...common,source:'honorpro',observedPriceSince:now-22000,received:now-1000};
+ const lines=(more:typeof honor[])=>{
+  const o=observations(health,now,[app,peer,...more])[0];
+  const e=transition(undefined,{...o,delayMs:0},now).event!;
+  return alertEvidenceLines(e)!.join('\n');
+ };
+ assert.match(lines([honor]),/HonorPro · 最近变价距检测 22.0 秒 · 最近 Tick 距检测 1.0 秒 · 前 30 秒 3 条 Tick/);
+ assert.match(lines([honor]),/Vantage · 最近变价距检测 1.8 秒/);
+ assert.match(lines([]),/HonorPro · 暂无 Tick 记录/);
+ assert.match(lines([{...honor,observedMove:false}]),/HonorPro · 尚无已确认变价/);
 });

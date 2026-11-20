@@ -86,7 +86,14 @@ $('result').onclick=async event=>{
   try{
    const d=await api('/alerts/replay?'+new URLSearchParams({id:replay.dataset.replay,cursor:replay.dataset.cursor??'0'}));
    const rows=d.rows.map(t=>({'来源':t.source,'距报警（秒）':((t.received-d.at)/1000).toFixed(3),bid:t.bid,ask:t.ask,'源端时间':new Date(t.time).toISOString(),'接收时间':new Date(t.received).toISOString()}));
+   const summary=new Map((d.sources??[]).map(s=>[s.source,s]));
+   const relative=t=>t==null?'—':((t-d.at)/1000).toFixed(3);
+   const coverage=d.sources?[...new Set(['lexapp','honorpro',...d.diagnostics.filter(s=>s.symbol).map(s=>s.source),...summary.keys()])].map(source=>{
+    const s=summary.get(source);return {'来源':source,'报警前 Tick':s?.beforeTicks??0,'报警后 Tick':s?.afterTicks??0,
+     '前一笔距报警（秒）':relative(s?.lastBefore),'后一笔距报警（秒）':relative(s?.firstAfter)};
+   }):[];
    out.innerHTML='<p>报警前后各 30 秒 · 前段取自每源最近 500 条 Tick · '+(d.recording?'采集中':'已完成')+'</p>'+
+    (coverage.length?table(coverage,['来源','报警前 Tick','报警后 Tick','前一笔距报警（秒）','后一笔距报警（秒）']):'')+
     d.diagnostics.map(s=>'<p>'+esc(diagnosticText(s))+'</p>').join('')+table(rows,['来源','距报警（秒）','bid','ask','源端时间','接收时间']);
    replay.dataset.cursor=d.next??'0';replay.textContent=d.next?'下一页 Tick':'重新读取回放';
   }catch(e){out.textContent=e.message;}finally{replay.disabled=false;}

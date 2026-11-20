@@ -112,8 +112,14 @@ export class QuoteRoom extends DurableObject<Env> {
     }
     if(new URL(request.url).pathname==='/latest'){
       const latest=new Map<string,Tick>();
-      for(const tick of this.visibleTicks())latest.set(tick.source,tick);
-      return Response.json({ticks:[...latest.values()]});
+      const at=Number(replayUrl.searchParams.get('at'))||Date.now();
+      const counts=new Map<string,number>();
+      for(const tick of this.visibleTicks()){
+        if(tick.received>at)continue;
+        latest.set(tick.source,tick);
+        if(tick.received>=at-30000)counts.set(tick.source,(counts.get(tick.source)??0)+1);
+      }
+      return Response.json({ticks:[...latest.values()].map(t=>({...t,recentTicks:counts.get(t.source)??0}))});
     }
     return Response.json({ticks:this.visibleTicks(),serverTime:Date.now()});
   }

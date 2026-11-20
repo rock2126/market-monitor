@@ -34,6 +34,9 @@ export class TickReplay {
   if(!w)return Response.json({error:'该事件没有已保存的 Tick 回放'},{status:404});
   const rows=this.sql.exec<{seq:number;source:string;bid:number;ask:number;time:number;received:number}>('SELECT seq,source,bid,ask,time,received FROM replay_quotes WHERE window_id=? AND seq>? ORDER BY seq LIMIT 201',id,cursor).toArray();
   const more=rows.length>200;if(more)rows.pop();
-  return Response.json({at:w.at,windowSeconds:30,recording:Date.now()<w.at+windowMs,rows,next:more?rows.at(-1)!.seq:null});
+  const sources=this.sql.exec(`SELECT source,SUM(received<=?) AS beforeTicks,SUM(received>?) AS afterTicks,
+   MAX(CASE WHEN received<=? THEN received END) AS lastBefore,MIN(CASE WHEN received>? THEN received END) AS firstAfter
+   FROM replay_quotes WHERE window_id=? GROUP BY source ORDER BY source`,w.at,w.at,w.at,w.at,id).toArray();
+  return Response.json({at:w.at,sources,windowSeconds:30,recording:Date.now()<w.at+windowMs,rows,next:more?rows.at(-1)!.seq:null});
  }
 }

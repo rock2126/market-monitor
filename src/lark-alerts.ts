@@ -132,12 +132,11 @@ export class LarkAlertRoom extends DurableObject<Env>{
    if(!Array.isArray(stream.targets))throw Error('Invalid Lex health response');
    return [{source:lex.id,name:lex.name,enabled:catalog.enabled,targets:stream.targets}];
   }).catch(()=>{incomplete=true;return [{source:lex.id,name:lex.name,enabled:true,targets:undefined}];}):[];
-  const app=health[0];
+  const app=health[0],now=Date.now();
   const quoteRows=await Promise.all((app?.targets??[]).map(async (t:{symbol:string})=>{
-   const r=await this.env.QUOTES.get(this.env.QUOTES.idFromName(t.symbol)).fetch('https://room/latest',timeout());if(!r.ok)throw Error('Quote read failed');
+   const r=await this.env.QUOTES.get(this.env.QUOTES.idFromName(t.symbol)).fetch('https://room/latest?at='+now,timeout());if(!r.ok)throw Error('Quote read failed');
    return (await r.json() as {ticks:any[]}).ticks.filter(q=>enabled.has(q.source));
   }).map((read:Promise<any[]>)=>read.catch(()=>{incomplete=true;return [];})));
-  const now=Date.now();
   const background=await this.ctx.storage.get<{symbols?:{symbol:string}[]}>('backgroundWatch');
   const backgroundCodes=new Set(background?.symbols?.map(s=>s.symbol));
   const watched=new Set<string>((app?.targets??[]).map((t:{symbol:string})=>t.symbol));
