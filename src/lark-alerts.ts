@@ -11,16 +11,35 @@ function alertSymbol(key:string){
  return key.slice(ALERT_RULE_VERSION.length).replace(/^(?:deviation:[^:]+:|stagnation:)/,'');
 }
 export function webhookUrl(raw:string){const url=new URL(raw);if(url.protocol!=='https:'||!['open.larksuite.com','open.feishu.cn'].includes(url.hostname)||!/^\/open-apis\/bot\/v2\/hook\/[a-fA-F0-9-]{20,80}$/.test(url.pathname)||url.port||url.username||url.password||url.search||url.hash)throw Error('Invalid Lark webhook');return url;}
+function durationText(ms:number){
+ const total=Math.max(0,Math.floor(ms/1000));
+ const hours=Math.floor(total/3600),minutes=Math.floor(total%3600/60),seconds=total%60;
+ return [hours&&hours+' 小时',minutes&&minutes+' 分',seconds&&seconds+' 秒'].filter(Boolean).join(' ')||'0 秒';
+}
 export async function larkMessage(event:AlertEvent,secret?:string){
- const time=(at:number)=>new Date(at).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
- const title=event.kind==='test'?'[测试] Market Monitor 报警通道验证':event.kind==='recovery'?(event.evidence?'[恢复] Market Monitor 中间价偏离回到阈值内':'[恢复] Market Monitor 行情恢复'):'[异常] Market Monitor 行情监控';
- const seconds=(ms:number)=>Math.max(0,Math.floor(ms/1000))+' 秒';
- const duration=event.quietSince!==undefined
-  ?'从异常开始至最后一项确认恢复：'+seconds(event.quietSince-event.since)+' · 恢复后观察：'+seconds(event.at-event.quietSince)
-  :event.kind==='recovery'&&event.healthySince!==undefined
-  ?'至开始稳定恢复：'+seconds(event.healthySince-event.since)+' · 连续正常：'+seconds(event.at-event.healthySince)
-  :(event.kind==='recovery'?'从报警至确认恢复：':'持续时间：')+seconds(event.at-event.since);
- const text=[title,'事件编号：'+(event.episodeId??event.id),'来源：'+event.name,'项目：'+alertDisplayText(event.condition),...(event.items??[]).map(alertDisplayText),...(alertEvidenceLines(event)??[]),'时间：'+time(event.at)+'（北京时间）',event.kind==='test'?'这是一条通道测试消息，不代表发生故障。':duration,'查看：https://market-monitor.chenwei1996.com/portal.html#alerts'].join('\n');
+ const time=new Date(event.at).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
+ const symbol=alertDisplayText(event.key.startsWith(ALERT_RULE_VERSION+'symbol:')
+  ?event.key.slice((ALERT_RULE_VERSION+'symbol:').length):alertSymbol(event.key));
+ const lines:string[]=[];
+ if(event.kind==='test'){
+  lines.push('[测试] Market Monitor 报警通道验证','这是一条通道测试消息。');
+ }else if(event.kind==='recovery'){
+  lines.push('✅ '+symbol+' 行情已恢复');
+  if(event.quietSince!==undefined){
+   lines.push('首次发现异常后，过了 '+durationText(event.quietSince-event.since)+'，所有报警项都已恢复。',
+    '这段时间已包含恢复确认：每项都要连续正常 '+RECOVERY_CONFIRM_MS/60000+' 分钟。',
+    '随后又观察了 '+durationText(event.at-event.quietSince)+'，期间没有新的已确认异常。本轮报警结束。');
+  }else{
+   lines.push('本轮报警已结束。');
+   if(event.healthySince!==undefined)lines.push('已连续正常 '+durationText(event.at-event.healthySince)+'。');
+  }
+  lines.push(...(event.items??[event.condition]).map(c=>'此前触发 · '+alertDisplayText(c)));
+ }else{
+  lines.push('⚠️ '+symbol+' 行情异常',alertDisplayText(event.condition),
+   '已持续 '+durationText(event.at-event.since)+'。',...(event.items??[]).map(alertDisplayText));
+ }
+ const text=[...lines,'来源：'+event.name,'时间：'+time+'（北京时间）',...(alertEvidenceLines(event)??[]),
+  '事件编号：'+(event.episodeId??event.id),'查看：https://market-monitor.chenwei1996.com/portal.html#alerts'].join('\n');
  const body:Record<string,unknown>={msg_type:'text',content:{text}};
  if(secret){const timestamp=String(Math.floor(Date.now()/1000)),encoder=new TextEncoder();const key=await crypto.subtle.importKey('raw',encoder.encode(timestamp+'\n'+secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);body.timestamp=timestamp;body.sign=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign('HMAC',key,new Uint8Array()))));}
  return body;

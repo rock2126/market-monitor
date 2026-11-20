@@ -99,7 +99,9 @@ try{
  await sample(59940,1200);assert.equal(sent.length,sentAtOpen+1);
  state=await sample(59940,0,true);
  assert.equal(sent.length,sentAtOpen+2);
- assert.match(sent.at(-1).content.text,/UKOIL 行情恢复/);
+ assert.match(sent.at(-1).content.text,/^✅ UKOIL 行情已恢复/);
+ assert.match(sent.at(-1).content.text,/每项都要连续正常 2 分钟/);
+ assert.match(sent.at(-1).content.text,/随后又观察了 15 分/);
  assert.ok(state.events.some(e=>e.quietSince&&e.episodeId===opened.episodeId&&e.deliveredAt));
  await sample(59940,0);assert.equal(sent.length,sentAtOpen+2);
  console.log('PASS: durable alert lifecycle, Lark signature, business-error retries, send confirmation, deduplication and recovery; fixtures only');
