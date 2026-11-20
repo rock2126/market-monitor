@@ -102,6 +102,7 @@
   "vars": {
     "PORTAL_PUBLIC_READ": "true",
     "LARK_ALERTS_ENABLED": "true",
+    "ALERT_WATCH_SYMBOLS": "*",
     "SOURCES": "[{\"id\":\"honorpro\",\"name\":\"LEX MARKETS MT5\",\"contractSync\":true,\"provider\":\"metarpc\"},{\"id\":\"lexapp\",\"name\":\"Lex App ws\",\"contractSync\":true,\"provider\":\"lexapp\"},{\"id\":\"vantage\",\"name\":\"Vantage MT5\",\"contractSync\":true,\"provider\":\"metarpc\"},{\"id\":\"bybit\",\"name\":\"Bybit MT5\",\"contractSync\":true,\"provider\":\"metarpc\"}]",
     "SYMBOLS": "XAUUSD,EURUSD,BTCUSD,ETHUSD",
     "METAAPI_POLL_MS": "2500",

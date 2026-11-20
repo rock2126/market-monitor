@@ -23,7 +23,7 @@ export class LexAppStreamRoom extends DurableObject<Env>{
  private connected(){return this.ws?.readyState===1;}
  private status(target?:Target){return {...this.state,source:'lexapp',configured:Boolean(this.env.LEXAPP_API_URL&&this.env.LEXAPP_WS_URL),transport:'Lex App WebSocket',streaming:true,upstreamMerged:true,connected:this.connected(),activeSymbols:new Set(this.active().map(t=>t.instrumentId)).size,
   symbolErrors:Object.fromEntries(this.active().filter(t=>t.error).map(t=>[t.symbol,t.error])),
-  ...(target?{symbol:target.symbol,nativeSymbol:target.nativeSymbol,lastQuoteAt:target.lastTime,lastReceivedAt:target.lastReceivedAt,phase:target.error?'error':target.lastTime?(target.sourceStale||Date.now()-target.lastTime>10000?'stale':this.connected()?'live':'connecting'):this.state.phase,
+  ...(target?{symbol:target.symbol,nativeSymbol:target.nativeSymbol,lastQuoteAt:target.lastTime,lastReceivedAt:target.lastReceivedAt,leaseUntil:target.until,phase:target.error?'error':target.lastTime?(target.sourceStale||Date.now()-target.lastTime>10000?'stale':this.connected()?'live':'connecting'):this.state.phase,
    message:target.error??(target.sourceStale?'App 源端标记过期，保留报价与时间并暂停偏离计算':this.state.message)}:{})};}
  private async store(){
   await this.ctx.storage.put('state',this.state);
@@ -40,6 +40,26 @@ export class LexAppStreamRoom extends DurableObject<Env>{
    await this.ctx.storage.deleteAlarm();await this.store();return Response.json({ok:true,symbols,clearedTargets});
   }
   if(url.pathname==='/stop'&&request.method==='POST'){this.state.enabled=false;this.state.phase='stopped';this.state.message='App 实时订阅已停止';this.disconnect();await this.ctx.storage.deleteAlarm();await this.store();return Response.json({ok:true});}
+  if(url.pathname==='/background-watch'&&request.method==='POST'){
+   const watches=await request.json() as {symbol:string;row?:Contract}[];
+   const catalog=await this.env.LEXAPP_CATALOG.get(this.env.LEXAPP_CATALOG.idFromName(LEXAPP_OBJECT_NAME)).fetch('https://catalog/status');
+   if(!catalog.ok||!(await catalog.json<{enabled:boolean}>()).enabled)return new Response('Source stopped',{status:409});
+   const until=Date.now()+300000,phases:Record<string,string>={};
+   for(const {symbol,row} of watches){
+    const id=(row?.raw as Record<string,unknown>)?.instrumentId;
+    if(!row||row.source!=='lexapp'||typeof id!=='string'||comparisonIdentity(appSpecification(row),'lexapp')?.id!==symbol)continue;
+    let t=this.targets.get(symbol);
+    if(!t||t.instrumentId!==id){
+     if(this.active().length>=200&&!t)continue;
+     this.queues.delete(symbol);t={symbol,nativeSymbol:row.symbol,instrumentId:id,row,until};this.targets.set(symbol,t);
+    }
+    t.row=row;t.until=until;phases[symbol]=t.error?'error':'subscribed';
+   }
+   this.state.enabled=true;await this.store();
+   if(this.connected())this.subscribe();else this.ctx.waitUntil(this.connectStream());
+   if(await this.ctx.storage.getAlarm()===null)await this.ctx.storage.setAlarm(Date.now()+1000);
+   return Response.json(phases);
+  }
   if(url.pathname!=='/watch'||request.method!=='POST')return new Response('Not found',{status:404});
   const catalog=await(await this.env.LEXAPP_CATALOG.get(this.env.LEXAPP_CATALOG.idFromName(LEXAPP_OBJECT_NAME)).fetch('https://catalog/status')).json() as {enabled:boolean};
   if(!catalog.enabled)return Response.json({phase:'stopped',message:'App 来源已停止'});
@@ -62,7 +82,7 @@ export class LexAppStreamRoom extends DurableObject<Env>{
    if(new Set(this.active().map(t=>t.instrumentId)).size>=200&&!this.active().some(t=>t.instrumentId===raw.instrumentId))return new Response('App subscription limit reached',{status:429});
    target={symbol,nativeSymbol,instrumentId:raw.instrumentId,row,until:Date.now()+90000};this.targets.set(symbol,target);
   }
-  target.until=Date.now()+90000;this.state.enabled=true;await this.store();
+  target.until=Math.max(target.until,Date.now()+90000);this.state.enabled=true;await this.store();
   if(this.connected())this.subscribe();else this.ctx.waitUntil(this.connectStream());
   if(await this.ctx.storage.getAlarm()===null)await this.ctx.storage.setAlarm(Date.now()+1000);
   return Response.json(this.status(target));

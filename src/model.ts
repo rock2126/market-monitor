@@ -1,4 +1,17 @@
-export interface Tick { source: string; symbol: string; bid: number; ask: number; time: number; received: number; point: number; latencyMs: number | null; changedAt?: number; eventId?: string; original?: Record<string, unknown> }
+export interface Tick { source: string; symbol: string; bid: number; ask: number; time: number; received: number; point: number; latencyMs: number | null; changedAt?: number; observedPriceSince?: number; observedMove?: boolean; eventId?: string; original?: Record<string, unknown> }
+export function usablePrice(t:{original?:Record<string,unknown>}){
+  return t.original?.stale!==true && t.original?.marketStatus!=='STALE' && t.original?.marketStatus!=='CLOSED';
+}
+// Use Worker reception times for comparisons across feeds with different clocks.
+// The first quote (including after a closed/stale quote) only establishes a baseline.
+export function recordPriceChange(tick:Tick,last?:Tick){
+  const unchanged=last && last.bid===tick.bid && last.ask===tick.ask;
+  tick.changedAt=unchanged?(last.changedAt??last.time):tick.time;
+  if(!usablePrice(tick))return;
+  const baseline=last && usablePrice(last) && last.observedPriceSince!==undefined;
+  tick.observedPriceSince=baseline && unchanged?last.observedPriceSince:tick.received;
+  tick.observedMove=Boolean(baseline && (!unchanged || last.observedMove));
+}
 export function parseTick(value: unknown, sources: string[], symbols: string[], now = Date.now()): Tick {
   if (!value || typeof value !== 'object') throw new Error('tick must be an object');
   const t = value as Record<string, unknown>;

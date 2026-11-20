@@ -17,7 +17,7 @@ execFileSync(process.execPath,['node_modules/wrangler/bin/wrangler.js','deploy',
 let fail=true;const sent=[];
 const mf=new Miniflare({...convertV4MiniflareOptions({name:'alerts-fixture',modules:true,modulesRoot:directory,scriptPath:path.join(directory,'dist/worker.js'),compatibilityDate:'2026-10-01',
  durableObjects:{ALERTS:{className:'LarkAlertRoom',useSQLite:true},METAAPI:{className:'HealthFixture',useSQLite:true},METAAPI_STREAM:{className:'HealthFixture',useSQLite:true},LEXAPP_STREAM:{className:'HealthFixture',useSQLite:true},LEXAPP_CATALOG:{className:'HealthFixture',useSQLite:true},QUOTES:{className:'HealthFixture',useSQLite:true}},
- bindings:{SOURCES:JSON.stringify([{id:'honorpro',name:'HonorPro'},{id:'lexapp',name:'Lex App ws'}]),METAAPI_STREAMING:'true',LARK_WEBHOOK_URL:'https://open.larksuite.com/open-apis/bot/v2/hook/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',LARK_SIGNING_SECRET:'fixture-signing-secret',LARK_ALERTS_ENABLED:'true'},
+ bindings:{SOURCES:JSON.stringify([{id:'honorpro',name:'HonorPro'},{id:'vantage',name:'Vantage'},{id:'lexapp',name:'Lex App ws'}]),METAAPI_STREAMING:'true',LARK_WEBHOOK_URL:'https://open.larksuite.com/open-apis/bot/v2/hook/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',LARK_SIGNING_SECRET:'fixture-signing-secret',LARK_ALERTS_ENABLED:'true'},
  outboundService:async request=>{assert.equal(request.method,'POST');const u=new URL(request.url);assert.equal(u.hostname,'open.larksuite.com');const body=await request.json();assert.equal(body.sign,createHmac('sha256',body.timestamp+'\nfixture-signing-secret').update('').digest('base64'));assert.equal(body.msg_type,'text');sent.push(body);return Response.json(fail?{code:9499,msg:'private webhook failure'}:{code:0});}
 }),unsafeInspectDurableObjects:true});
 try{
@@ -39,31 +39,66 @@ try{
   const ns=await mf.getDurableObjectNamespace(binding);
   await ns.get(ns.idFromName(name)).fetch('https://fixture/set',{method:'POST',body:JSON.stringify(payload)});
  };
- await setFixture('LEXAPP_STREAM','lexapp-instruments-v2',{connected:true,enabled:true,targets:[{symbol:'BTCUSD'}]});
- const sample=async(price,skew)=>{
+ const symbol='compare:%5B%22energy%22%2C%22UKOIL%22%2C%22USD%22%2Cnull%2Cnull%5D';
+ await setFixture('LEXAPP_STREAM','lexapp-instruments-v2',{connected:true,enabled:true,targets:[{symbol}]});
+ const sample=async(price,skew,secondReference=false)=>{
   const now=Date.now();
-  const peer={symbol:'BTCUSD',source:'honorpro',bid:60000,ask:60000,time:now,received:now};
-  await setFixture('QUOTES','BTCUSD',{ticks:[peer,{...peer,source:'lexapp',bid:price,ask:price,time:now-skew}]});
+  const peer={symbol,source:'honorpro',bid:60000,ask:60000,time:now,received:now};
+  await setFixture('QUOTES',symbol,{ticks:[peer,...(secondReference?[{...peer,source:'vantage'}]:[]),{...peer,source:'lexapp',bid:price,ask:price,time:now-skew}]});
   await room.fetch('https://alerts/check',{method:'POST'});
   return status();
  };
  state=await sample(59940,0);assert.equal(state.incidents.length,0);
  state=await sample(59939,1001);assert.equal(state.incidents.length,0);
  state=await sample(59939,250);
+ assert.equal(state.incidents.length,0);
+ await storage.exec("UPDATE incidents SET payload=json_set(payload,'$.firstBadAt',?) WHERE key=?",Date.now()-30001,'lex-price-v2:deviation:honorpro:'+symbol);
+ state=await sample(59939,250);
  assert.equal(state.incidents.length,1);
  const opened=state.events.find(e=>e.kind==='alert');
  assert.equal(opened.evidence.lex.bid,59939);assert.equal(opened.evidence.skewMs,250);
  assert.ok(opened.deliveredAt);
+ assert.ok(opened.key.endsWith(symbol));
+ assert.equal(opened.condition,'中间价偏离超过 10 BPS：UKOIL / honorpro');
+ assert.equal(state.incidents[0].condition,opened.condition);
+ assert.doesNotMatch(sent.at(-1).content.text,/compare:/);
+ assert.match(sent.at(-1).content.text,/\n时间：.+（北京时间）/);
  assert.ok(opened.evidenceLines.every(line=>sent.at(-1).content.text.includes(line)));
  state=await sample(60000,1200);assert.equal(state.incidents.length,1);
  assert.equal(state.incidents[0].healthyAt,undefined);
  state=await sample(59940,0);assert.ok(state.incidents[0].healthyAt);
- const existing=state.incidents[0];existing.healthyAt-=5001;
+ const existing=state.incidents[0];existing.healthyAt-=120001;
  await storage.exec('UPDATE incidents SET payload=? WHERE key=?',JSON.stringify(existing),existing.key);
  state=await sample(59940,50);assert.equal(state.incidents.length,0);
  const recovered=state.events.find(e=>e.kind==='recovery');
+ assert.equal(recovered.condition,opened.condition);
+ assert.doesNotMatch(sent.at(-1).content.text,/compare:/);
  assert.equal(recovered.evidence.signedBps,-10);
  assert.equal(recovered.evidence.skewMs,50);
- assert.ok(recovered.evidenceLines.every(line=>sent.at(-1).content.text.includes(line)));
+ assert.equal(recovered.detailOnly,true);
+ const sentAtOpen=3;
+ assert.equal(sent.length,sentAtOpen);
+ // A relapse of the same symbol stays quiet, while a second symbol opens independently.
+ const second='BTCUSD';
+ await setFixture('LEXAPP_STREAM','lexapp-instruments-v2',{connected:true,enabled:true,targets:[{symbol},{symbol:second}]});
+ const secondPeer={symbol:second,source:'honorpro',bid:100,ask:100,time:Date.now(),received:Date.now()};
+ await setFixture('QUOTES',second,{ticks:[secondPeer,{...secondPeer,source:'lexapp',bid:102,ask:102}]});
+ await sample(59939,0,true);
+ await storage.exec("UPDATE incidents SET payload=json_set(payload,'$.firstBadAt',?) WHERE key LIKE 'lex-price-v2:deviation:%'",Date.now()-30001);
+ state=await sample(59939,0,true);
+ assert.ok(state.events.some(e=>e.detailOnly&&e.condition.endsWith('/ vantage')&&e.episodeId===opened.episodeId));
+ assert.equal(sent.length,sentAtOpen+1);
+ assert.match(sent.at(-1).content.text,/BTCUSD/);
+ assert.ok(state.events.some(e=>e.kind==='alert'&&e.episodeId===opened.episodeId&&e.detailOnly));
+ await sample(59940,0,true);
+ await storage.exec("UPDATE incidents SET payload=json_set(payload,'$.healthyAt',?) WHERE key IN (?,?)",Date.now()-120001,opened.key,opened.key.replace('honorpro','vantage'));
+ await sample(59940,0,true);
+ await storage.exec("UPDATE symbol_episodes SET payload=json_set(payload,'$.quietSince',?) WHERE symbol=?",Date.now()-900001,symbol);
+ await sample(59940,1200);assert.equal(sent.length,sentAtOpen+1);
+ state=await sample(59940,0,true);
+ assert.equal(sent.length,sentAtOpen+2);
+ assert.match(sent.at(-1).content.text,/UKOIL 行情恢复/);
+ assert.ok(state.events.some(e=>e.quietSince&&e.episodeId===opened.episodeId&&e.deliveredAt));
+ await sample(59940,0);assert.equal(sent.length,sentAtOpen+2);
  console.log('PASS: durable alert lifecycle, Lark signature, business-error retries, send confirmation, deduplication and recovery; fixtures only');
 }finally{await mf.dispose();await rm(directory,{recursive:true,force:true});}

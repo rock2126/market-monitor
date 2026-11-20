@@ -58,6 +58,11 @@ export class ContractRoom extends DurableObject<unknown> {
    const specifications=[...sql.exec<{payload:string}>('SELECT payload FROM catalog_pages WHERE source=? ORDER BY page',source)].flatMap(r=>JSON.parse(r.payload));
    return Response.json({version:3,specifications});
   }
+  if(url.pathname==='/lookup-many'&&request.method==='POST'){
+   const {source,symbols}=await request.json() as {source:string;symbols:string[]};
+   const rows=[...sql.exec<{payload:string}>('SELECT payload FROM contracts WHERE source=? AND symbol IN (SELECT value FROM json_each(?))',source,JSON.stringify(symbols))];
+   return Response.json(rows.map(row=>JSON.parse(row.payload)));
+  }
   if(url.pathname==='/lookup'){
    const row=[...sql.exec<{payload:string}>('SELECT payload FROM contracts WHERE source=? AND symbol=?',url.searchParams.get('source')??'',url.searchParams.get('symbol')??'')][0];
    return row?Response.json(enrichContract(JSON.parse(row.payload))):Response.json({error:'Unknown native symbol'},{status:404});

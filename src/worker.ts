@@ -16,7 +16,7 @@ export {LexAppStreamRoom,LexAppLiveRoom,LexAppCatalogRoom,LexAppCatalogControlRo
 import { ContractRoom, ContractStoreRoom, MarketContractStoreRoom, validateContracts } from './contracts';
 export { ContractRoom, ContractStoreRoom, MarketContractStoreRoom };
 import { DurableObject } from 'cloudflare:workers';
-import { parseTick, type Tick } from './model';
+import { parseTick, recordPriceChange, type Tick } from './model';
 export class QuoteRoom extends DurableObject<Env> {
   private ticks: Tick[] = [];
   private activeSources?:Set<string>;
@@ -78,7 +78,7 @@ export class QuoteRoom extends DurableObject<Env> {
         const last = this.ticks.filter(t => t.source === tick.source).at(-1);
         if (last && tick.time < last.time) continue;
         if (this.ticks.some(t=>t.source===tick.source && (tick.eventId ? t.eventId===tick.eventId : t.time===tick.time && t.bid===tick.bid && t.ask===tick.ask))) continue;
-        tick.changedAt=last && last.bid===tick.bid && last.ask===tick.ask ? (last.changedAt??last.time) : tick.time;
+        recordPriceChange(tick,last);
         this.ticks.push(tick);accepted.push(tick);
       }
       // Keep independent per-source histories, so a fast feed cannot evict a slow feed.
@@ -111,7 +111,12 @@ export class QuoteRoom extends DurableObject<Env> {
 export class MarketQuoteRoom extends QuoteRoom {}
 export default {
   async scheduled(_event:ScheduledController,env:Env,ctx:ExecutionContext){
-    if(env.LARK_ALERTS_ENABLED==='true')ctx.waitUntil(env.ALERTS.get(env.ALERTS.idFromName('monitor')).fetch('https://alerts/check',{method:'POST'}).then(r=>{if(!r.ok)throw Error('Alert check failed');}));
+    if(env.LARK_ALERTS_ENABLED==='true'){
+      const room=env.ALERTS.get(env.ALERTS.idFromName('monitor'));
+      for(const path of ['/check','/renew-watch']){
+        ctx.waitUntil(room.fetch('https://alerts'+path,{method:'POST'}).then(r=>{if(!r.ok)throw Error('Scheduled alert task failed');}));
+      }
+    }
   },
   async fetch(request: Request, env: Env, ctx:ExecutionContext): Promise<Response> {
     const url = new URL(request.url);

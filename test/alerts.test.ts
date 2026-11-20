@@ -2,22 +2,38 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {transition,observations,type Observation} from '../src/alert-model.ts';
 test('persistent incidents notify once, recover once and reset after uncertain market status',()=>{
- const o:Observation={key:'exness:connection',source:'exness',name:'Exness',condition:'Disconnected',bad:true,delayMs:120000};
- let result=transition(undefined,o,0);assert.equal(result.event,undefined);
- result=transition(result.incident,o,119999);assert.equal(result.event,undefined);
- result=transition(result.incident,o,120000);assert.equal(result.event?.kind,'alert');
- result=transition(result.incident,o,200000);assert.equal(result.event,undefined);
- result=transition(result.incident,{...o,bad:false},210000);assert.equal(result.event,undefined);
- result=transition(result.incident,{...o,bad:false},270000);assert.equal(result.event?.kind,'recovery');
- result=transition(result.incident,{...o,bad:false},500000);assert.equal(result.event,undefined);
- result=transition(result.incident,o,510000);result=transition(result.incident,{...o,bad:null},600000);result=transition(result.incident,o,700000);assert.equal(result.event,undefined,'Unobserved periods cannot count toward persistence');
+ const o:Observation={key:'example',source:'lexapp',name:'Lex',condition:'test',bad:true,delayMs:30000};
+ let result=transition(undefined,o,0);
+ const step=(bad:boolean|null,at:number)=>{result=transition(result.incident,{...o,bad},at);return result.event?.kind;};
+ for(let t=5000;t<30000;t+=5000)assert.equal(step(true,t),undefined);
+ assert.equal(step(true,30000),'alert');
+ assert.equal(step(true,35000),undefined);
+ for(let t=40000;t<120000;t+=5000)assert.equal(step(false,t),undefined);
+ assert.equal(step(true,120000),undefined);
+ assert.equal(step(false,125000),undefined);
+ assert.equal(step(null,130000),undefined);
+ assert.equal(step(false,135000),undefined);
+ for(let t=170000;t<290000;t+=5000)assert.equal(step(false,t),undefined);
+ assert.equal(step(false,290000),'recovery');
+ assert.equal(result.event?.healthySince,170000);assert.equal(result.event?.since,0);
+ assert.equal(step(false,295000),undefined);
+ assert.equal(step(true,300000),undefined);
+ assert.equal(step(true,340000),undefined,'a long gap resets confirmation');
+
 });
 test('only Lex deviation and stagnation alert, with fresh peers and exact thresholds',()=>{
  const now=100000,health=[{source:'lexapp',name:'App',enabled:true,targets:[{symbol:'XAUUSD'}]}];
- const app={source:'lexapp',symbol:'XAUUSD',bid:100,ask:100,time:now,received:now,changedAt:now-10001};
- const peer={...app,source:'honorpro',bid:99,ask:99};
- let rows=observations(health,now,[app,peer]);assert.equal(rows.length,2);assert.ok(rows.every(r=>r.bad===true&&r.delayMs===0));
- rows=observations(health,now,[{...app,changedAt:now-10000},{...peer,bid:100,ask:100}]);assert.ok(rows.every(r=>r.bad===false));
+ const app={source:'lexapp',symbol:'XAUUSD',bid:100,ask:100,time:now,received:now,observedPriceSince:now-10001,observedMove:true};
+ const peer={...app,source:'honorpro',observedPriceSince:now-500,bid:99,ask:99};
+ let rows=observations(health,now,[app,peer]);assert.equal(rows.length,2);assert.ok(rows.every(r=>r.bad===true&&r.delayMs===30000));
+ const stagnant=rows[0];
+ assert.equal(transition(undefined,{...stagnant,delayMs:0},now).event?.since,now-10001);
+ for(const other of [{...peer,observedMove:false},{...peer,observedPriceSince:now-10001},{...peer,original:{stale:true}}]){
+  assert.equal(observations(health,now,[app,other])[0].bad,null);
+ }
+ assert.equal(observations(health,now,[{...app,received:now-11000,time:now-11000,observedPriceSince:now-12000},peer])[0].bad,true);
+ assert.equal(observations(health,now,[{...app,original:{stale:true}},peer])[0].bad,null);
+ rows=observations(health,now,[{...app,observedPriceSince:now-10000},{...peer,bid:100,ask:100}]);assert.ok(rows.every(r=>r.bad===false));
  assert.ok(observations(health,now,[app]).every(r=>r.bad===null));
  assert.ok(observations(health,now,[{...app,original:{marketStatus:'CLOSED'}},peer]).every(r=>r.bad===null));
  assert.equal(observations([{...health[0],enabled:false}],now,[app,peer]).length,0);
@@ -42,7 +58,7 @@ test('strict decimal threshold is symmetric for BTC, FX and exponent-form quotes
 });
 test('both fresh source times must align, and stale or future quotes cannot confirm recovery',()=>{
  const open=deviation({...lex,bid:60061,ask:60063});
- const opened=transition(undefined,open,100000);
+ const opened=transition(undefined,{...open,delayMs:0},100000);
  assert.equal(opened.event?.evidence?.lex.mid,60062);
  assert.ok(opened.event!.evidence!.signedBps>10);
  const aligned=deviation({...lex,time:99000});

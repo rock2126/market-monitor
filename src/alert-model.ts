@@ -1,21 +1,31 @@
+import {usablePrice} from './model.ts';
 interface Quote {
- symbol:string; source:string; bid:number; ask:number; time:number; received:number; changedAt?:number; original?:Record<string,unknown>;
+ symbol:string; source:string; bid:number; ask:number; time:number; received:number; changedAt?:number; observedPriceSince?:number; observedMove?:boolean; original?:Record<string,unknown>;
 }
 interface QuoteSnapshot {source:string; nativeSymbol:string; bid:number; ask:number; mid:number; time:number; received:number}
 interface DeviationEvidence {
  symbol:string; lex:QuoteSnapshot; reference:QuoteSnapshot; signedBps:number; thresholdBps:number; skewMs:number;
 }
+interface StagnationEvidence {since:number; lastReceived:number; reference:string; referenceMovedAt:number}
+export const ALERT_CONFIRM_MS=30000;
+export const SYMBOL_QUIET_MS=15*60_000;
+export const RECOVERY_CONFIRM_MS=120000;
+const MAX_CHECK_GAP_MS=20000;
 export const MAX_QUOTE_SKEW_MS=1000;
-export interface Observation {key:string;source:string;name:string;condition:string;bad:boolean|null;delayMs:number;evidence?:DeviationEvidence}
-export interface Incident {key:string;source:string;name:string;condition:string;firstBadAt?:number;healthyAt?:number;active:boolean;openedAt?:number;lastObservedAt:number}
-export interface AlertEvent {id:string;key:string;source:string;name:string;condition:string;kind:'alert'|'recovery'|'test';at:number;since:number;attempts:number;nextAt:number;deliveredAt?:number;error?:string;evidence?:DeviationEvidence}
-export function transition(previous:Incident|undefined,observation:Observation,now:number,recoveryMs=60000):{incident:Incident;event?:AlertEvent}{
+export interface Observation {key:string;source:string;name:string;condition:string;bad:boolean|null;delayMs:number;evidence?:DeviationEvidence;stagnation?:StagnationEvidence}
+export interface Incident {key:string;source:string;name:string;condition:string;firstBadAt?:number;healthyAt?:number;active:boolean;openedAt?:number;startedAt?:number;lastObservedAt:number}
+export interface AlertEvent {id:string;key:string;source:string;name:string;condition:string;kind:'alert'|'recovery'|'test';at:number;since:number;healthySince?:number;attempts:number;nextAt:number;deliveredAt?:number;detailOnly?:boolean;episodeId?:string;items?:string[];quietSince?:number;error?:string;evidence?:DeviationEvidence;stagnation?:StagnationEvidence}
+export function transition(previous:Incident|undefined,observation:Observation,now:number,recoveryMs=RECOVERY_CONFIRM_MS):{incident:Incident;event?:AlertEvent}{
  const incident:Incident={...previous,key:observation.key,source:observation.source,name:observation.name,condition:observation.condition,active:previous?.active??false,lastObservedAt:now};
+ if(previous && now-previous.lastObservedAt>MAX_CHECK_GAP_MS){
+  delete incident.firstBadAt;
+  delete incident.healthyAt;
+ }
  if(observation.bad===null){incident.firstBadAt=undefined;incident.healthyAt=undefined;return {incident};}
  if(observation.bad){incident.healthyAt=undefined;incident.firstBadAt??=now;
-  if(!incident.active&&now-incident.firstBadAt>=observation.delayMs){incident.active=true;incident.openedAt=now;return {incident,event:{id:crypto.randomUUID(),key:incident.key,source:incident.source,name:incident.name,condition:incident.condition,kind:'alert',at:now,since:incident.firstBadAt,attempts:0,nextAt:now,evidence:observation.evidence}};}
+  if(!incident.active&&now-incident.firstBadAt>=observation.delayMs){incident.active=true;incident.openedAt=now;incident.startedAt=observation.stagnation?.since??incident.firstBadAt;return {incident,event:{id:crypto.randomUUID(),key:incident.key,source:incident.source,name:incident.name,condition:incident.condition,kind:'alert',at:now,since:incident.startedAt,attempts:0,nextAt:now,evidence:observation.evidence,stagnation:observation.stagnation}};}
  }else{incident.firstBadAt=undefined;incident.healthyAt??=now;
-  if(incident.active&&now-incident.healthyAt>=recoveryMs){incident.active=false;return {incident,event:{id:crypto.randomUUID(),key:incident.key,source:incident.source,name:incident.name,condition:incident.condition,kind:'recovery',at:now,since:incident.openedAt??now,attempts:0,nextAt:now,evidence:observation.evidence}};}
+  if(incident.active&&now-incident.healthyAt>=recoveryMs){incident.active=false;return {incident,event:{id:crypto.randomUUID(),key:incident.key,source:incident.source,name:incident.name,condition:incident.condition,kind:'recovery',at:now,since:incident.startedAt??incident.openedAt??now,healthySince:incident.healthyAt,attempts:0,nextAt:now,evidence:observation.evidence,stagnation:observation.stagnation}};}
  }
  return {incident};
 }
@@ -23,7 +33,7 @@ export const ALERT_RULE_VERSION='lex-price-v2:';
 function freshQuote(q:Quote,now:number){
  return Number.isFinite(q.bid)&&Number.isFinite(q.ask)&&q.bid>0&&q.ask>=q.bid
   && now-q.time<=10000&&q.time<=now+2000&&now-q.received<=10000
-  && q.original?.stale!==true&&q.original?.marketStatus!=='STALE'&&q.original?.marketStatus!=='CLOSED';
+  && usablePrice(q);
 }
 
 // Convert the decimal prices carried by the feed to integers with a common exponent.
@@ -53,12 +63,49 @@ function compareMidpoints(lex:Quote,reference:Quote,thresholdBps:number){
  return {bad,evidence};
 }
 
+// Conditions in the event log can contain the original comparison ID.
+export function alertDisplayText(text:string){
+ return text.replace(/compare:[A-Za-z0-9%_.!~*'()-]+/g,id=>{
+  try{
+   const tuple=JSON.parse(decodeURIComponent(id.slice('compare:'.length)));
+   if(Array.isArray(tuple)&&tuple.length===5){
+    const [,code,,expiry,strike]=tuple;
+    if(typeof code==='string'&&code.trim()){
+     return [code,expiry&&'到期 '+expiry,strike!=null&&'行权价 '+strike].filter(Boolean).join(' · ');
+    }
+   }
+  }catch{/* A malformed historical ID must not prevent alert delivery. */}
+  return '未知品种';
+ });
+}
+
 export function deviationLines(e:DeviationEvidence){
  const timestamp=(ms:number)=>new Date(ms).toISOString().replace('T',' ').replace('Z',' UTC');
- const quote=(q:QuoteSnapshot)=>q.source+' '+q.nativeSymbol+' · Bid '+q.bid+' / Ask '+q.ask+' · 中间价 '+q.mid+' · '+timestamp(q.time);
+ const quote=(q:QuoteSnapshot)=>q.source+' '+alertDisplayText(q.nativeSymbol)+' · Bid '+q.bid+' / Ask '+q.ask+' · 中间价 '+q.mid+' · '+timestamp(q.time);
  const direction=e.signedBps>0?'高于':e.signedBps<0?'低于':'等于';
  return ['Lex '+direction+' '+e.reference.source+' · 偏离 '+Number(Math.abs(e.signedBps).toPrecision(12))+' BPS · 源端时间差 '+e.skewMs+' ms',
   quote(e.lex),quote(e.reference)];
+}
+
+export function alertEvidenceLines(event:AlertEvent){
+ if(event.evidence)return deviationLines(event.evidence);
+ const s=event.stagnation;
+ if(!s)return undefined;
+ const seconds=(ms:number)=>(Math.max(0,ms)/1000).toFixed(1);
+ return ['Lex 报价在监控端已保持 '+seconds(event.at-s.since)+' 秒 · 距最近收到 Tick '+seconds(event.at-s.lastReceived)+' 秒',
+  s.reference+' 最近一次买价或卖价变动距检测 '+seconds(event.at-s.referenceMovedAt)+' 秒'];
+}
+
+function stagnationState(own:Quote|undefined,peers:Quote[],now:number):{bad:boolean|null;stagnation?:StagnationEvidence}{
+ if(!own || !usablePrice(own) || own.observedPriceSince===undefined)return {bad:null};
+ const freshPeers=peers.filter(p=>freshQuote(p,now));
+ if(!freshPeers.length)return {bad:null};
+ const since=own.observedPriceSince;
+ if(now-since<=10000)return {bad:own.observedMove&&freshQuote(own,now)?false:null};
+ const reference=freshPeers.find(p=>p.observedMove && p.observedPriceSince!==undefined
+  && p.observedPriceSince>=now-10000 && p.observedPriceSince<=now && Math.abs(p.received-p.time)<=10000);
+ if(!reference)return {bad:null};
+ return {bad:true,stagnation:{since,lastReceived:own.received,reference:reference.source,referenceMovedAt:reference.observedPriceSince!}};
 }
 
 export function observations(health:{source:string;name:string;enabled?:boolean;targets?:{symbol:string}[]}[],now:number,quotes:Quote[]=[],thresholdBps=10):Observation[]{
@@ -71,11 +118,11 @@ export function observations(health:{source:string;name:string;enabled?:boolean;
    const prev=latest.get(q.source);
    if(!prev||q.time>prev.time||(q.time===prev.time&&q.received>=prev.received))latest.set(q.source,q);
   }
-  const own=latest.get('lexapp'),closed=own?.original?.marketStatus==='CLOSED';
+  const own=latest.get('lexapp');
   const peers=[...latest.values()].filter(q=>q.source!=='lexapp');
-  const add=(type:string,condition:string,bad:boolean|null,evidence?:DeviationEvidence)=>rows.push({key:ALERT_RULE_VERSION+type+':'+symbol,source:'lexapp',name:app.name,condition,bad,delayMs:0,evidence});
-  const age=own?now-(own.changedAt??own.time):0;
-  add('stagnation','停价超过 10 秒：'+symbol,own&&!closed&&peers.some(q=>freshQuote(q,now))?age>10000:null);
+  const add=(type:string,condition:string,bad:boolean|null,evidence?:DeviationEvidence)=>rows.push({key:ALERT_RULE_VERSION+type+':'+symbol,source:'lexapp',name:app.name,condition,bad,delayMs:ALERT_CONFIRM_MS,evidence});
+  rows.push({key:ALERT_RULE_VERSION+'stagnation:'+symbol,source:'lexapp',name:app.name,
+   condition:'停价超过 10 秒：'+symbol,delayMs:ALERT_CONFIRM_MS,...stagnationState(own,peers,now)});
   for(const peer of peers){
    const comparable=own&&freshQuote(own,now)&&freshQuote(peer,now)&&Math.abs(own.time-peer.time)<=MAX_QUOTE_SKEW_MS;
    const result=comparable?compareMidpoints(own,peer,thresholdBps):undefined;

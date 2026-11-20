@@ -57,6 +57,15 @@ try{
  await call('/api/watch',{symbol:'lexapp:XAUUSD'});
  await until(()=>call('/api/snapshot?symbol=lexapp%3AXAUUSD'),r=>r.data.ticks.length>0);
  assert.equal(peers.length,1);assert.equal(nextTicket,1);
+ // Background leases must outlive the browser and survive a subsequent page renewal.
+ const streams=await mf.getDurableObjectNamespace('LEXAPP_STREAM'),stream=streams.get(streams.idFromName('lexapp-instruments-v2'));
+ const contract=catalog.data.rows.find(r=>r.symbol==='XAUUSD');
+ const batch=await stream.fetch('https://app/background-watch',{method:'POST',body:JSON.stringify([{symbol:'XAUUSD',row:contract}])});
+ assert.deepEqual(await batch.json(),{XAUUSD:'subscribed'});
+ const readLease=async()=>(await(await stream.fetch('https://app/status?symbol=XAUUSD')).json()).leaseUntil;
+ const lease=await readLease();assert.ok(lease-Date.now()>290000);
+ await stream.fetch('https://app/watch',{method:'POST',body:JSON.stringify({symbol:'XAUUSD',nativeSymbol:'XAUUSD',comparison:true})});
+ assert.ok(await readLease()>=lease);
  const peer=peers[0],now=Date.now();
  peer.send(JSON.stringify(ticker(items[2],now,4000,{stale:true,marketStatus:'STALE'})));
  const pushed=await until(()=>call('/api/snapshot?symbol=lexapp%3AXAUUSD'),r=>r.data.ticks.some(t=>t.bid===4000));
@@ -77,6 +86,7 @@ try{
  await call('/api/contracts/ingest',{source:'lexapp',contracts:replaced});
  await call('/api/watch',{symbol:'lexapp:XAUUSD'});
  await until(()=>call('/api/snapshot?symbol=lexapp%3AXAUUSD'),r=>r.data.ticks.some(t=>t.original.instrumentId==='replacement-gold'));
+ await stream.fetch('https://app/background-watch',{method:'POST',body:JSON.stringify([{symbol:'XAUUSD',row:replaced.find(r=>r.symbol==='XAUUSD')}])});
  assert.ok(subscriptions.some(s=>s.action==='UNSUBSCRIBE'&&s.instrumentIds.includes(oldId)));
  assert.ok(subscriptions.some(s=>s.action==='SUBSCRIBE'&&s.instrumentIds.includes('replacement-gold')));
 

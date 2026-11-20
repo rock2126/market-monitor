@@ -1,3 +1,4 @@
+import type {Contract} from '../contracts';
 import {MetaRpcClient,usesMetaRpc} from './metarpc';
 import {DurableObject} from 'cloudflare:workers';
 import type {Env} from '../env';
@@ -38,7 +39,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
   if(url.pathname==='/health')return Response.json({...this.publicState(),targets:this.active().map(t=>({symbol:t.symbol,lastQuoteAt:t.lastQuoteAt,lastReceivedAt:t.lastReceivedAt}))});
   if(url.pathname==='/status'){
    const target=url.searchParams.get('symbol');
-   if(target){const t=this.targets.get(target);return Response.json({...this.publicState(),symbol:target,nativeSymbol:t?.nativeSymbol,lastQuoteAt:t?.lastQuoteAt,lastReceivedAt:t?.lastReceivedAt,
+   if(target){const t=this.targets.get(target);return Response.json({...this.publicState(),symbol:target,nativeSymbol:t?.nativeSymbol,leaseUntil:t?.until,lastQuoteAt:t?.lastQuoteAt,lastReceivedAt:t?.lastReceivedAt,
     phase:t?.error?'error':t?.lastQuoteAt?(Date.now()-t.lastQuoteAt>10000?'stale':this.ready?'live':this.state.phase):this.state.phase,
     message:t?.error??(t?.lastQuoteAt&&Date.now()-t.lastQuoteAt>10000?'源端报价已过期，等待新推送':this.state.message)});}
    return Response.json(this.publicState());
@@ -51,6 +52,32 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
     this.state={source,enabled:false,phase:'stopped',message:'等待新账户真实行情',quoteCount:0,reconnects:0};
    }
    await this.ctx.storage.deleteAlarm();await this.store();return Response.json({ok:true,symbols});
+  }
+  if(url.pathname==='/background-watch'&&request.method==='POST'){
+   const watches=await request.json() as {symbol:string;row?:Contract}[];
+   const provider=await this.env.METAAPI.get(this.env.METAAPI.idFromName(providerObjectName(this.env,source))).fetch(providerUrl('/status',source));
+   if(!provider.ok||!(await provider.json<{enabled:boolean}>()).enabled)return new Response('Source stopped',{status:409});
+   const names=new Set(this.active().map(t=>t.nativeSymbol)),until=Date.now()+300000,phases:Record<string,string>={};
+   for(const {symbol,row} of watches){
+    const raw=row?.raw as MetaApiSpecification|undefined;
+    if(!row||row.source!==source||!raw||raw.symbol!==row.symbol||comparisonIdentity(raw,source)?.id!==symbol)continue;
+    if(this.rpc&&!names.has(row.symbol)&&names.size>=50)continue;
+    names.add(row.symbol);
+    // Quote normalization only needs the price identity and trading specification below.
+    const {symbol:nativeSymbol,digits,baseCurrency,profitCurrency,path,tradeMode,contractSize,description}=raw;
+    const spec={symbol:nativeSymbol,digits,baseCurrency,profitCurrency,path,tradeMode,contractSize,description};
+    let t=this.targets.get(symbol);
+    if(!t||t.nativeSymbol!==nativeSymbol){
+     if(t)this.deliveries.delete(t);
+     t={symbol,nativeSymbol,comparison:true,permanent:false,until,spec};this.targets.set(symbol,t);
+    }
+    t.spec=spec;t.until=until;phases[symbol]=t.error?'error':'subscribed';
+   }
+   this.state.enabled=true;await this.store();
+   if(this.rpc&&this.ready&&[...names].some(n=>!this.subscribed.has(n)))this.disconnect();
+   if(this.ready&&!this.rpc){for(const n of names)this.subscribe(n);}else this.ctx.waitUntil(this.connectStream());
+   if(await this.ctx.storage.getAlarm()===null)await this.ctx.storage.setAlarm(Date.now()+1000);
+   return Response.json(phases);
   }
   if(url.pathname!=='/watch'||request.method!=='POST')return new Response('Not found',{status:404});
   const {symbol,nativeSymbol,comparison=false,permanent=false}=await request.json() as {symbol:string;nativeSymbol:string;comparison?:boolean;permanent?:boolean};
@@ -65,8 +92,9 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
    if(!r.ok)return Response.json({phase:'unavailable',message:'等待真实合约规格同步',streaming:true});
    const {raw:spec}=await r.json() as {raw:MetaApiSpecification};
    if(comparison?comparisonIdentity(spec,source)?.id!==symbol:exnessInstrumentCatalog([spec],source)[0].id!==symbol&&symbol!==nativeSymbol)return new Response('Invalid instrument mapping',{status:409});
-   t={symbol,nativeSymbol,comparison,permanent,until:Date.now()+90000,spec};this.targets.set(symbol,t);
-  }else {t.until=Date.now()+90000;t.permanent||=permanent;}
+   t={symbol,nativeSymbol,comparison,permanent,until:0,spec};this.targets.set(symbol,t);
+  }
+  t.until=Math.max(t.until,Date.now()+90000);t.permanent||=permanent;
   this.state.enabled=true;await this.store();
   if(this.rpc&&this.ready&&!this.subscribed.has(nativeSymbol))this.disconnect();
   if(this.ready&&!this.rpc)this.subscribe(nativeSymbol);

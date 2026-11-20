@@ -1,23 +1,44 @@
+import type {Contract} from './contracts';
+import {instrumentUniverse} from './instruments';
 import {LEXAPP_OBJECT_NAME} from './providers/lexapp-settings';
 import {DurableObject} from 'cloudflare:workers';
 import type {Env} from './env';
-import {METAAPI_SOURCES} from './providers/metaapi-settings';
-import {ALERT_RULE_VERSION,MAX_QUOTE_SKEW_MS,deviationLines,observations,transition,type Incident,type AlertEvent} from './alert-model';
+import {METAAPI_SOURCES,providerObjectName,providerUrl} from './providers/metaapi-settings';
+import {SYMBOL_QUIET_MS,ALERT_CONFIRM_MS,RECOVERY_CONFIRM_MS,ALERT_RULE_VERSION,MAX_QUOTE_SKEW_MS,alertDisplayText,alertEvidenceLines,observations,transition,type Incident,type AlertEvent} from './alert-model';
+interface SymbolEpisode {id:string;since:number;conditions:string[];quietSince?:number}
+function alertSymbol(key:string){
+ return key.slice(ALERT_RULE_VERSION.length).replace(/^(?:deviation:[^:]+:|stagnation:)/,'');
+}
 export function webhookUrl(raw:string){const url=new URL(raw);if(url.protocol!=='https:'||!['open.larksuite.com','open.feishu.cn'].includes(url.hostname)||!/^\/open-apis\/bot\/v2\/hook\/[a-fA-F0-9-]{20,80}$/.test(url.pathname)||url.port||url.username||url.password||url.search||url.hash)throw Error('Invalid Lark webhook');return url;}
 export async function larkMessage(event:AlertEvent,secret?:string){
  const time=(at:number)=>new Date(at).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
  const title=event.kind==='test'?'[测试] Market Monitor 报警通道验证':event.kind==='recovery'?(event.evidence?'[恢复] Market Monitor 中间价偏离回到阈值内':'[恢复] Market Monitor 行情恢复'):'[异常] Market Monitor 行情监控';
- const text=[title,'事件编号：'+event.id,'来源：'+event.name,'项目：'+event.condition,...(event.evidence?deviationLines(event.evidence):[]),'时间：'+time(event.at)+'（北京时间）',event.kind==='test'?'这是一条通道测试消息，不代表发生故障。':(event.kind==='recovery'?'从报警至确认恢复：':'持续时间：')+Math.max(0,Math.floor((event.at-event.since)/1000))+' 秒','查看：https://market-monitor.chenwei1996.com/portal.html#alerts'].join('\n');
+ const seconds=(ms:number)=>Math.max(0,Math.floor(ms/1000))+' 秒';
+ const duration=event.quietSince!==undefined
+  ?'从异常开始至最后一项确认恢复：'+seconds(event.quietSince-event.since)+' · 恢复后观察：'+seconds(event.at-event.quietSince)
+  :event.kind==='recovery'&&event.healthySince!==undefined
+  ?'至开始稳定恢复：'+seconds(event.healthySince-event.since)+' · 连续正常：'+seconds(event.at-event.healthySince)
+  :(event.kind==='recovery'?'从报警至确认恢复：':'持续时间：')+seconds(event.at-event.since);
+ const text=[title,'事件编号：'+(event.episodeId??event.id),'来源：'+event.name,'项目：'+alertDisplayText(event.condition),...(event.items??[]).map(alertDisplayText),...(alertEvidenceLines(event)??[]),'时间：'+time(event.at)+'（北京时间）',event.kind==='test'?'这是一条通道测试消息，不代表发生故障。':duration,'查看：https://market-monitor.chenwei1996.com/portal.html#alerts'].join('\n');
  const body:Record<string,unknown>={msg_type:'text',content:{text}};
  if(secret){const timestamp=String(Math.floor(Date.now()/1000)),encoder=new TextEncoder();const key=await crypto.subtle.importKey('raw',encoder.encode(timestamp+'\n'+secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);body.timestamp=timestamp;body.sign=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign('HMAC',key,new Uint8Array()))));}
  return body;
 }
 export class LarkAlertRoom extends DurableObject<Env>{
  private running?:Promise<void>;
- constructor(ctx:DurableObjectState,env:Env){super(ctx,env);ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS incidents (key TEXT PRIMARY KEY,payload TEXT NOT NULL)');ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS alert_events (id TEXT PRIMARY KEY,at INTEGER NOT NULL,payload TEXT NOT NULL)');}
+ private delivering?:Promise<void>;
+ private renewing?:Promise<void>;
+ constructor(ctx:DurableObjectState,env:Env){super(ctx,env);ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS symbol_episodes (symbol TEXT PRIMARY KEY,payload TEXT NOT NULL)');ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS incidents (key TEXT PRIMARY KEY,payload TEXT NOT NULL)');ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS alert_events (id TEXT PRIMARY KEY,at INTEGER NOT NULL,payload TEXT NOT NULL)');}
  private configured(){try{return Boolean(this.env.LARK_WEBHOOK_URL&&webhookUrl(this.env.LARK_WEBHOOK_URL));}catch{return false;}}
  async fetch(request:Request){const url=new URL(request.url);
-  if(url.pathname==='/status'){const incidents=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM incidents')].map(r=>JSON.parse(r.payload) as Incident),events=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM alert_events ORDER BY at DESC LIMIT 100')].map(r=>JSON.parse(r.payload) as AlertEvent).map(e=>({...e,evidenceLines:e.evidence?deviationLines(e.evidence):undefined}));return Response.json({configured:this.configured(),enabled:this.env.LARK_ALERTS_ENABLED==='true',channel:'Lark 群机器人',lastCheckAt:await this.ctx.storage.get('lastCheckAt'),lastCheckError:await this.ctx.storage.get('lastCheckError'),incidents:incidents.filter(i=>i.active),pending:events.filter(e=>!e.deliveredAt).length,events,rules:{checkIntervalSeconds:5,deviationBps:10,maxQuoteSkewMs:MAX_QUOTE_SKEW_MS,stagnationSeconds:10,recoveryPersistenceSeconds:5,scope:'仅 Lex App ws 活跃品种的跨源中间价偏离与停价；需有新鲜同品种参考报价'}});}
+  if(url.pathname==='/status'){const incidents=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM incidents')].map(r=>JSON.parse(r.payload) as Incident),events=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM alert_events ORDER BY at DESC LIMIT 100')].map(r=>JSON.parse(r.payload) as AlertEvent).map(e=>({...e,condition:alertDisplayText(e.condition),items:e.items?.map(alertDisplayText),evidenceLines:alertEvidenceLines(e)}));return Response.json({configured:this.configured(),enabled:this.env.LARK_ALERTS_ENABLED==='true',channel:'Lark 群机器人',symbolEpisodes:[...this.ctx.storage.sql.exec<{symbol:string;payload:string}>('SELECT symbol,payload FROM symbol_episodes ORDER BY symbol')].map(row=>{
+   const e=JSON.parse(row.payload) as SymbolEpisode;
+   return {symbol:alertDisplayText(row.symbol),since:e.since,quietSince:e.quietSince,conditions:e.conditions.map(alertDisplayText)};
+  }),backgroundWatch:await this.ctx.storage.get('backgroundWatch'),lastCheckAt:await this.ctx.storage.get('lastCheckAt'),lastCheckError:await this.ctx.storage.get('lastCheckError'),incidents:incidents.filter(i=>i.active).map(i=>({...i,condition:alertDisplayText(i.condition)})),pending:events.filter(e=>!e.deliveredAt&&!e.detailOnly).length,events,rules:{notificationGrouping:'symbol',symbolQuietSeconds:SYMBOL_QUIET_MS/1000,checkIntervalSeconds:5,deviationBps:10,maxQuoteSkewMs:MAX_QUOTE_SKEW_MS,stagnationSeconds:10,stagnationRequiresReferenceMove:true,alertPersistenceSeconds:ALERT_CONFIRM_MS/1000,recoveryPersistenceSeconds:RECOVERY_CONFIRM_MS/1000,scope:'仅 Lex App ws 活跃品种的跨源中间价偏离与停价；需有新鲜同品种参考报价'}});}
+  if(url.pathname==='/renew-watch'&&request.method==='POST'){
+   this.renewing??=this.renewWatch().finally(()=>{this.renewing=undefined;});
+   await this.renewing;return Response.json({ok:true});
+  }
   if(url.pathname==='/test'&&request.method==='POST'){
    if(!this.configured())return Response.json({error:'Lark 机器人尚未配置'},{status:503});
    const recent=await this.ctx.storage.get<number>('lastTestAt');if(recent&&Date.now()-recent<60000)return Response.json({error:'测试消息每分钟最多一次'},{status:429});await this.ctx.storage.put('lastTestAt',Date.now());
@@ -25,6 +46,45 @@ export class LarkAlertRoom extends DurableObject<Env>{
   }
   if(url.pathname==='/check'&&request.method==='POST'){if(!this.running)this.running=this.check().catch(async()=>{await this.ctx.storage.put('lastCheckError','本轮检测失败，下一轮重试');throw Error('Alert check failed');}).finally(()=>{this.running=undefined;});await this.running;return Response.json({checked:true});}
   return new Response('Not found',{status:404});
+ }
+ private async renewWatch(){
+  if(this.env.LARK_ALERTS_ENABLED!=='true')return;
+  const configured=(this.env.ALERT_WATCH_SYMBOLS??this.env.SYMBOLS).split(',').map(s=>s.trim()).filter(Boolean);
+  const startedAt=Date.now();
+  try{
+   const {comparisons}=await instrumentUniverse(this.env);
+   const groups=comparisons.filter(c=>c.members.some(m=>m.source==='lexapp'));
+   const selected=groups.filter(c=>configured.includes('*')||configured.includes(c.code)||configured.includes(c.id));
+   if(!selected.length)throw Error('No matching alert contracts');
+   const sources=new Set(selected.flatMap(g=>g.members.map(m=>m.source)));
+   const results=new Map<string,Record<string,string>>();
+   await Promise.all([...sources].map(async source=>{
+    const targets=selected.flatMap(g=>g.members.filter(m=>m.source===source).map(m=>({symbol:g.id,nativeSymbol:m.nativeSymbol})));
+    try{
+     const lex=source==='lexapp';
+     const control=lex?this.env.LEXAPP_CATALOG.get(this.env.LEXAPP_CATALOG.idFromName(LEXAPP_OBJECT_NAME)):
+      this.env.METAAPI.get(this.env.METAAPI.idFromName(providerObjectName(this.env,source)));
+     const ensured=await control.fetch(providerUrl('/ensure',source),{method:'POST',signal:AbortSignal.timeout(15000)});
+     if(!ensured.ok||!(await ensured.json<{enabled:boolean}>()).enabled)throw Error('Source disabled');
+     const lookup=await this.env.CONTRACTS.get(this.env.CONTRACTS.idFromName('all')).fetch('https://contracts/lookup-many',{
+      method:'POST',body:JSON.stringify({source,symbols:targets.map(t=>t.nativeSymbol)}),signal:AbortSignal.timeout(20000)});
+     if(!lookup.ok)throw Error('Missing catalog');
+     const rows=new Map((await lookup.json<Contract[]>()).map(row=>[row.symbol,row]));
+     const stream=lex?this.env.LEXAPP_STREAM.get(this.env.LEXAPP_STREAM.idFromName(LEXAPP_OBJECT_NAME)):
+      this.env.METAAPI_STREAM.get(this.env.METAAPI_STREAM.idFromName(providerObjectName(this.env,source)));
+     const response=await stream.fetch(providerUrl('/background-watch',source),{method:'POST',signal:AbortSignal.timeout(20000),
+      body:JSON.stringify(targets.map(t=>({symbol:t.symbol,row:rows.get(t.nativeSymbol)})))});
+     if(!response.ok)throw Error('Watch failed');
+     results.set(source,await response.json<Record<string,string>>());
+    }catch{results.set(source,{});}
+   }));
+   const symbols=selected.map(g=>({symbol:g.code,members:g.members.map(m=>({source:m.source,phase:results.get(m.source)?.[g.id]??'error'}))}));
+   await this.ctx.storage.put('backgroundWatch',{startedAt,updatedAt:Date.now(),symbols});
+  }catch{
+   const previous=await this.ctx.storage.get<object>('backgroundWatch');
+   await this.ctx.storage.put('backgroundWatch',{...previous,startedAt,error:'后台续订失败，下一轮重试'});
+   throw Error('Background watch renewal failed');
+  }
  }
  private saveEvent(event:AlertEvent){this.ctx.storage.sql.exec('INSERT OR REPLACE INTO alert_events VALUES(?,?,?)',event.id,event.at,JSON.stringify(event));}
  private async check(){
@@ -47,16 +107,19 @@ export class LarkAlertRoom extends DurableObject<Env>{
    return (await r.json() as {ticks:any[]}).ticks.filter(q=>enabled.has(q.source));
   }).map((read:Promise<any[]>)=>read.catch(()=>{incomplete=true;return [];})));
   const now=Date.now();
+  const background=await this.ctx.storage.get<{symbols?:{symbol:string}[]}>('backgroundWatch');
+  const backgroundCodes=new Set(background?.symbols?.map(s=>s.symbol));
   const watched=new Set<string>((app?.targets??[]).map((t:{symbol:string})=>t.symbol));
   const observationsNow=observations(health,now,quoteRows.flat()),seen=new Set(observationsNow.map(o=>o.key));
   this.ctx.storage.transactionSync(()=>{
-   for(const observation of observationsNow){const stored=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM incidents WHERE key=?',observation.key)][0];const {incident,event}=transition(stored?JSON.parse(stored.payload):undefined,observation,now,5000);this.ctx.storage.sql.exec('INSERT OR REPLACE INTO incidents VALUES(?,?)',incident.key,JSON.stringify(incident));if(event)this.saveEvent(event);}
+   const changes:AlertEvent[]=[];
+   for(const observation of observationsNow){const stored=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM incidents WHERE key=?',observation.key)][0];const {incident,event}=transition(stored?JSON.parse(stored.payload):undefined,observation,now);this.ctx.storage.sql.exec('INSERT OR REPLACE INTO incidents VALUES(?,?)',incident.key,JSON.stringify(incident));if(event)changes.push(event);}
    // An expired watch lease is no longer monitored. Do not send a false
    // recovery notice or retain candidate anomalies for an inactive instrument.
    for(const stored of this.ctx.storage.sql.exec<{key:string,payload:string}>('SELECT key,payload FROM incidents')){
     if(seen.has(stored.key))continue;
-    const symbol=stored.key.slice(ALERT_RULE_VERSION.length).replace(/^(?:deviation:[^:]+:|stagnation:)/,'');
-    if(stored.key.startsWith(ALERT_RULE_VERSION)&&app?.enabled!==false&&(watched.has(symbol)||(incomplete&&!app?.targets))){
+    const symbol=alertSymbol(stored.key);
+    if(stored.key.startsWith(ALERT_RULE_VERSION)&&app?.enabled!==false&&(watched.has(symbol)||backgroundCodes.has(alertDisplayText(symbol))||(incomplete&&!app?.targets))){
      // A missing quote or failed health read interrupts recovery confirmation.
      const incident=JSON.parse(stored.payload) as Incident;
      delete incident.firstBadAt;
@@ -66,23 +129,82 @@ export class LarkAlertRoom extends DurableObject<Env>{
      this.ctx.storage.sql.exec('DELETE FROM incidents WHERE key=?',stored.key);
     }
    }
+   this.updateEpisodes(changes,now,watched,backgroundCodes,app?.enabled!==false&&!incomplete,observationsNow);
   });
   await this.ctx.storage.put({lastCheckAt:now,lastCheckError:incomplete?'部分行情读取失败，对应偏离判断暂停':null});await this.deliver();
  }
- private async deliver(){
-  this.ctx.storage.sql.exec("DELETE FROM alert_events WHERE json_extract(payload,'$.deliveredAt') IS NULL AND (json_extract(payload,'$.at') < ? OR (json_extract(payload,'$.key') NOT LIKE ? AND json_extract(payload,'$.key') != 'test'))",Date.now()-60000,ALERT_RULE_VERSION+'%');
+ private updateEpisodes(changes:AlertEvent[],now:number,watched:Set<string>,background:Set<string>,complete:boolean,observed:ReturnType<typeof observations>){
+  const sql=this.ctx.storage.sql;
+  const episodes=new Map([...sql.exec<{symbol:string;payload:string}>('SELECT symbol,payload FROM symbol_episodes')]
+   .map(row=>[row.symbol,JSON.parse(row.payload) as SymbolEpisode]));
+  const active=new Map<string,Incident[]>();
+  for(const row of sql.exec<{payload:string}>("SELECT payload FROM incidents WHERE json_extract(payload,'$.active')=1")){
+   const incident:Incident=JSON.parse(row.payload),symbol=alertSymbol(incident.key);
+   if(!active.has(symbol))active.set(symbol,[]);
+   active.get(symbol)!.push(incident);
+  }
+  const bySymbol=new Map<string,AlertEvent[]>();
+  for(const event of changes){
+   const symbol=alertSymbol(event.key);
+   if(!bySymbol.has(symbol))bySymbol.set(symbol,[]);
+   bySymbol.get(symbol)!.push(event);
+  }
+  for(const symbol of new Set([...episodes.keys(),...active.keys(),...bySymbol.keys()])){
+   const events=bySymbol.get(symbol)??[],ongoing=active.get(symbol)??[];
+   let episode=episodes.get(symbol);
+   const before=JSON.stringify(episode);
+   const opening=events.find(e=>e.kind==='alert');
+   // Adopt already-open alerts at rollout without repeating their opening message.
+   const inherited=ongoing.some(i=>!events.some(e=>e.kind==='alert'&&e.key===i.key))||events.some(e=>e.kind==='recovery');
+   const notifyOpening=!episode&&!inherited&&opening;
+   if(!episode){
+    const starts=[...ongoing.map(i=>i.startedAt??i.openedAt??now),...events.map(e=>e.since)];
+    episode={id:opening?.id??crypto.randomUUID(),since:Math.min(...starts),conditions:[]};
+   }
+   episode.conditions=[...new Set([...episode.conditions,...ongoing.map(i=>i.condition),...events.map(e=>e.condition)])];
+   for(const event of events){
+    event.episodeId=episode.id;
+    if(event===notifyOpening)event.items=episode.conditions.filter(c=>c!==event.condition);
+    else event.detailOnly=true;
+    this.saveEvent(event);
+   }
+   if(ongoing.length)delete episode.quietSince;
+   else if(events.some(e=>e.kind==='recovery'))episode.quietSince=now;
+   if((!ongoing.length&&episode.quietSince===undefined) || (complete&&!watched.has(symbol)&&!background.has(alertDisplayText(symbol)))){
+    sql.exec('DELETE FROM symbol_episodes WHERE symbol=?',symbol);
+    continue;
+   }
+   // End only on an observable check, after all individual recoveries and the quiet window.
+   const checks=observed.filter(o=>alertSymbol(o.key)===symbol);
+   const canClose=episode.conditions.every(c=>checks.some(o=>o.condition===c&&o.bad===false))&&!checks.some(o=>o.bad===true);
+   if(watched.has(symbol)&&canClose&&episode.quietSince!==undefined&&now-episode.quietSince>=SYMBOL_QUIET_MS){
+    this.saveEvent({id:crypto.randomUUID(),episodeId:episode.id,source:'lexapp',name:'Lex App ws',kind:'recovery',
+     key:ALERT_RULE_VERSION+'symbol:'+symbol,condition:alertDisplayText(symbol)+' 行情恢复',items:episode.conditions,
+     at:now,since:episode.since,quietSince:episode.quietSince,attempts:0,nextAt:now});
+    sql.exec('DELETE FROM symbol_episodes WHERE symbol=?',symbol);
+   }else if(JSON.stringify(episode)!==before){
+    sql.exec('INSERT OR REPLACE INTO symbol_episodes VALUES(?,?)',symbol,JSON.stringify(episode));
+   }
+  }
+ }
+ private deliver(){
+  this.delivering??=this.flushDelivery().finally(()=>{this.delivering=undefined;});
+  return this.delivering;
+ }
+ private async flushDelivery(){
+  this.ctx.storage.sql.exec("DELETE FROM alert_events WHERE json_extract(payload,'$.deliveredAt') IS NULL AND json_extract(payload,'$.detailOnly') IS NOT 1 AND (json_extract(payload,'$.at') < ? OR (json_extract(payload,'$.key') NOT LIKE ? AND json_extract(payload,'$.key') != 'test'))",Date.now()-60000,ALERT_RULE_VERSION+'%');
   if(this.env.LARK_ALERTS_ENABLED!=='true'||!this.configured())return;
   const enabled=new Set((JSON.parse(this.env.SOURCES) as {id:string}[]).map(s=>s.id));
-  const pending=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM alert_events ORDER BY at')].map(r=>JSON.parse(r.payload) as AlertEvent).filter(e=>!e.deliveredAt&&(e.source==='monitor'||enabled.has(e.source)));
+  const pending=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM alert_events ORDER BY at')].map(r=>JSON.parse(r.payload) as AlertEvent).filter(e=>!e.deliveredAt&&!e.detailOnly&&(e.source==='monitor'||enabled.has(e.source)));
   for(const event of pending.slice(0,10)){
    if(event.nextAt>Date.now())continue;
    try{const body=await larkMessage(event,this.env.LARK_SIGNING_SECRET);const r=await fetch(webhookUrl(this.env.LARK_WEBHOOK_URL!),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(10000),redirect:'manual'});if(!r.ok){await r.body?.cancel();throw Error('Lark HTTP '+r.status);}const response=await r.json() as {code?:number;StatusCode?:number};if((response.code??response.StatusCode)!==0)throw Error('Lark rejected message');event.deliveredAt=Date.now();event.error=undefined;}
    catch{event.attempts++;event.error='Lark 消息未确认送达，等待重试';event.nextAt=Date.now()+Math.min(900000,10000*2**Math.min(event.attempts,7));}
    this.saveEvent(event);
   }
-  const remaining=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM alert_events')].map(r=>JSON.parse(r.payload) as AlertEvent).filter(e=>!e.deliveredAt&&(e.source==='monitor'||enabled.has(e.source)));
+  const remaining=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM alert_events')].map(r=>JSON.parse(r.payload) as AlertEvent).filter(e=>!e.deliveredAt&&!e.detailOnly&&(e.source==='monitor'||enabled.has(e.source)));
   if(remaining.length)await this.ctx.storage.setAlarm(Math.max(Date.now()+1000,Math.min(Date.now()+5000,...remaining.map(e=>e.nextAt))));else if(this.env.LARK_ALERTS_ENABLED==='true')await this.ctx.storage.setAlarm(Date.now()+5000);else await this.ctx.storage.deleteAlarm();
-  this.ctx.storage.sql.exec("DELETE FROM alert_events WHERE id IN (SELECT id FROM alert_events WHERE json_extract(payload,'$.deliveredAt') IS NOT NULL ORDER BY at DESC LIMIT -1 OFFSET 200)");
+  this.ctx.storage.sql.exec("DELETE FROM alert_events WHERE id IN (SELECT id FROM alert_events WHERE json_extract(payload,'$.deliveredAt') IS NOT NULL OR json_extract(payload,'$.detailOnly')=1 ORDER BY at DESC LIMIT -1 OFFSET 200)");
  }
  async alarm(){if(!this.running)this.running=this.check().finally(()=>{this.running=undefined;});try{await this.running;}finally{if(this.env.LARK_ALERTS_ENABLED==='true')await this.ctx.storage.setAlarm(Date.now()+5000);}}
 }
