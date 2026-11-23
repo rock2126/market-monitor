@@ -1,12 +1,17 @@
 # Market Monitor · 多源比价与合约属性总览
 
-当前启用 HonorPro、Lex App ws、Vantage；LEX MT5、Exness 和 easyMarkets 已从运行代码、活动来源、监控与账户工作台移除。历史验收记录见 AUDIT.md，不代表当前来源。来源未提供的合约字段保持空值，不补造数据。
+当前 `wrangler.jsonc` 的来源目录为 HonorPro、Lex App ws、Vantage、Bybit；目录配置不等于各来源已在线并持续推送。LEX MT5、Exness 和 easyMarkets 已从当前来源目录移除。历史验收记录见 AUDIT.md，不代表当前来源或线上运行状态。来源未提供的合约字段保持空值，不补造数据。
 
-独立工程，不依赖父目录的 Java 服务或前端。按两张原型实现：
+独立工程，不依赖父目录的 Java 服务或前端。当前页面包括：
 
 - `/`：多源报价表、选择品种和主源、Bid / 中间价偏离（bps）、点差（points）、采集耗时、最后报价、停价秒数、最近 100 条多源叠加图、悬浮报价、tick 列表、暂停列表和 CSV 导出。
 - `/contracts.html`：各源全部合约属性聚合、来源 / 代码 / 名称筛选、分页、导出、同步任务、详情与完整原始字段。
-- 无模拟行情。未连接来源显示 `—`。主源无报价时不计算偏离。偏离只展示，不告警。
+- `/portal.html#history`：按来源和原生品种查询历史 K 线与 Tick；`#alerts` 查看告警状态、事件和回放。
+- 无模拟行情。未连接来源显示 `—`。主源无报价时不计算偏离。主表的交互偏离只展示；服务端另有下面的 Lex App 专项告警。
+
+## 当前告警规则
+
+`wrangler.jsonc` 启用 Lex App ws 专项 Lark 告警，默认监控其活跃品种，每 5 秒检查一次。Lex App 与新鲜的同品种参考源报价时间差不超过 1 秒、其中间价偏离严格超过 10 BPS，或 Lex App Bid/Ask 已超过 10 秒不变且新鲜参考源在最近 10 秒变价，持续异常 30 秒后触发。缺少有效对照、休市、禁用品种和中断的观测不会作为异常确认；每项恢复需连续正常 120 秒，同品种事件还有 15 分钟静默确认窗口。发送须另行配置 `LARK_WEBHOOK_URL` secret；配置启用不证明生产通知已送达。
 
 ## 本地运行
 
@@ -33,7 +38,7 @@ npx wrangler secret put INGEST_TOKEN
 npm run deploy
 ```
 
-首次部署自动创建两个 SQLite Durable Object 命名空间，无外部数据库依赖。静态资源、API、WebSocket 同域。
+部署按 `wrangler.jsonc` 的迁移建立 SQLite Durable Object 类（报价、合约、来源及告警等），无外部数据库依赖。已有迁移不可删除。静态资源、API、WebSocket 同域。
 部署后将采集配置的 `workerUrl` 改为部署返回的 HTTPS 地址，采集环境变量 `INGEST_TOKEN` 与 Worker secret 一致。MT5 密码只在采集主机环境变量中设置，不上传到 Cloudflare。
 
 `.dev.vars` 如存在，仅为本地集成测试令牌，生产环境需独立设置。只读页面默认可访问；内部使用可在域名前配置 Cloudflare Access。若采集端经过 Access，需自行补充服务认证头，不能只使用本项目 Bearer token。
@@ -137,7 +142,7 @@ npx wrangler deploy --dry-run
 
 ### 当前来源与账户替换
 
-2026-11-18 已移除 LEX MT5 的运行入口、专用别名、账户创建及目录脚本支持，并清理本地登录配置。独立的 Lex App ws 保留。`METAAPI_ACCOUNT_OVERRIDES_JSON` 用于替换单个活动账户；替换后采集和目录实例按账户隔离。只有 HonorPro、Vantage 可解析 MT5 账户，即使旧注册表仍含已移除记录也不能恢复该来源。当前来源名单会随快照和 WebSocket 请求传入行情存储，避免已有实例返回移除来源的旧报价。历史验收文档与证据保留当时结果。
+2026-11-18 已移除 LEX MT5 的运行入口、专用别名、账户创建及目录脚本支持，并清理本地登录配置。独立的 Lex App ws 保留。`METAAPI_ACCOUNT_OVERRIDES_JSON` 用于替换单个活动账户；替换后采集和目录实例按账户隔离。当前源码允许 HonorPro、Vantage、Bybit 作为 MT5 来源解析账户配置，但目录中有来源不保证对应账户已连接；旧注册表中的已移除来源不能恢复。当前来源名单会随快照和 WebSocket 请求传入行情存储，避免已有实例返回移除来源的旧报价。历史验收文档与证据保留当时结果。
 
 ### 仅添加 MetaApi 交易账户
 
@@ -154,6 +159,8 @@ node scripts/setup-metaapi.mjs --source top1 --provision-only
 
 
 ## 历史验收记录：新来源加入监控（2026-10-29）
+
+以下 2026-10-29 的来源、账户数量、菜单与通用告警描述仅为当时验收记录；当前行为以本文开头的源码和 `wrangler.jsonc` 配置说明为准，不应据此判断线上状态。
 
 生产 https://market-monitor.chenwei1996.com 的多源比价与合约属性均启用六个账户：Exness 355、HonorPro 63、Vantage 1415、XM 207、LEX 10254、easyMarkets 145，共 12439 个原生合约及 315 个比价组。TOP1 因 E_AUTH 尚未创建成功。所有目录条目可单独查看；跨源匹配需满足代码或核验别名、币种、到期和变体规则，同一账户出现歧义时保留原生条目。
 
