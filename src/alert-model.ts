@@ -1,4 +1,5 @@
 import {usablePrice} from './model.ts';
+import {displayComparisonAlertText} from './providers/comparison-model.ts';
 interface Quote {
  symbol:string; source:string; bid:number; ask:number; time:number; received:number; recentTicks?:number; changedAt?:number; observedPriceSince?:number; observedMove?:boolean; original?:Record<string,unknown>;
 }
@@ -66,18 +67,7 @@ function compareMidpoints(lex:Quote,reference:Quote,thresholdBps:number){
 
 // Conditions in the event log can contain the original comparison ID.
 export function alertDisplayText(text:string){
- return text.replace(/compare:[A-Za-z0-9%_.!~*'()-]+/g,id=>{
-  try{
-   const tuple=JSON.parse(decodeURIComponent(id.slice('compare:'.length)));
-   if(Array.isArray(tuple)&&tuple.length===5){
-    const [,code,,expiry,strike]=tuple;
-    if(typeof code==='string'&&code.trim()){
-     return [code,expiry&&'到期 '+expiry,strike!=null&&'行权价 '+strike].filter(Boolean).join(' · ');
-    }
-   }
-  }catch{/* A malformed historical ID must not prevent alert delivery. */}
-  return '未知品种';
- });
+ return displayComparisonAlertText(text);
 }
 
 export function deviationLines(e:DeviationEvidence){

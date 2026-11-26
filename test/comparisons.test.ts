@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {buildComparisons,comparisonIdentity} from '../src/providers/comparison-model.ts';
+import {buildComparisons,comparisonIdentity,displayComparisonAlertText,displayComparisonCode,displayComparisonId,displayComparisonText} from '../src/providers/comparison-model.ts';
 const fx={symbol:'USDJPYm',digits:3,baseCurrency:'USD',profitCurrency:'JPY',contractSize:100000,path:'Standard\\Forex\\USDJPYm'};
 const honor={...fx,symbol:'USDJPY.s',path:'Standard\\Forex\\Major\\USDJPY.s'};
 test('all matching FX contracts share an identity without confusing currencies, units, sessions or expiries',()=>{
@@ -48,4 +48,19 @@ test('HonorPro -f symbols participate in cross-source comparisons',()=>{
  const groups=buildComparisons({vantage:[vantage],honorpro:[honor]});
  assert.equal(groups.length,1);assert.equal(groups[0].id,'XAUUSD');
  assert.deepEqual(groups[0].members.map(m=>m.nativeSymbol).sort(),['XAUUSD','XAUUSD-f']);
+});
+
+test('comparison IDs are safe and readable in status text, including repeated encoding',()=>{
+ const id='compare:%5B%22metal%22%2C%22XPDUSD%22%2C%22USD%22%2Cnull%2Cnull%5D';
+ assert.equal(displayComparisonId(id),'XPDUSD · 贵金属 · USD');
+ assert.equal(displayComparisonCode(id),'XPDUSD');
+ assert.equal(displayComparisonText(`仅有历史报价：${id}`),'仅有历史报价：XPDUSD');
+ const twice='compare:'+encodeURIComponent(id.slice('compare:'.length));
+ assert.equal(displayComparisonId(twice),'XPDUSD · 贵金属 · USD');
+ assert.equal(displayComparisonText(`等待：${twice}`,true),'等待：XPDUSD · 贵金属 · USD');
+ const option='compare:'+encodeURIComponent(JSON.stringify(['index','SPXUSD','USD','2027-01-01',5000]));
+ assert.equal(displayComparisonAlertText(option),'SPXUSD · 到期 2027-01-01 · 行权价 5000');
+ assert.equal(displayComparisonText('compare:%E0%A4%A'), '未知品种');
+ assert.equal(displayComparisonText('compare:%5Bnot-json%5D'), '未知品种');
+ assert.equal(displayComparisonText('普通状态文本'),'普通状态文本');
 });

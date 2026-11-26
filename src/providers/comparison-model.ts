@@ -14,6 +14,73 @@ const brokerAliases:Record<string,Record<string,string>>={
 };
 const legacy=new Set(['BTCUSD','ETHUSD','XAUUSD','EURUSD']);
 
+const comparisonCategoryLabels:Record<string,string>={
+ forex:'外汇',metal:'贵金属',crypto:'加密货币',index:'指数',energy:'能源',stock:'股票'
+};
+
+export interface ComparisonDisplay {
+ family:string;
+ code:string;
+ quote:string|null;
+ expiry:string|null;
+ strike:string|number|null;
+}
+
+function parseComparisonTuple(encoded:string):ComparisonDisplay|undefined{
+ let current=encoded;
+ for(let attempt=0;attempt<4;attempt++){
+  try{
+   const tuple=JSON.parse(current);
+   if(Array.isArray(tuple)&&tuple.length===5&&typeof tuple[0]==='string'&&typeof tuple[1]==='string'&&tuple[1].trim()){
+    const quote=tuple[2]===null?null:typeof tuple[2]==='string'?tuple[2]:undefined;
+    const expiry=tuple[3]===null?null:typeof tuple[3]==='string'?tuple[3]:undefined;
+    const strike=tuple[4]===null?null:typeof tuple[4]==='string'||typeof tuple[4]==='number'?tuple[4]:undefined;
+    if(quote===undefined||expiry===undefined||strike===undefined)return undefined;
+    return {family:tuple[0],code:tuple[1],quote,expiry,strike};
+   }
+  }catch{/* Try one more URL-decoding layer below. */}
+  try{
+   const decoded=decodeURIComponent(current);
+   if(decoded===current)return undefined;
+   current=decoded;
+  }catch{return undefined;}
+ }
+ return undefined;
+}
+
+export function parseComparisonId(value:string):ComparisonDisplay|undefined{
+ if(!value.startsWith('compare:'))return undefined;
+ return parseComparisonTuple(value.slice('compare:'.length));
+}
+
+export function displayComparisonId(value:string):string{
+ const parsed=parseComparisonId(value);
+ if(!parsed)return '未知品种';
+ const family=parsed.family.split(':',1)[0];
+ return [parsed.code,comparisonCategoryLabels[family]??family,parsed.quote??undefined,
+  parsed.expiry?'到期 '+parsed.expiry:undefined,parsed.strike!==null&&parsed.strike!==undefined?'行权价 '+parsed.strike:undefined]
+  .filter(Boolean).join(' · ');
+}
+
+export function displayComparisonCode(value:string):string{
+ return parseComparisonId(value)?.code??'未知品种';
+}
+
+export function displayComparisonAlertId(value:string):string{
+ const parsed=parseComparisonId(value);
+ if(!parsed)return '未知品种';
+ return [parsed.code,parsed.expiry?'到期 '+parsed.expiry:undefined,
+  parsed.strike!==null&&parsed.strike!==undefined?'行权价 '+parsed.strike:undefined].filter(Boolean).join(' · ');
+}
+
+export function displayComparisonAlertText(text:string):string{
+ return text.replace(/compare:[A-Za-z0-9%_.!~*'()\-]+/g,id=>displayComparisonAlertId(id));
+}
+
+export function displayComparisonText(text:string,rich=false):string{
+ return text.replace(/compare:[A-Za-z0-9%_.!~*'()\-]+/g,id=>rich?displayComparisonId(id):displayComparisonCode(id));
+}
+
 // Strip only the suffix used by each configured broker. Session variants, expiry
 // and quote currencies are part of identity; lot size is not a price multiplier.
 export function comparisonIdentity(spec:MetaApiSpecification,source:string){
