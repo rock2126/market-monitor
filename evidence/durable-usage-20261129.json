@@ -1,0 +1,132 @@
+{
+  "script": "market-monitor",
+  "from": "2026-11-28T16:00:00.000Z",
+  "toExclusive": "2026-11-29T16:00:00.000Z",
+  "checkedAt": "2026-11-30T09:12:21.008Z",
+  "source": "Cloudflare GraphQL Analytics",
+  "note": "Raw analytics; request counters are not billable requests. Incoming WebSocket messages have a 20:1 billing ratio. Includes no monthly allowance or billing-unit rounding.",
+  "totalRowsWritten": 11539389,
+  "namespaces": [
+    {
+      "name": "LarkAlertRoom",
+      "rowsWritten": 4881416,
+      "rowsRead": 34831489,
+      "duration": 11035.907124991998,
+      "inboundWebsocketMsgCount": 0,
+      "outboundWebsocketMsgCount": 0,
+      "subrequests": 797610,
+      "requestsByType": {
+        "http": 2884,
+        "alarm": 11530
+      },
+      "errors": 3
+    },
+    {
+      "name": "LexAppLiveRoom",
+      "rowsWritten": 3295075,
+      "rowsRead": 118,
+      "duration": 11125.264135423997,
+      "inboundWebsocketMsgCount": 4429,
+      "outboundWebsocketMsgCount": 4325,
+      "subrequests": 1452,
+      "requestsByType": {
+        "http": 19244,
+        "alarm": 17299
+      },
+      "errors": 1
+    },
+    {
+      "name": "MarketQuoteRoom",
+      "rowsWritten": 2511366,
+      "rowsRead": 1263984,
+      "duration": 5623.483917568002,
+      "inboundWebsocketMsgCount": 0,
+      "outboundWebsocketMsgCount": 0,
+      "subrequests": 0,
+      "requestsByType": {
+        "http": 2006428
+      },
+      "errors": 0
+    },
+    {
+      "name": "MetaApiCatalogRoom",
+      "rowsWritten": 410166,
+      "rowsRead": 860168,
+      "duration": 14025.806440832,
+      "inboundWebsocketMsgCount": 0,
+      "outboundWebsocketMsgCount": 0,
+      "subrequests": 23267,
+      "requestsByType": {
+        "http": 27511,
+        "alarm": 9064
+      },
+      "errors": 104
+    },
+    {
+      "name": "MarketContractStoreRoom",
+      "rowsWritten": 304229,
+      "rowsRead": 6013632,
+      "duration": 16.984268288000003,
+      "inboundWebsocketMsgCount": 0,
+      "outboundWebsocketMsgCount": 0,
+      "subrequests": 0,
+      "requestsByType": {
+        "http": 26701
+      },
+      "errors": 0
+    },
+    {
+      "name": "MetaApiLiveRoom",
+      "rowsWritten": 112594,
+      "rowsRead": 12,
+      "duration": 33218.54104563199,
+      "inboundWebsocketMsgCount": 1288076,
+      "outboundWebsocketMsgCount": 142,
+      "subrequests": 1259831,
+      "requestsByType": {
+        "alarm": 51831,
+        "http": 23235
+      },
+      "errors": 1
+    },
+    {
+      "name": "MetaApiControlRoom",
+      "rowsWritten": 12842,
+      "rowsRead": 18390,
+      "duration": 13890.954851968001,
+      "inboundWebsocketMsgCount": 0,
+      "outboundWebsocketMsgCount": 0,
+      "subrequests": 59108,
+      "requestsByType": {
+        "http": 23240,
+        "alarm": 8584
+      },
+      "errors": 61
+    },
+    {
+      "name": "LexAppCatalogControlRoom",
+      "rowsWritten": 11701,
+      "rowsRead": 4378,
+      "duration": 100.60861772799998,
+      "inboundWebsocketMsgCount": 0,
+      "outboundWebsocketMsgCount": 0,
+      "subrequests": 5195,
+      "requestsByType": {
+        "alarm": 3046,
+        "http": 20682
+      },
+      "errors": 3
+    },
+    {
+      "name": "MetaApiSymbolRoom",
+      "rowsWritten": 0,
+      "rowsRead": 0,
+      "duration": 0,
+      "inboundWebsocketMsgCount": 0,
+      "outboundWebsocketMsgCount": 0,
+      "subrequests": 0,
+      "requestsByType": {},
+      "errors": 0
+    }
+  ]
+}

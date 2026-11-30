@@ -1,4 +1,5 @@
 import {usesMetaRpc} from './providers/metarpc';
+import {QuotePublisher} from './quote-publisher';
 import type {Contract} from './contracts';
 import {instrumentUniverse} from './instruments';
 import {LEXAPP_OBJECT_NAME} from './providers/lexapp-settings';
@@ -45,6 +46,7 @@ export async function larkMessage(event:AlertEvent,secret?:string){
  return body;
 }
 export class LarkAlertRoom extends DurableObject<Env>{
+ private quotes=new QuotePublisher(this.env.QUOTES);
  private capturing?:Promise<void>;
  private running?:Promise<void>;
  private delivering?:Promise<void>;
@@ -117,7 +119,7 @@ export class LarkAlertRoom extends DurableObject<Env>{
    throw Error('Background watch renewal failed');
   }
  }
- private saveEvent(event:AlertEvent){this.ctx.storage.sql.exec('INSERT OR REPLACE INTO alert_events VALUES(?,?,?)',event.id,event.at,JSON.stringify(event));}
+ private saveEvent(event:AlertEvent){this.ctx.storage.sql.exec('INSERT INTO alert_events VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET at=excluded.at,payload=excluded.payload WHERE alert_events.at!=excluded.at OR alert_events.payload!=excluded.payload',event.id,event.at,JSON.stringify(event));}
  private async check(){
   const sources=(JSON.parse(this.env.SOURCES) as {id:string;name:string}[]).filter(s=>METAAPI_SOURCES.includes(s.id as any)||s.id==='lexapp');
   const enabled=new Set(sources.map(s=>s.id));
@@ -133,9 +135,9 @@ export class LarkAlertRoom extends DurableObject<Env>{
    return [{source:lex.id,name:lex.name,enabled:catalog.enabled,targets:stream.targets}];
   }).catch(()=>{incomplete=true;return [{source:lex.id,name:lex.name,enabled:true,targets:undefined}];}):[];
   const app=health[0],now=Date.now();
+  if(!incomplete)this.quotes.retain(new Set((app?.targets??[]).map((t:{symbol:string})=>t.symbol)));
   const quoteRows=await Promise.all((app?.targets??[]).map(async (t:{symbol:string})=>{
-   const r=await this.env.QUOTES.get(this.env.QUOTES.idFromName(t.symbol)).fetch('https://room/latest?at='+now,timeout());if(!r.ok)throw Error('Quote read failed');
-   return (await r.json() as {ticks:any[]}).ticks.filter(q=>enabled.has(q.source));
+   return (await this.quotes.latest(t.symbol,now)).filter(q=>enabled.has(q.source));
   }).map((read:Promise<any[]>)=>read.catch(()=>{incomplete=true;return [];})));
   const background=await this.ctx.storage.get<{symbols?:{symbol:string}[]}>('backgroundWatch');
   const backgroundCodes=new Set(background?.symbols?.map(s=>s.symbol));
@@ -143,7 +145,16 @@ export class LarkAlertRoom extends DurableObject<Env>{
   const observationsNow=observations(health,now,quoteRows.flat()),seen=new Set(observationsNow.map(o=>o.key));
   this.ctx.storage.transactionSync(()=>{
    const changes:AlertEvent[]=[];
-   for(const observation of observationsNow){const stored=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM incidents WHERE key=?',observation.key)][0];const {incident,event}=transition(stored?JSON.parse(stored.payload):undefined,observation,now);this.ctx.storage.sql.exec('INSERT OR REPLACE INTO incidents VALUES(?,?)',incident.key,JSON.stringify(incident));if(event)changes.push(event);}
+   for(const observation of observationsNow){
+    const stored=[...this.ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM incidents WHERE key=?',observation.key)][0];
+    const {incident,event}=transition(stored?JSON.parse(stored.payload):undefined,observation,now);
+    // Healthy/unknown inactive conditions have no timer or open incident to
+    // recover. Persist only candidates and active incidents, including their
+    // observation clocks; recovery events are still recorded below.
+    if(incident.active||incident.firstBadAt!==undefined)this.ctx.storage.sql.exec('INSERT INTO incidents VALUES(?,?) ON CONFLICT(key) DO UPDATE SET payload=excluded.payload WHERE incidents.payload!=excluded.payload',incident.key,JSON.stringify(incident));
+    else if(stored)this.ctx.storage.sql.exec('DELETE FROM incidents WHERE key=?',observation.key);
+    if(event)changes.push(event);
+   }
    // An expired watch lease is no longer monitored. Do not send a false
    // recovery notice or retain candidate anomalies for an inactive instrument.
    for(const stored of this.ctx.storage.sql.exec<{key:string,payload:string}>('SELECT key,payload FROM incidents')){
@@ -154,7 +165,9 @@ export class LarkAlertRoom extends DurableObject<Env>{
      const incident=JSON.parse(stored.payload) as Incident;
      delete incident.firstBadAt;
      delete incident.healthyAt;
-     this.ctx.storage.sql.exec('UPDATE incidents SET payload=? WHERE key=?',JSON.stringify(incident),stored.key);
+     const payload=JSON.stringify(incident);
+     if(!incident.active)this.ctx.storage.sql.exec('DELETE FROM incidents WHERE key=?',stored.key);
+     else if(payload!==stored.payload)this.ctx.storage.sql.exec('UPDATE incidents SET payload=? WHERE key=?',payload,stored.key);
     }else{
      this.ctx.storage.sql.exec('DELETE FROM incidents WHERE key=?',stored.key);
     }
@@ -240,7 +253,7 @@ export class LarkAlertRoom extends DurableObject<Env>{
      at:now,since:episode.since,quietSince:episode.quietSince,attempts:0,nextAt:now});
     sql.exec('DELETE FROM symbol_episodes WHERE symbol=?',symbol);
    }else if(JSON.stringify(episode)!==before){
-    sql.exec('INSERT OR REPLACE INTO symbol_episodes VALUES(?,?)',symbol,JSON.stringify(episode));
+    sql.exec('INSERT INTO symbol_episodes VALUES(?,?) ON CONFLICT(symbol) DO UPDATE SET payload=excluded.payload',symbol,JSON.stringify(episode));
    }
   }
  }
@@ -263,5 +276,5 @@ export class LarkAlertRoom extends DurableObject<Env>{
   if(remaining.length)await this.ctx.storage.setAlarm(Math.max(Date.now()+1000,Math.min(Date.now()+5000,...remaining.map(e=>e.nextAt))));else if(this.env.LARK_ALERTS_ENABLED==='true')await this.ctx.storage.setAlarm(Date.now()+5000);else await this.ctx.storage.deleteAlarm();
   this.ctx.storage.sql.exec("DELETE FROM alert_events WHERE id IN (SELECT id FROM alert_events WHERE json_extract(payload,'$.deliveredAt') IS NOT NULL OR json_extract(payload,'$.detailOnly')=1 ORDER BY at DESC LIMIT -1 OFFSET 200)");
  }
- async alarm(){if(!this.running)this.running=this.check().finally(()=>{this.running=undefined;});try{await this.running;}finally{if(this.env.LARK_ALERTS_ENABLED==='true')await this.ctx.storage.setAlarm(Date.now()+5000);}}
+ async alarm(){if(!this.running)this.running=this.check().finally(()=>{this.running=undefined;});try{await this.running;}finally{if(this.env.LARK_ALERTS_ENABLED==='true'&&await this.ctx.storage.getAlarm()===null)await this.ctx.storage.setAlarm(Date.now()+5000);}}
 }

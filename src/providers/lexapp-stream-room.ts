@@ -1,4 +1,5 @@
 import {LEXAPP_OBJECT_NAME} from './lexapp-settings';
+import {QuotePublisher} from '../quote-publisher';
 import {DurableObject} from 'cloudflare:workers';
 import type {Env} from '../env';
 import type {Contract} from '../contracts';
@@ -8,15 +9,24 @@ import {LexAppClient} from './lexapp-client';
 import {appSpecification,appTick} from './lexapp-model';
 interface Target {symbol:string;nativeSymbol:string;instrumentId:string;row:Contract;until:number;lastTime?:number;lastReceivedAt?:number;lastEventId?:string;sourceStale?:boolean;marketStatus?:string;epoch?:number;sequence?:number;error?:string}
 interface State {enabled:boolean;phase:string;message:string;reconnects:number;quoteCount:number;rejected:number;lastQuoteAt?:number;lastReceivedAt?:number;lastPacketAt?:number;connectedAt?:number;retryAt?:number;failures:number}
+type Progress=Pick<Target,'instrumentId'|'lastTime'|'lastReceivedAt'|'lastEventId'|'sourceStale'|'marketStatus'|'epoch'|'sequence'|'error'>;
 export class LexAppStreamRoom extends DurableObject<Env>{
+ private publisher=new QuotePublisher(this.env.QUOTES);
  private state:State={enabled:false,phase:'idle',message:'选择品种后接收 App TICKER 推送',reconnects:0,quoteCount:0,rejected:0,failures:0};
  private targets=new Map<string,Target>();private ws?:WebSocket;private opening?:Promise<void>;private generation=0;private subscribed=new Set<string>();private lastPing=0;
  private queues=new Map<string,{ticks:Tick[];running:boolean}>();
  constructor(ctx:DurableObjectState,env:Env){super(ctx,env);
   ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS app_targets (symbol TEXT PRIMARY KEY,payload TEXT NOT NULL)');
+  ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS app_stream_snapshot (id INTEGER PRIMARY KEY CHECK(id=1),payload TEXT NOT NULL)');
   ctx.blockConcurrencyWhile(async()=>{
-   this.state=await ctx.storage.get<State>('state')??this.state;
-   this.targets=new Map([...ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM app_targets')].map(r=>{const t=JSON.parse(r.payload) as Target;return [t.symbol,t];}));
+   const saved=ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM app_stream_snapshot WHERE id=1').toArray()[0];
+   const snapshot=saved?JSON.parse(saved.payload) as {state:State;progress:[string,Progress][]}:undefined;
+   this.state=snapshot?.state??await ctx.storage.get<State>('state')??this.state;
+   const progress=new Map(snapshot?.progress??[]);
+   this.targets=new Map([...ctx.storage.sql.exec<{payload:string}>('SELECT payload FROM app_targets')].map(r=>{
+    const t=JSON.parse(r.payload) as Target,p=progress.get(t.symbol);
+    return [t.symbol,p?.instrumentId===t.instrumentId?{...t,...p}:t];
+   }));
   });
  }
  private active(){return [...this.targets.values()].filter(t=>t.until>Date.now());}
@@ -26,8 +36,23 @@ export class LexAppStreamRoom extends DurableObject<Env>{
   ...(target?{symbol:target.symbol,nativeSymbol:target.nativeSymbol,lastQuoteAt:target.lastTime,lastReceivedAt:target.lastReceivedAt,leaseUntil:target.until,phase:target.error?'error':target.lastTime?(target.sourceStale||Date.now()-target.lastTime>10000?'stale':this.connected()?'live':'connecting'):this.state.phase,
    message:target.error??(target.sourceStale?'App 源端标记过期，保留报价与时间并暂停偏离计算':this.state.message)}:{})};}
  private async store(){
+  this.ctx.storage.transactionSync(()=>{
+   const sql=this.ctx.storage.sql;
+   const progress:[string,Progress][]=[];
+   // Stable subscription identity is independent of the high-frequency cursors.
+   // One atomic snapshot preserves every cursor without N writes per heartbeat.
+   sql.exec('DELETE FROM app_targets WHERE symbol NOT IN (SELECT value FROM json_each(?))',JSON.stringify([...this.targets.keys()]));
+   for(const t of this.targets.values()){
+    const {lastTime,lastReceivedAt,lastEventId,sourceStale,marketStatus,epoch,sequence,error,...subscription}=t;
+    progress.push([t.symbol,{instrumentId:t.instrumentId,lastTime,lastReceivedAt,lastEventId,sourceStale,marketStatus,epoch,sequence,error}]);
+    sql.exec('INSERT INTO app_targets VALUES(?,?) ON CONFLICT(symbol) DO UPDATE SET payload=excluded.payload WHERE app_targets.payload!=excluded.payload',t.symbol,JSON.stringify(subscription));
+   }
+   const snapshot=JSON.stringify({state:this.state,progress});
+   sql.exec('INSERT INTO app_stream_snapshot VALUES(1,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload WHERE app_stream_snapshot.payload!=excluded.payload',snapshot);
+  });
+  // Keep the old lifecycle key current for a rollback to the previous build.
+  // Per-symbol progress remains in the atomic SQL snapshot above.
   await this.ctx.storage.put('state',this.state);
-  this.ctx.storage.transactionSync(()=>{this.ctx.storage.sql.exec('DELETE FROM app_targets');for(const t of this.targets.values())this.ctx.storage.sql.exec('INSERT INTO app_targets VALUES(?,?)',t.symbol,JSON.stringify(t));});
  }
  async fetch(request:Request){
   const url=new URL(request.url);
@@ -36,10 +61,11 @@ export class LexAppStreamRoom extends DurableObject<Env>{
   if(url.pathname==='/reset'&&request.method==='POST'){
    const symbols=[...this.targets.keys()],clearedTargets=this.targets.size;
    this.disconnect();this.targets.clear();this.queues.clear();
+   this.publisher.closeAll();
    this.state={enabled:false,phase:'stopped',message:'旧 App 订阅已清除，等待新合约目录',reconnects:0,quoteCount:0,rejected:0,failures:0};
    await this.ctx.storage.deleteAlarm();await this.store();return Response.json({ok:true,symbols,clearedTargets});
   }
-  if(url.pathname==='/stop'&&request.method==='POST'){this.state.enabled=false;this.state.phase='stopped';this.state.message='App 实时订阅已停止';this.disconnect();await this.ctx.storage.deleteAlarm();await this.store();return Response.json({ok:true});}
+  if(url.pathname==='/stop'&&request.method==='POST'){this.state.enabled=false;this.state.phase='stopped';this.state.message='App 实时订阅已停止';this.disconnect();this.publisher.closeAll();await this.ctx.storage.deleteAlarm();await this.store();return Response.json({ok:true});}
   if(url.pathname==='/background-watch'&&request.method==='POST'){
    const watches=await request.json() as {symbol:string;row?:Contract}[];
    const catalog=await this.env.LEXAPP_CATALOG.get(this.env.LEXAPP_CATALOG.idFromName(LEXAPP_OBJECT_NAME)).fetch('https://catalog/status');
@@ -51,7 +77,7 @@ export class LexAppStreamRoom extends DurableObject<Env>{
     let t=this.targets.get(symbol);
     if(!t||t.instrumentId!==id){
      if(this.active().length>=200&&!t)continue;
-     this.queues.delete(symbol);t={symbol,nativeSymbol:row.symbol,instrumentId:id,row,until};this.targets.set(symbol,t);
+     this.queues.delete(symbol);this.publisher.close(symbol);t={symbol,nativeSymbol:row.symbol,instrumentId:id,row,until};this.targets.set(symbol,t);
     }
     t.row=row;t.until=until;phases[symbol]=t.error?'error':'subscribed';
    }
@@ -69,13 +95,13 @@ export class LexAppStreamRoom extends DurableObject<Env>{
   if(target&&target.nativeSymbol!==nativeSymbol)return new Response('Mapping changed',{status:409});
   const response=await this.env.CONTRACTS.get(this.env.CONTRACTS.idFromName('all')).fetch('https://contracts/lookup?'+new URLSearchParams({source:'lexapp',symbol:nativeSymbol}));
   if(!response.ok){
-   if(target){this.targets.delete(symbol);this.queues.delete(symbol);this.subscribe();await this.store();}
+   if(target){this.targets.delete(symbol);this.queues.delete(symbol);this.publisher.close(symbol);this.subscribe();await this.store();}
    return Response.json({phase:'connecting',message:'等待 App 合约目录同步'});
   }
   const row=await response.json() as Contract,raw=row.raw as Record<string,unknown>;
   if(typeof raw?.instrumentId!=='string'||(comparison?comparisonIdentity(appSpecification(row),'lexapp')?.id!==symbol:symbol!=='lexapp:'+nativeSymbol))return new Response('Invalid App mapping',{status:409});
   if(target&&target.instrumentId!==raw.instrumentId){
-   this.targets.delete(symbol);this.queues.delete(symbol);target=undefined;
+   this.targets.delete(symbol);this.queues.delete(symbol);this.publisher.close(symbol);target=undefined;
   }
   if(target)target.row=row;
   if(!target){
@@ -153,23 +179,24 @@ export class LexAppStreamRoom extends DurableObject<Env>{
   this.ctx.waitUntil((async()=>{
    try{while(queue.ticks.length&&this.state.enabled&&this.queues.get(symbol)===queue){
     const batch=queue.ticks.splice(0,200);
-    try{const response=await this.env.QUOTES.get(this.env.QUOTES.idFromName(symbol)).fetch('https://room/',{method:'POST',body:JSON.stringify(batch)});
+    try{await this.publisher.send(symbol,batch);
      if(this.queues.get(symbol)!==queue)return;
-     if(!response.ok)throw Error('Quote write failed');const last=batch.at(-1)!;this.state.quoteCount+=batch.length;this.state.lastQuoteAt=Math.max(this.state.lastQuoteAt??0,last.time);this.state.lastReceivedAt=Math.max(this.state.lastReceivedAt??0,last.received);
+     const last=batch.at(-1)!;this.state.quoteCount+=batch.length;this.state.lastQuoteAt=Math.max(this.state.lastQuoteAt??0,last.time);this.state.lastReceivedAt=Math.max(this.state.lastReceivedAt??0,last.received);
     }catch{if(this.queues.get(symbol)===queue)queue.ticks.unshift(...batch);break;}
    }}finally{queue.running=false;if(!queue.ticks.length&&this.queues.get(symbol)===queue)this.queues.delete(symbol);}
   })());
  }
  async alarm(){
   if(!this.state.enabled)return;
+  let reschedule=true;
   try{
-   for(const [id,t] of this.targets)if(t.until<Date.now())this.targets.delete(id);
-   if(!this.active().length){this.disconnect();this.state.phase='idle';this.state.message='选择品种后接收 App TICKER 推送';return;}
+   for(const [id,t] of this.targets)if(t.until<Date.now()){this.targets.delete(id);this.queues.delete(id);this.publisher.close(id);}
+   if(!this.active().length){reschedule=false;this.disconnect();this.publisher.closeAll();this.state.phase='idle';this.state.message='选择品种后接收 App TICKER 推送';return;}
    if(this.connected()&&Date.now()-(this.state.lastPacketAt??0)>60000)this.retry();
    if(!this.connected())await this.connectStream();
    if(this.connected()){this.subscribe();if(Date.now()-this.lastPing>20000){this.send({action:'PING'});this.lastPing=Date.now();}}
    for(const [symbol,queue] of this.queues)this.publish(symbol,queue);
-  }finally{await this.store();if(this.state.enabled)await this.ctx.storage.setAlarm(Date.now()+5000);}
+  }finally{await this.store();if(this.state.enabled&&reschedule)await this.ctx.storage.setAlarm(Date.now()+5000);}
  }
 }
 export class LexAppLiveRoom extends LexAppStreamRoom {}

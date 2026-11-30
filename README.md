@@ -13,6 +13,40 @@
 
 `wrangler.jsonc` 启用 Lex App ws 专项 Lark 告警，默认监控其活跃品种，每 5 秒检查一次。Lex App 与新鲜的同品种参考源报价时间差不超过 1 秒、其中间价偏离严格超过 10 BPS，或 Lex App Bid/Ask 已超过 10 秒不变且新鲜参考源在最近 10 秒变价，持续异常 30 秒后触发。缺少有效对照、休市、禁用品种和中断的观测不会作为异常确认；每项恢复需连续正常 120 秒，同品种事件还有 15 分钟静默确认窗口。发送须另行配置 `LARK_WEBHOOK_URL` secret；配置启用不证明生产通知已送达。
 
+## Cloudflare Durable Objects 成本优化（2026-11-30）
+
+北京时间 2026-11-29 全天（UTC `[2026-11-28T16:00:00Z, 2026-11-29T16:00:00Z)`）的线上 GraphQL 用量保存在 `evidence/durable-usage-20261129.json`：告警对象写入 4,881,416 行，App 行情对象 3,295,075 行，报价对象 2,511,366 行，三者占本服务 11,539,389 行写入的约 92.6%。报价对象还收到约 201 万次 HTTP 请求。此为优化前的一个自然日用量，不能代表月账单或工作日行情负载。
+
+当前优化保留全品种、立即转发、原始 Tick 接收时间、每源最近 500 条历史、5 秒告警检测和事件前后回放：
+
+- 采集对象 → 报价对象、告警对象 → 报价对象都复用内部 WebSocket。每个活跃品种独立顺序通道；不新增合批等待。写入确认受 SQLite output gate 保护，确认丢失时退回 HTTP，利用原有事件去重重试；旧对象代码和连接故障也可用 HTTP。暂停、移除和租约过期时释放通道。内部通道与浏览器订阅隔离，浏览器不能通过该通道写入报价。
+- App 稳定订阅身份/租约仍在 `app_targets` 增量保存。所有品种的报价游标与连接状态合在 `app_stream_snapshot` 的一个行快照中，与订阅更新一起事务提交。新表自动创建；旧 KV 状态和完整目标行可读取迁移，不清空现有数据。另保留原 `state` KV 生命周期状态写入，供旧构建回滚读取，不再逐行复制报价游标。
+- 正常或未知且未触发的告警条件不保存 incident。待确认异常、已触发事件、检测连续性时间和恢复确认仍持久化；未知观测中断确认，恢复事件和静默期仍按原规则处理。
+- 报价历史、告警状态和事件只更新非索引内容，避免 `REPLACE` 重写主键索引。报价事务成功后才更新内存与广播，防止落盘失败后的重试被误判为已处理。
+- 采集对象在订阅全部到期后停止空转 alarm，有新订阅时再唤醒。告警闹钟保留消息重试安排，避免在同一轮重复改写或覆盖更早的重试时间。
+
+`npm run test:storage-cost` 读取实际 workerd 的 `SqlStorageCursor.rowsWritten`，隔离夹具测得：
+
+| 操作 | 原实现 | 当前实现 |
+| --- | ---: | ---: |
+| 158 个既有 App 订阅的报价游标全部变化 | 474 行 | 1 行快照 |
+| 同上，订阅和状态均未变化 | 474 行 | 0 行 |
+| 158 个订阅的租约全部续期，其他状态不变 | 474 行 | 158 行 |
+| 已有来源的一批报价历史更新 | 2 行 | 1 行 |
+| 两项正常/未知且未触发的告警条件 | 每轮创建/更新 incident | 0 行 incident |
+
+快照首次写入、订阅身份变化和事件触发仍有相应成本。表中是指定 SQL 操作的实测，不包含其他 KV、alarm、请求与时长，不能直接当成总费用节省比例。Cloudflare 对入站 WebSocket 消息按 20:1 折算请求；双向一问一答约为原单次 HTTP 调用请求用量的 10%，另有握手、故障回退等开销。验收覆盖 20 次写入和 20 次按检测时间读取复用一个通道、确认丢失、事务失败重试、普通订阅隔离、连接稳定及滚动升级兼容，运行 `npm run test:transport`。
+
+内部报价对象用 Hibernation API 接收通道，浏览器心跳继续自动响应。主动连接券商/MetaRPC 的采集对象不能靠 Hibernation API 消除连接运行时长；告警读取也会持有主动内部连接。保留按品种隔离和现有命名空间，避免把全部报价、回放与大合约目录挤入单个对象的 CPU/128MB 内存与故障范围。立即持久化每批报价仍至少需要一次历史写入；进一步降低这一部分需要允许合批等待或重启时丢失未保存的历史，本次没有采用。
+
+部署前完成本地检查。上线后应用相同时间窗对比各命名空间的写入、请求类型、WebSocket 消息、duration 和错误；读数和计费请求口径不同，必须结合免费额度、整计费单位取整及实际回退比例判断月费。只读复查命令（使用 Wrangler 登录状态或 `CLOUDFLARE_API_TOKEN`，多账户时设置 `CLOUDFLARE_ACCOUNT_ID`）：
+
+```bash
+node scripts/measure-durable-usage.mjs 2026-11-28T16:00:00Z 2026-11-29T16:00:00Z
+```
+
+官方依据：[Durable Objects 计费](https://developers.cloudflare.com/durable-objects/platform/pricing/)、[WebSocket 与休眠约束](https://developers.cloudflare.com/durable-objects/best-practices/websockets/)、[命名空间用量查询](https://developers.cloudflare.com/durable-objects/observability/metrics-and-analytics/)。
+
 ## 本地运行
 
 需要 Node.js 22+、npm；Terminal 采集需 Windows、Python 3.10+ 和安装好的 MT5。

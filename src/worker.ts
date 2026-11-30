@@ -48,6 +48,45 @@ export class QuoteRoom extends DurableObject<Env> {
     }
     this.ticks.sort((a,b)=>a.received-b.received);
   }
+  private latest(at:number){
+      const latest=new Map<string,Tick>();
+      const counts=new Map<string,number>();
+      for(const tick of this.visibleTicks()){
+        if(tick.received>at)continue;
+        latest.set(tick.source,tick);
+        if(tick.received>=at-30000)counts.set(tick.source,(counts.get(tick.source)??0)+1);
+      }
+      return [...latest.values()].map(t=>({...t,recentTicks:counts.get(t.source)??0}));
+  }
+  private ingest(incoming:Tick[]){
+      const pending=[...this.ticks];
+      const accepted: Tick[] = [];
+      const enabled=this.activeSources??new Set((JSON.parse(this.env.SOURCES) as {id:string}[]).map(s=>s.id));
+      for (const tick of incoming) {
+        if(!enabled.has(tick.source))continue;
+        if(tick.received<=(this.sourceResets.get(tick.source)??-Infinity))continue;
+        const last = pending.filter(t => t.source === tick.source).at(-1);
+        if (last && tick.time < last.time) continue;
+        if (pending.some(t=>t.source===tick.source && (tick.eventId ? t.eventId===tick.eventId : t.time===tick.time && t.bid===tick.bid && t.ask===tick.ask))) continue;
+        recordPriceChange(tick,last);
+        pending.push(tick);accepted.push(tick);
+      }
+      // Keep independent per-source histories, so a fast feed cannot evict a slow feed.
+      const kept: Tick[] = [];
+      for (const id of enabled) kept.push(...pending.filter(t => t.source === id).slice(-500));
+      const committed = kept.sort((a,b) => a.received-b.received);
+      this.ctx.storage.transactionSync(()=>{
+        this.replay.append(accepted);
+        // One bounded history row per source avoids scanning 500 old rows on every tick.
+        // Updating payload leaves the source index untouched (one billed row
+        // instead of the two written by REPLACE). Each accepted batch still
+        // commits its bounded history before publishing to clients.
+        for(const source of new Set(accepted.map(t=>t.source)))this.ctx.storage.sql.exec('INSERT INTO histories VALUES(?,?) ON CONFLICT(source) DO UPDATE SET payload=excluded.payload',source,JSON.stringify(committed.filter(t=>t.source===source)));
+      });
+      this.ticks=committed;
+      const message = JSON.stringify({type:'ticks', ticks:accepted, serverTime:Date.now()});
+      for (const ws of this.ctx.getWebSockets().filter(ws=>ws.deserializeAttachment()?.role!=='ingest')) { try { ws.send(message); } catch { ws.close(1011); } }
+  }
   async fetch(request: Request): Promise<Response> {
     const replayUrl=new URL(request.url);
     if(replayUrl.pathname==='/record'&&request.method==='POST'){
@@ -60,14 +99,14 @@ export class QuoteRoom extends DurableObject<Env> {
       const {source}=await request.json() as {source:string};
       if(typeof source!=='string'||!/^[a-z0-9_-]{1,64}$/.test(source))return new Response('Invalid source',{status:400});
       const removed=this.ticks.filter(t=>t.source===source).length,cutoff=Date.now();
-      this.sourceResets.set(source,cutoff);this.ticks=this.ticks.filter(t=>t.source!==source);
       this.ctx.storage.transactionSync(()=>{
         this.ctx.storage.sql.exec('DELETE FROM histories WHERE source=?',source);
         this.ctx.storage.sql.exec('DELETE FROM ticks WHERE source=?',source);
         this.ctx.storage.sql.exec('INSERT OR REPLACE INTO source_resets VALUES(?,?)',source,cutoff);
       });
+      this.sourceResets.set(source,cutoff);this.ticks=this.ticks.filter(t=>t.source!==source);
       const snapshot=JSON.stringify({type:'snapshot',ticks:this.visibleTicks(),resetSource:source,serverTime:Date.now()});
-      for(const ws of this.ctx.getWebSockets()){try{ws.send(snapshot);}catch{ws.close(1011);}}
+      for(const ws of this.ctx.getWebSockets().filter(ws=>ws.deserializeAttachment()?.role!=='ingest')){try{ws.send(snapshot);}catch{ws.close(1011);}}
       return Response.json({removed});
     }
     // A running object can retain an older environment after a source is retired.
@@ -79,30 +118,15 @@ export class QuoteRoom extends DurableObject<Env> {
       this.activeSources=new Set(sources);
     }
     if (request.method === 'POST') {
-      const incoming = await request.json() as Tick[];
-      const accepted: Tick[] = [];
-      const enabled=this.activeSources??new Set((JSON.parse(this.env.SOURCES) as {id:string}[]).map(s=>s.id));
-      for (const tick of incoming) {
-        if(!enabled.has(tick.source))continue;
-        if(tick.received<=(this.sourceResets.get(tick.source)??-Infinity))continue;
-        const last = this.ticks.filter(t => t.source === tick.source).at(-1);
-        if (last && tick.time < last.time) continue;
-        if (this.ticks.some(t=>t.source===tick.source && (tick.eventId ? t.eventId===tick.eventId : t.time===tick.time && t.bid===tick.bid && t.ask===tick.ask))) continue;
-        recordPriceChange(tick,last);
-        this.ticks.push(tick);accepted.push(tick);
-      }
-      // Keep independent per-source histories, so a fast feed cannot evict a slow feed.
-      const kept: Tick[] = [];
-      for (const id of enabled) kept.push(...this.ticks.filter(t => t.source === id).slice(-500));
-      this.ticks = kept.sort((a,b) => a.received-b.received);
-      this.ctx.storage.transactionSync(()=>{
-        this.replay.append(accepted);
-        // One bounded history row per source avoids scanning 500 old rows on every tick.
-        for(const source of new Set(accepted.map(t=>t.source)))this.ctx.storage.sql.exec('INSERT OR REPLACE INTO histories VALUES(?,?)',source,JSON.stringify(this.ticks.filter(t=>t.source===source)));
-      });
-      const message = JSON.stringify({type:'ticks', ticks:accepted, serverTime:Date.now()});
-      for (const ws of this.ctx.getWebSockets()) { try { ws.send(message); } catch { ws.close(1011); } }
+      this.ingest(await request.json() as Tick[]);
       return Response.json({accepted:true});
+    }
+    if(replayUrl.pathname==='/ingest-stream'&&request.headers.get('Upgrade')?.toLowerCase()==='websocket'){
+      const pair=new WebSocketPair();
+      this.ctx.acceptWebSocket(pair[1],['ingest']);
+      pair[1].serializeAttachment({role:'ingest'});
+      pair[1].send(JSON.stringify({type:'ingest-ready',protocol:1}));
+      return new Response(null,{status:101,webSocket:pair[0]});
     }
     if (request.headers.get('Upgrade')?.toLowerCase() === 'websocket') {
       const pair = new WebSocketPair();
@@ -110,18 +134,22 @@ export class QuoteRoom extends DurableObject<Env> {
       pair[1].send(JSON.stringify({type:'snapshot',ticks:this.visibleTicks(),serverTime:Date.now()}));
       return new Response(null, {status:101,webSocket:pair[0]});
     }
-    if(new URL(request.url).pathname==='/latest'){
-      const latest=new Map<string,Tick>();
-      const at=Number(replayUrl.searchParams.get('at'))||Date.now();
-      const counts=new Map<string,number>();
-      for(const tick of this.visibleTicks()){
-        if(tick.received>at)continue;
-        latest.set(tick.source,tick);
-        if(tick.received>=at-30000)counts.set(tick.source,(counts.get(tick.source)??0)+1);
-      }
-      return Response.json({ticks:[...latest.values()].map(t=>({...t,recentTicks:counts.get(t.source)??0}))});
-    }
+    if(replayUrl.pathname==='/latest')return Response.json({ticks:this.latest(Number(replayUrl.searchParams.get('at'))||Date.now())});
     return Response.json({ticks:this.visibleTicks(),serverTime:Date.now()});
+  }
+  webSocketMessage(ws:WebSocket,message:string|ArrayBuffer){
+    if(ws.deserializeAttachment()?.role!=='ingest')return;
+    let id:string|undefined;
+    try{
+      const packet=JSON.parse(typeof message==='string'?message:new TextDecoder().decode(message));
+      if(typeof packet.id!=='string'||packet.id.length>100)throw Error('Invalid quote request');
+      id=packet.id;
+      if(Number.isFinite(packet.readAt)){ws.send(JSON.stringify({id,ok:true,ticks:this.latest(packet.readAt)}));return;}
+      if(!Array.isArray(packet.ticks)||!packet.ticks.length||packet.ticks.length>1000)throw Error('Invalid quote batch');
+      this.ingest(packet.ticks);
+      // The storage output gate holds this acknowledgement until commit.
+      ws.send(JSON.stringify({id,ok:true}));
+    }catch{ws.send(JSON.stringify({id,ok:false}));}
   }
   webSocketClose(ws: WebSocket) { ws.close(1000, "Connection closed"); }
 }

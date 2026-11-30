@@ -1,4 +1,5 @@
 import type {Contract} from '../contracts';
+import {QuotePublisher} from '../quote-publisher';
 import {MetaRpcClient,usesMetaRpc,RpcFailure,rpcFailure,connectionFields} from './metarpc';
 import {DurableObject} from 'cloudflare:workers';
 import type {Env} from '../env';
@@ -12,6 +13,7 @@ interface Target {symbol:string;nativeSymbol:string;comparison:boolean;until:num
 interface StreamState {backgroundPlanned?:number;rpcError?:{code:string;retryAt:number;at:number};source?:string;enabled:boolean;phase:string;message:string;lastPacketAt?:number;lastQuoteAt?:number;lastReceivedAt?:number;connectedAt?:number;quoteCount:number;reconnects:number;brokerConnected?:boolean;identityVerified?:boolean;upstreamIntervalMs?:number;downgraded?:boolean;instanceIndex?:number}
 // One outbound streaming connection per broker account. Quotes are never polled.
 export class MetaApiStreamRoom extends DurableObject<Env>{
+ private publisher=new QuotePublisher(this.env.QUOTES);
  private state:StreamState={enabled:false,phase:'idle',message:'等待实时行情订阅',quoteCount:0,reconnects:0};
  private targets=new Map<string,Target>();private ws?:WebSocket;private opening?:Promise<void>;private serial=Promise.resolve();
  private session='';private index=-1;private generation=0;private lastEnvelope=-1;private pingInterval=30000;private lastPing=0;private lastRefresh=0;
@@ -85,6 +87,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
   if(['/stop','/reset'].includes(url.pathname)&&request.method==='POST'){
    const symbols=[...this.targets.keys()];
    this.state.enabled=false;this.state.phase='stopped';this.state.message='实时订阅已停止';this.disconnect();
+   this.publisher.closeAll();
    if(url.pathname==='/reset'){
     this.targets.clear();this.deliveries.clear();
     this.state={source,enabled:false,phase:'stopped',message:'等待新账户真实行情',quoteCount:0,reconnects:0};
@@ -107,7 +110,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
     const spec={symbol:nativeSymbol,digits,baseCurrency,profitCurrency,path,tradeMode,contractSize,description};
     let t=this.targets.get(symbol);
     if(!t||t.nativeSymbol!==nativeSymbol){
-     if(t)this.deliveries.delete(t);
+     if(t){this.deliveries.delete(t);this.publisher.close(symbol);}
      t={symbol,nativeSymbol,comparison:true,permanent:false,until,spec};this.targets.set(symbol,t);
     }
     t.spec=spec;t.until=until;phases[symbol]=t.error?'error':'subscribed';
@@ -292,8 +295,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
     // No polling timer or fixed batching delay is introduced.
     const batch=queue.ticks.splice(0,1000);
     try{
-     const result=await this.env.QUOTES.get(this.env.QUOTES.idFromName(t.symbol)).fetch('https://room/',{method:'POST',body:JSON.stringify(batch)});
-     if(!result.ok)throw new Error('Quote storage failed');
+     await this.publisher.send(t.symbol,batch);
      const tick=batch.at(-1)!;t.error=undefined;this.state.lastQuoteAt=Math.max(this.state.lastQuoteAt??0,tick.time);this.state.lastReceivedAt=Math.max(this.state.lastReceivedAt??0,tick.received);this.state.quoteCount+=batch.length;
     }catch{queue.ticks.unshift(...batch);queue.retryAt=Date.now()+5000;t.error='实时报价存储失败，正在重试';break;}
    }}finally{queue.running=false;if(!queue.ticks.length)this.deliveries.delete(t);}
@@ -303,13 +305,14 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
  async alarm(){
   if(!activeMetaApiSource(this.env,this.source)){
    this.state.enabled=false;this.state.phase='stopped';this.state.message='来源已移除';
-   this.disconnect();this.deliveries.clear();await this.ctx.storage.deleteAlarm();await this.store();return;
+   this.disconnect();this.publisher.closeAll();this.deliveries.clear();await this.ctx.storage.deleteAlarm();await this.store();return;
   }
   if(!this.state.enabled)return;
+  let reschedule=true;
   try{
+   for(const [key,t] of this.targets)if(!t.permanent&&t.until<Date.now()){this.targets.delete(key);this.deliveries.delete(t);this.publisher.close(key);}
    for(const [t,queue] of this.deliveries)this.publish(t,queue);
-   for(const [key,t] of this.targets)if(!t.permanent&&t.until<Date.now())this.targets.delete(key);
-   if(!this.active().length){this.disconnect();this.state.phase='idle';this.state.message='无活动行情订阅';return;}
+   if(!this.active().length){reschedule=false;this.disconnect();this.publisher.closeAll();this.state.phase='idle';this.state.message='无活动行情订阅';return;}
    if(this.rpc){
     const active=new Set(this.active().map(t=>t.nativeSymbol));
     if(this.ready&&(active.size!==this.subscribed.size||[...active].some(s=>!this.subscribed.has(s))||Date.now()-(this.state.lastPacketAt??0)>90000||Date.now()-(this.state.connectedAt??0)>3600000))this.disconnect();
@@ -329,7 +332,7 @@ export class MetaApiStreamRoom extends DurableObject<Env>{
      if(Date.now()-this.lastRefresh>30000){this.request({type:'refreshMarketDataSubscriptions',subscriptions:natives.map(symbol=>({symbol,subscriptions:[{type:'quotes',intervalInMilliseconds:0},{type:'ticks',intervalInMilliseconds:0}]}))});this.lastRefresh=Date.now();}
     }
    }
-  }finally{await this.store();if(this.state.enabled)await this.ctx.storage.setAlarm(Date.now()+5000);}
+  }finally{await this.store();if(this.state.enabled&&reschedule)await this.ctx.storage.setAlarm(Date.now()+5000);}
  }
 }
 export class MetaApiLiveRoom extends MetaApiStreamRoom {}
